@@ -1,0 +1,142 @@
+{
+  "dataset_sha256": "a9889e417d7ccffb23712cffa541b8c831e616c51fa16c19508a851f1239c31e",
+  "training_seed": 42,
+  "evaluation_seed_start": 10000,
+  "state_count": 6,
+  "static_node_path_not_prerequisite_validated": [
+    "Internet",
+    "Workstation",
+    "Server",
+    "Domain_Controller"
+  ],
+  "feasible_dijkstra_actions": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "policies": {
+    "random": {
+      "episodes": 1000,
+      "success_rate": 0.005,
+      "success_ci95": [
+        0.0021375039957652504,
+        0.011651125604761368
+      ],
+      "mean_return": -103.11012000000001,
+      "mean_steps": 2.941,
+      "mean_successful_steps": 5.0,
+      "detection_rate": 0.995,
+      "timeout_rate": 0.0,
+      "max_phishing_count": 1
+    },
+    "ppo": {
+      "episodes": 1000,
+      "success_rate": 0.005,
+      "success_ci95": [
+        0.0021375039957652504,
+        0.011651125604761368
+      ],
+      "mean_return": -103.11012000000001,
+      "mean_steps": 2.941,
+      "mean_successful_steps": 5.0,
+      "detection_rate": 0.995,
+      "timeout_rate": 0.0,
+      "max_phishing_count": 1
+    },
+    "dijkstra": {
+      "episodes": 1000,
+      "success_rate": 0.005,
+      "success_ci95": [
+        0.0021375039957652504,
+        0.011651125604761368
+      ],
+      "mean_return": -103.11012000000001,
+      "mean_steps": 2.941,
+      "mean_successful_steps": 5.0,
+      "detection_rate": 0.995,
+      "timeout_rate": 0.0,
+      "max_phishing_count": 1
+    }
+  },
+  "limitations": [
+    "One training seed; evaluation seeds do not measure training stability.",
+    "Unit-cost Dijkstra over MDP states is prerequisite-aware; static node path is diagnostic only.",
+    "Cut percentage is reachability reduction for one modeled entry/goal, not enterprise security improvement."
+  ],
+  "dijkstra_route_survival_probability": 0.0034836480000000024,
+  "remediation": [
+    {
+      "kind": "edge",
+      "item": [
+        "Internet",
+        "Workstation"
+      ],
+      "goal_reachable_after": false,
+      "verified_cut": true,
+      "scenario_reachability_reduction_pct": 100.0,
+      "states_examined": 1
+    },
+    {
+      "kind": "edge",
+      "item": [
+        "Server",
+        "Domain_Controller"
+      ],
+      "goal_reachable_after": false,
+      "verified_cut": true,
+      "scenario_reachability_reduction_pct": 100.0,
+      "states_examined": 5
+    },
+    {
+      "kind": "edge",
+      "item": [
+        "Server",
+        "Server"
+      ],
+      "goal_reachable_after": false,
+      "verified_cut": true,
+      "scenario_reachability_reduction_pct": 100.0,
+      "states_examined": 4
+    },
+    {
+      "kind": "edge",
+      "item": [
+        "Workstation",
+        "Server"
+      ],
+      "goal_reachable_after": false,
+      "verified_cut": true,
+      "scenario_reachability_reduction_pct": 100.0,
+      "states_examined": 3
+    },
+    {
+      "kind": "edge",
+      "item": [
+        "Workstation",
+        "Workstation"
+      ],
+      "goal_reachable_after": false,
+      "verified_cut": true,
+      "scenario_reachability_reduction_pct": 100.0,
+      "states_examined": 2
+    },
+    {
+      "kind": "node",
+      "item": "Server",
+      "goal_reachable_after": false,
+      "verified_cut": true,
+      "scenario_reachability_reduction_pct": 100.0,
+      "states_examined": 3
+    },
+    {
+      "kind": "node",
+      "item": "Workstation",
+      "goal_reachable_after": false,
+      "verified_cut": true,
+      "scenario_reachability_reduction_pct": 100.0,
+      "states_examined": 1
+    }
+  ]
+}

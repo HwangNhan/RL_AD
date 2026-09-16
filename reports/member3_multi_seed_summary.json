@@ -1,0 +1,61 @@
+{
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "metrics": {
+    "win_rate": {
+      "mean": 0.899,
+      "std": 0.005567764362830027,
+      "ci95": [
+        0.894,
+        0.9049999999999999
+      ],
+      "n": 3,
+      "method": "percentile bootstrap of independent unit means"
+    },
+    "mean_reward": {
+      "mean": 75.30499999999999,
+      "std": 1.085714050751852,
+      "ci95": [
+        74.33,
+        76.475
+      ],
+      "n": 3,
+      "method": "percentile bootstrap of independent unit means"
+    },
+    "mean_episode_length": {
+      "mean": 4.596,
+      "std": 0.022271057451320346,
+      "ci95": [
+        4.576,
+        4.62
+      ],
+      "n": 3,
+      "method": "percentile bootstrap of independent unit means"
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "win_rate": 0.894,
+      "mean_reward": 74.33,
+      "mean_episode_length": 4.576
+    },
+    {
+      "seed": 123,
+      "win_rate": 0.898,
+      "mean_reward": 75.11,
+      "mean_episode_length": 4.592
+    },
+    {
+      "seed": 999,
+      "win_rate": 0.905,
+      "mean_reward": 76.475,
+      "mean_episode_length": 4.62
+    }
+  ],
+  "representative_model_seed": 42,
+  "note": "First seed is representative, not selected using evaluation performance. CI is across training seeds; few seeds limit inference."
+}

@@ -17,6 +17,23 @@ DATASETS = Path(__file__).resolve().parent / "datasets"
 
 
 class EnvironmentTests(unittest.TestCase):
+    def test_self_loop_requires_new_effect_and_locks_after_success(self):
+        """A same-node technique is valid for credentials, not mere movement."""
+        env = ADAttackEnv(json_path=DATASETS / 'ad_graph_synthetic.json')
+        env.reset(seed=42)
+        env.step(0)
+        action = env.action_manager.actions[1]
+        self.assertEqual(action.source_node, action.target_node)
+        self.assertTrue(env.action_masks()[1])
+        inert = replace(action, granted_credentials=frozenset())
+        self.assertFalse(env.action_manager.check_prerequisite(env.state, inert))
+        node_before = env.state.current_node
+        _, _, terminated, truncated, info = env.step(1)
+        self.assertEqual(env.state.current_node, node_before)
+        self.assertIn(Credential.DOMAIN_USER_HASH, env.state.credentials_held)
+        self.assertFalse(terminated or truncated)
+        self.assertEqual(info['action_mask'][1], 0)
+
     def test_progress_each_effect_and_movement_only(self):
         graph = load_graph_from_json(str(DATASETS / 'ad_graph_synthetic.json'))
         env = ADAttackEnv(graph)
@@ -38,7 +55,8 @@ class EnvironmentTests(unittest.TestCase):
         env.reset(seed=42)
         for action in [0, 1, 2, 3, 5]:
             _, reward, done, truncated, _ = env.step(action)
-        self.assertTrue(done and truncated)
+        self.assertTrue(done)
+        self.assertFalse(truncated)
         self.assertEqual(reward, 100)
         for mode in ['detected', 'deadlock', 'domain_admin']:
             actions = list(graph.actions)
@@ -51,8 +69,9 @@ class EnvironmentTests(unittest.TestCase):
             if mode == 'deadlock':
                 env.action_manager.active_edges.clear()
             _, reward, done, truncated, _ = env.step(0)
-            self.assertTrue(done and truncated)
-            self.assertEqual(reward, -100 if mode == 'domain_admin' else -300)
+            self.assertEqual(done, mode != 'domain_admin')
+            self.assertEqual(truncated, mode == 'domain_admin')
+            self.assertEqual(reward, -200 if mode == 'domain_admin' else -100)
 
     def test_advanced_reward_formula_and_detection_priority(self):
         graph = load_graph_from_json(str(DATASETS / 'ad_graph_synthetic.json'))
@@ -199,7 +218,7 @@ class EnvironmentTests(unittest.TestCase):
         self.assertEqual(reward, -2)
         self.assertEqual(info['action_mask'][0], 0)
         before = copy.deepcopy(env.state)
-        for expected in [-100, -300]:
+        for expected in [-100, -200]:
             _, reward, done, truncated, _ = env.step(0)
             self.assertEqual(reward, expected)
             self.assertFalse(done)
@@ -260,8 +279,9 @@ class EnvironmentTests(unittest.TestCase):
             after, reward, done, truncated, info = env.step(5)
             self.assertEqual(before, env.state)
             for key in obs:
-                np.testing.assert_array_equal(obs[key], after[key])
-            self.assertEqual(reward, -300.0 if expected_truncation else -100.0)
+                if key != "remaining_steps":
+                    np.testing.assert_array_equal(obs[key], after[key])
+            self.assertEqual(reward, -200.0 if expected_truncation else -100.0)
             self.assertFalse(done)
             self.assertEqual(truncated, expected_truncation)
         with self.assertRaises(Exception):
@@ -306,12 +326,13 @@ class EnvironmentTests(unittest.TestCase):
         env = ADAttackEnv(ADActionManager([first], entry_node=graph.entry_node, target_node=graph.target_node))
         env.reset(seed=42)
         _, reward, done, _, info = env.step(0)
-        self.assertTrue(done and info['is_success'])
-        self.assertEqual(reward, 100)
+        self.assertTrue(done)  # Only action exhausted: deadlock, not target success.
+        self.assertFalse(info['is_success'])
+        self.assertEqual(reward, -100)
         env = ADAttackEnv(graph, max_steps=1)
         env.reset(seed=42)
         _, reward, done, truncated, _ = env.step(0)
-        self.assertEqual(reward, -202)
+        self.assertEqual(reward, -200)
         self.assertTrue(truncated)
         self.assertFalse(done)
 

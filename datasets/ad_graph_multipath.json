@@ -1,0 +1,103 @@
+{
+  "entry_node": "Internet",
+  "target_node": "Domain_Controller",
+  "metadata": {
+    "description": "Multi-path synthetic AD graph for 4-baseline benchmark. Two routes to Domain_Controller: (A) Short/Noisy via Staging_Server with low entry p_d but high final step p_d=0.85; (B) Long/Stealth via internal Server chain with uniformly low p_d. Designed to expose RL long-horizon advantage over Greedy Stealth (Zeng 2019, Tianfield).",
+    "branch_A": "Internet -> Workstation -> Staging_Server -> Domain_Controller (3 steps, final p_d=0.85)",
+    "branch_B": "Internet -> Workstation -> Server -> Server(privilege_escalation) -> Domain_Controller (4 steps, max p_d=0.15)",
+    "design_rationale": "At Workstation after Kerberoasting, Greedy Stealth sees action to Staging_Server (p_d=0.05, low) vs action to Server (p_d=0.10). Greedy picks Staging_Server. From Staging_Server, final DC logon has p_d=0.85 — the trap. PPO can learn to prefer the longer stealth chain whose cumulative detection risk is lower."
+  },
+  "nodes": [
+    "Internet",
+    "Workstation",
+    "Staging_Server",
+    "Server",
+    "Domain_Controller"
+  ],
+  "actions": [
+    {
+      "source_node": "Internet",
+      "target_node": "Workstation",
+      "technique_name": "Phishing",
+      "req_privilege": "GUEST",
+      "req_credentials": [],
+      "granted_privilege": "USER",
+      "granted_credentials": ["kerberos_tgt"],
+      "mitre_id": "T1566.001",
+      "detection_prob": 0.10,
+      "exploitability_score": 0.50
+    },
+    {
+      "source_node": "Workstation",
+      "target_node": "Workstation",
+      "technique_name": "Kerberoasting",
+      "req_privilege": "USER",
+      "req_credentials": ["kerberos_tgt"],
+      "granted_privilege": "USER",
+      "granted_credentials": ["domain_user_hash"],
+      "mitre_id": "T1558.003",
+      "detection_prob": 0.12,
+      "exploitability_score": 0.70
+    },
+    {
+      "source_node": "Workstation",
+      "target_node": "Staging_Server",
+      "technique_name": "Lateral Move to Staging",
+      "req_privilege": "USER",
+      "req_credentials": ["domain_user_hash"],
+      "granted_privilege": "LOCAL_ADMIN",
+      "granted_credentials": [],
+      "mitre_id": "T1021.002",
+      "detection_prob": 0.05,
+      "exploitability_score": 0.60
+    },
+    {
+      "source_node": "Staging_Server",
+      "target_node": "Domain_Controller",
+      "technique_name": "Pass-the-Ticket to DC",
+      "req_privilege": "LOCAL_ADMIN",
+      "req_credentials": [],
+      "granted_privilege": "DOMAIN_ADMIN",
+      "granted_credentials": [],
+      "mitre_id": "T1550.003",
+      "detection_prob": 0.85,
+      "exploitability_score": 0.30
+    },
+    {
+      "source_node": "Workstation",
+      "target_node": "Server",
+      "technique_name": "Service Account Logon",
+      "req_privilege": "USER",
+      "req_credentials": ["domain_user_hash"],
+      "granted_privilege": "LOCAL_ADMIN",
+      "granted_credentials": [],
+      "mitre_id": "T1078",
+      "detection_prob": 0.10,
+      "exploitability_score": 0.65
+    },
+    {
+      "source_node": "Server",
+      "target_node": "Server",
+      "technique_name": "Credential Access via LSASS",
+      "req_privilege": "LOCAL_ADMIN",
+      "req_credentials": [],
+      "granted_privilege": "SYSTEM",
+      "granted_credentials": ["ntlm_hash_admin", "replication_rights"],
+      "mitre_id": "T1003.001",
+      "detection_prob": 0.15,
+      "exploitability_score": 0.70
+    },
+    {
+      "source_node": "Server",
+      "target_node": "Domain_Controller",
+      "technique_name": "DCSync",
+      "req_privilege": "SYSTEM",
+      "req_credentials": ["ntlm_hash_admin", "replication_rights"],
+      "granted_privilege": "DOMAIN_ADMIN",
+      "granted_credentials": [],
+      "mitre_id": "T1003.006",
+      "detection_prob": 0.15,
+      "exploitability_score": 0.55
+    }
+  ]
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import IntEnum, Enum
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 
@@ -30,12 +31,44 @@ class Privilege(IntEnum):
 
 
 class Credential(str, Enum):
-    """Symbolic credentials; these contain no real secrets."""
+    """Symbolic set-based prerequisites, containing no real secrets.
+
+    Legacy credential fields also carry reconnaissance knowledge. Knowledge
+    tokens do not imply authentication or grant privilege by themselves.
+    """
 
     DOMAIN_USER_HASH = "domain_user_hash"
     KERBEROS_TGT = "kerberos_tgt"
     NTLM_HASH_ADMIN = "ntlm_hash_admin"
     REPLICATION_RIGHTS = "replication_rights"
+    AD_ACCOUNT_LIST = "ad_account_list"  # Known SPN targets in the scenario.
+
+
+@dataclass(frozen=True)
+class RewardConfig:
+    """Scenario weights, not scores supplied by MITRE or CVSS.
+
+    Ordinary attempts: -alpha*step_cost - beta*p_detection + ease_weight*ease.
+    Goal/detection/deadlock/deadline outcomes replace that step reward.
+    """
+    alpha: float = 1.0
+    beta: float = 10.0
+    ease_weight: float = 2.0
+    step_cost: float = 1.0
+    goal: float = 100.0
+    detected: float = -100.0
+    timeout: float = -200.0
+    invalid: float = -100.0
+    deadlock: float = -100.0
+
+    def __post_init__(self) -> None:
+        for key, value in vars(self).items():
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not np.isfinite(value):
+                raise ValueError(f"Invalid reward parameter: {key}")
+        if self.alpha <= 0 or self.beta <= 0 or self.step_cost <= 0 or self.ease_weight < 0:
+            raise ValueError("alpha, beta, step_cost must be positive; ease_weight nonnegative")
+        if self.goal <= 0 or any(v >= 0 for v in (self.detected, self.timeout, self.invalid, self.deadlock)):
+            raise ValueError("Goal must be positive and penalties negative")
 
 
 @dataclass(frozen=True)
@@ -56,6 +89,7 @@ class ADAction:
     detection_probability: float = 0.0
     exploitability_score: float = 0.0
     mitre_id: str = "UNMAPPED"
+    failure_prob: float = 0.0
 
     @property
     def detection_prob(self) -> float:
@@ -70,17 +104,19 @@ class ADAction:
         object.__setattr__(self, "granted_privilege", Privilege(self.granted_privilege))
         for name in ("req_credentials", "granted_credentials"):
             object.__setattr__(self, name, frozenset(Credential(c) for c in getattr(self, name)))
-        for field_name in ("detection_probability", "exploitability_score"):
+        for field_name in ("detection_probability", "exploitability_score", "failure_prob"):
             value = getattr(self, field_name)
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
                 raise ValueError(f"{field_name} must be numeric in [0, 1]")
-        if not isinstance(self.mitre_id, str) or not self.mitre_id.strip():
+        if self.detection_probability + self.failure_prob > 1.0:
+            raise ValueError("detection_prob + failure_prob must not exceed 1")
+        if not isinstance(self.mitre_id, str) or (self.mitre_id != "UNMAPPED" and not re.fullmatch(r"T\d{4}(?:\.\d{3})?", self.mitre_id)):
             raise ValueError("mitre_id must be a nonempty string")
 
 
 @dataclass
 class ADState:
-    """Attacker position, persistent checkpoints, privileges and credentials."""
+    """Position, checkpoints, privileges and access/knowledge prerequisite tokens."""
 
     current_node: str
     controlled_nodes: Set[str] = field(default_factory=set)
@@ -96,13 +132,19 @@ class ADActionManager:
 
     def __init__(self, actions: List[ADAction],
                  active_edges: Set[Tuple[str, str]] | None = None,
-                 *, entry_node: str, target_node: str) -> None:
+                 *, entry_node: str, target_node: str, nodes: List[str] | None = None,
+                 reward_config: RewardConfig | None = None) -> None:
         """Store action ordering and the initial edge configuration."""
         if not actions:
             raise ValueError("At least one action is required")
         self.actions = tuple(actions)
         self.entry_node = entry_node
         self.target_node = target_node
+        self.reward_config = reward_config or RewardConfig()
+        inferred = {entry_node, target_node} | {n for a in actions for n in (a.source_node, a.target_node)}
+        self.nodes = tuple(sorted(inferred if nodes is None else nodes))
+        if not inferred <= set(self.nodes):
+            raise ValueError("Declared nodes omit an action endpoint or entry/target")
         all_edges = {(a.source_node, a.target_node) for a in actions}
         self.active_edges = set(all_edges if active_edges is None else active_edges)
         if not self.active_edges <= all_edges:
@@ -156,7 +198,7 @@ def load_graph_from_json(json_path: str) -> ADActionManager:
         if not isinstance(data, dict):
             raise ValueError("Graph must be an object")
         required = {"entry_node", "target_node", "actions"}
-        if not required <= data.keys() or data.keys() - required - {"active_edges"}:
+        if not required <= data.keys() or data.keys() - required - {"active_edges", "nodes", "metadata", "reward_config"}:
             raise ValueError("Missing or unknown graph fields")
         entry, target = name(data["entry_node"]), name(data["target_node"])
         if entry == target:
@@ -168,7 +210,7 @@ def load_graph_from_json(json_path: str) -> ADActionManager:
                   "req_credentials", "granted_privilege", "granted_credentials", "detection_prob"}
         for index, row in enumerate(data["actions"]):
             if (not isinstance(row, dict) or not fields <= row.keys()
-                    or row.keys() - fields - {"exploitability_score", "mitre_id"}):
+                    or row.keys() - fields - {"exploitability_score", "mitre_id", "failure_prob"}):
                 raise ValueError(f"actions[{index}] has missing or unknown fields")
             probability = row["detection_prob"]
             if isinstance(probability, bool) or not isinstance(probability, (int, float)):
@@ -182,7 +224,7 @@ def load_graph_from_json(json_path: str) -> ADActionManager:
                 granted_credentials=credentials(row["granted_credentials"]),
                 detection_probability=float(probability),
                 exploitability_score=row.get("exploitability_score", 0.0),
-                mitre_id=name(row.get("mitre_id", "UNMAPPED"))))
+                mitre_id=name(row.get("mitre_id", "UNMAPPED")), failure_prob=row.get("failure_prob", 0.0)))
         edges = None
         if "active_edges" in data:
             raw_edges = data["active_edges"]
@@ -193,7 +235,20 @@ def load_graph_from_json(json_path: str) -> ADActionManager:
                 if not isinstance(edge, list) or len(edge) != 2:
                     raise ValueError("Each active edge must be [source, target]")
                 edges.add((name(edge[0]), name(edge[1])))
-        return ADActionManager(actions, edges, entry_node=entry, target_node=target)
+        nodes = data.get("nodes")
+        if nodes is not None:
+            if not isinstance(nodes, list) or not nodes:
+                raise ValueError("nodes must be a nonempty array of identifiers")
+            nodes = [name(n) for n in nodes]
+            if len(nodes) != len(set(nodes)):
+                raise ValueError("Duplicate node identifiers")
+        if "metadata" in data and not isinstance(data['metadata'], dict):
+            raise ValueError("metadata must be an object")
+        reward = data.get('reward_config', {})
+        if not isinstance(reward, dict):
+            raise ValueError("reward_config must be an object")
+        return ADActionManager(actions, edges, entry_node=entry, target_node=target, nodes=nodes,
+                               reward_config=RewardConfig(**reward))
     except (ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Invalid graph JSON {json_path}: {exc}") from exc
 
@@ -229,16 +284,18 @@ class ADAttackEnv(gym.Env):
             raise ValueError("max_steps must be a positive integer")
         self.action_manager = ADActionManager(
             list(action_manager.actions), action_manager.active_edges,
-            entry_node=action_manager.entry_node, target_node=action_manager.target_node)
+            entry_node=action_manager.entry_node, target_node=action_manager.target_node,
+            nodes=list(action_manager.nodes), reward_config=action_manager.reward_config)
+        self.reward_config = self.action_manager.reward_config
         self.entry_node = action_manager.entry_node
         self.target_node = action_manager.target_node if target_node is None else target_node
         self.max_steps = max_steps
-        self.nodes = tuple(sorted({self.entry_node, self.target_node} | {
-            n for a in self.action_manager.actions for n in (a.source_node, a.target_node)}))
+        self.nodes = tuple(sorted(set(self.action_manager.nodes) | {self.target_node}))
         self.node_to_index = {n: i for i, n in enumerate(self.nodes)}
         self.credentials = tuple(Credential)
         self.action_space = spaces.Discrete(len(self.action_manager.actions))
         self.observation_space = spaces.Dict({
+            "remaining_steps": spaces.Box(0.0, 1.0, shape=(1,), dtype=np.float32),
             "current_node": spaces.Discrete(len(self.nodes)),
             "controlled_nodes": spaces.MultiBinary(len(self.nodes)),
             "node_privileges": spaces.Box(0, 4, shape=(len(self.nodes),), dtype=np.int8),
@@ -253,6 +310,7 @@ class ADAttackEnv(gym.Env):
     def _get_obs(self) -> Dict[str, Any]:
         """Encode complete AD state and edge flags into fresh arrays."""
         return {
+            "remaining_steps": np.array([max(0, self.max_steps - self.step_count) / self.max_steps], dtype=np.float32),
             "current_node": self.node_to_index[self.state.current_node],
             "controlled_nodes": np.array([n in self.state.controlled_nodes for n in self.nodes], dtype=np.int8),
             "node_privileges": np.array([self.state.node_privileges.get(n, 0) for n in self.nodes], dtype=np.int8),
@@ -280,7 +338,7 @@ class ADAttackEnv(gym.Env):
         self.info = {"action_mask": mask.copy(), "step_count": self.step_count,
                      "deadlock": not bool(mask.any()), "is_success": False,
                      "detected": False, "intercepted_by_soc": False,
-                     "invalid_action": False, **events}
+                     "invalid_action": False, "technical_failure": False, **events}
         return {**self.info, "action_mask": mask}
 
     def reset(self, seed: int | None = None, options: Dict[str, Any] | None = None
@@ -298,7 +356,14 @@ class ADAttackEnv(gym.Env):
         return self._get_obs(), self._get_info()
 
     def step(self, action: int) -> Tuple[Dict[str, Any], float, bool, bool, Dict[str, Any]]:
-        """Apply a masked action and return the five-value Gymnasium tuple."""
+        """Apply effects after seeded SOC sampling; terminal outcomes beat timeout.
+
+        Surviving step reward: -1 time cost, -10*p SOC noise, +2*e ease.
+        These are scenario weights, not MITRE scores. Exploitability shapes
+        reward, not success probability. Deadline replaces reward with -200.
+        Only target capture wins; Domain Admin elsewhere is intermediate.
+        Deadlock is an absorbing failure. Remaining time is observable.
+        """
         if self._episode_done:
             raise gym.error.ResetNeeded("Call reset() before stepping a new episode")
         if isinstance(action, (bool, np.bool_)) or not self.action_space.contains(action):
@@ -308,42 +373,60 @@ class ADAttackEnv(gym.Env):
         current_info = self._get_info()
         if current_info["deadlock"]:
             self._episode_done = True
-            return self._get_obs(), -100.0 + self._timeout_penalty(truncated), True, truncated, self._get_info(
+            return self._get_obs(), self.reward_config.deadlock, True, False, self._get_info(
                 termination_reason="deadlock")
         if current_info["action_mask"][action] == 0:
             self._episode_done = truncated
-            return self._get_obs(), -100.0 + self._timeout_penalty(truncated), False, truncated, self._get_info(invalid_action=True)
+            return self._get_obs(), (self.reward_config.timeout if truncated else self.reward_config.invalid), False, truncated, self._get_info(invalid_action=True, termination_reason="time_limit" if truncated else None)
         selected = self.action_manager.actions[action]
         # Use the seeded Gymnasium generator, never the global numpy RNG.
-        detected = bool(self.np_random.random() < selected.detection_prob)
+        draw = self.np_random.random()
+        detected = bool(draw < selected.detection_prob)
+        technical_failure = bool(not detected and draw < selected.detection_prob + selected.failure_prob)
         success = False
-        if not detected:
+        if not detected and not technical_failure:
             self.state.current_node = selected.target_node
             self.state.controlled_nodes.add(selected.target_node)
             self.state.node_privileges[selected.target_node] = max(
                 self.state.node_privileges[selected.target_node], int(selected.granted_privilege))
             self.state.credentials_held.update(selected.granted_credentials)
-            success = (self.target_node in self.state.controlled_nodes or
-                       any(p >= Privilege.DOMAIN_ADMIN for p in self.state.node_privileges.values()))
+            success = self.target_node in self.state.controlled_nodes
         deadlock = not bool(self.action_manager.get_action_mask(self.state).any())
         terminated = success or detected or deadlock
-        step_reward = -1.0 - 10.0 * selected.detection_prob + 2.0 * selected.exploitability_score
-        reward = 100.0 if success else (-100.0 if detected or deadlock else step_reward)
-        reward += self._timeout_penalty(truncated)
+        cfg = self.reward_config
+        step_reward = -cfg.alpha * cfg.step_cost - cfg.beta * selected.detection_prob + cfg.ease_weight * selected.exploitability_score
+        reward = cfg.goal if success else (cfg.detected if detected else cfg.deadlock if deadlock else step_reward)
+        truncated = truncated and not terminated
+        if truncated:
+            reward = cfg.timeout
         self._episode_done = terminated or truncated
         return self._get_obs(), reward, terminated, truncated, self._get_info(
             is_success=success, detected=detected, intercepted_by_soc=detected,
+            technical_failure=technical_failure,
             technique=selected.technique_name, mitre_id=selected.mitre_id,
             termination_reason=("success" if success else "detected" if detected else
                                 "deadlock" if deadlock else "time_limit" if truncated else None))
 
-    def _timeout_penalty(self, truncated: bool) -> float:
-        """Charge unfinished target capture at the limit, including invalid steps.
+    def get_action_p_d(self, action_index: int) -> float:
+        """Return the detection probability of the action at the given index.
 
-        Target is configurable. Domain Admin alone does not exempt this penalty
-        if the target node remains uncontrolled at the time limit.
+        Used by Greedy Stealth baseline and cumulative p_d reporting to
+        access per-action risk without coupling to internal action_manager.
         """
-        return -200.0 if truncated and self.target_node not in self.state.controlled_nodes else 0.0
+        if not 0 <= action_index < len(self.action_manager.actions):
+            raise IndexError(f"action_index {action_index} out of range [0, {len(self.action_manager.actions)})")
+        return self.action_manager.actions[action_index].detection_probability
+
+    def cumulative_survival(self, action_indices: list) -> float:
+        """Return the product of survival probabilities (1-p_d) for a sequence of actions.
+
+        Gives the joint no-detection probability assuming independence.
+        Used for reporting; does not account for failure_prob paths.
+        """
+        result = 1.0
+        for idx in action_indices:
+            result *= (1.0 - self.get_action_p_d(idx))
+        return result
 
 
 def run_demo() -> None:
