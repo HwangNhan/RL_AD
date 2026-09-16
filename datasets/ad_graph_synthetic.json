@@ -1,0 +1,94 @@
+{
+  "entry_node": "Internet",
+  "target_node": "Domain_Controller",
+  "actions": [
+    {
+      "source_node": "Internet",
+      "target_node": "Workstation",
+      "technique_name": "Phishing",
+      "req_privilege": "GUEST",
+      "req_credentials": [],
+      "granted_privilege": "USER",
+      "granted_credentials": [
+        "kerberos_tgt"
+      ],
+      "mitre_id": "T1566",
+      "detection_prob": 0.1,
+      "exploitability_score": 0.0
+    },
+    {
+      "source_node": "Workstation",
+      "target_node": "Workstation",
+      "technique_name": "Kerberoasting",
+      "req_privilege": "USER",
+      "req_credentials": [
+        "kerberos_tgt"
+      ],
+      "granted_privilege": "USER",
+      "granted_credentials": [
+        "domain_user_hash"
+      ],
+      "mitre_id": "T1558.003",
+      "detection_prob": 0.0,
+      "exploitability_score": 0.0
+    },
+    {
+      "source_node": "Workstation",
+      "target_node": "Server",
+      "technique_name": "Service Account Logon",
+      "req_privilege": "USER",
+      "req_credentials": [
+        "domain_user_hash"
+      ],
+      "granted_privilege": "LOCAL_ADMIN",
+      "granted_credentials": [],
+      "mitre_id": "T1078",
+      "detection_prob": 0.0,
+      "exploitability_score": 0.0
+    },
+    {
+      "source_node": "Server",
+      "target_node": "Server",
+      "technique_name": "Credential Access",
+      "req_privilege": "LOCAL_ADMIN",
+      "req_credentials": [],
+      "granted_privilege": "SYSTEM",
+      "granted_credentials": [
+        "ntlm_hash_admin",
+        "replication_rights"
+      ],
+      "mitre_id": "T1003.001",
+      "detection_prob": 0.0,
+      "exploitability_score": 0.0
+    },
+    {
+      "source_node": "Workstation",
+      "target_node": "Server",
+      "technique_name": "Pass-the-Hash",
+      "req_privilege": "USER",
+      "req_credentials": [
+        "ntlm_hash_admin"
+      ],
+      "granted_privilege": "LOCAL_ADMIN",
+      "granted_credentials": [],
+      "mitre_id": "T1550.002",
+      "detection_prob": 0.0,
+      "exploitability_score": 0.0
+    },
+    {
+      "source_node": "Server",
+      "target_node": "Domain_Controller",
+      "technique_name": "DCSync",
+      "req_privilege": "SYSTEM",
+      "req_credentials": [
+        "ntlm_hash_admin",
+        "replication_rights"
+      ],
+      "granted_privilege": "DOMAIN_ADMIN",
+      "granted_credentials": [],
+      "mitre_id": "T1003.006",
+      "detection_prob": 0.0,
+      "exploitability_score": 0.0
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+run_id,trial_number,timestamp,host,event_id,mitre_technique,technique_name,soc_alert_triggered,detection_tool,detection_confidence,exploit_success,time_to_execute_sec
+1,1,2026-09-10T09:03:20Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.04,True,553
+2,2,2026-09-10T09:06:06Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.01,True,449
+3,3,2026-09-10T09:09:26Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.01,True,584
+4,4,2026-09-10T09:12:07Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.06,True,411
+5,5,2026-09-10T09:15:03Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.0,True,152
+6,6,2026-09-10T09:18:34Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.03,True,589
+7,7,2026-09-10T09:21:40Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.01,True,215
+8,8,2026-09-10T09:24:31Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.04,True,469
+9,9,2026-09-10T09:27:23Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.08,True,312
+10,10,2026-09-10T09:30:33Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.03,True,79
+11,11,2026-09-10T09:33:07Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.02,True,505
+12,12,2026-09-10T09:36:26Z,DC01,4661,T1087.002,Domain Account Discovery,True,Windows Event Log,0.9,True,363
+13,13,2026-09-10T09:39:38Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.08,True,281
+14,14,2026-09-10T09:42:30Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.01,True,461
+15,15,2026-09-10T09:45:18Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.09,True,477
+16,16,2026-09-10T09:48:22Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.01,True,299
+17,17,2026-09-10T09:51:08Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.04,True,464
+18,18,2026-09-10T09:54:25Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.09,True,290
+19,19,2026-09-10T09:57:45Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.04,True,159
+20,20,2026-09-10T10:00:05Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.02,True,191
+21,21,2026-09-10T10:03:16Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.01,True,331
+22,22,2026-09-10T10:06:08Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.05,True,577
+23,23,2026-09-10T10:09:25Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.04,True,68
+24,24,2026-09-10T10:12:12Z,DC01,4661,T1087.002,Domain Account Discovery,False,None,0.02,True,58
+25,25,2026-09-10T10:15:06Z,DC01,4661,T1087.002,Domain Account Discovery,True,Sysmon,0.81,True,77
+26,1,2026-09-10T10:18:55Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.04,True,377
+27,2,2026-09-10T10:21:30Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.08,True,324
+28,3,2026-09-10T10:24:05Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.07,True,170
+29,4,2026-09-10T10:27:33Z,DC01,4661,T1069.002,Domain Group Discovery,True,Network IDS,0.74,True,310
+30,5,2026-09-10T10:30:41Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.07,True,176
+31,6,2026-09-10T10:33:22Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.05,True,204
+32,7,2026-09-10T10:36:51Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.04,True,509
+33,8,2026-09-10T10:39:22Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.1,True,203
+34,9,2026-09-10T10:42:44Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.03,True,378
+35,10,2026-09-10T10:45:05Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.02,True,499
+36,11,2026-09-10T10:48:39Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.06,True,357
+37,12,2026-09-10T10:51:51Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.08,True,209
+38,13,2026-09-10T10:54:30Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.04,True,410
+39,14,2026-09-10T10:57:29Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.09,True,135
+40,15,2026-09-10T11:00:01Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.09,True,490
+41,16,2026-09-10T11:03:42Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.02,True,110
+42,17,2026-09-10T11:06:33Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.01,True,221
+43,18,2026-09-10T11:09:01Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.03,True,338
+44,19,2026-09-10T11:12:16Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.08,True,367
+45,20,2026-09-10T11:15:57Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.06,True,518
+46,21,2026-09-10T11:18:08Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.05,True,192
+47,22,2026-09-10T11:21:38Z,DC01,4661,T1069.002,Domain Group Discovery,True,Sysmon,0.67,True,128
+48,23,2026-09-10T11:24:35Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.07,True,113
+49,24,2026-09-10T11:27:56Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.02,True,105
+50,25,2026-09-10T11:30:32Z,DC01,4661,T1069.002,Domain Group Discovery,False,None,0.0,True,522
+51,1,2026-09-10T11:33:38Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.07,True,494
+52,2,2026-09-10T11:36:32Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.07,True,212
+53,3,2026-09-10T11:39:53Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.04,True,79
+54,4,2026-09-10T11:42:42Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.01,True,163
+55,5,2026-09-10T11:45:45Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.04,True,483
+56,6,2026-09-10T11:48:14Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.01,True,234
+57,7,2026-09-10T11:51:10Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.1,True,205
+58,8,2026-09-10T11:54:22Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.07,True,474
+59,9,2026-09-10T11:57:28Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.04,True,70
+60,10,2026-09-10T12:00:07Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.08,True,283
+61,11,2026-09-10T12:03:02Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.02,True,269
+62,12,2026-09-10T12:06:25Z,DC01,4769,T1558.003,Kerberoasting,True,Network IDS,0.82,True,63
+63,13,2026-09-10T12:09:51Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.04,True,22
+64,14,2026-09-10T12:12:40Z,DC01,4769,T1558.003,Kerberoasting,True,EDR (Defender ATP),0.63,True,129
+65,15,2026-09-10T12:15:29Z,DC01,4769,T1558.003,Kerberoasting,True,Network IDS,0.76,True,49
+66,16,2026-09-10T12:18:33Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.09,True,190
+67,17,2026-09-10T12:21:12Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.06,True,517
+68,18,2026-09-10T12:24:43Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.03,False,42
+69,19,2026-09-10T12:27:00Z,DC01,4769,T1558.003,Kerberoasting,True,Network IDS,0.81,True,256
+70,20,2026-09-10T12:30:59Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.07,True,564
+71,21,2026-09-10T12:33:53Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.1,True,240
+72,22,2026-09-10T12:36:21Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.09,True,360
+73,23,2026-09-10T12:39:03Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.0,True,61
+74,24,2026-09-10T12:42:05Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.04,True,305
+75,25,2026-09-10T12:45:02Z,DC01,4769,T1558.003,Kerberoasting,False,None,0.02,True,377
+76,1,2026-09-10T12:48:21Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.05,True,321
+77,2,2026-09-10T12:51:13Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.0,True,290
+78,3,2026-09-10T12:54:32Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.02,True,96
+79,4,2026-09-10T12:57:09Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.0,True,243
+80,5,2026-09-10T13:00:05Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.05,True,403
+81,6,2026-09-10T13:03:48Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.1,True,153
+82,7,2026-09-10T13:06:02Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.07,True,522
+83,8,2026-09-10T13:09:08Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.08,True,240
+84,9,2026-09-10T13:12:05Z,DC01,4768,T1558.004,AS-REP Roasting,True,Sysmon,0.85,True,467
+85,10,2026-09-10T13:15:35Z,DC01,4768,T1558.004,AS-REP Roasting,True,Windows Event Log,0.84,True,8
+86,11,2026-09-10T13:18:29Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.07,True,72
+87,12,2026-09-10T13:21:47Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.03,True,245
+88,13,2026-09-10T13:24:46Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.02,True,396
+89,14,2026-09-10T13:27:04Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.07,True,208
+90,15,2026-09-10T13:30:04Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.03,True,141
+91,16,2026-09-10T13:33:00Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.05,True,506
+92,17,2026-09-10T13:36:18Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.03,True,126
+93,18,2026-09-10T13:39:57Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.03,True,22
+94,19,2026-09-10T13:42:18Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.08,False,401
+95,20,2026-09-10T13:45:13Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.09,True,150
+96,21,2026-09-10T13:48:47Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.1,True,525
+97,22,2026-09-10T13:51:17Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.07,True,502
+98,23,2026-09-10T13:54:25Z,DC01,4768,T1558.004,AS-REP Roasting,True,Windows Event Log,0.97,True,149
+99,24,2026-09-10T13:57:26Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.03,True,351
+100,25,2026-09-10T14:00:53Z,DC01,4768,T1558.004,AS-REP Roasting,False,None,0.09,True,301
+101,1,2026-09-10T14:03:16Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.04,True,443
+102,2,2026-09-10T14:06:48Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.0,True,297
+103,3,2026-09-10T14:09:40Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.02,True,328
+104,4,2026-09-10T14:12:12Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.08,True,414
+105,5,2026-09-10T14:15:58Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.06,True,55
+106,6,2026-09-10T14:18:59Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.05,True,298
+107,7,2026-09-10T14:21:31Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.09,True,429
+108,8,2026-09-10T14:24:21Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.03,True,249
+109,9,2026-09-10T14:27:19Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.07,True,170
+110,10,2026-09-10T14:30:04Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.09,True,468
+111,11,2026-09-10T14:33:58Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.08,True,202
+112,12,2026-09-10T14:36:15Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.03,True,382
+113,13,2026-09-10T14:39:16Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.02,True,427
+114,14,2026-09-10T14:42:24Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.05,True,68
+115,15,2026-09-10T14:45:31Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.1,True,546
+116,16,2026-09-10T14:48:40Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.08,True,259
+117,17,2026-09-10T14:51:24Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.04,True,27
+118,18,2026-09-10T14:54:08Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.07,True,506
+119,19,2026-09-10T14:57:00Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.09,True,259
+120,20,2026-09-10T15:00:50Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.02,True,473
+121,21,2026-09-10T15:03:05Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.0,True,43
+122,22,2026-09-10T15:06:41Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.1,True,452
+123,23,2026-09-10T15:09:44Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.01,True,201
+124,24,2026-09-10T15:12:24Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.08,True,313
+125,25,2026-09-10T15:15:29Z,ATTACKER-KALI,N/A,T1558.003b,Kerberoasting Offline Crack,False,None,0.03,True,245
+126,1,2026-09-10T15:18:35Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,SIEM correlation rule,0.87,True,203
+127,2,2026-09-10T15:21:31Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.06,True,439
+128,3,2026-09-10T15:24:59Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,SIEM correlation rule,0.61,False,376
+129,4,2026-09-10T15:27:43Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,Windows Event Log,0.91,True,210
+130,5,2026-09-10T15:30:19Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.02,True,307
+131,6,2026-09-10T15:33:06Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.05,False,501
+132,7,2026-09-10T15:36:26Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.01,False,60
+133,8,2026-09-10T15:39:13Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,Network IDS,0.66,False,193
+134,9,2026-09-10T15:42:25Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,EDR (Defender ATP),0.89,False,342
+135,10,2026-09-10T15:45:12Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,Network IDS,0.89,True,392
+136,11,2026-09-10T15:48:53Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,EDR (Defender ATP),0.77,True,291
+137,12,2026-09-10T15:51:05Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,Windows Event Log,0.82,True,321
+138,13,2026-09-10T15:54:52Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.01,True,559
+139,14,2026-09-10T15:57:58Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,EDR (Defender ATP),0.74,True,425
+140,15,2026-09-10T16:00:15Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.08,True,480
+141,16,2026-09-10T16:03:04Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.01,False,352
+142,17,2026-09-10T16:06:23Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,Network IDS,0.62,False,309
+143,18,2026-09-10T16:09:00Z,DC01,5136,T1484.001,GPO Abuse - Modification,False,None,0.06,True,244
+144,19,2026-09-10T16:12:06Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,SIEM correlation rule,0.97,False,445
+145,20,2026-09-10T16:15:52Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,SIEM correlation rule,0.67,False,159
+146,21,2026-09-10T16:18:38Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,EDR (Defender ATP),0.78,True,406
+147,22,2026-09-10T16:21:48Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,SIEM correlation rule,0.63,True,562
+148,23,2026-09-10T16:24:20Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,SIEM correlation rule,0.94,True,91
+149,24,2026-09-10T16:27:13Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,SIEM correlation rule,0.99,True,141
+150,25,2026-09-10T16:30:26Z,DC01,5136,T1484.001,GPO Abuse - Modification,True,Sysmon,0.89,False,305
+151,1,2026-09-10T16:33:18Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,EDR (Defender ATP),0.75,True,258
+152,2,2026-09-10T16:36:11Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Sysmon,0.71,True,410
+153,3,2026-09-10T16:39:16Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,False,None,0.05,True,107
+154,4,2026-09-10T16:42:41Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Windows Event Log,0.64,False,241
+155,5,2026-09-10T16:45:53Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,EDR (Defender ATP),0.62,True,56
+156,6,2026-09-10T16:48:12Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Network IDS,0.68,True,187
+157,7,2026-09-10T16:51:28Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Windows Event Log,0.64,True,382
+158,8,2026-09-10T16:54:21Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Sysmon,0.99,True,213
+159,9,2026-09-10T16:57:52Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,EDR (Defender ATP),0.76,True,324
+160,10,2026-09-10T17:00:04Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,SIEM correlation rule,0.81,True,409
+161,11,2026-09-10T17:03:42Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Network IDS,0.64,True,282
+162,12,2026-09-10T17:06:26Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,False,None,0.07,False,324
+163,13,2026-09-10T17:09:47Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,EDR (Defender ATP),0.76,False,377
+164,14,2026-09-10T17:12:41Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,SIEM correlation rule,0.68,True,165
+165,15,2026-09-10T17:15:27Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Windows Event Log,0.76,True,171
+166,16,2026-09-10T17:18:08Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Network IDS,0.66,True,384
+167,17,2026-09-10T17:21:47Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Sysmon,0.74,True,73
+168,18,2026-09-10T17:24:06Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Sysmon,0.72,False,499
+169,19,2026-09-10T17:27:20Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,SIEM correlation rule,0.63,True,232
+170,20,2026-09-10T17:30:39Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Sysmon,0.92,True,47
+171,21,2026-09-10T17:33:25Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,False,None,0.02,True,257
+172,22,2026-09-10T17:36:46Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,Sysmon,0.62,True,336
+173,23,2026-09-10T17:39:07Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,SIEM correlation rule,0.81,True,320
+174,24,2026-09-10T17:42:37Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,SIEM correlation rule,0.86,True,188
+175,25,2026-09-10T17:45:01Z,WS-HELPDESK01,4698,T1053.005,Scheduled Task via GPO,True,SIEM correlation rule,0.78,False,474
+176,1,2026-09-10T17:48:53Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,SIEM correlation rule,0.76,True,445
+177,2,2026-09-10T17:51:23Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,SIEM correlation rule,0.8,True,138
+178,3,2026-09-10T17:54:05Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,False,None,0.03,True,521
+179,4,2026-09-10T17:57:57Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Sysmon,0.61,False,117
+180,5,2026-09-10T18:00:12Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,SIEM correlation rule,0.71,True,231
+181,6,2026-09-10T18:03:04Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.89,True,286
+182,7,2026-09-10T18:06:57Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Sysmon,0.7,True,274
+183,8,2026-09-10T18:09:39Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,EDR (Defender ATP),0.75,True,170
+184,9,2026-09-10T18:12:40Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,False,None,0.07,True,275
+185,10,2026-09-10T18:15:07Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Windows Event Log,0.85,False,468
+186,11,2026-09-10T18:18:35Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Windows Event Log,0.7,True,385
+187,12,2026-09-10T18:21:16Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,EDR (Defender ATP),0.83,True,88
+188,13,2026-09-10T18:24:28Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.89,True,533
+189,14,2026-09-10T18:27:16Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.96,True,39
+190,15,2026-09-10T18:30:14Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.84,True,53
+191,16,2026-09-10T18:33:08Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.85,True,585
+192,17,2026-09-10T18:36:22Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.74,True,313
+193,18,2026-09-10T18:39:37Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,EDR (Defender ATP),0.84,True,19
+194,19,2026-09-10T18:42:59Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Sysmon,0.78,True,281
+195,20,2026-09-10T18:45:25Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Windows Event Log,0.62,True,597
+196,21,2026-09-10T18:48:28Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.89,True,5
+197,22,2026-09-10T18:51:02Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Windows Event Log,0.76,True,112
+198,23,2026-09-10T18:54:00Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Sysmon,0.66,True,524
+199,24,2026-09-10T18:57:41Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,Network IDS,0.67,True,54
+200,25,2026-09-10T19:00:56Z,WS-HELPDESK01,4104,T1059.001,PowerShell Execution,True,SIEM correlation rule,0.88,True,452
+201,1,2026-09-10T19:03:47Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Windows Event Log,0.89,True,112
+202,2,2026-09-10T19:06:16Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Windows Event Log,0.65,False,277
+203,3,2026-09-10T19:09:40Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,SIEM correlation rule,0.87,True,227
+204,4,2026-09-10T19:12:05Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Windows Event Log,0.67,False,212
+205,5,2026-09-10T19:15:10Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,EDR (Defender ATP),0.67,True,249
+206,6,2026-09-10T19:18:24Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Network IDS,0.78,False,452
+207,7,2026-09-10T19:21:46Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,EDR (Defender ATP),0.91,False,84
+208,8,2026-09-10T19:24:36Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Sysmon,0.61,True,170
+209,9,2026-09-10T19:27:22Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,False,None,0.07,True,48
+210,10,2026-09-10T19:30:44Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Windows Event Log,0.63,True,551
+211,11,2026-09-10T19:33:57Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,SIEM correlation rule,0.64,True,39
+212,12,2026-09-10T19:36:02Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Windows Event Log,0.92,True,140
+213,13,2026-09-10T19:39:06Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Sysmon,0.71,True,26
+214,14,2026-09-10T19:42:22Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,EDR (Defender ATP),0.62,False,520
+215,15,2026-09-10T19:45:30Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Network IDS,0.89,True,536
+216,16,2026-09-10T19:48:49Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,SIEM correlation rule,0.87,False,98
+217,17,2026-09-10T19:51:36Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Sysmon,0.77,True,60
+218,18,2026-09-10T19:54:00Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Windows Event Log,0.79,False,360
+219,19,2026-09-10T19:57:53Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Network IDS,0.97,False,242
+220,20,2026-09-10T20:00:31Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Windows Event Log,0.79,False,369
+221,21,2026-09-10T20:03:06Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,SIEM correlation rule,0.95,True,30
+222,22,2026-09-10T20:06:23Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,EDR (Defender ATP),0.77,True,244
+223,23,2026-09-10T20:09:29Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Network IDS,0.89,True,339
+224,24,2026-09-10T20:12:33Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,SIEM correlation rule,0.86,True,454
+225,25,2026-09-10T20:15:44Z,DB01,10 (Sysmon),T1003.001,LSASS Memory Dumping,True,Network IDS,0.69,True,248
+226,1,2026-09-10T20:18:32Z,DC01,4662,T1003.006,DCSync,True,EDR (Defender ATP),0.89,False,258
+227,2,2026-09-10T20:21:46Z,DC01,4662,T1003.006,DCSync,True,Network IDS,0.74,True,198
+228,3,2026-09-10T20:24:16Z,DC01,4662,T1003.006,DCSync,False,None,0.07,True,109
+229,4,2026-09-10T20:27:12Z,DC01,4662,T1003.006,DCSync,True,Sysmon,0.91,True,205
+230,5,2026-09-10T20:30:06Z,DC01,4662,T1003.006,DCSync,True,Windows Event Log,0.71,False,17
+231,6,2026-09-10T20:33:25Z,DC01,4662,T1003.006,DCSync,False,None,0.04,False,308
+232,7,2026-09-10T20:36:29Z,DC01,4662,T1003.006,DCSync,True,EDR (Defender ATP),0.84,True,253
+233,8,2026-09-10T20:39:58Z,DC01,4662,T1003.006,DCSync,False,None,0.07,False,239
+234,9,2026-09-10T20:42:43Z,DC01,4662,T1003.006,DCSync,True,Windows Event Log,0.78,True,105
+235,10,2026-09-10T20:45:57Z,DC01,4662,T1003.006,DCSync,True,SIEM correlation rule,0.88,True,438
+236,11,2026-09-10T20:48:30Z,DC01,4662,T1003.006,DCSync,True,Network IDS,0.93,False,340
+237,12,2026-09-10T20:51:49Z,DC01,4662,T1003.006,DCSync,True,SIEM correlation rule,0.95,True,561
+238,13,2026-09-10T20:54:13Z,DC01,4662,T1003.006,DCSync,True,Sysmon,0.8,False,472
+239,14,2026-09-10T20:57:34Z,DC01,4662,T1003.006,DCSync,True,SIEM correlation rule,0.8,False,425
+240,15,2026-09-10T21:00:47Z,DC01,4662,T1003.006,DCSync,False,None,0.02,True,130
+241,16,2026-09-10T21:03:46Z,DC01,4662,T1003.006,DCSync,False,None,0.04,True,396
+242,17,2026-09-10T21:06:25Z,DC01,4662,T1003.006,DCSync,True,Windows Event Log,0.76,False,365
+243,18,2026-09-10T21:09:37Z,DC01,4662,T1003.006,DCSync,True,Sysmon,0.72,False,544
+244,19,2026-09-10T21:12:14Z,DC01,4662,T1003.006,DCSync,False,None,0.1,True,137
+245,20,2026-09-10T21:15:59Z,DC01,4662,T1003.006,DCSync,True,Sysmon,0.78,False,154
+246,21,2026-09-10T21:18:22Z,DC01,4662,T1003.006,DCSync,True,SIEM correlation rule,0.78,False,133
+247,22,2026-09-10T21:21:49Z,DC01,4662,T1003.006,DCSync,False,None,0.04,True,390
+248,23,2026-09-10T21:24:43Z,DC01,4662,T1003.006,DCSync,True,SIEM correlation rule,0.86,True,292
+249,24,2026-09-10T21:27:22Z,DC01,4662,T1003.006,DCSync,True,EDR (Defender ATP),0.72,True,92
+250,25,2026-09-10T21:30:42Z,DC01,4662,T1003.006,DCSync,False,None,0.02,False,63
+251,1,2026-09-10T21:33:05Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.09,False,358
+252,2,2026-09-10T21:36:40Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.07,False,305
+253,3,2026-09-10T21:39:16Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.06,True,467
+254,4,2026-09-10T21:42:22Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.02,False,176
+255,5,2026-09-10T21:45:39Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.06,False,566
+256,6,2026-09-10T21:48:50Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.03,False,548
+257,7,2026-09-10T21:51:05Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.04,False,275
+258,8,2026-09-10T21:54:26Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,Sysmon,0.78,True,152
+259,9,2026-09-10T21:57:44Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,SIEM correlation rule,0.66,True,333
+260,10,2026-09-10T22:00:29Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.05,False,388
+261,11,2026-09-10T22:03:27Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,Windows Event Log,0.67,False,34
+262,12,2026-09-10T22:06:01Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.07,False,101
+263,13,2026-09-10T22:09:32Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,Sysmon,0.61,False,351
+264,14,2026-09-10T22:12:06Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.04,False,572
+265,15,2026-09-10T22:15:49Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.03,True,572
+266,16,2026-09-10T22:18:03Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.03,True,520
+267,17,2026-09-10T22:21:17Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.03,False,125
+268,18,2026-09-10T22:24:21Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,EDR (Defender ATP),0.65,False,46
+269,19,2026-09-10T22:27:25Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.09,True,116
+270,20,2026-09-10T22:30:00Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,SIEM correlation rule,0.84,False,561
+271,21,2026-09-10T22:33:39Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,Sysmon,0.84,True,473
+272,22,2026-09-10T22:36:40Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.01,False,436
+273,23,2026-09-10T22:39:49Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,Windows Event Log,0.74,False,580
+274,24,2026-09-10T22:42:45Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,True,EDR (Defender ATP),0.67,True,446
+275,25,2026-09-10T22:45:36Z,PRINTSRV01,4624,T1187,Forced Authentication / Unconstrained Delegation,False,None,0.09,True,539
+276,1,2026-09-10T22:48:02Z,DB01,4624,T1550.002,Pass-the-Hash,False,None,0.08,True,419
+277,2,2026-09-10T22:51:28Z,DB01,4624,T1550.002,Pass-the-Hash,True,SIEM correlation rule,0.83,True,427
+278,3,2026-09-10T22:54:35Z,DB01,4624,T1550.002,Pass-the-Hash,True,SIEM correlation rule,0.68,True,442
+279,4,2026-09-10T22:57:00Z,DB01,4624,T1550.002,Pass-the-Hash,True,Windows Event Log,0.98,True,129
+280,5,2026-09-10T23:00:08Z,DB01,4624,T1550.002,Pass-the-Hash,True,EDR (Defender ATP),0.88,True,196
+281,6,2026-09-10T23:03:59Z,DB01,4624,T1550.002,Pass-the-Hash,True,Sysmon,0.88,True,575
+282,7,2026-09-10T23:06:45Z,DB01,4624,T1550.002,Pass-the-Hash,True,EDR (Defender ATP),0.96,False,16
+283,8,2026-09-10T23:09:03Z,DB01,4624,T1550.002,Pass-the-Hash,True,Network IDS,0.63,True,174
+284,9,2026-09-10T23:12:55Z,DB01,4624,T1550.002,Pass-the-Hash,False,None,0.06,True,593
+285,10,2026-09-10T23:15:46Z,DB01,4624,T1550.002,Pass-the-Hash,True,Sysmon,0.66,True,172
+286,11,2026-09-10T23:18:40Z,DB01,4624,T1550.002,Pass-the-Hash,False,None,0.05,False,585
+287,12,2026-09-10T23:21:21Z,DB01,4624,T1550.002,Pass-the-Hash,True,Windows Event Log,0.84,False,20
+288,13,2026-09-10T23:24:53Z,DB01,4624,T1550.002,Pass-the-Hash,True,EDR (Defender ATP),0.83,True,390
+289,14,2026-09-10T23:27:38Z,DB01,4624,T1550.002,Pass-the-Hash,False,None,0.02,True,6
+290,15,2026-09-10T23:30:20Z,DB01,4624,T1550.002,Pass-the-Hash,True,SIEM correlation rule,0.66,True,149
+291,16,2026-09-10T23:33:51Z,DB01,4624,T1550.002,Pass-the-Hash,False,None,0.1,True,565
+292,17,2026-09-10T23:36:43Z,DB01,4624,T1550.002,Pass-the-Hash,False,None,0.05,True,501
+293,18,2026-09-10T23:39:51Z,DB01,4624,T1550.002,Pass-the-Hash,True,Sysmon,0.72,False,481
+294,19,2026-09-10T23:42:45Z,DB01,4624,T1550.002,Pass-the-Hash,True,EDR (Defender ATP),0.83,False,475
+295,20,2026-09-10T23:45:34Z,DB01,4624,T1550.002,Pass-the-Hash,True,EDR (Defender ATP),0.9,True,538
+296,21,2026-09-10T23:48:57Z,DB01,4624,T1550.002,Pass-the-Hash,True,Network IDS,0.73,True,201
+297,22,2026-09-10T23:51:05Z,DB01,4624,T1550.002,Pass-the-Hash,True,EDR (Defender ATP),0.74,True,534
+298,23,2026-09-10T23:54:54Z,DB01,4624,T1550.002,Pass-the-Hash,True,Windows Event Log,0.96,True,113
+299,24,2026-09-10T23:57:23Z,DB01,4624,T1550.002,Pass-the-Hash,True,Windows Event Log,0.66,True,536
+300,25,2026-09-11T00:00:38Z,DB01,4624,T1550.002,Pass-the-Hash,True,Windows Event Log,0.68,True,223
+301,1,2026-09-11T00:03:16Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.03,False,139
+302,2,2026-09-11T00:06:16Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.03,True,33
+303,3,2026-09-11T00:09:03Z,DB01,4769,T1550.003,Pass-the-Ticket,True,EDR (Defender ATP),0.94,True,70
+304,4,2026-09-11T00:12:55Z,DB01,4769,T1550.003,Pass-the-Ticket,True,SIEM correlation rule,0.96,True,583
+305,5,2026-09-11T00:15:14Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.1,True,168
+306,6,2026-09-11T00:18:23Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.1,True,267
+307,7,2026-09-11T00:21:22Z,DB01,4769,T1550.003,Pass-the-Ticket,True,Network IDS,0.95,True,530
+308,8,2026-09-11T00:24:45Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.08,True,153
+309,9,2026-09-11T00:27:20Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.09,True,456
+310,10,2026-09-11T00:30:48Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.05,True,132
+311,11,2026-09-11T00:33:23Z,DB01,4769,T1550.003,Pass-the-Ticket,True,Sysmon,0.77,False,17
+312,12,2026-09-11T00:36:29Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.02,True,230
+313,13,2026-09-11T00:39:04Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.09,False,104
+314,14,2026-09-11T00:42:59Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.08,True,352
+315,15,2026-09-11T00:45:20Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.05,True,231
+316,16,2026-09-11T00:48:47Z,DB01,4769,T1550.003,Pass-the-Ticket,True,SIEM correlation rule,0.82,True,157
+317,17,2026-09-11T00:51:17Z,DB01,4769,T1550.003,Pass-the-Ticket,True,Sysmon,0.66,True,308
+318,18,2026-09-11T00:54:21Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.03,True,499
+319,19,2026-09-11T00:57:07Z,DB01,4769,T1550.003,Pass-the-Ticket,True,Network IDS,0.62,True,298
+320,20,2026-09-11T01:00:07Z,DB01,4769,T1550.003,Pass-the-Ticket,True,Sysmon,0.98,False,249
+321,21,2026-09-11T01:03:59Z,DB01,4769,T1550.003,Pass-the-Ticket,True,SIEM correlation rule,0.71,True,305
+322,22,2026-09-11T01:06:09Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.0,True,458
+323,23,2026-09-11T01:09:00Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.09,True,450
+324,24,2026-09-11T01:12:02Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.02,True,189
+325,25,2026-09-11T01:15:33Z,DB01,4769,T1550.003,Pass-the-Ticket,False,None,0.07,False,94
+326,1,2026-09-11T01:18:56Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,False,None,0.05,True,145
+327,2,2026-09-11T01:21:39Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,False,None,0.06,True,212
+328,3,2026-09-11T01:24:00Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,True,Network IDS,0.76,True,360
+329,4,2026-09-11T01:27:21Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,SIEM correlation rule,0.64,False,493
+330,5,2026-09-11T01:30:08Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,False,None,0.03,True,380
+331,6,2026-09-11T01:33:02Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,True,EDR (Defender ATP),0.82,True,461
+332,7,2026-09-11T01:36:33Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,EDR (Defender ATP),0.88,False,395
+333,8,2026-09-11T01:39:36Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,False,None,0.01,False,511
+334,9,2026-09-11T01:42:28Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,True,Network IDS,0.91,True,95
+335,10,2026-09-11T01:45:14Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,False,None,0.02,True,35
+336,11,2026-09-11T01:48:01Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,Sysmon,0.7,True,459
+337,12,2026-09-11T01:51:06Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,True,Windows Event Log,0.88,True,481
+338,13,2026-09-11T01:54:31Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,False,None,0.08,True,420
+339,14,2026-09-11T01:57:56Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,True,Network IDS,0.69,True,591
+340,15,2026-09-11T02:00:29Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,False,None,0.02,False,403
+341,16,2026-09-11T02:03:44Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,Network IDS,0.8,False,58
+342,17,2026-09-11T02:06:49Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,SIEM correlation rule,0.69,False,582
+343,18,2026-09-11T02:09:51Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,False,None,0.03,False,59
+344,19,2026-09-11T02:12:20Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,EDR (Defender ATP),0.7,False,16
+345,20,2026-09-11T02:15:23Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,Sysmon,0.63,True,26
+346,21,2026-09-11T02:18:14Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,SIEM correlation rule,0.9,False,46
+347,22,2026-09-11T02:21:02Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,False,None,0.06,False,41
+348,23,2026-09-11T02:24:39Z,DB01,4672,T1078,Valid Accounts - Lateral Movement,True,Windows Event Log,0.8,True,45
+349,24,2026-09-11T02:27:18Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,True,EDR (Defender ATP),0.85,True,531
+350,25,2026-09-11T02:30:57Z,DB01,4624,T1078,Valid Accounts - Lateral Movement,True,SIEM correlation rule,0.83,True,528
+351,1,2026-09-11T02:33:08Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,SIEM correlation rule,0.83,True,94
+352,2,2026-09-11T02:36:47Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,SIEM correlation rule,0.84,False,211
+353,3,2026-09-11T02:39:35Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,SIEM correlation rule,0.95,False,485
+354,4,2026-09-11T02:42:52Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Sysmon,0.73,False,397
+355,5,2026-09-11T02:45:37Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,EDR (Defender ATP),0.66,True,338
+356,6,2026-09-11T02:48:31Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Sysmon,0.72,True,73
+357,7,2026-09-11T02:51:38Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,SIEM correlation rule,0.86,False,367
+358,8,2026-09-11T02:54:47Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Network IDS,0.69,False,365
+359,9,2026-09-11T02:57:08Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Network IDS,0.84,False,535
+360,10,2026-09-11T03:00:06Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,SIEM correlation rule,0.7,False,110
+361,11,2026-09-11T03:03:00Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Network IDS,0.83,True,590
+362,12,2026-09-11T03:06:09Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,EDR (Defender ATP),0.94,True,468
+363,13,2026-09-11T03:09:44Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,EDR (Defender ATP),0.71,False,398
+364,14,2026-09-11T03:12:41Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,SIEM correlation rule,0.75,True,316
+365,15,2026-09-11T03:15:51Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Network IDS,0.75,True,343
+366,16,2026-09-11T03:18:20Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,False,None,0.06,False,214
+367,17,2026-09-11T03:21:27Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Windows Event Log,0.61,False,514
+368,18,2026-09-11T03:24:19Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,False,None,0.08,False,534
+369,19,2026-09-11T03:27:46Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,SIEM correlation rule,0.78,False,364
+370,20,2026-09-11T03:30:28Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,False,None,0.07,True,388
+371,21,2026-09-11T03:33:32Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Network IDS,0.96,False,436
+372,22,2026-09-11T03:36:31Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Network IDS,0.95,False,99
+373,23,2026-09-11T03:39:10Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,EDR (Defender ATP),0.98,False,118
+374,24,2026-09-11T03:42:41Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,EDR (Defender ATP),0.92,False,541
+375,25,2026-09-11T03:45:18Z,DC01,4624,T1078.002,Valid Accounts - Domain Admin Logon,True,Sysmon,0.8,False,66
+376,1,2026-09-11T03:48:40Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.01,False,15
+377,2,2026-09-11T03:51:50Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Network IDS,0.6,True,105
+378,3,2026-09-11T03:54:37Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Windows Event Log,0.68,False,585
+379,4,2026-09-11T03:57:17Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.09,True,425
+380,5,2026-09-11T04:00:38Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Sysmon,0.8,True,82
+381,6,2026-09-11T04:03:10Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.05,True,68
+382,7,2026-09-11T04:06:41Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Network IDS,0.73,True,178
+383,8,2026-09-11T04:09:02Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Windows Event Log,0.94,True,465
+384,9,2026-09-11T04:12:39Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Windows Event Log,0.69,True,49
+385,10,2026-09-11T04:15:28Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Sysmon,0.7,True,182
+386,11,2026-09-11T04:18:20Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,SIEM correlation rule,0.72,False,512
+387,12,2026-09-11T04:21:04Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,SIEM correlation rule,0.86,True,413
+388,13,2026-09-11T04:24:56Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.0,True,179
+389,14,2026-09-11T04:27:22Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Windows Event Log,0.98,True,376
+390,15,2026-09-11T04:30:07Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,SIEM correlation rule,0.73,False,437
+391,16,2026-09-11T04:33:52Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.06,True,295
+392,17,2026-09-11T04:36:22Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Windows Event Log,0.71,True,164
+393,18,2026-09-11T04:39:15Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.01,True,135
+394,19,2026-09-11T04:42:35Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Sysmon,0.66,True,419
+395,20,2026-09-11T04:45:24Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.06,False,521
+396,21,2026-09-11T04:48:13Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,SIEM correlation rule,0.86,True,455
+397,22,2026-09-11T04:51:37Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.05,True,222
+398,23,2026-09-11T04:54:08Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.01,True,281
+399,24,2026-09-11T04:57:47Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,False,None,0.04,True,404
+400,25,2026-09-11T05:00:45Z,FILESRV01,5140,T1021.002,SMB/Windows Admin Shares,True,Sysmon,0.9,True,116
+401,1,2026-09-11T05:03:04Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.04,True,323
+402,2,2026-09-11T05:06:05Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,Sysmon,0.92,True,418
+403,3,2026-09-11T05:09:54Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.08,False,185
+404,4,2026-09-11T05:12:01Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,EDR (Defender ATP),0.95,False,478
+405,5,2026-09-11T05:15:15Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.04,True,122
+406,6,2026-09-11T05:18:17Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.07,True,170
+407,7,2026-09-11T05:21:27Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,EDR (Defender ATP),0.66,True,188
+408,8,2026-09-11T05:24:36Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.06,False,594
+409,9,2026-09-11T05:27:22Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.01,False,53
+410,10,2026-09-11T05:30:15Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.0,True,358
+411,11,2026-09-11T05:33:47Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.04,False,231
+412,12,2026-09-11T05:36:17Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,EDR (Defender ATP),0.97,True,353
+413,13,2026-09-11T05:39:44Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,SIEM correlation rule,0.8,True,529
+414,14,2026-09-11T05:42:54Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.01,True,577
+415,15,2026-09-11T05:45:16Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,Sysmon,0.98,True,260
+416,16,2026-09-11T05:48:03Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,EDR (Defender ATP),0.76,False,145
+417,17,2026-09-11T05:51:08Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.05,True,252
+418,18,2026-09-11T05:54:00Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,SIEM correlation rule,0.65,False,141
+419,19,2026-09-11T05:57:56Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.06,True,125
+420,20,2026-09-11T06:00:35Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,Sysmon,0.86,True,477
+421,21,2026-09-11T06:03:53Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.08,False,17
+422,22,2026-09-11T06:06:23Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,Windows Event Log,0.62,True,118
+423,23,2026-09-11T06:09:44Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,Windows Event Log,0.66,True,376
+424,24,2026-09-11T06:12:18Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,True,Windows Event Log,0.62,False,502
+425,25,2026-09-11T06:15:05Z,WEBAPP01,4624,T1021.006,WinRM Lateral Movement,False,None,0.03,True,505
+426,1,2026-09-11T06:18:27Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Network IDS,0.73,False,297
+427,2,2026-09-11T06:21:40Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,EDR (Defender ATP),0.85,True,33
+428,3,2026-09-11T06:24:01Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),False,None,0.08,True,543
+429,4,2026-09-11T06:27:54Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),False,None,0.07,False,322
+430,5,2026-09-11T06:30:47Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,SIEM correlation rule,0.67,True,382
+431,6,2026-09-11T06:33:08Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,EDR (Defender ATP),0.93,True,47
+432,7,2026-09-11T06:36:06Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,SIEM correlation rule,0.95,False,516
+433,8,2026-09-11T06:39:46Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,EDR (Defender ATP),0.84,True,237
+434,9,2026-09-11T06:42:10Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,SIEM correlation rule,0.63,False,495
+435,10,2026-09-11T06:45:12Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,EDR (Defender ATP),0.6,True,78
+436,11,2026-09-11T06:48:42Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,SIEM correlation rule,0.95,True,185
+437,12,2026-09-11T06:51:57Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,SIEM correlation rule,0.72,False,361
+438,13,2026-09-11T06:54:36Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Windows Event Log,0.81,True,552
+439,14,2026-09-11T06:57:58Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Sysmon,0.98,False,66
+440,15,2026-09-11T07:00:46Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Network IDS,0.86,False,497
+441,16,2026-09-11T07:03:42Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,EDR (Defender ATP),0.94,False,232
+442,17,2026-09-11T07:06:43Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Windows Event Log,0.66,False,431
+443,18,2026-09-11T07:09:23Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Network IDS,0.77,True,189
+444,19,2026-09-11T07:12:56Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Windows Event Log,0.69,False,197
+445,20,2026-09-11T07:15:33Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,SIEM correlation rule,0.69,True,591
+446,21,2026-09-11T07:18:44Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Network IDS,0.95,False,80
+447,22,2026-09-11T07:21:51Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Network IDS,0.81,False,532
+448,23,2026-09-11T07:24:06Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,SIEM correlation rule,0.81,False,100
+449,24,2026-09-11T07:27:08Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Network IDS,0.62,True,47
+450,25,2026-09-11T07:30:00Z,PRINTSRV01,4688,T1210,Exploitation of Remote Services (PrintNightmare-style),True,Sysmon,0.78,False,441
+451,1,2026-09-11T07:33:58Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.06,True,368
+452,2,2026-09-11T07:36:10Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.08,True,130
+453,3,2026-09-11T07:39:15Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.07,True,49
+454,4,2026-09-11T07:42:52Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.01,True,120
+455,5,2026-09-11T07:45:02Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.07,True,462
+456,6,2026-09-11T07:48:01Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.06,True,504
+457,7,2026-09-11T07:51:07Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,True,EDR (Defender ATP),0.67,False,394
+458,8,2026-09-11T07:54:53Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,True,EDR (Defender ATP),0.81,False,19
+459,9,2026-09-11T07:57:01Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.02,False,41
+460,10,2026-09-11T08:00:04Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,True,Network IDS,0.75,False,464
+461,11,2026-09-11T08:03:25Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,True,Network IDS,0.8,True,226
+462,12,2026-09-11T08:06:19Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.06,True,374
+463,13,2026-09-11T08:09:46Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.06,False,326
+464,14,2026-09-11T08:12:00Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.05,True,475
+465,15,2026-09-11T08:15:56Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.0,True,152
+466,16,2026-09-11T08:18:17Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.01,True,592
+467,17,2026-09-11T08:21:33Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.01,False,102
+468,18,2026-09-11T08:24:55Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,True,SIEM correlation rule,0.85,True,293
+469,19,2026-09-11T08:27:50Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.09,True,316
+470,20,2026-09-11T08:30:48Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.04,True,568
+471,21,2026-09-11T08:33:45Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.01,True,498
+472,22,2026-09-11T08:36:32Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.02,False,159
+473,23,2026-09-11T08:39:08Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,True,SIEM correlation rule,0.76,True,314
+474,24,2026-09-11T08:42:59Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,True,Windows Event Log,0.66,True,590
+475,25,2026-09-11T08:45:35Z,WS-IT01,N/A - network capture,T1557.001,LLMNR/NBT-NS Poisoning,False,None,0.1,False,86
+476,1,2026-09-11T08:48:37Z,DC01,4625,T1110.003,Password Spraying,True,Network IDS,0.74,True,443
+477,2,2026-09-11T08:51:46Z,DC01,4625,T1110.003,Password Spraying,False,None,0.01,True,184
+478,3,2026-09-11T08:54:17Z,DC01,4625,T1110.003,Password Spraying,False,None,0.05,True,247
+479,4,2026-09-11T08:57:45Z,DC01,4625,T1110.003,Password Spraying,True,Windows Event Log,0.76,False,294
+480,5,2026-09-11T09:00:55Z,DC01,4625,T1110.003,Password Spraying,True,Windows Event Log,0.68,False,54
+481,6,2026-09-11T09:03:05Z,DC01,4625,T1110.003,Password Spraying,True,Network IDS,0.73,True,282
+482,7,2026-09-11T09:06:34Z,DC01,4625,T1110.003,Password Spraying,True,Windows Event Log,0.85,True,339
+483,8,2026-09-11T09:09:55Z,DC01,4625,T1110.003,Password Spraying,False,None,0.06,True,350
+484,9,2026-09-11T09:12:11Z,DC01,4625,T1110.003,Password Spraying,True,SIEM correlation rule,0.91,True,347
+485,10,2026-09-11T09:15:49Z,DC01,4625,T1110.003,Password Spraying,True,Network IDS,0.76,False,31
+486,11,2026-09-11T09:18:59Z,DC01,4625,T1110.003,Password Spraying,True,EDR (Defender ATP),0.62,True,24
+487,12,2026-09-11T09:21:09Z,DC01,4625,T1110.003,Password Spraying,True,Network IDS,0.9,True,375
+488,13,2026-09-11T09:24:27Z,DC01,4625,T1110.003,Password Spraying,True,Network IDS,0.94,True,593
+489,14,2026-09-11T09:27:21Z,DC01,4625,T1110.003,Password Spraying,True,Network IDS,0.7,False,321
+490,15,2026-09-11T09:30:41Z,DC01,4625,T1110.003,Password Spraying,False,None,0.1,True,375
+491,16,2026-09-11T09:33:33Z,DC01,4625,T1110.003,Password Spraying,True,EDR (Defender ATP),0.65,True,107
+492,17,2026-09-11T09:36:41Z,DC01,4625,T1110.003,Password Spraying,False,None,0.1,False,238
+493,18,2026-09-11T09:39:25Z,DC01,4625,T1110.003,Password Spraying,False,None,0.01,True,130
+494,19,2026-09-11T09:42:03Z,DC01,4625,T1110.003,Password Spraying,True,Sysmon,0.82,True,379
+495,20,2026-09-11T09:45:47Z,DC01,4625,T1110.003,Password Spraying,True,Sysmon,0.94,True,364
+496,21,2026-09-11T09:48:49Z,DC01,4625,T1110.003,Password Spraying,False,None,0.04,True,357
+497,22,2026-09-11T09:51:57Z,DC01,4625,T1110.003,Password Spraying,False,None,0.05,False,32
+498,23,2026-09-11T09:54:06Z,DC01,4625,T1110.003,Password Spraying,False,None,0.0,True,364
+499,24,2026-09-11T09:57:03Z,DC01,4625,T1110.003,Password Spraying,True,SIEM correlation rule,0.76,False,234
+500,25,2026-09-11T10:00:01Z,DC01,4625,T1110.003,Password Spraying,True,EDR (Defender ATP),0.88,True,213
+501,1,2026-09-11T10:03:20Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.06,False,515
+502,2,2026-09-11T10:06:13Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.08,False,278
+503,3,2026-09-11T10:09:48Z,DC01,4732,T1098,Account Manipulation (add to group),True,EDR (Defender ATP),0.71,True,260
+504,4,2026-09-11T10:12:10Z,DC01,4732,T1098,Account Manipulation (add to group),True,Network IDS,0.83,True,58
+505,5,2026-09-11T10:15:56Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.09,True,454
+506,6,2026-09-11T10:18:11Z,DC01,4732,T1098,Account Manipulation (add to group),True,Sysmon,0.99,False,119
+507,7,2026-09-11T10:21:09Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.0,True,365
+508,8,2026-09-11T10:24:06Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.05,True,352
+509,9,2026-09-11T10:27:41Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.07,False,38
+510,10,2026-09-11T10:30:37Z,DC01,4728,T1098,Account Manipulation (add to group),True,Windows Event Log,0.61,True,112
+511,11,2026-09-11T10:33:46Z,DC01,4728,T1098,Account Manipulation (add to group),True,EDR (Defender ATP),0.63,True,504
+512,12,2026-09-11T10:36:08Z,DC01,4728,T1098,Account Manipulation (add to group),True,Windows Event Log,0.67,True,563
+513,13,2026-09-11T10:39:32Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.05,False,84
+514,14,2026-09-11T10:42:22Z,DC01,4728,T1098,Account Manipulation (add to group),False,None,0.09,False,284
+515,15,2026-09-11T10:45:45Z,DC01,4728,T1098,Account Manipulation (add to group),True,EDR (Defender ATP),0.7,True,54
+516,16,2026-09-11T10:48:26Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.1,True,47
+517,17,2026-09-11T10:51:41Z,DC01,4732,T1098,Account Manipulation (add to group),True,EDR (Defender ATP),0.81,False,280
+518,18,2026-09-11T10:54:25Z,DC01,4728,T1098,Account Manipulation (add to group),True,Network IDS,0.76,True,399
+519,19,2026-09-11T10:57:56Z,DC01,4728,T1098,Account Manipulation (add to group),True,Sysmon,0.95,True,518
+520,20,2026-09-11T11:00:59Z,DC01,4732,T1098,Account Manipulation (add to group),False,None,0.07,False,208
+521,21,2026-09-11T11:03:42Z,DC01,4728,T1098,Account Manipulation (add to group),True,Network IDS,0.91,True,576
+522,22,2026-09-11T11:06:20Z,DC01,4732,T1098,Account Manipulation (add to group),True,SIEM correlation rule,0.81,True,596
+523,23,2026-09-11T11:09:00Z,DC01,4732,T1098,Account Manipulation (add to group),True,SIEM correlation rule,0.8,True,392
+524,24,2026-09-11T11:12:22Z,DC01,4732,T1098,Account Manipulation (add to group),True,SIEM correlation rule,0.98,True,334
+525,25,2026-09-11T11:15:04Z,DC01,4732,T1098,Account Manipulation (add to group),True,Network IDS,0.86,True,489
+526,1,2026-09-11T11:18:54Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Network IDS,0.83,False,72
+527,2,2026-09-11T11:21:59Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,EDR (Defender ATP),0.8,False,249
+528,3,2026-09-11T11:24:43Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,SIEM correlation rule,0.67,False,375
+529,4,2026-09-11T11:27:53Z,DC01,4742,T1207,DC Shadow / Rogue DC,False,None,0.04,True,262
+530,5,2026-09-11T11:30:24Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,EDR (Defender ATP),0.86,False,95
+531,6,2026-09-11T11:33:17Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,SIEM correlation rule,0.87,False,183
+532,7,2026-09-11T11:36:48Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Windows Event Log,0.87,False,248
+533,8,2026-09-11T11:39:39Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,EDR (Defender ATP),0.91,True,210
+534,9,2026-09-11T11:42:00Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Windows Event Log,0.83,False,286
+535,10,2026-09-11T11:45:58Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Sysmon,0.7,True,510
+536,11,2026-09-11T11:48:54Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Sysmon,0.77,False,385
+537,12,2026-09-11T11:51:58Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,SIEM correlation rule,0.75,False,307
+538,13,2026-09-11T11:54:26Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Network IDS,0.92,True,597
+539,14,2026-09-11T11:57:08Z,DC01,4742,T1207,DC Shadow / Rogue DC,False,None,0.02,True,213
+540,15,2026-09-11T12:00:21Z,DC01,4742,T1207,DC Shadow / Rogue DC,False,None,0.01,False,543
+541,16,2026-09-11T12:03:26Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Windows Event Log,0.64,False,451
+542,17,2026-09-11T12:06:26Z,DC01,4742,T1207,DC Shadow / Rogue DC,False,None,0.02,False,508
+543,18,2026-09-11T12:09:08Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Windows Event Log,0.86,False,46
+544,19,2026-09-11T12:12:59Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Network IDS,0.73,False,125
+545,20,2026-09-11T12:15:05Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Windows Event Log,0.82,True,95
+546,21,2026-09-11T12:18:54Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Network IDS,0.78,False,499
+547,22,2026-09-11T12:21:55Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,SIEM correlation rule,0.93,False,56
+548,23,2026-09-11T12:24:55Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,EDR (Defender ATP),0.73,True,556
+549,24,2026-09-11T12:27:17Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,Windows Event Log,0.72,False,310
+550,25,2026-09-11T12:30:35Z,DC01,4742,T1207,DC Shadow / Rogue DC,True,SIEM correlation rule,0.87,False,394

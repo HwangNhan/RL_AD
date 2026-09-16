@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.mplconfig/
+.venv/
+venv/
+*.log
+models/
+artifacts/
+runs/
+.env
+.env.*
+!.env.example
