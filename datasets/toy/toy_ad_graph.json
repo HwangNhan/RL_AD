@@ -1,0 +1,142 @@
+{
+  "metadata": {
+    "description": "Toy Active Directory attack graph for pipeline testing",
+    "version": "1.0",
+    "node_count": 9,
+    "edge_count": 9,
+    "notes": [
+      "HasSession is used as a simplified transition.",
+      "In real SharpHound data, computer control must be verified before transitioning to a user with an active session."
+    ]
+  },
+  "nodes": [
+    {
+      "id": "U_NHAN",
+      "name": "nhan.user",
+      "type": "User",
+      "is_target": false
+    },
+    {
+      "id": "G_HELPDESK",
+      "name": "Helpdesk_Group",
+      "type": "Group",
+      "is_target": false
+    },
+    {
+      "id": "U_ITADMIN",
+      "name": "it.admin",
+      "type": "User",
+      "is_target": false
+    },
+    {
+      "id": "G_ITADMINS",
+      "name": "IT_Admins",
+      "type": "Group",
+      "is_target": false
+    },
+    {
+      "id": "C_SRV01",
+      "name": "SRV01",
+      "type": "Computer",
+      "is_target": false
+    },
+    {
+      "id": "U_DAADMIN",
+      "name": "da.admin",
+      "type": "User",
+      "is_target": false
+    },
+    {
+      "id": "G_DOMAIN_ADMINS",
+      "name": "Domain Admins",
+      "type": "Group",
+      "is_target": true
+    },
+    {
+      "id": "G_EMPLOYEES",
+      "name": "Employees",
+      "type": "Group",
+      "is_target": false
+    },
+    {
+      "id": "C_WS01",
+      "name": "WS01",
+      "type": "Computer",
+      "is_target": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "E01",
+      "source": "U_NHAN",
+      "target": "G_HELPDESK",
+      "relation": "MemberOf",
+      "cost": 1.0,
+      "risk": 0.05
+    },
+    {
+      "id": "E02",
+      "source": "G_HELPDESK",
+      "target": "U_ITADMIN",
+      "relation": "GenericAll",
+      "cost": 3.0,
+      "risk": 0.20
+    },
+    {
+      "id": "E03",
+      "source": "U_ITADMIN",
+      "target": "G_ITADMINS",
+      "relation": "MemberOf",
+      "cost": 1.0,
+      "risk": 0.05
+    },
+    {
+      "id": "E04",
+      "source": "G_ITADMINS",
+      "target": "C_SRV01",
+      "relation": "AdminTo",
+      "cost": 2.0,
+      "risk": 0.15
+    },
+    {
+      "id": "E05",
+      "source": "C_SRV01",
+      "target": "U_DAADMIN",
+      "relation": "HasSession",
+      "cost": 2.0,
+      "risk": 0.30
+    },
+    {
+      "id": "E06",
+      "source": "U_DAADMIN",
+      "target": "G_DOMAIN_ADMINS",
+      "relation": "MemberOf",
+      "cost": 1.0,
+      "risk": 0.05
+    },
+    {
+      "id": "E07",
+      "source": "G_HELPDESK",
+      "target": "U_DAADMIN",
+      "relation": "ForceChangePassword",
+      "cost": 10.0,
+      "risk": 0.95
+    },
+    {
+      "id": "E08",
+      "source": "U_NHAN",
+      "target": "G_EMPLOYEES",
+      "relation": "MemberOf",
+      "cost": 1.0,
+      "risk": 0.05
+    },
+    {
+      "id": "E09",
+      "source": "G_EMPLOYEES",
+      "target": "C_WS01",
+      "relation": "CanRDP",
+      "cost": 2.0,
+      "risk": 0.20
+    }
+  ]
+}
