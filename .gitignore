@@ -13,3 +13,5 @@ reports/
 # Pytest Temp
 .pytest_tmp/
 .pytest_tmp_*/
+.pytest_cache/
+.pytest_cache_*/

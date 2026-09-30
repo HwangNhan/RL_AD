@@ -60,3 +60,41 @@ python -m pytest -v
 - The random agent is not a learning algorithm; it simply picks valid actions randomly.
 - Cost and risk metrics are tracked in `info` but are not yet integrated into the rewards.
 - Q-learning and advanced rewards will be implemented in Phase 3.
+
+## Phase 4A — Import ADSynth Dataset
+
+Parses and validates the raw ADSynth JSONL graph without reinforcement learning elements.
+
+### Profile the dataset
+
+```bash
+.\.venv\Scripts\python.exe scripts/profile_adsynth_graph.py --dataset datasets/adsynth/raw/vul_1k_seed_1.jsonl
+```
+
+### Run All Tests
+
+```bash
+python -m pytest -v
+```
+
+### Notes
+- Ensure dataset files are available before profiling.
+- Graph loader strictly validates JSONL schema and checks for dangling edges.
+- Edge costs and risk are not assigned in this phase.
+
+Phase 4A reads one JSON object per line (including ADSynth exports originally
+named `.json`) and preserves every relationship and its direction in a
+`networkx.MultiDiGraph`. Node keys and relationship keys are string IDs.
+Original properties are available as attributes and in a `properties` dictionary
+so metadata name collisions do not discard source values. Blank lines are invalid.
+Relationship properties may be omitted, but must be an object when present.
+
+The profile lists all highvalue nodes and enabled users with explicit
+`owned=False`, and reports endpoint types and structural reachability to Domain
+Admins on the full directed graph. Reachability excludes the target itself;
+the zero-length-path count is also shown. This does not establish executable
+attack paths. Duplicate IDs or dangling references cause validation to fail
+with the source line number. No cost, risk, or detection probability is invented;
+ADPathEnv and Q-learning are unchanged and no training is run.
+
+Run the full suite with `.\.venv\Scripts\python.exe -m pytest -v`.
