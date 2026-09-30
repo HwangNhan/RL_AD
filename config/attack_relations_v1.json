@@ -1,0 +1,705 @@
+{
+  "version": "1.0",
+  "description": "Local ADSynth direct-edge MVP; not a complete BloodHound model. Unknown relations are unsupported. Known relations with unmatched endpoints are endpoint_mismatch.",
+  "rules": [
+    {
+      "relation": "Contains",
+      "allowed_source_types": [
+        "Domain",
+        "OU",
+        "Container",
+        "Computer"
+      ],
+      "allowed_target_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised",
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "structural",
+      "rationale": "MVP excludes containment: inheritance and affected-object expansion are not implemented. ADSynth Domain and GPO containment endpoints are accepted only for structural accounting, not as a claim of exact BloodHound schema parity.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/contains"
+    },
+    {
+      "relation": "GpLink",
+      "allowed_source_types": [
+        "GPO"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain"
+      ],
+      "classification": "structural",
+      "rationale": "ADSynth spells GPLink as GpLink. Policy application needs scope, inheritance and control context; excluded as structural in this MVP even though BloodHound can traverse GPLink.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/gp-link"
+    },
+    {
+      "relation": "MemberOf",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Group"
+      ],
+      "classification": "direct",
+      "rationale": "Membership transfers group privileges. Compromised is an ADSynth principal label included explicitly by this local MVP.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/member-of"
+    },
+    {
+      "relation": "AdminTo",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Local administrative rights on a computer. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/admin-to"
+    },
+    {
+      "relation": "CanRDP",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Remote interactive access to a computer; this does not guarantee privileged execution. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/can-rdp"
+    },
+    {
+      "relation": "CanPSRemote",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "PowerShell session access to a computer; privileged execution is not guaranteed. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/can-ps-remote"
+    },
+    {
+      "relation": "ExecuteDCOM",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Potential remote execution through DCOM subject to host prerequisites. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/execute-dcom"
+    },
+    {
+      "relation": "SQLAdmin",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "SQL administration on the target computer; service-account and instance conditions are not evaluated. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/sql-admin"
+    },
+    {
+      "relation": "ReadLAPSPassword",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Access to a computer LAPS password; LAPS deployment and decryption prerequisites are not evaluated. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/read-laps-password"
+    },
+    {
+      "relation": "AllowedToAct",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Resource-based constrained delegation to a computer; SPN and protected-user constraints are not evaluated. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/allowed-to-act"
+    },
+    {
+      "relation": "AllowedToDelegate",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Constrained delegation to services on a computer; service and account restrictions are not evaluated. Retained under the requested principal-to-Computer MVP abstraction.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/allowed-to-delegate"
+    },
+    {
+      "relation": "GenericAll",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "User",
+        "Group",
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Control of the target object can affect account or membership privileges. MVP permits only User, Group and Computer direct targets.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/generic-all"
+    },
+    {
+      "relation": "GenericWrite",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "User",
+        "Group",
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Write access to relevant object attributes may enable an account or membership transition. MVP permits only User, Group and Computer direct targets.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/generic-write"
+    },
+    {
+      "relation": "WriteDacl",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "User",
+        "Group",
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "DACL modification can grant control over the target object. MVP permits only User, Group and Computer direct targets.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/write-dacl"
+    },
+    {
+      "relation": "WriteOwner",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "User",
+        "Group",
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Ownership changes can enable subsequent permission changes; effective owner restrictions are not evaluated. MVP permits only User, Group and Computer direct targets.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/write-owner"
+    },
+    {
+      "relation": "Owns",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "User",
+        "Group",
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Object ownership can enable DACL changes; effective owner restrictions are not evaluated. MVP permits only User, Group and Computer direct targets.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/owns"
+    },
+    {
+      "relation": "AllExtendedRights",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "User",
+        "Group",
+        "Computer"
+      ],
+      "classification": "direct",
+      "rationale": "Extended rights have target-specific effects. Group targets are a requested local MVP allowance, not a verified generic group takeover guarantee. MVP permits only User, Group and Computer direct targets.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/all-extended-rights"
+    },
+    {
+      "relation": "ForceChangePassword",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "User"
+      ],
+      "classification": "direct",
+      "rationale": "Reset the target user password.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/force-change-password"
+    },
+    {
+      "relation": "AddMember",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Group"
+      ],
+      "classification": "direct",
+      "rationale": "Modify the target group membership.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/add-member"
+    },
+    {
+      "relation": "AddSelf",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Group"
+      ],
+      "classification": "direct",
+      "rationale": "Add the controlled principal to the target group.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/add-self"
+    },
+    {
+      "relation": "AdminTo",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/admin-to"
+    },
+    {
+      "relation": "CanRDP",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/can-rdp"
+    },
+    {
+      "relation": "CanPSRemote",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/can-ps-remote"
+    },
+    {
+      "relation": "ExecuteDCOM",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/execute-dcom"
+    },
+    {
+      "relation": "SQLAdmin",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/sql-admin"
+    },
+    {
+      "relation": "ReadLAPSPassword",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/read-laps-password"
+    },
+    {
+      "relation": "AllowedToAct",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/allowed-to-act"
+    },
+    {
+      "relation": "AllowedToDelegate",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/allowed-to-delegate"
+    },
+    {
+      "relation": "GenericAll",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/generic-all"
+    },
+    {
+      "relation": "GenericWrite",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/generic-write"
+    },
+    {
+      "relation": "WriteDacl",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/write-dacl"
+    },
+    {
+      "relation": "WriteOwner",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/write-owner"
+    },
+    {
+      "relation": "Owns",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/owns"
+    },
+    {
+      "relation": "AllExtendedRights",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/all-extended-rights"
+    },
+    {
+      "relation": "ForceChangePassword",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/force-change-password"
+    },
+    {
+      "relation": "AddMember",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/add-member"
+    },
+    {
+      "relation": "AddSelf",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Domain",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the local MVP: affected-object expansion and additional conditions are not implemented. This is not a statement that every such endpoint is a valid or exploitable BloodHound relationship.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/add-self"
+    },
+    {
+      "relation": "HasSession",
+      "allowed_source_types": [
+        "Computer"
+      ],
+      "allowed_target_types": [
+        "User"
+      ],
+      "classification": "direct",
+      "rationale": "Use only the documented Computer-to-User direction. Host control and usable session material are assumptions, not validated by this MVP; reversed edges are endpoint anomalies and are never reversed automatically.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/has-session"
+    },
+    {
+      "relation": "GetChanges",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Domain"
+      ],
+      "classification": "conditional",
+      "rationale": "This replication permission alone does not establish DCSync. Joint permission evaluation and derived DCSync edges are not implemented.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/get-changes"
+    },
+    {
+      "relation": "GetChanges",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the MVP. The documented replication target is Domain; this does not assert validity on other scope objects.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/get-changes"
+    },
+    {
+      "relation": "GetChangesAll",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "Domain"
+      ],
+      "classification": "conditional",
+      "rationale": "This replication permission alone does not establish DCSync. Joint permission evaluation and derived DCSync edges are not implemented.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/get-changes-all"
+    },
+    {
+      "relation": "GetChangesAll",
+      "allowed_source_types": [
+        "User",
+        "Computer",
+        "Group",
+        "Compromised"
+      ],
+      "allowed_target_types": [
+        "OU",
+        "Container",
+        "GPO"
+      ],
+      "classification": "conditional",
+      "rationale": "Scope-target permission quarantined by the MVP. The documented replication target is Domain; this does not assert validity on other scope objects.",
+      "source_url": "https://bloodhound.specterops.io/resources/edges/get-changes-all"
+    }
+  ]
+}

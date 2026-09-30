@@ -98,3 +98,25 @@ with the source line number. No cost, risk, or detection probability is invented
 ADPathEnv and Q-learning are unchanged and no training is run.
 
 Run the full suite with `.\.venv\Scripts\python.exe -m pytest -v`.
+
+## Phase 4B — Attack-only graph MVP
+
+Builds a separate graph using an explicit policy for relation names **and both
+endpoint types**. Only direct edges are retained; structural, conditional,
+unsupported and endpoint-mismatch edges are counted separately. The JSON report
+includes every endpoint anomaly, Domain Admin targets identified by SID `-512`,
+candidate counts, full-versus-filtered reachability, and up to 10 deterministic
+BFS paths measured by edge count.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/analyze_attack_graph.py --dataset datasets/adsynth/raw/vul_1k_seed_1.jsonl --policy config/attack_relations_v1.json --output reports/phase4b/vul_1k_seed_1_attack_graph_analysis.json
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+See [policy rationale and limitations](docs/attack_relation_policy.md) and the
+[versioned policy](config/attack_relations_v1.json). This is an MVP based on a
+direct-edge policy, not a complete BloodHound simulation or a guarantee that a
+path is executable. No cost/risk/detection probability is assigned. Raw data,
+ADPathEnv and Q-learning remain unchanged; this analysis does not train an agent.
+Generated reports are local artifacts under the existing ignored `reports/`
+directory.
