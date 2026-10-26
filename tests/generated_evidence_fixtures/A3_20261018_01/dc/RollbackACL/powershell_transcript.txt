@@ -1,0 +1,19 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261018064200
+Username: AD\dung.admin
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+**********************
+PS C:\> # Phase: Rollback ACL Abuse
+PS C:\> $targetGroup = Get-ADGroup "GG_A3_ACL_TARGET"
+PS C:\> $user = Get-ADUser "nhan2.user"
+PS C:\> $acl = Get-Acl "AD:$($targetGroup.DistinguishedName)"
+PS C:\> $rules = $acl.Access | Where-Object { $_.IdentityReference.Value -eq $user.SID.Value }
+PS C:\> foreach ($r in $rules) { $acl.RemoveAccessRuleSpecific($r) }
+PS C:\> Set-Acl -Path "AD:$($targetGroup.DistinguishedName)" -AclObject $acl
+PS C:\> # Remove test membership if any
+PS C:\> Remove-ADGroupMember -Identity "GG_A3_ACL_TARGET" -Members "nhan2.user" -Confirm:$false -ErrorAction SilentlyContinue
+**********************
+Windows PowerShell transcript end
+End time: 20261018064400
+**********************

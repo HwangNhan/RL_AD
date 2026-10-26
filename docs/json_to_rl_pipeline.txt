@@ -1,0 +1,43 @@
+RL-ADPath A1 – Preliminary Functional Validation
+
+SharpHound JSON (read-only, controlled AD lab)
+  -> Existing manifest: complete JSON inventory and SHA-256 verification
+  -> Schema: data list, ObjectIdentifier, Properties dict, duplicate checks
+  -> NetworkX MultiDiGraph capability graph (seven object types)
+  -> Stable action catalog + two virtual attacker entry nodes
+  -> Scenario identity/status/action/reachability validation
+  -> BFS shortest action-count reference, respecting max_steps
+  -> Seeded tabular Q-learning, R1 only
+  -> Separate epsilon=0 greedy evaluation with loop/step limits
+  -> Unique run metadata, validation, graph, catalog, scenario, BFS,
+     training JSON/CSV, saved Q-table, learned path, semantic diff artifacts
+
+State: frozenset(controlled_nodes)
+Privileges: transitive MemberOf propagation; MemberOf is not an attack action
+Q-table: sparse dictionary of (state, stable action ID)
+Environment: Custom RL Environment
+R1: goal +100; ordinary step -1; dead end -10; invalid action -5
+Termination: goal/dead end; truncation: active episode exhausts step budget
+Invalid action: consumes a step, leaves control unchanged
+BFS: queue holds state/path/depth, pure transitions, original env unchanged
+Optimal against BFS: successful learned length equals reference action length
+
+B0: 316 nodes, 908 edges, 666 actions
+V1: 316 nodes, 908 edges, 667 actions
+V2: 316 nodes, 909 edges, 667 actions
+V3: 320 nodes, 932 edges, 674 actions
+
+V1/V2: isolated functional scenarios, principal paths have one action
+ToyGraph: synthetic two-action path
+V3: biased_collection; comparison_validity limited
+All V3 observed extra edges remain visible; machine relations are compared
+only on common available machines and collector difference stays disclosed.
+Pass-the-Hash and exploit success are not verified.
+No production-enterprise representativeness or Q-learning superiority claim.
+
+Automated tests verify the implemented functional behavior on the current A1 scenarios.
+Explore modeled attack paths and compare the learned path with a reference solver.
+
+Roadmap only: A2/A3, weighted Dijkstra, Gymnasium, Neo4j, choke points,
+remediation, before/after evaluation, R2/R3, dashboard backend/live integration.
+UI: Demo Mode – No live backend; static sample data.

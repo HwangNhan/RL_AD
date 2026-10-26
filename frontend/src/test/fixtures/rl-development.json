@@ -1,0 +1,2049 @@
+{
+ "contract": "RL_DEVELOPMENT_V1",
+ "read_only": true,
+ "final_family": "V2.2",
+ "final_candidate": "C",
+ "v2_3_role": "ablation_not_promoted",
+ "dp_role": "oracle",
+ "available_stages": 9,
+ "stage_count": 9,
+ "stages": [
+  {
+   "id": "v2_1_negative_control",
+   "order": 1,
+   "title": "V2.1 — đối chứng âm",
+   "outcome": "negative_control",
+   "status": "available",
+   "data": {
+    "conclusion": "insufficient_adaptive_tasks",
+    "statement": "The four stock ADSynth vul_1k development graphs do not provide adaptive opportunity inside the locked screening budget (5 s / 30,000 states per pair).",
+    "not_claimed": "The inconclusive pairs are not unreachable and not proven to lack adaptive value.",
+    "totals": {
+     "pairs_examined": 919,
+     "multi_route_tasks": 5,
+     "shared_branching_tasks": 2,
+     "tasks_with_policy_switch": 0,
+     "primary_eligible": 0,
+     "primary_entry_disjoint": 0,
+     "secondary_eligible": 0,
+     "secondary_entry_disjoint": 0,
+     "max_adaptive_value_gap": 0.0
+    },
+    "inconclusive_pairs": {
+     "rejected_inconclusive_timeout": 331,
+     "rejected_inconclusive_max_states": 139
+    },
+    "q_learning_trained": false,
+    "holdout_generated": false,
+    "hashes_ok": true
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_1/V2_1_STATUS.json",
+     "sha256": "c24dc2df2e40a10c54de80e10072efa7687b2db67e95a7c9728c07009bf70af5"
+    }
+   ]
+  },
+  {
+   "id": "v2_2_risk_freeze",
+   "order": 2,
+   "title": "V2.2 — khóa mô hình rủi ro",
+   "outcome": "frozen",
+   "status": "available",
+   "data": {
+    "status": "frozen_before_q_training",
+    "version": "v2-2-freeze-1",
+    "calibrated": false,
+    "formula": "p_detect(a, l) = clip(base_detection(a) * (1 + alert_sensitivity(a) * l), 0, p_max); block when alert >= alert_threshold",
+    "p_max": 0.95,
+    "frozen_file_count": 9,
+    "file_sha256": "126db783e242fd2badb1ef7fcc69b52f637d2089b94671e542125cbbd05c4135",
+    "declared_freeze_sha256": "2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5",
+    "verdict_risk_freeze_sha256": "2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5",
+    "consistent_with_verdict": true,
+    "verified": true,
+    "verification_problem": null
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "configs/v2_2_risk_freeze.yaml",
+     "sha256": "126db783e242fd2badb1ef7fcc69b52f637d2089b94671e542125cbbd05c4135"
+    },
+    {
+     "path": "outputs/v2_2/V2_2_VERDICT.json",
+     "sha256": "e807672ea8f66e4966a8a2e5e8e99f05545355a088064809cb596df4b671acdd"
+    }
+   ]
+  },
+  {
+   "id": "v2_2_pilot",
+   "order": 3,
+   "title": "V2.2 — pilot",
+   "outcome": "failed",
+   "status": "available",
+   "data": {
+    "verdict": "failed_under_original_gate",
+    "comparisons": {
+     "q_beats_bfs": 15,
+     "q_beats_static_dijkstra": 15,
+     "q_beats_replanning_dijkstra": 15,
+     "total": 15
+    },
+    "q_over_dp_range": [
+     0.9427024524559089,
+     0.9994452547972853
+    ],
+    "invalid_actions": 0,
+    "replay_valid_all": true,
+    "failed_conditions": [
+     "fallback_zero",
+     "q_over_dp_gate",
+     "switch_accuracy_gate"
+    ],
+    "original_gate_unchanged": true,
+    "note": "Q-learning beat every baseline in all seed-cluster comparisons, but the pilot still failed the original diagnostic gate. Later amendments apply only to later runs and never change this verdict."
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_2/pilot/PILOT_VERDICT.json",
+     "sha256": "0ba789654e35d9327ed5c12cca6ce06c4100bae1c457bcc3aa8f8a0a5b3e7bbc"
+    }
+   ]
+  },
+  {
+   "id": "v2_2_tuning",
+   "order": 4,
+   "title": "V2.2 — tuning ứng viên A–D",
+   "outcome": "selected",
+   "status": "available",
+   "data": {
+    "selected": "C",
+    "selection_basis": [
+     "maximum of the minimum cluster mean Q/DP",
+     "maximum mean occupancy-weighted switch accuracy",
+     "minimum mean fallback occupancy mass",
+     "minimum episode count"
+    ],
+    "selection_forbidden_inputs": [
+     "q_minus_static",
+     "q_minus_bfs",
+     "q_minus_replan",
+     "win counts"
+    ],
+    "selection_tolerance": "none: exact comparison in the stated order",
+    "candidates": [
+     {
+      "candidate": "A",
+      "description": "control: current configuration",
+      "episodes": 3000,
+      "exploration": "epsilon_greedy",
+      "alpha": 0.5,
+      "gamma": 1.0,
+      "amended_gate_pass": false,
+      "selection_scores": [
+       0.9555175791065462,
+       0.9876249634274882,
+       -0.00511796258888779,
+       -3000
+      ],
+      "clusters": [
+       {
+        "cluster": "t1_admin_vs_acl",
+        "task_id": "v22_t1_admin_vs_acl_m0",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 3000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.9555175791065462,
+        "min_q_over_dp": 0.9427024524559089,
+        "q_over_dp_per_seed": [
+         0.9734966106019034,
+         0.9504700423787545,
+         0.9427024524559089,
+         0.9548599707942017,
+         0.9560588193019628
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 212.0,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8231999999999999,
+        "switch_accuracy_weighted_mean": 0.9839354960641838,
+        "exact_values": null
+       },
+       {
+        "cluster": "t2_two_step_prefix",
+        "task_id": "v22_t2_two_step_prefix_m1",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 3000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.9936758947008023,
+        "min_q_over_dp": 0.9831815706325371,
+        "q_over_dp_per_seed": [
+         0.9994452547972853,
+         0.9877740656290116,
+         0.9987374430088894,
+         0.9992411394362881,
+         0.9831815706325371
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 194.2,
+        "first_success_episode_max": 2,
+        "training_success_rate_mean": 0.6737333333333334,
+        "switch_accuracy_weighted_mean": 0.9963414592606062,
+        "exact_values": null
+       },
+       {
+        "cluster": "t3_admin_vs_acl_variant",
+        "task_id": "v22_t3_admin_vs_acl_variant_m2",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 3000,
+        "gate_pass": false,
+        "mean_q_over_dp": 0.959596382290562,
+        "min_q_over_dp": 0.9450194142015106,
+        "q_over_dp_per_seed": [
+         0.9669575936101503,
+         0.951835621425869,
+         0.9455068857824642,
+         0.9886623964328163,
+         0.9450194142015106
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 208.6,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8418666666666667,
+        "switch_accuracy_weighted_mean": 0.9825979349576743,
+        "exact_values": null
+       }
+      ],
+      "selected": false
+     },
+     {
+      "candidate": "B",
+      "description": "more episodes",
+      "episodes": 6000,
+      "exploration": "epsilon_greedy",
+      "alpha": 0.5,
+      "gamma": 1.0,
+      "amended_gate_pass": false,
+      "selection_scores": [
+       0.9724971055534652,
+       0.985852596441327,
+       -0.0021048227953316023,
+       -6000
+      ],
+      "clusters": [
+       {
+        "cluster": "t1_admin_vs_acl",
+        "task_id": "v22_t1_admin_vs_acl_m0",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 6000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.9724971055534652,
+        "min_q_over_dp": 0.954626832053766,
+        "q_over_dp_per_seed": [
+         0.998139286534819,
+         0.965137712617735,
+         0.954626832053766,
+         0.9876005706338898,
+         0.9569811259271167
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 224.2,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8562,
+        "switch_accuracy_weighted_mean": 0.9852919307517694,
+        "exact_values": null
+       },
+       {
+        "cluster": "t2_two_step_prefix",
+        "task_id": "v22_t2_two_step_prefix_m1",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 6000,
+        "gate_pass": false,
+        "mean_q_over_dp": 0.9972049484779235,
+        "min_q_over_dp": 0.9882692603416707,
+        "q_over_dp_per_seed": [
+         0.9993800349761551,
+         0.9882692603416707,
+         0.9991655588910365,
+         0.9996691720457808,
+         0.9995407161349745
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 201.0,
+        "first_success_episode_max": 2,
+        "training_success_rate_mean": 0.7333666666666667,
+        "switch_accuracy_weighted_mean": 0.984370969706268,
+        "exact_values": null
+       },
+       {
+        "cluster": "t3_admin_vs_acl_variant",
+        "task_id": "v22_t3_admin_vs_acl_variant_m2",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 6000,
+        "gate_pass": false,
+        "mean_q_over_dp": 0.9785365178106418,
+        "min_q_over_dp": 0.9599010975619358,
+        "q_over_dp_per_seed": [
+         0.9809108006067203,
+         0.9931296277666645,
+         0.9659488372813632,
+         0.9927922258365254,
+         0.9599010975619358
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 221.6,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8725666666666667,
+        "switch_accuracy_weighted_mean": 0.9878948888659436,
+        "exact_values": null
+       }
+      ],
+      "selected": false
+     },
+     {
+      "candidate": "C",
+      "description": "many more episodes",
+      "episodes": 10000,
+      "exploration": "epsilon_greedy",
+      "alpha": 0.5,
+      "gamma": 1.0,
+      "amended_gate_pass": false,
+      "selection_scores": [
+       0.9826877045475607,
+       0.9944693191552831,
+       -0.0010302332021505608,
+       -10000
+      ],
+      "clusters": [
+       {
+        "cluster": "t1_admin_vs_acl",
+        "task_id": "v22_t1_admin_vs_acl_m0",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 10000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.9834625116773819,
+        "min_q_over_dp": 0.965079751580498,
+        "q_over_dp_per_seed": [
+         0.9969644401298559,
+         0.965079751580498,
+         0.9814333937206638,
+         0.9869056417267686,
+         0.9869293312291229
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 230.2,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8734999999999999,
+        "switch_accuracy_weighted_mean": 0.9952281285382834,
+        "exact_values": null
+       },
+       {
+        "cluster": "t2_two_step_prefix",
+        "task_id": "v22_t2_two_step_prefix_m1",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 10000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.999527037481475,
+        "min_q_over_dp": 0.9992439175885438,
+        "q_over_dp_per_seed": [
+         0.9993872910968075,
+         0.9995669807344272,
+         0.9998498706203554,
+         0.9992439175885438,
+         0.9995871273672412
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 206.0,
+        "first_success_episode_max": 2,
+        "training_success_rate_mean": 0.75886,
+        "switch_accuracy_weighted_mean": 0.9998591211928163,
+        "exact_values": null
+       },
+       {
+        "cluster": "t3_admin_vs_acl_variant",
+        "task_id": "v22_t3_admin_vs_acl_variant_m2",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 10000,
+        "gate_pass": false,
+        "mean_q_over_dp": 0.9826877045475607,
+        "min_q_over_dp": 0.962086137048804,
+        "q_over_dp_per_seed": [
+         0.9825900560157623,
+         0.9972479071182819,
+         0.9773848510049555,
+         0.9941295715499995,
+         0.962086137048804
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 228.0,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8874000000000001,
+        "switch_accuracy_weighted_mean": 0.98832070773475,
+        "exact_values": null
+       }
+      ],
+      "selected": true
+     },
+     {
+      "candidate": "D",
+      "description": "count-based exploration (existing, tested; smoke-run on SecurityAwareEnvV22 before locking)",
+      "episodes": 6000,
+      "exploration": "count_based",
+      "alpha": 0.5,
+      "gamma": 1.0,
+      "amended_gate_pass": true,
+      "selection_scores": [
+       0.9813215444465861,
+       0.993558511002346,
+       -0.0019981401497036707,
+       -6000
+      ],
+      "clusters": [
+       {
+        "cluster": "t1_admin_vs_acl",
+        "task_id": "v22_t1_admin_vs_acl_m0",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 6000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.9813215444465861,
+        "min_q_over_dp": 0.9663956669211068,
+        "q_over_dp_per_seed": [
+         0.9833815859123488,
+         0.9750721348843026,
+         0.9919164097716816,
+         0.9663956669211068,
+         0.9898419247434911
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 224.2,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8379666666666667,
+        "switch_accuracy_weighted_mean": 0.9930735801785412,
+        "exact_values": null
+       },
+       {
+        "cluster": "t2_two_step_prefix",
+        "task_id": "v22_t2_two_step_prefix_m1",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 6000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.9968786802790863,
+        "min_q_over_dp": 0.9902782036880273,
+        "q_over_dp_per_seed": [
+         0.9992292468708706,
+         0.9987281518164994,
+         0.9902782036880273,
+         0.9986205343448813,
+         0.9975372646751527
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 202.6,
+        "first_success_episode_max": 2,
+        "training_success_rate_mean": 0.6888666666666666,
+        "switch_accuracy_weighted_mean": 0.9998713422639997,
+        "exact_values": null
+       },
+       {
+        "cluster": "t3_admin_vs_acl_variant",
+        "task_id": "v22_t3_admin_vs_acl_variant_m2",
+        "seeds": [
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "episodes": 6000,
+        "gate_pass": true,
+        "mean_q_over_dp": 0.9858666576154027,
+        "min_q_over_dp": 0.964772187109435,
+        "q_over_dp_per_seed": [
+         0.993952520815288,
+         0.9966252592717277,
+         0.9877790352043847,
+         0.9862042856761778,
+         0.964772187109435
+        ],
+        "win_tie_loss": {
+         "bfs": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "static_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         },
+         "replanning_dijkstra": {
+          "win": 5,
+          "tie": 0,
+          "loss": 0,
+          "seeds": 5
+         }
+        },
+        "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+        "replay_valid_all": true,
+        "invalid_actions_total": 0,
+        "q_table_size_mean": 225.2,
+        "first_success_episode_max": 1,
+        "training_success_rate_mean": 0.8555333333333334,
+        "switch_accuracy_weighted_mean": 0.9877306105644974,
+        "exact_values": null
+       }
+      ],
+      "selected": false
+     }
+    ]
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_2/tuning/20261024T092558Z/tuning_result.json",
+     "sha256": "c36da04a5d1741db371d653c42a375d3a755d04cc45bcb0c2bdf5b6856286a9d"
+    },
+    {
+     "path": "configs/v2_2_tuning_plan_v1.yaml",
+     "sha256": "a8f58fb545c8ceca876acbd29667874c491dcabe40dd094ba8faacab6c9d64d9"
+    }
+   ]
+  },
+  {
+   "id": "v2_2_confirmation",
+   "order": 5,
+   "title": "V2.2 — xác nhận t1–t3 (Candidate C)",
+   "outcome": "passed",
+   "status": "available",
+   "data": {
+    "selected_candidate": "C",
+    "training_seeds": [
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "hyperparameters": {
+     "description": "many more episodes",
+     "episodes": 10000,
+     "exploration": "epsilon_greedy",
+     "alpha": 0.5,
+     "alpha_schedule": "visit",
+     "gamma": 1.0,
+     "epsilon_start": 1.0,
+     "epsilon_min": 0.05,
+     "epsilon_decay": 0.999,
+     "reverse_episode_replay": true,
+     "reverse_replay_passes": 1
+    },
+    "pass": true,
+    "clusters": [
+     {
+      "cluster": "t1_admin_vs_acl",
+      "task_id": "v22_t1_admin_vs_acl_m0",
+      "seeds": [
+       21,
+       22,
+       23,
+       24,
+       25
+      ],
+      "episodes": 10000,
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9890208067179955,
+      "min_q_over_dp": 0.9733768773117177,
+      "q_over_dp_per_seed": [
+       0.981682902871342,
+       0.9979091174070654,
+       0.9733768773117177,
+       0.9951912162479544,
+       0.9969439197518979
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 228.0,
+      "first_success_episode_max": 1,
+      "training_success_rate_mean": 0.87812,
+      "switch_accuracy_weighted_mean": 0.984248417669796,
+      "exact_values": {
+       "dp": 65.6096905167345,
+       "static_dijkstra": 55.66774306436454,
+       "bfs": 55.66774306436454,
+       "replanning_dijkstra": 60.86384023053051
+      }
+     },
+     {
+      "cluster": "t2_two_step_prefix",
+      "task_id": "v22_t2_two_step_prefix_m1",
+      "seeds": [
+       21,
+       22,
+       23,
+       24,
+       25
+      ],
+      "episodes": 10000,
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9990200655296201,
+      "min_q_over_dp": 0.998154719016985,
+      "q_over_dp_per_seed": [
+       0.998154719016985,
+       0.9990576477624464,
+       0.9994579471713896,
+       0.9989009810098892,
+       0.9995290326873902
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 207.6,
+      "first_success_episode_max": 4,
+      "training_success_rate_mean": 0.7573000000000001,
+      "switch_accuracy_weighted_mean": 0.9998526614086215,
+      "exact_values": {
+       "dp": 48.643064528670024,
+       "static_dijkstra": 40.15059844925398,
+       "bfs": 40.15059844925398,
+       "replanning_dijkstra": 44.6424657095404
+      }
+     },
+     {
+      "cluster": "t3_admin_vs_acl_variant",
+      "task_id": "v22_t3_admin_vs_acl_variant_m2",
+      "seeds": [
+       21,
+       22,
+       23,
+       24,
+       25
+      ],
+      "episodes": 10000,
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9864007673337953,
+      "min_q_over_dp": 0.9568356866031836,
+      "q_over_dp_per_seed": [
+       0.9961827609226018,
+       0.9959574672534187,
+       0.9568356866031836,
+       0.990503731266629,
+       0.9925241906231436
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 224.4,
+      "first_success_episode_max": 2,
+      "training_success_rate_mean": 0.88194,
+      "switch_accuracy_weighted_mean": 0.9959192674061257,
+      "exact_values": {
+       "dp": 67.515736211571,
+       "static_dijkstra": 57.07236969903675,
+       "bfs": 57.07236969903675,
+       "replanning_dijkstra": 62.52222121919855
+      }
+     }
+    ]
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_2/tuning/20261024T092558Z/confirmation_result.json",
+     "sha256": "f3043703a11aca9a9ec20371e7a2c65341b650a9e028c7980dc34cfad0d531b6"
+    }
+   ]
+  },
+  {
+   "id": "v2_2_extension",
+   "order": 6,
+   "title": "V2.2 — mở rộng cấu trúc t4–t6",
+   "outcome": "partial",
+   "status": "available",
+   "data": {
+    "graph": {
+     "seed": 2026102701,
+     "nodes": 1147,
+     "edges": 5628,
+     "actions": 22848,
+     "dataset_class": "adsynth_derived_controlled",
+     "zip_sha256": "c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f"
+    },
+    "adaptive_gate_pass": true,
+    "q_validation_pass": false,
+    "clusters": [
+     {
+      "cluster": "t4_three_routes",
+      "task_id": null,
+      "seeds": [
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "episodes": 10000,
+      "gate_pass": false,
+      "mean_q_over_dp": 0.9119406200004143,
+      "min_q_over_dp": 0.8596587754034377,
+      "q_over_dp_per_seed": [
+       0.9049220663077552,
+       0.9455618876506691,
+       0.8596587754034377,
+       0.9308235986660676,
+       0.9187367719741422
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 4,
+        "tie": 0,
+        "loss": 1,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 4,
+        "tie": 0,
+        "loss": 1,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 0,
+        "tie": 0,
+        "loss": 5,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 614.4,
+      "first_success_episode_max": 28,
+      "training_success_rate_mean": 0.76136,
+      "switch_accuracy_weighted_mean": 0.845351571960917,
+      "exact_values": {
+       "dp": 62.552630484048706,
+       "static_dijkstra": 55.66774306436454,
+       "bfs": 55.66774306436454,
+       "replanning_dijkstra": 59.86542323491785
+      },
+      "adaptive_gate_pass": true,
+      "choke_ranking": {
+       "ground_truth_status": "complete",
+       "universe_size": 10,
+       "q_learning": {
+        "returned": 6,
+        "positives": 1,
+        "scored": true,
+        "first_positive_rank": 1,
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "hit_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "hit_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       },
+       "bfs": {
+        "returned": 3,
+        "positives": 1,
+        "scored": true,
+        "first_positive_rank": 3,
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "hit_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "hit_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       },
+       "static_dijkstra": {
+        "returned": 3,
+        "positives": 1,
+        "scored": true,
+        "first_positive_rank": 3,
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "hit_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "hit_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       }
+      }
+     },
+     {
+      "cluster": "t5_late_branch",
+      "task_id": null,
+      "seeds": [
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "episodes": 10000,
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9924717333242035,
+      "min_q_over_dp": 0.9817322377263151,
+      "q_over_dp_per_seed": [
+       0.985298996906178,
+       0.9987711157566702,
+       0.9997487286909874,
+       0.9817322377263151,
+       0.9968075875408665
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 225.6,
+      "first_success_episode_max": 8,
+      "training_success_rate_mean": 0.67138,
+      "switch_accuracy_weighted_mean": 0.999812074710664,
+      "exact_values": {
+       "dp": 32.647462019182285,
+       "static_dijkstra": 23.020592810012516,
+       "bfs": 23.020592810012516,
+       "replanning_dijkstra": 28.661976247658227
+      },
+      "adaptive_gate_pass": true,
+      "choke_ranking": {
+       "ground_truth_status": "complete",
+       "universe_size": 8,
+       "q_learning": {
+        "returned": 8,
+        "positives": 3,
+        "scored": true,
+        "first_positive_rank": 1,
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.3333333333333333,
+        "hit_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "hit_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       },
+       "bfs": {
+        "returned": 5,
+        "positives": 3,
+        "scored": true,
+        "first_positive_rank": 2,
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "hit_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.3333333333333333,
+        "hit_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       },
+       "static_dijkstra": {
+        "returned": 5,
+        "positives": 3,
+        "scored": true,
+        "first_positive_rank": 2,
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "hit_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.3333333333333333,
+        "hit_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       }
+      }
+     },
+     {
+      "cluster": "t6_nested_switch",
+      "task_id": null,
+      "seeds": [
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "episodes": 10000,
+      "gate_pass": false,
+      "mean_q_over_dp": 0.6216776707712021,
+      "min_q_over_dp": 0.44037148909304763,
+      "q_over_dp_per_seed": [
+       0.44037148909304763,
+       0.7099413248676226,
+       0.5924522452828728,
+       0.6448304882104705,
+       0.7207928064019968
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 4,
+        "tie": 0,
+        "loss": 1,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 4,
+        "tie": 0,
+        "loss": 1,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 0,
+        "tie": 0,
+        "loss": 5,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 901.2,
+      "first_success_episode_max": 37,
+      "training_success_rate_mean": 0.53894,
+      "switch_accuracy_weighted_mean": 0.9107677656129368,
+      "exact_values": {
+       "dp": 32.318788548677766,
+       "static_dijkstra": 14.310330882758452,
+       "bfs": 14.310330882758452,
+       "replanning_dijkstra": 24.201066789946793
+      },
+      "adaptive_gate_pass": true,
+      "choke_ranking": {
+       "ground_truth_status": "complete",
+       "universe_size": 11,
+       "q_learning": {
+        "returned": 11,
+        "positives": 1,
+        "scored": true,
+        "first_positive_rank": 1,
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "hit_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "hit_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       },
+       "bfs": {
+        "returned": 5,
+        "positives": 1,
+        "scored": true,
+        "first_positive_rank": 5,
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "hit_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "hit_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       },
+       "static_dijkstra": {
+        "returned": 5,
+        "positives": 1,
+        "scored": true,
+        "first_positive_rank": 5,
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "hit_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "hit_at_3": 0.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1.0
+       }
+      }
+     }
+    ]
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_2/extension/20261024T100057Z/extension_result.json",
+     "sha256": "2fbb251f5e6f54b99b5e328488785c0f5ca7936f3a59b0ae7843012b61ac8836"
+    }
+   ]
+  },
+  {
+   "id": "v2_2_final",
+   "order": 7,
+   "title": "V2.2 — kết luận cuối (bằng chứng chính)",
+   "outcome": "final",
+   "status": "available",
+   "data": {
+    "closed": true,
+    "verdicts": [
+     "choke_point_ranking_advantage",
+     "partial_policy_value_generalization",
+     "t4_t6_capacity_limitation"
+    ],
+    "q_configuration": {
+     "file": "configs/v2_2_q_config_frozen_v1.yaml",
+     "sha256": "56b4205cc52fbea7e610218d769c38ea8a3c55a3ab4fb9334e13e039c2a8358f",
+     "candidate": "C"
+    },
+    "q_freeze_file_sha256": "bfb69c8ef63a641a00d41724c0c109c07e85ba9955fda4e8a9e3083180ff5f30",
+    "q_freeze_candidate": "C",
+    "policy_value": {
+     "t1_admin_vs_acl": {
+      "source": "confirmation seeds 21-25",
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9890208067179955
+     },
+     "t2_two_step_prefix": {
+      "source": "confirmation seeds 21-25",
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9990200655296201
+     },
+     "t3_admin_vs_acl_variant": {
+      "source": "confirmation seeds 21-25",
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9864007673337953
+     },
+     "t4_three_routes": {
+      "source": "structural validation seeds 31-35",
+      "gate_pass": false,
+      "mean_q_over_dp": 0.9119406200004143,
+      "beats_replanning_dijkstra_seeds": 0
+     },
+     "t5_late_branch": {
+      "source": "structural validation seeds 31-35",
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9924717333242035,
+      "beats_replanning_dijkstra_seeds": 5
+     },
+     "t6_nested_switch": {
+      "source": "structural validation seeds 31-35",
+      "gate_pass": false,
+      "mean_q_over_dp": 0.6216776707712021,
+      "beats_replanning_dijkstra_seeds": 0
+     }
+    },
+    "choke_ranking_t4_t6": {
+     "t4_three_routes": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_3": 1.0,
+      "first_positive_rank": 1
+     },
+     "t5_late_branch": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_3": 1.0,
+      "first_positive_rank": 1
+     },
+     "t6_nested_switch": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "recall_at_3": 1.0,
+      "first_positive_rank": 1
+     }
+    },
+    "artifact_integrity": {
+     "outputs/v2_2/extension/20261024T100057Z/extension_result.json": {
+      "expected": "2fbb251f5e6f54b99b5e328488785c0f5ca7936f3a59b0ae7843012b61ac8836",
+      "actual": "2fbb251f5e6f54b99b5e328488785c0f5ca7936f3a59b0ae7843012b61ac8836",
+      "match": true
+     },
+     "outputs/v2_2/tuning/20261024T092558Z/confirmation_result.json": {
+      "expected": "f3043703a11aca9a9ec20371e7a2c65341b650a9e028c7980dc34cfad0d531b6",
+      "actual": "f3043703a11aca9a9ec20371e7a2c65341b650a9e028c7980dc34cfad0d531b6",
+      "match": true
+     }
+    },
+    "next": "t1-t6 become development clusters of V2.3; t4-t6 are no longer called unseen"
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_2/V2_2_VERDICT.json",
+     "sha256": "e807672ea8f66e4966a8a2e5e8e99f05545355a088064809cb596df4b671acdd"
+    },
+    {
+     "path": "configs/v2_2_q_config_frozen_v1.yaml",
+     "sha256": "bfb69c8ef63a641a00d41724c0c109c07e85ba9955fda4e8a9e3083180ff5f30"
+    }
+   ]
+  },
+  {
+   "id": "v2_3_capacity",
+   "order": 8,
+   "title": "V2.3 — kiểm tra năng lực (capacity audit)",
+   "outcome": "diagnostic",
+   "status": "available",
+   "data": {
+    "training_run": false,
+    "clusters": [
+     {
+      "cluster": "t1_admin_vs_acl",
+      "exact_reachable_states": 263,
+      "decision_states": 263,
+      "state_action_pairs": 430,
+      "switch_states": 14,
+      "training_episodes_current": 10000,
+      "q_table_states_mean": 229.8,
+      "state_coverage_mean": 0.8737642585551331,
+      "q_over_dp_current": 0.9890208067179955,
+      "q_over_dp_current_source": "V2.2 confirmation, seeds 21-25",
+      "learning_curve_q_over_dp_mean": {
+       "1000": 0.8843812401762406,
+       "2500": 0.9703903006820255,
+       "5000": 0.98528299453213,
+       "7500": 0.9891792439851528,
+       "10000": 0.9895039493729161
+      }
+     },
+     {
+      "cluster": "t2_two_step_prefix",
+      "exact_reachable_states": 227,
+      "decision_states": 227,
+      "state_action_pairs": 359,
+      "switch_states": 12,
+      "training_episodes_current": 10000,
+      "q_table_states_mean": 207.6,
+      "state_coverage_mean": 0.9145374449339208,
+      "q_over_dp_current": 0.9990200655296201,
+      "q_over_dp_current_source": "V2.2 confirmation, seeds 21-25",
+      "learning_curve_q_over_dp_mean": {
+       "1000": 0.8400387665500064,
+       "2500": 0.9657370811813017,
+       "5000": 0.9751683577335412,
+       "7500": 0.977982488850194,
+       "10000": 0.9779704027590022
+      }
+     },
+     {
+      "cluster": "t3_admin_vs_acl_variant",
+      "exact_reachable_states": 263,
+      "decision_states": 263,
+      "state_action_pairs": 430,
+      "switch_states": 17,
+      "training_episodes_current": 10000,
+      "q_table_states_mean": 227.8,
+      "state_coverage_mean": 0.8661596958174904,
+      "q_over_dp_current": 0.9864007673337953,
+      "q_over_dp_current_source": "V2.2 confirmation, seeds 21-25",
+      "learning_curve_q_over_dp_mean": {
+       "1000": 0.8887305883848168,
+       "2500": 0.9679427035951947,
+       "5000": 0.9795277557099322,
+       "7500": 0.9834721250865582,
+       "10000": 0.9858397465968487
+      }
+     },
+     {
+      "cluster": "t4_three_routes",
+      "exact_reachable_states": 692,
+      "decision_states": 692,
+      "state_action_pairs": 1827,
+      "switch_states": 14,
+      "training_episodes_current": 10000,
+      "q_table_states_mean": 614.6,
+      "state_coverage_mean": 0.8881502890173409,
+      "q_over_dp_current": 0.9119406200004143,
+      "q_over_dp_current_source": "V2.2 structural validation, seeds 31-35",
+      "learning_curve_q_over_dp_mean": {
+       "1000": 0.6493631602879415,
+       "2500": 0.8205495301845765,
+       "5000": 0.8794676356353321,
+       "7500": 0.9085554206024312,
+       "10000": 0.9172294876956173
+      }
+     },
+     {
+      "cluster": "t5_late_branch",
+      "exact_reachable_states": 254,
+      "decision_states": 254,
+      "state_action_pairs": 386,
+      "switch_states": 12,
+      "training_episodes_current": 10000,
+      "q_table_states_mean": 225.2,
+      "state_coverage_mean": 0.8866141732283465,
+      "q_over_dp_current": 0.9924717333242035,
+      "q_over_dp_current_source": "V2.2 structural validation, seeds 31-35",
+      "learning_curve_q_over_dp_mean": {
+       "1000": 0.6960004262719488,
+       "2500": 0.9615951901652489,
+       "5000": 0.9811564174511371,
+       "7500": 0.9950806108833063,
+       "10000": 0.9919685511357145
+      }
+     },
+     {
+      "cluster": "t6_nested_switch",
+      "exact_reachable_states": 1097,
+      "decision_states": 1097,
+      "state_action_pairs": 2470,
+      "switch_states": 40,
+      "training_episodes_current": 10000,
+      "q_table_states_mean": 891.2,
+      "state_coverage_mean": 0.8123974475843209,
+      "q_over_dp_current": 0.6216776707712021,
+      "q_over_dp_current_source": "V2.2 structural validation, seeds 31-35",
+      "learning_curve_q_over_dp_mean": {
+       "1000": -0.3295427057925756,
+       "2500": 0.22642637689230036,
+       "5000": 0.43477701101786437,
+       "7500": 0.516750971004822,
+       "10000": 0.5533595589668725
+      }
+     }
+    ]
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_3/capacity_audit/20261024T101828Z/capacity_audit_summary.json",
+     "sha256": "b696f1c747a9d2c3d744ccc3d59fc08ffc4056b88cc90aa5f55dd2df2106bf47"
+    }
+   ]
+  },
+  {
+   "id": "v2_3_confirmation",
+   "order": 9,
+   "title": "V2.3 — xác nhận (thất bại, không thăng hạng)",
+   "outcome": "not_promoted",
+   "status": "available",
+   "data": {
+    "status": "v2_3_confirmation_failed",
+    "candidate": "B",
+    "seeds": [
+     51,
+     52,
+     53,
+     54,
+     55
+    ],
+    "promotion_status": "not_promoted",
+    "reason": "v2_3_confirmation_failed",
+    "review2_primary": "v2_2_unified",
+    "notes": "V2.3 (state-scaled Q-learning episode budget, Candidate B) ran confirmation on t1-t6 and failed: status=v2_3_confirmation_failed in outputs/v2_3/confirmation/20261024T104201Z/confirmation_result.json (cluster gates: t1 fail, t2 fail, t3 pass, t4 fail, t5 pass, t6 fail; choke_used_for_verdict=false). It is not used by Review 2. V2.2 (Candidate C, frozen) remains the Review 2 primary evidence.",
+    "choke_used_for_verdict": false,
+    "comparison_with_v2_2": {
+     "t1_admin_vs_acl": {
+      "v2_2_candidate_C_mean_q_over_dp": 0.9890208067179955,
+      "v2_2_source": "confirmation seeds 21-25",
+      "v2_3_candidate_B_mean_q_over_dp": 0.9887145922802765
+     },
+     "t2_two_step_prefix": {
+      "v2_2_candidate_C_mean_q_over_dp": 0.9990200655296201,
+      "v2_2_source": "confirmation seeds 21-25",
+      "v2_3_candidate_B_mean_q_over_dp": 0.9934573083677986
+     },
+     "t3_admin_vs_acl_variant": {
+      "v2_2_candidate_C_mean_q_over_dp": 0.9864007673337953,
+      "v2_2_source": "confirmation seeds 21-25",
+      "v2_3_candidate_B_mean_q_over_dp": 0.9950050029140071
+     },
+     "t4_three_routes": {
+      "v2_2_candidate_C_mean_q_over_dp": 0.9119406200004143,
+      "v2_2_source": "structural validation seeds 31-35",
+      "v2_3_candidate_B_mean_q_over_dp": 0.9659070914965332
+     },
+     "t5_late_branch": {
+      "v2_2_candidate_C_mean_q_over_dp": 0.9924717333242035,
+      "v2_2_source": "structural validation seeds 31-35",
+      "v2_3_candidate_B_mean_q_over_dp": 0.9903922968349883
+     },
+     "t6_nested_switch": {
+      "v2_2_candidate_C_mean_q_over_dp": 0.6216776707712021,
+      "v2_2_source": "structural validation seeds 31-35",
+      "v2_3_candidate_B_mean_q_over_dp": 0.7772758484513085
+     }
+    },
+    "clusters": [
+     {
+      "cluster": "t1_admin_vs_acl",
+      "task_id": null,
+      "seeds": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ],
+      "episodes": 13150,
+      "gate_pass": false,
+      "mean_q_over_dp": 0.9887145922802765,
+      "min_q_over_dp": 0.9762165102361458,
+      "q_over_dp_per_seed": [
+       0.9762165102361458,
+       0.9929257997293433,
+       0.9826825282505541,
+       0.9942585953951372,
+       0.9974895277902016
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 231.8,
+      "first_success_episode_max": 5,
+      "training_success_rate_mean": 0.8801216730038023,
+      "switch_accuracy_weighted_mean": 0.9714838106937638,
+      "exact_values": {
+       "dp": 65.6096905167345,
+       "bfs": 55.66774306436454,
+       "static_dijkstra": 55.66774306436454,
+       "replanning_dijkstra": 60.86384023053051
+      }
+     },
+     {
+      "cluster": "t2_two_step_prefix",
+      "task_id": null,
+      "seeds": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ],
+      "episodes": 11350,
+      "gate_pass": false,
+      "mean_q_over_dp": 0.9934573083677986,
+      "min_q_over_dp": 0.9802379275391965,
+      "q_over_dp_per_seed": [
+       0.9997208933119738,
+       0.999305118280585,
+       0.9889854919334784,
+       0.9990371107737592,
+       0.9802379275391965
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 206.4,
+      "first_success_episode_max": 6,
+      "training_success_rate_mean": 0.7650044052863436,
+      "switch_accuracy_weighted_mean": 0.9828299212541822,
+      "exact_values": {
+       "dp": 48.643064528670024,
+       "bfs": 40.15059844925398,
+       "static_dijkstra": 40.15059844925398,
+       "replanning_dijkstra": 44.6424657095404
+      }
+     },
+     {
+      "cluster": "t3_admin_vs_acl_variant",
+      "task_id": null,
+      "seeds": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ],
+      "episodes": 13150,
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9950050029140071,
+      "min_q_over_dp": 0.9831890245932514,
+      "q_over_dp_per_seed": [
+       0.9987172366146617,
+       0.9987384857876563,
+       0.9966867886120125,
+       0.9976934789624534,
+       0.9831890245932514
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 233.4,
+      "first_success_episode_max": 4,
+      "training_success_rate_mean": 0.893809885931559,
+      "switch_accuracy_weighted_mean": 0.9976675809100749,
+      "exact_values": {
+       "dp": 67.515736211571,
+       "bfs": 57.07236969903675,
+       "static_dijkstra": 57.07236969903675,
+       "replanning_dijkstra": 62.52222121919855
+      }
+     },
+     {
+      "cluster": "t4_three_routes",
+      "task_id": null,
+      "seeds": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ],
+      "episodes": 34600,
+      "gate_pass": false,
+      "mean_q_over_dp": 0.9659070914965332,
+      "min_q_over_dp": 0.9440745319589158,
+      "q_over_dp_per_seed": [
+       0.9511536169082124,
+       0.9778371030277752,
+       0.9964087117639802,
+       0.9440745319589158,
+       0.960061493823782
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 3,
+        "tie": 0,
+        "loss": 2,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 642.4,
+      "first_success_episode_max": 10,
+      "training_success_rate_mean": 0.829485549132948,
+      "switch_accuracy_weighted_mean": 0.9027062846574347,
+      "exact_values": {
+       "dp": 62.552630484048706,
+       "bfs": 55.66774306436454,
+       "static_dijkstra": 55.66774306436454,
+       "replanning_dijkstra": 59.86542323491785
+      }
+     },
+     {
+      "cluster": "t5_late_branch",
+      "task_id": null,
+      "seeds": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ],
+      "episodes": 12700,
+      "gate_pass": true,
+      "mean_q_over_dp": 0.9903922968349883,
+      "min_q_over_dp": 0.9693242085971544,
+      "q_over_dp_per_seed": [
+       0.9979862044713347,
+       0.9693242085971544,
+       0.9867015785868273,
+       0.9986837816985581,
+       0.9992657108210676
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 227.0,
+      "first_success_episode_max": 5,
+      "training_success_rate_mean": 0.6822204724409449,
+      "switch_accuracy_weighted_mean": 0.9948069695004088,
+      "exact_values": {
+       "dp": 32.647462019182285,
+       "bfs": 23.020592810012516,
+       "static_dijkstra": 23.020592810012516,
+       "replanning_dijkstra": 28.661976247658227
+      }
+     },
+     {
+      "cluster": "t6_nested_switch",
+      "task_id": null,
+      "seeds": [
+       51,
+       52,
+       53,
+       54,
+       55
+      ],
+      "episodes": 54850,
+      "gate_pass": false,
+      "mean_q_over_dp": 0.7772758484513085,
+      "min_q_over_dp": 0.6279271620779027,
+      "q_over_dp_per_seed": [
+       0.864850813552529,
+       0.8283406006998121,
+       0.8165956080626348,
+       0.6279271620779027,
+       0.7486650578636639
+      ],
+      "win_tie_loss": {
+       "bfs": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "static_dijkstra": {
+        "win": 5,
+        "tie": 0,
+        "loss": 0,
+        "seeds": 5
+       },
+       "replanning_dijkstra": {
+        "win": 3,
+        "tie": 0,
+        "loss": 2,
+        "seeds": 5
+       }
+      },
+      "win_tie_loss_derivation": "per-seed q_minus_* stored in the artifact; tie when |difference| <= 1e-9",
+      "replay_valid_all": true,
+      "invalid_actions_total": 0,
+      "q_table_size_mean": 987.6,
+      "first_success_episode_max": 42,
+      "training_success_rate_mean": 0.6138049225159526,
+      "switch_accuracy_weighted_mean": 0.7715748750153891,
+      "exact_values": {
+       "dp": 32.318788548677766,
+       "bfs": 14.310330882758452,
+       "static_dijkstra": 14.310330882758452,
+       "replanning_dijkstra": 24.201066789946793
+      }
+     }
+    ],
+    "artifact_integrity": [
+     {
+      "path": "outputs/v2_3/capacity_audit/20261024T101537Z/capacity_audit.json",
+      "role": "capacity_audit",
+      "expected": "d3abda103e09104d0db749a1f362cd44897377540204ff862d6ff6566bf4b8b6",
+      "actual": "d3abda103e09104d0db749a1f362cd44897377540204ff862d6ff6566bf4b8b6",
+      "match": true
+     },
+     {
+      "path": "outputs/v2_3/capacity_audit/20261024T101828Z/capacity_audit_summary.json",
+      "role": "capacity_audit_summary",
+      "expected": "b696f1c747a9d2c3d744ccc3d59fc08ffc4056b88cc90aa5f55dd2df2106bf47",
+      "actual": "b696f1c747a9d2c3d744ccc3d59fc08ffc4056b88cc90aa5f55dd2df2106bf47",
+      "match": true
+     },
+     {
+      "path": "outputs/v2_3/tuning/20261024T103025Z/tuning_result.json",
+      "role": "tuning_result",
+      "expected": "56fe77f651d666cc4f21d416a436fb351ca1a5e26b87a7b90047df9d14945b84",
+      "actual": "56fe77f651d666cc4f21d416a436fb351ca1a5e26b87a7b90047df9d14945b84",
+      "match": true
+     },
+     {
+      "path": "outputs/v2_3/confirmation/20261024T104201Z/confirmation_result.json",
+      "role": "confirmation_result",
+      "expected": "4190152fa85b7f4ff8004963fa719719c44ce374c115ff2638aa5202bad68481",
+      "actual": "4190152fa85b7f4ff8004963fa719719c44ce374c115ff2638aa5202bad68481",
+      "match": true
+     },
+     {
+      "path": "configs/v2_3_tuning_plan_v1.yaml",
+      "role": "locked_tuning_plan",
+      "expected": "fe5e2eadf5d6edda70b7624826548311cc12fc3bc37fc188eb5050b1bebb71ae",
+      "actual": "fe5e2eadf5d6edda70b7624826548311cc12fc3bc37fc188eb5050b1bebb71ae",
+      "match": true
+     }
+    ]
+   },
+   "error": null,
+   "sources": [
+    {
+     "path": "outputs/v2_3/ARCHIVE_MANIFEST.json",
+     "sha256": "8350fde11edcc89353533f961bac44e6337f94492a92ad0584de740961426d96"
+    },
+    {
+     "path": "outputs/v2_3/confirmation/20261024T104201Z/confirmation_result.json",
+     "sha256": "4190152fa85b7f4ff8004963fa719719c44ce374c115ff2638aa5202bad68481"
+    }
+   ]
+  }
+ ],
+ "limitations": [
+  "Mọi số liệu được đọc từ artifact có sẵn; trang này không huấn luyện lại và không ghi artifact.",
+  "Exact DP là oracle: Q/DP ≤ 1, Q-learning không vượt DP.",
+  "Đồ thị là đồ thị tổng hợp/kiểm soát (ADSynth + overlay), không phải môi trường AD thật.",
+  "W/T/L lịch sử được đếm từ chênh lệch theo seed lưu trong artifact, cùng quy tắc với kết quả hợp nhất.",
+  "V2.3 là thí nghiệm ablation đã thất bại khi xác nhận và không được dùng cho Review 2."
+ ]
+}

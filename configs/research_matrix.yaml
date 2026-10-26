@@ -1,0 +1,17 @@
+pairs:
+- dataset_config: configs/datasets/UP_43e41dd21ecb4860.yaml
+  scenario_file: configs/scenarios/adsynth_multihop_dc.yaml
+seeds:
+- 42
+- 43
+- 44
+episodes: 500
+max_steps: 6
+max_states: 2000
+planner_seconds: 2
+training_seconds: 30
+alpha: 0.2
+gamma: 0.9
+epsilon_decay: 0.985
+max_paths: 25
+remediation_limit: 5

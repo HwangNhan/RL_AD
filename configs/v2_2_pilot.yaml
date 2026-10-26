@@ -1,0 +1,30 @@
+# V2.2 Q-learning pilot. Development status: these hyperparameters are NOT frozen.
+# Starting point = the hyperparameters used in V2 (configs/v2.yaml, q_learning), unchanged for the first pilot run.
+# The risk model, reward and transition semantics are frozen in configs/v2_2_risk_freeze.yaml and must not change here.
+status: development
+graph_seed: 2026102601
+canonical_modules: [0, 1, 2]     # one task per structural cluster (t1, t2, t3); the other copies are not run in the pilot
+training_seeds: [11, 12, 13, 14, 15]
+q_learning:
+  episodes: 3000
+  alpha: 0.5
+  alpha_schedule: visit
+  gamma: 1.0
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.999
+  exploration: epsilon_greedy
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+gate:
+  replay_validity: 1.0
+  min_seeds_reaching_goal: 4          # of 5, per cluster
+  min_q_over_dp: 0.95
+  min_q_minus_static_dijkstra: 0.0    # strictly greater
+  min_switch_action_accuracy: 0.90
+  max_invalid_actions: 0
+  max_fallback_states: 0
+rule_for_aggregate_metrics: >
+  A metric passes for a cluster when its mean over the five seeds meets the threshold and at least four of the five seeds meet
+  it. Replay validity, invalid actions and fallback must hold for every seed.
+no_ground_truth_choke_label_in_training: true

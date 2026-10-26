@@ -1,0 +1,47 @@
+﻿{
+    "schema_version":  1,
+    "script_version":  "1.0.1",
+    "dataset_id":  "A3_REAL_V2_KERBEROAST_20261023_01",
+    "stage":  "A3",
+    "snapshot_role":  "restored",
+    "scenario_id":  "restored",
+    "domain":  "ad.rladpath.com",
+    "collection":  {
+                       "collector_host":  "PC01",
+                       "collector_account":  "AD\\dung.admin",
+                       "sharphound_path":  "C:\\Users\\dung.admin\\Downloads\\SharpHound_v2.16.0_windows_x86\\SharpHound.exe",
+                       "sharphound_sha256":  "8FF1323436329D3D122926F3F1F5CB0F2F587EB515E1D4FB17459CEDF41E84DD",
+                       "sharphound_file_version":  "2.16.0",
+                       "collection_methods":  [
+                                                  "DCOnly"
+                                              ],
+                       "domain_controller":  "rlad-dc-fsiu.ad.rladpath.com",
+                       "utc_started":  "2026-10-23T13:05:09.9399349Z",
+                       "utc_completed":  "2026-10-23T13:05:15.2172155Z",
+                       "exit_code":  0
+                   },
+    "availability":  "ready",
+    "integrity":  "verified",
+    "expected_semantic_changes":  {
+
+                                  },
+    "zip_files":  [
+                      {
+                          "file_name":  "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_BloodHound.zip",
+                          "size_bytes":  39443,
+                          "sha256":  "83BEB1F02620E972BFFF3FDDBE9123F9491B87F5EC3C7705D6D33C0F5CD85EDC",
+                          "entry_count":  7,
+                          "json_entry_count":  7,
+                          "json_entries":  [
+                                               "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_computers.json",
+                                               "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_containers.json",
+                                               "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_domains.json",
+                                               "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_gpos.json",
+                                               "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_groups.json",
+                                               "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_ous.json",
+                                               "A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_users.json"
+                                           ]
+                      }
+                  ],
+    "error":  null
+}

@@ -1,0 +1,44 @@
+{
+  "event_provider": "Microsoft-Windows-Security-Auditing",
+  "channel": "Security",
+  "collected_from": "DC01.AD.RLADPATH.COM",
+  "configuration_id": "A3_20261018_01",
+  "events": [
+    {
+      "event_id": 5136,
+      "time_created_utc": "2026-10-18T06:31:12.140Z",
+      "event_description": "A directory service object was modified",
+      "subject_user_name": "dung.admin",
+      "subject_domain": "AD",
+      "object_dn": "CN=GG_A3_ACL_TARGET,CN=Users,DC=ad,DC=rladpath,DC=com",
+      "object_guid": "{8B7C9521-3A2F-4A91-8D63-6F12C9B8380A}",
+      "attribute_ldap_display_name": "nTSecurityDescriptor",
+      "operation_type": "Value Added",
+      "role_in_study": "Observability corroboration for WriteDacl/ACL modification"
+    },
+    {
+      "event_id": 4728,
+      "time_created_utc": "2026-10-18T06:33:45.320Z",
+      "event_description": "A member was added to a security-enabled global group",
+      "subject_user_name": "nhan2.user",
+      "subject_domain": "AD",
+      "member_name": "CN=NHAN2.USER,CN=Users,DC=ad,DC=rladpath,DC=com",
+      "member_sid": "S-1-5-21-1466586123-1960960237-480500863-1139",
+      "target_group_name": "GG_A3_ACL_TARGET",
+      "target_group_sid": "S-1-5-21-1466586123-1960960237-480500863-1151",
+      "role_in_study": "Observability corroboration for AddMember action execution"
+    },
+    {
+      "event_id": 4729,
+      "time_created_utc": "2026-10-18T06:43:10.890Z",
+      "event_description": "A member was removed from a security-enabled global group",
+      "subject_user_name": "dung.admin",
+      "subject_domain": "AD",
+      "member_name": "CN=NHAN2.USER,CN=Users,DC=ad,DC=rladpath,DC=com",
+      "member_sid": "S-1-5-21-1466586123-1960960237-480500863-1139",
+      "target_group_name": "GG_A3_ACL_TARGET",
+      "target_group_sid": "S-1-5-21-1466586123-1960960237-480500863-1151",
+      "role_in_study": "Operational evidence for ACL rollback phase"
+    }
+  ]
+}

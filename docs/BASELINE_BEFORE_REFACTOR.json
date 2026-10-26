@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "description": "Baseline checksums and metrics before refactor (Phase 0) for seed=42",
+  "seed": 42,
+  "episodes": 500,
+  "reward_profile": "R1",
+  "configurations": {
+    "a1_asrep": {
+      "dataset_config": "configs/datasets/a1_asrep.yaml",
+      "scenario_file": "configs/scenarios/asrep.yaml",
+      "dataset_id": "A1_V1_ASREP",
+      "scenario_id": "ASREP-01",
+      "bfs_result": {
+        "reachable": true,
+        "path_length": 1,
+        "canonical_sha256": "f553e66e5333924188c066c8a30a9777b5766e46746115b0224b796b6c075650",
+        "file_sha256": "af2a4445a96114d1e4be823ce65eee422da2ba7a17fe6125ba96488b0ed76426"
+      },
+      "learned_path": {
+        "success": true,
+        "path_length": 1,
+        "total_reward": 100.0,
+        "termination_reason": "goal",
+        "canonical_sha256": "6636d2f53ade449729baf54de21bd98cbf70637e61b701a181214a3f1cbd335c",
+        "file_sha256": "d5b47b61d90abe82fbc57902f6ae04432ebf7f4a4fc848285d16cdcf784e88df"
+      },
+      "q_table": {
+        "entries_count": 1,
+        "entries_canonical_sha256": "7210388cadafe9789dde8636567ad7041d9f9010deab39c83d9d0924b2512e1f",
+        "entries": [
+          {
+            "state": [
+              "EXTERNAL_ATTACKER_SID"
+            ],
+            "action_id": "0419859539da32bce59a6d6f6f44fc81e02cfae3",
+            "value": 99.99999999999994
+          }
+        ]
+      }
+    },
+    "a1_kerberoast": {
+      "dataset_config": "configs/datasets/a1_kerberoast.yaml",
+      "scenario_file": "configs/scenarios/kerberoast.yaml",
+      "dataset_id": "A1_V2_KERBEROAST",
+      "scenario_id": "KERBEROAST-01",
+      "bfs_result": {
+        "reachable": true,
+        "path_length": 1,
+        "canonical_sha256": "a9deaeaf2258cd6c01e090b33f213f5ff1c85905689236a2ab68674577d0204e",
+        "file_sha256": "57493982ef2a5d352282d9fb6be6fead99e33a0becd9c9b4c72ad6cd5b0b4a76"
+      },
+      "learned_path": {
+        "success": true,
+        "path_length": 1,
+        "total_reward": 100.0,
+        "termination_reason": "goal",
+        "canonical_sha256": "f6a4c9ad7dd8527efd0c2c00893fbfae0238872047735fc95247592b753d18d6",
+        "file_sha256": "336cdcd54c86364c0227c6b36e89f08ea44186f4fcdabc3add4d7ef873215d37"
+      },
+      "q_table": {
+        "entries_count": 1,
+        "entries_canonical_sha256": "44a7a7c558220feec5580030f2697a0206ac644e4ed795195722947bad21f961",
+        "entries": [
+          {
+            "state": [
+              "AUTHENTICATED_ATTACKER_SID"
+            ],
+            "action_id": "0ec0b9fe9f4198eba9fb68b8dd1bad12355c8693",
+            "value": 99.99999999999994
+          }
+        ]
+      }
+    },
+    "a1_local_admin": {
+      "dataset_config": "configs/datasets/a1_local_admin.yaml",
+      "scenario_file": "configs/scenarios/local_admin.yaml",
+      "dataset_id": "A1_V3_LOCAL_ADMIN",
+      "scenario_id": "LOCAL-ADMIN-01",
+      "bfs_result": {
+        "reachable": true,
+        "path_length": 1,
+        "canonical_sha256": "f6e6f0eb64920a0170b38166815dfa949b354d23a3fc920ae7a65488f86c7961",
+        "file_sha256": "6ac1ed06ca3952238024baf4bbdac7ad86924dc4701bd55a088136f94dcafade"
+      },
+      "learned_path": {
+        "success": true,
+        "path_length": 1,
+        "total_reward": 100.0,
+        "termination_reason": "goal",
+        "canonical_sha256": "3b4757a6ea5612191e0ae3174c1cce02d6bd1e1e30febbde06c664a8be94a01a",
+        "file_sha256": "66521157dc30f6cf2f51bb93242634061c7af28d07218408b554c5d05fb0f12b"
+      },
+      "q_table": {
+        "entries_count": 3,
+        "entries_canonical_sha256": "a1819ce0b88cfec9bc17838bd0e332e99893a4c0bd1923c8b798c79a3ab2b980",
+        "entries": [
+          {
+            "state": [
+              "S-1-5-21-1466586123-1960960237-480500863-1104",
+              "S-1-5-21-1466586123-1960960237-480500863-1133"
+            ],
+            "action_id": "28e8d8b4f7476fd772fa5eb201838865c1c8e4c9",
+            "value": 99.98407320891145
+          },
+          {
+            "state": [
+              "S-1-5-21-1466586123-1960960237-480500863-1133"
+            ],
+            "action_id": "28e8d8b4f7476fd772fa5eb201838865c1c8e4c9",
+            "value": 99.99999999999994
+          },
+          {
+            "state": [
+              "S-1-5-21-1466586123-1960960237-480500863-1133"
+            ],
+            "action_id": "b0428a9f849b571ebabb8a562269cb7a9aa296c2",
+            "value": 88.85363278989647
+          }
+        ]
+      }
+    },
+    "toy": {
+      "dataset_config": "configs/datasets/toy.yaml",
+      "scenario_file": "configs/scenarios/toy.yaml",
+      "dataset_id": "TOYGRAPH",
+      "scenario_id": "TOY-01",
+      "bfs_result": {
+        "reachable": true,
+        "path_length": 2,
+        "canonical_sha256": "4ccc992ca37932fa405b42620700a3c5b9384bab21767ac91f937370e6b58352",
+        "file_sha256": "d90b6ad7683a7cdd48bf4c2c26b041e33ad9101116ec42f1a7a955756e4e3942"
+      },
+      "learned_path": {
+        "success": true,
+        "path_length": 2,
+        "total_reward": 99.0,
+        "termination_reason": "goal",
+        "canonical_sha256": "db460c335dc69ec4d3d349afa2a9530df7c74ae6d35af76be3ea9115fa660ab5",
+        "file_sha256": "be674a9d21434b1cf7ae36fb9492921ef5e4378ed4a5ba56646f55a8771b2b5e"
+      },
+      "q_table": {
+        "entries_count": 2,
+        "entries_canonical_sha256": "fd38fa7ea081e7671bf0621837c39a3a7c03008121ec60904971f30b7c72b0e4",
+        "entries": [
+          {
+            "state": [
+              "S-1-Comp1",
+              "S-1-User1"
+            ],
+            "action_id": "4fe77237faae47768e0725b6f6ffa517425b64d1",
+            "value": 99.99999999999994
+          },
+          {
+            "state": [
+              "S-1-User1"
+            ],
+            "action_id": "a737ce99b38e59f4976d2e697a47d28f0e846ac9",
+            "value": 88.99999999999989
+          }
+        ]
+      }
+    }
+  }
+}

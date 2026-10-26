@@ -1,0 +1,133 @@
+{
+  "A3_REAL_V2_ACL_ABUSE": {
+    "file": "A3_REAL_V2_ACL_ABUSE.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest"
+    ],
+    "replaced_by": "A3_REAL_V2_ACL_ABUSE",
+    "sha256": "af755fb8828b68d9077d8d9469b2f05426ccd24b65bd5fe5c78ffd48157c9a8b"
+  },
+  "A3_REAL_V2_ACL_BASELINE": {
+    "file": "A3_REAL_V2_ACL_BASELINE.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest"
+    ],
+    "replaced_by": "A3_REAL_V2_ACL_BASELINE",
+    "sha256": "2e84b0e44d4d57710f9f0724256278c0cc9dbfe5ba3c1621b7c9a1c67bb8ef9d"
+  },
+  "A3_REAL_V2_ACL_RESTORED": {
+    "file": "A3_REAL_V2_ACL_RESTORED.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest"
+    ],
+    "replaced_by": "A3_REAL_V2_ACL_RESTORED",
+    "sha256": "ca06f3464d0a5c37a005569812442604c0906f80bc3e1b6bf4b4239ee772cadf"
+  },
+  "A3_REAL_V2_KERBEROAST_BASELINE": {
+    "file": "A3_REAL_V2_KERBEROAST_BASELINE.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest"
+    ],
+    "replaced_by": "A3_REAL_V2_KERBEROAST_BASELINE",
+    "sha256": "27be74129dd958a784dd9a6d8d92acf235d7bea666c2536522ba232fc36ab56f"
+  },
+  "A3_REAL_V2_KERBEROAST_ENABLED": {
+    "file": "A3_REAL_V2_KERBEROAST_ENABLED.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest"
+    ],
+    "replaced_by": "A3_REAL_V2_KERBEROAST_ENABLED",
+    "sha256": "b6706d49817cb4373e8d02a9bb002ad10e695a9b6dd09330321a522efe919058"
+  },
+  "A3_REAL_V2_KERBEROAST_RESTORED": {
+    "file": "A3_REAL_V2_KERBEROAST_RESTORED.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest"
+    ],
+    "replaced_by": "A3_REAL_V2_KERBEROAST_RESTORED",
+    "sha256": "56b67bb0f4a2acab46e2182a295ac099b3e47afa46e64c19b57a52967dbcae89"
+  },
+  "UP_27664bdaa11547c5": {
+    "file": "UP_27664bdaa11547c5.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest",
+      "upload_record"
+    ],
+    "note": "Upload backing files were removed by the 2026-10 reset; no byte-identical source remains.",
+    "replaced_by": null,
+    "sha256": "58a7714a88ac4074d8a64c702423a978dffaa7bcb59463488e70f5865b184892"
+  },
+  "UP_43e41dd21ecb4860": {
+    "file": "UP_43e41dd21ecb4860.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest",
+      "upload_record"
+    ],
+    "note": "Upload backing files were removed by the 2026-10 reset; no byte-identical source remains.",
+    "replaced_by": null,
+    "sha256": "99ac6c1efedb97610b4c13696db9322fd0f6220f1a93b7563091020b30f1a6ec"
+  },
+  "UP_8124cd85d630496b": {
+    "file": "UP_8124cd85d630496b.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest",
+      "upload_record"
+    ],
+    "note": "Upload backing files were removed by the 2026-10 reset; no byte-identical source remains.",
+    "replaced_by": null,
+    "sha256": "4d3a6319d76a34a987f7dc31c648a44e13b14a1dbedf2411327a8d7aa94b1585"
+  },
+  "UP_9a4eadbd396b4c5e": {
+    "file": "UP_9a4eadbd396b4c5e.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest",
+      "upload_record"
+    ],
+    "note": "Upload backing files were removed by the 2026-10 reset; no byte-identical source remains.",
+    "replaced_by": null,
+    "sha256": "d9db2573bd0876526db3d16148c91dca18d3448717e1e9429d304a339742f4a6"
+  },
+  "UP_9ae74dfe117f4ef2": {
+    "file": "UP_9ae74dfe117f4ef2.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest",
+      "upload_record"
+    ],
+    "note": "Upload backing files were removed by the 2026-10 reset; no byte-identical source remains.",
+    "replaced_by": null,
+    "sha256": "61560e1110a636cec03d451512a1e944afe9cc45d692311818705b063fa089ae"
+  },
+  "UP_efa823a54f6f4e44": {
+    "file": "UP_efa823a54f6f4e44.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest",
+      "upload_record"
+    ],
+    "note": "Upload backing files were removed by the 2026-10 reset; no byte-identical source remains.",
+    "replaced_by": null,
+    "sha256": "7bffafd781530eb28606e3c7946f0fb102c0ba3b39fd4849f57ab0c57ab6b76e"
+  },
+  "UP_fb3a07b7b4ca445d": {
+    "file": "UP_fb3a07b7b4ca445d.yaml",
+    "missing": [
+      "dataset_dir",
+      "manifest",
+      "upload_record"
+    ],
+    "note": "Upload backing files were removed by the 2026-10 reset; no byte-identical source remains.",
+    "replaced_by": null,
+    "sha256": "3389fa6a272c001042b1a9d9416d57bb20c20d1db5a3aef240044b1a5bf1836b"
+  }
+}

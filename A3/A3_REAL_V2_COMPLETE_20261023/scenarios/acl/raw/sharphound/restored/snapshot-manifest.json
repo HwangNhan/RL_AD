@@ -1,0 +1,47 @@
+﻿{
+    "schema_version":  1,
+    "script_version":  "1.0.1",
+    "dataset_id":  "A3_CHOKEPOINT_20261023_01",
+    "stage":  "A3",
+    "snapshot_role":  "restored",
+    "scenario_id":  "restored",
+    "domain":  "ad.rladpath.com",
+    "collection":  {
+                       "collector_host":  "PC01",
+                       "collector_account":  "AD\\dung.admin",
+                       "sharphound_path":  "C:\\Users\\dung.admin\\Downloads\\SharpHound_v2.16.0_windows_x86\\SharpHound.exe",
+                       "sharphound_sha256":  "8FF1323436329D3D122926F3F1F5CB0F2F587EB515E1D4FB17459CEDF41E84DD",
+                       "sharphound_file_version":  "2.16.0",
+                       "collection_methods":  [
+                                                  "DCOnly"
+                                              ],
+                       "domain_controller":  "rlad-dc-fsiu.ad.rladpath.com",
+                       "utc_started":  "2026-10-23T12:41:23.3526674Z",
+                       "utc_completed":  "2026-10-23T12:41:27.9024159Z",
+                       "exit_code":  0
+                   },
+    "availability":  "ready",
+    "integrity":  "verified",
+    "expected_semantic_changes":  {
+
+                                  },
+    "zip_files":  [
+                      {
+                          "file_name":  "A3_CHOKEPOINT_20261023_01_restored_20261023194126_BloodHound.zip",
+                          "size_bytes":  39268,
+                          "sha256":  "62BBBFC3742D99E9379B9FBCD51C41FC3AFB9D1960285E9BDA1F16F6C1D5EBE9",
+                          "entry_count":  7,
+                          "json_entry_count":  7,
+                          "json_entries":  [
+                                               "A3_CHOKEPOINT_20261023_01_restored_20261023194126_computers.json",
+                                               "A3_CHOKEPOINT_20261023_01_restored_20261023194126_containers.json",
+                                               "A3_CHOKEPOINT_20261023_01_restored_20261023194126_domains.json",
+                                               "A3_CHOKEPOINT_20261023_01_restored_20261023194126_gpos.json",
+                                               "A3_CHOKEPOINT_20261023_01_restored_20261023194126_groups.json",
+                                               "A3_CHOKEPOINT_20261023_01_restored_20261023194126_ous.json",
+                                               "A3_CHOKEPOINT_20261023_01_restored_20261023194126_users.json"
+                                           ]
+                      }
+                  ],
+    "error":  null
+}

@@ -1,0 +1,143 @@
+{
+  "configuration_id": "A3_20261018_01",
+  "manifest_version": "1.0.0",
+  "created_utc": "2026-10-18T07:15:00Z",
+  "description": "Corroborating evidence bundle for A3 active directory experiments. Kept separate from raw SharpHound collection ZIPs.",
+  "linked_snapshots": {
+    "baseline": {
+      "dataset_id": "A3_BASELINE_38f70fbd5ed4ca3e",
+      "source_zip_name": "A3_20261018_01_baseline_20261018131458_BloodHound.zip",
+      "source_zip_sha256": "38f70fbd5ed4ca3e1a1cf738ca5318f26340a4dfeab925e0ee5167f847057b7d"
+    },
+    "acl_abuse": {
+      "dataset_id": "A3_ACL_ABUSE_835df651ac2b71bf",
+      "source_zip_name": "A3_20261018_01_acl_abuse_20261018133608_BloodHound.zip",
+      "source_zip_sha256": "835df651ac2b71bf290d52c3040ae439f92e3ef8f6544992069fffe4bd5ab0e5"
+    },
+    "kerberoast": {
+      "dataset_id": "A3_KERBEROAST_27b8bf1928f4b778",
+      "source_zip_name": "A3_20261018_01_kerberoast_20261018134909_BloodHound.zip",
+      "source_zip_sha256": "27b8bf1928f4b7780a69de461bee84c818396befc88ca040e84f69efc3cf2c11"
+    },
+    "restored": {
+      "dataset_id": "A3_RESTORED_ebdc3f8dd6a958f3",
+      "source_zip_name": "A3_20261018_01_restored_20261018135317_BloodHound.zip",
+      "source_zip_sha256": "ebdc3f8dd6a958f3a8d83b6501f33986a6ceef394ea0f7ab4f189ab6a2da2902"
+    }
+  },
+  "evaluation_layers": {
+    "semantic_restore_status": {
+      "status": "probes_restored_in_scope",
+      "details": "Planner and transition engine find no remaining AddMember or Kerberoast capability in restored snapshot for tested testbed tasks."
+    },
+    "operational_evidence_status": {
+      "status": "not_independently_verified",
+      "details": "Synthetic test fixture generated for importer pipeline validation; authentic operator evidence is pending external collection."
+    },
+    "collection_equivalence_status": {
+      "status": "inconclusive_collection_mismatch",
+      "details": "Machine collection parameters between baseline and restored show minor unverified environmental variances; global directory equivalence remains pending review."
+    },
+    "composite_rollback_verdict": {
+      "status": "inconclusive_collection_mismatch",
+      "legacy_alias": "inconclusive",
+      "global_rollback_claim": false,
+      "scope_statement": "Tested ACEs and SPNs are verified absent in scope; full AD rollback claim is withheld per rigorous evaluation standard."
+    }
+  },
+  "files": [
+    {
+      "relative_path": "dc/CaptureBaseline/powershell_transcript.txt",
+      "sha256": "45c2022f686b198fcf5bcbf97afec17c83025a87385b6192977acc226fee2596",
+      "phase": "baseline",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "powershell_transcript",
+      "interpretation": "Corroborating record for baseline stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "dc/EnableACL/powershell_transcript.txt",
+      "sha256": "c3755288044dbdb8241ff776a0b4ddcfeb6e3195d926e444c92af3c94343d646",
+      "phase": "acl_abuse",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "powershell_transcript",
+      "interpretation": "Corroborating record for acl_abuse stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "dc/EnableKerberoast/powershell_transcript.txt",
+      "sha256": "a3d97abc3cce31dbdf68d7c1e90b23f9bbb02653b06807009b0bb1343ca3fe68",
+      "phase": "kerberoast",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "powershell_transcript",
+      "interpretation": "Corroborating record for kerberoast stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "dc/RollbackACL/powershell_transcript.txt",
+      "sha256": "9f2ffba2215ae1dc63fdbf0f9a5b1ba3756e5972eb98aef605d181f1212ac58a",
+      "phase": "acl_abuse",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "powershell_transcript",
+      "interpretation": "Corroborating record for acl_abuse stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "dc/RollbackKerberoast/powershell_transcript.txt",
+      "sha256": "5b3b79dc12d4eeb79e52d50db1218fabf71f969dd4462ff46362560addc17ca8",
+      "phase": "kerberoast",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "powershell_transcript",
+      "interpretation": "Corroborating record for kerberoast stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "dc/VerifyRestored/verify_restored_output.json",
+      "sha256": "dbaf442c97db71e14e0884c47d09345db97d1f2a9a01bb703a7a741768d7c67c",
+      "phase": "restored",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "verify_restored_summary",
+      "interpretation": "Corroborating record for restored stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "endpoint/A3-Kerberos-TGS transcript/endpoint_powershell_transcript.txt",
+      "sha256": "1d145e8a10cbdbcae516772c849f586c9f21099981bf6fa6f29febb78a80f7e4",
+      "phase": "restored",
+      "host": "PC01",
+      "account": "AD\\nhan2.user",
+      "evidence_type": "powershell_transcript",
+      "interpretation": "Corroborating record for restored stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "events/acl_abuse/security_events_4728_4729_5136.json",
+      "sha256": "c39f411e9551c77531944a64c6b6fc4867e2e8f76474ab25df0c899db78b4b09",
+      "phase": "restored",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "security_event_log",
+      "interpretation": "Corroborating record for restored stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    },
+    {
+      "relative_path": "events/kerberoast/security_events_4769.json",
+      "sha256": "7c72c50844bc05250b799de0cba8db0be13f1ffcefcda4f2716bcd5b9348245f",
+      "phase": "kerberoast",
+      "host": "DC01.AD.RLADPATH.COM",
+      "account": "AD\\dung.admin",
+      "evidence_type": "security_event_log",
+      "interpretation": "Corroborating record for kerberoast stage in A3 testbed",
+      "limitations": "Observability corroboration only; does not directly define RL state reward or global rollback guarantee"
+    }
+  ],
+  "evidence_class": "synthetic_fixture",
+  "empirical": false,
+  "independently_verified": false
+}

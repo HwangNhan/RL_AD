@@ -1,0 +1,10 @@
+# Template only; requires observed identifiers and catalog-confirmed actions.
+name: null
+dataset_id: null
+entry_node: null
+target_node: null
+goal_mode: OBJECT_CONTROL
+expected_reachable: true
+status: experimental
+require_expected_actions_on_path: true
+expected_actions: []

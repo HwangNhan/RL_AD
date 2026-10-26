@@ -1,0 +1,61 @@
+risk_model_status: frozen_before_q_training
+version: v2-2-freeze-1
+calibrated: false
+formula: p_detect(a, l) = clip(base_detection(a) * (1 + alert_sensitivity(a) * l),
+  0, p_max); block when alert >= alert_threshold
+p_max: 0.95
+frozen_files:
+  risk_table:
+    path: configs/v2_2_action_risk.yaml
+    sha256: 3d285c5ceaa73caee7c01b58e9f00c19838ad6285f93d14995f852ada1c61b7c
+  environment_v22:
+    path: src/rladpath/experiment_v2/v22.py
+    sha256: 9a65611af5b68550666e4924734634d1e8efbadb040fbc447e54210d436f3da1
+  environment_v3_base:
+    path: src/rladpath/experiment_v2/env_v3.py
+    sha256: a4b2e8f963540068b8004349c0422ed2de424676a4a5aad2ec390416c9c4fbf5
+  security_aware_env:
+    path: src/rladpath/env/security_aware_env.py
+    sha256: e252e1afa05105652008da9e4ff266297c5d096826ec8c7d94575a8842c73f1a
+  attack_path_env:
+    path: src/rladpath/env/attack_path_env.py
+    sha256: 8d046256a7e01b34dfee3c53e5ec8ccb8a022e5a266f6338a069587281cddf7a
+  ad_state:
+    path: src/rladpath/domain/state.py
+    sha256: 57ee629830b42654df656e42d92dc66a450980e4ba8589e72079f91baddbdde6
+  security_state:
+    path: src/rladpath/domain/security_state.py
+    sha256: 72423db44c0237e63ed76a6c2bebd89b0f1f9bc85b712cac5d07a64585a7c14d
+  action_model:
+    path: src/rladpath/actions/action_model.py
+    sha256: 7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a
+  adaptive_gate:
+    path: src/rladpath/experiment_v2/adaptive_gate.py
+    sha256: b227c13d8a4b759b58bd98f2d22478da310c313fb7a82d8ed1926203ad80894c
+config_sections:
+  file: configs/v2_2.yaml
+  sections:
+  - env
+  - reward
+  - baselines
+  - gate
+  sha256: 0638a7f67993fd6b1fdf9693146dfcae28d7c2df46daea4a05d9fd8dbd6e23f4
+evidence:
+  sensitivity_result: outputs/v2_2/sensitivity/20261024T091403Z/risk_sensitivity.json
+  sensitivity_sha256: 4a3ff19f3f92e44ae6cf50ecbd163a7da2c873692a2a9f3fe53d5d07e808bd4b
+  sensitivity_checks:
+    central_all_clusters_have_alert_switch: true
+    low_at_least_2_of_3_have_alert_switch: true
+    high_at_least_2_of_3_have_alert_switch: true
+    adaptive_gap_positive_in_every_profile: true
+  development_audit: outputs/v2_2/dev/20261024T090427Z/adaptive_gate_audit.json
+  development_audit_sha256: 5620e366fb05bf60886fda04be5f2b9e1475ac17c668f75273df2e2810a3b9f2
+  central_is_declared_configuration: true
+  profiles_chosen_by_result: false
+not_frozen:
+- q_learning hyperparameters (development)
+- task list / holdout
+- official evaluation settings
+rule: No change to risk, reward, transition or baseline semantics after this point.
+  A change needs a new version.
+freeze_sha256: 2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5

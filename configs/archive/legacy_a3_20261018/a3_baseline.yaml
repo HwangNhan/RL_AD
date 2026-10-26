@@ -1,0 +1,14 @@
+dataset_id: A3_BASELINE_38f70fbd5ed4ca3e
+stage: A3
+snapshot_role: baseline
+dataset_dir: A3/normalized/baseline/json
+manifest: A3/normalized/baseline/manifest.yaml
+output_dir: outputs/A3_current/20261018T160413Z/baseline
+visibility: private
+role: baseline
+collection_status: lab_baseline
+ui_export: true
+ui_label: A3 – Baseline
+ui_role: baseline
+ui_graph_only: true
+ui_run_id: 20261018T160901390983Z_a4ed9d8e

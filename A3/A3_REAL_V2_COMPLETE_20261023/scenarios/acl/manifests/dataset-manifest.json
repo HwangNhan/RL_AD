@@ -1,0 +1,79 @@
+﻿{
+    "schema_version":  1,
+    "dataset_id":  "A3_REAL_V2_ACL_SINGLE_20261023",
+    "source_configuration_id":  "A3_CHOKEPOINT_20261023_01",
+    "domain":  "ad.rladpath.com",
+    "collected_from":  "PC01",
+    "collector":  "SharpHound 2.16.0",
+    "collection_scope":  "DCOnly",
+    "dataset_status":  "validated_acl_branch",
+    "release_ready":  false,
+    "release_blocker":  "RL importer, action replay and graph intervention validation pending",
+    "snapshots":  [
+                      {
+                          "role":  "baseline",
+                          "zip_file":  "A3_CHOKEPOINT_20261023_01_baseline_20261023182446_BloodHound.zip",
+                          "sha256":  "837793E0635B2B496C6BC613EBD09EEFC67811B0B82F15EA278E7A43E6709408",
+                          "bytes":  39276,
+                          "collector_host":  "PC01",
+                          "collector_account":  "AD\\dung.admin",
+                          "exit_code":  0
+                      },
+                      {
+                          "role":  "acl_abuse",
+                          "zip_file":  "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_BloodHound.zip",
+                          "sha256":  "E5DDE5EACE00A25A07B7FC74854CA9DFC5E93BA8C601BC78B5C9732588508586",
+                          "bytes":  39439,
+                          "collector_host":  "PC01",
+                          "collector_account":  "AD\\dung.admin",
+                          "exit_code":  0
+                      },
+                      {
+                          "role":  "restored",
+                          "zip_file":  "A3_CHOKEPOINT_20261023_01_restored_20261023194126_BloodHound.zip",
+                          "sha256":  "62BBBFC3742D99E9379B9FBCD51C41FC3AFB9D1960285E9BDA1F16F6C1D5EBE9",
+                          "bytes":  39268,
+                          "collector_host":  "PC01",
+                          "collector_account":  "AD\\dung.admin",
+                          "exit_code":  0
+                      }
+                  ],
+    "expected_sequence":  [
+                              "baseline",
+                              "acl_abuse",
+                              "restored"
+                          ],
+    "ground_truth":  {
+                         "entry_sid":  "S-1-5-21-1466586123-1960960237-480500863-1139",
+                         "entry_name":  "nhan2.user",
+                         "target_sid":  "S-1-5-21-1466586123-1960960237-480500863-1151",
+                         "target_name":  "GG_A3_ACL_Target",
+                         "bridge_sid":  "S-1-5-21-1466586123-1960960237-480500863-1130",
+                         "bridge_name":  "GG_RLAD_Replication",
+                         "controlled_delta":  "Explicit AddMember ACE on target group",
+                         "baseline_addmember_count":  0,
+                         "acl_abuse_addmember_count":  1,
+                         "restored_addmember_count":  0,
+                         "target_member_count_all_snapshots":  0,
+                         "replication_rights":  [
+                                                    "GetChanges",
+                                                    "GetChangesAll"
+                                                ]
+                     },
+    "validated_findings":  [
+                               "All snapshots contain 368 objects",
+                               "All group meta counts equal 93 actual objects",
+                               "ACL snapshot adds one AddMember ACE and removes none",
+                               "Restored security state equals baseline",
+                               "Only lastlogon changed on PC01 and dung.admin between baseline and restored",
+                               "No pwdlastset, SPN, membership, GPO, OU or unrelated ACL delta"
+                           ],
+    "limitations":  [
+                        "Single controlled ACL path",
+                        "DCOnly does not provide complete workstation session telemetry",
+                        "Replication capability is modeled; no credential replication was executed",
+                        "Security events support attribution but do not calibrate real SOC detection probability",
+                        "Dataset must pass RL importer and replay before release"
+                    ],
+    "created_utc":  "2026-10-23T12:44:58.3565120Z"
+}

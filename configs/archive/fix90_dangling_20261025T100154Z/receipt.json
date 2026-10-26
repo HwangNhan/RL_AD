@@ -1,0 +1,13 @@
+{
+  "run_id": "20261025T100154Z",
+  "action": "archive_dangling_and_reregister",
+  "dangling_dataset_id": "UP_14a7d507e0a54f2b",
+  "dangling_config_sha256": "8782d3e6f309bed541d6908e2c64b05d2f3ee60750a0f58ca46380e5cf73c03b",
+  "dangling_upload_record_sha256": "e524ed6a7cab75e07e6a64abd812b1340b9693b67fd8ea7c2ee60407de3e035c",
+  "dangling_upload_dir_preserved": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\uploads\\UP_14a7d507e0a54f2b",
+  "source_zip": "outputs\\v2_2\\graphs\\ext_seed2026102701\\v22_ext_2026102701\\converted\\v22_ext_2026102701.zip",
+  "source_zip_sha256": "c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f",
+  "replaced_by_dataset_id": "UP_81a4b73a710449b6",
+  "archive_dir": "C:\\Users\\NguyenNhan\\Desktop\\A1\\configs\\archive\\fix90_dangling_20261025T100154Z",
+  "note": "Old upload folder and build artifacts were kept; only the registry config was moved."
+}

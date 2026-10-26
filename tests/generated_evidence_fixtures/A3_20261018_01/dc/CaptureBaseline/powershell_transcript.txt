@@ -1,0 +1,23 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261018061400
+Username: AD\dung.admin
+RunAs User: AD\dung.admin
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 3128
+PSVersion: 5.1.20348.1
+PSEdition: Desktop
+**********************
+Transcript started, output file is C:\Evidence\A3_CaptureBaseline.txt
+PS C:\> # Phase: Baseline Verification
+PS C:\> Get-ADGroupMember -Identity "GG_A3_ACL_TARGET" | Select-Object -ExpandProperty SamAccountName
+PS C:\> # Result: Group is empty (no NHAN2.USER membership)
+PS C:\> (Get-ADUser -Identity "svc_sql" -Properties servicePrincipalNames).servicePrincipalNames
+PS C:\> # Result: No SPNs registered for svc_sql
+PS C:\> # SharpHound DCOnly collection triggered for baseline
+**********************
+Windows PowerShell transcript end
+End time: 20261018061510
+**********************

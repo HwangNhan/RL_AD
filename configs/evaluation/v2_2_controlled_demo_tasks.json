@@ -1,0 +1,103 @@
+{
+  "registry_version": "v2_2-controlled-demo-tasks-v1",
+  "contract": "V2.2_CONTROLLED",
+  "note": "Maps the two V2.2 controlled SharpHound ZIPs to their declared tasks. Entry, target, goal and horizon are fixed here; reward, risk, Q-learning and seeds come only from the frozen V2.2 configuration and locked plans. This file does not replace or edit any frozen config.",
+  "datasets": [
+    {
+      "group": "policy_t1_t3",
+      "source_zip_sha256": "83498f40ae3e9f5b6f2295c73a7e1b24b34682d07b71b59960619565a89d1ae1",
+      "dataset_class": "adsynth_derived_controlled",
+      "synthetic": true,
+      "empirical": false,
+      "topology_overlay": true,
+      "purpose": "adaptive_policy_benchmark",
+      "seed_source": {"plan": "configs/v2_2_tuning_plan_v1.yaml", "key": "confirmation_training_seeds"},
+      "tasks": [
+        {
+          "task_id": "t1_admin_vs_acl",
+          "entry": "S-1-5-21-883232822-274137685-4173207997-960100",
+          "entry_name": "OV00C0@TESTLAB.LOCALE",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "target_name": "DOMAIN ADMINS@TESTLAB.LOCALE",
+          "goal_mode": "OBJECT_CONTROL",
+          "horizon": 8,
+          "role": "policy_primary",
+          "choke_scope": false,
+          "headline": "Policy comparison: tuyến admin so với tuyến ACL"
+        },
+        {
+          "task_id": "t2_two_step_prefix",
+          "entry": "S-1-5-21-883232822-274137685-4173207997-960107",
+          "entry_name": "OV01C0@TESTLAB.LOCALE",
+          "target": "TESTLAB.LOCALE-S-1-5-32-544",
+          "target_name": "ADMINISTRATORS@TESTLAB.LOCALE",
+          "goal_mode": "OBJECT_CONTROL",
+          "horizon": 8,
+          "role": "policy_primary",
+          "choke_scope": false,
+          "headline": "Policy comparison: tiền tố hai bước"
+        },
+        {
+          "task_id": "t3_admin_vs_acl_variant",
+          "entry": "S-1-5-21-883232822-274137685-4173207997-960115",
+          "entry_name": "OV02C0@TESTLAB.LOCALE",
+          "target": "S-1-5-21-883232822-274137685-4173207997-519",
+          "target_name": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+          "goal_mode": "OBJECT_CONTROL",
+          "horizon": 8,
+          "role": "policy_primary",
+          "choke_scope": false,
+          "headline": "Policy comparison: biến thể admin/ACL"
+        }
+      ]
+    },
+    {
+      "group": "choke_t4_t6",
+      "source_zip_sha256": "c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f",
+      "dataset_class": "adsynth_derived_controlled",
+      "synthetic": true,
+      "empirical": false,
+      "topology_overlay": true,
+      "purpose": "adaptive_policy_benchmark",
+      "seed_source": {"plan": "configs/v2_2_structural_extension_plan_v1.yaml", "key": "q_validation_training_seeds"},
+      "tasks": [
+        {
+          "task_id": "t4_three_routes",
+          "entry": "S-1-5-21-883232822-274137685-4173207997-980100",
+          "entry_name": "EX00C0@TESTLAB.LOCALE",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "target_name": "DOMAIN ADMINS@TESTLAB.LOCALE",
+          "goal_mode": "OBJECT_CONTROL",
+          "horizon": 8,
+          "role": "choke_primary_policy_diagnostic",
+          "choke_scope": true,
+          "headline": "Ba tuyến song song: xếp hạng choke point"
+        },
+        {
+          "task_id": "t5_late_branch",
+          "entry": "S-1-5-21-883232822-274137685-4173207997-980110",
+          "entry_name": "EX01C0@TESTLAB.LOCALE",
+          "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+          "target_name": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+          "goal_mode": "OBJECT_CONTROL",
+          "horizon": 9,
+          "role": "policy_and_choke_primary",
+          "choke_scope": true,
+          "headline": "Rẽ nhánh muộn: demo cân bằng nhất"
+        },
+        {
+          "task_id": "t6_nested_switch",
+          "entry": "S-1-5-21-883232822-274137685-4173207997-980120",
+          "entry_name": "EX02C0@TESTLAB.LOCALE",
+          "target": "S-1-5-21-883232822-274137685-4173207997-519",
+          "target_name": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+          "goal_mode": "OBJECT_CONTROL",
+          "horizon": 10,
+          "role": "choke_primary_policy_diagnostic",
+          "choke_scope": true,
+          "headline": "Điểm rẽ lồng nhau: khác biệt choke-point rõ nhất"
+        }
+      ]
+    }
+  ]
+}

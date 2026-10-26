@@ -1,0 +1,9 @@
+# Supplement for the A3 Real V2 graphs only. The locked V2 table (configs/v2_action_risk.yaml) is not modified.
+# Rows here cover action types that occur in the lab graph but not in the ADSynth graphs. Modeled assumptions, calibrated: false.
+version: v2-action-risk-a3-1
+calibrated: false
+parameter_status: designed_ordinal_assumption
+actions:
+  - {type: KEY_CREDENTIAL_ACCESS, capability: AddKeyCredentialLink, success_probability: 0.88, detection_probability: 0.60,
+     effort_cost: 2.5, alert_increment: 1, retryable: true, mitre_technique: T1098, windows_event_id: "5136",
+     provenance: risk_profiles.AddKeyCredentialLink}

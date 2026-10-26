@@ -1,0 +1,1224 @@
+﻿"TimeCreated","Id","RecordId","MachineName","Message"
+"10/23/2026 6:30:09 PM","4662","17066564","rlad-dc-fsiu.ad.rladpath.com","An operation was performed on an object.
+
+Subject :
+	Security ID:		S-1-5-21-1466586123-1960960237-480500863-1106
+	Account Name:		dung.admin
+	Account Domain:		AD
+	Logon ID:		0x3D6B600
+
+Object:
+	Object Server:		DS
+	Object Type:		%{bf967a9c-0de6-11d0-a285-00aa003049e2}
+	Object Name:		%{fd226bec-ed9e-47c6-aeba-897e80ad8b58}
+	Handle ID:		0x0
+
+Operation:
+	Operation Type:		Object Access
+	Accesses:		WRITE_DAC
+				
+	Access Mask:		0x40000
+	Properties:		WRITE_DAC
+	{bf967a9c-0de6-11d0-a285-00aa003049e2}
+
+
+Additional Information:
+	Parameter 1:		-
+	Parameter 2:		"
+"10/23/2026 6:30:09 PM","4737","17066565","rlad-dc-fsiu.ad.rladpath.com","A security-enabled global group was changed.
+
+Subject:
+	Security ID:		S-1-5-21-1466586123-1960960237-480500863-1106
+	Account Name:		dung.admin
+	Account Domain:		AD
+	Logon ID:		0x3D6B600
+
+Group:
+	Security ID:		S-1-5-21-1466586123-1960960237-480500863-1151
+	Group Name:		GG_A3_ACL_Target
+	Group Domain:		AD
+
+Changed Attributes:
+	SAM Account Name:	-
+	SID History:		-
+
+Additional Information:
+	Privileges:		-"
+"10/23/2026 6:30:10 PM","5136","17066572","rlad-dc-fsiu.ad.rladpath.com","A directory service object was modified.
+	
+Subject:
+	Security ID:		S-1-5-21-1466586123-1960960237-480500863-1106
+	Account Name:		dung.admin
+	Account Domain:		AD
+	Logon ID:		0x3D6B600
+
+Directory Service:
+	Name:	ad.rladpath.com
+	Type:	Active Directory Domain Services
+	
+Object:
+	DN:	CN=GG_A3_ACL_Target,OU=Lab-Groups,OU=RLADPath-Lab,DC=ad,DC=rladpath,DC=com
+	GUID:	{fd226bec-ed9e-47c6-aeba-897e80ad8b58}
+	Class:	group
+	
+Attribute:
+	LDAP Display Name:	nTSecurityDescriptor
+	Syntax (OID):	2.5.5.15
+	Value:	O:DAG:DAD:AI(D;;DTSD;;;WD)(OA;;RP;46a9b11d-60ae-405a-b7e8-ff8a58d456d2;;S-1-5-32-560)(OA;;CR;ab721a55-1e2f-11d0-9819-00aa0040529b;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;DA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;AO)(A;;LCRPLORC;;;PS)(A;;LCRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(OA;CIIOID;RP;4c164200-20c0-11d0-a768-00aa006e0529;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;4c164200-20c0-11d0-a768-00aa006e0529;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIID;RPWP;5b47d60f-6090-40b2-9f37-2a4de88f3063;;S-1-5-21-1466586123-1960960237-480500863-526)(OA;CIID;RPWP;5b47d60f-6090-40b2-9f37-2a4de88f3063;;S-1-5-21-1466586123-1960960237-480500863-527)(OA;CIIOID;SW;9b026da6-0d3c-465c-8bee-5199d7165cba;bf967a86-0de6-11d0-a285-00aa003049e2;CO)(OA;CIIOID;SW;9b026da6-0d3c-465c-8bee-5199d7165cba;bf967a86-0de6-11d0-a285-00aa003049e2;PS)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a86-0de6-11d0-a285-00aa003049e2;ED)(OA;CIID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a9c-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967aba-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;WP;ea1b7b93-5e48-46d5-bc6c-4df4fda78a35;bf967a86-0de6-11d0-a285-00aa003049e2;PS)(OA;CIIOID;LCRPLORC;;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;LCRPLORC;;bf967a9c-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;LCRPLORC;;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;OICIID;RPWP;3f78c3e5-f79a-46bd-a0b8-9d18116ddc79;;PS)(OA;CIID;RPWPCR;91e647de-d96f-4b70-9557-d63ff4f3ccd8;;PS)(A;CIID;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-21-1466586123-1960960237-480500863-519)(A;CIID;LC;;;RU)(A;CIID;CCLCSWRPWPLOCRSDRCWDWO;;;BA)S:AI(AU;CIIDSAFA;CCDCWPSDWDWO;;;AU)(OU;CIIOIDSA;WP;f30e3bbe-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)(OU;CIIOIDSA;WP;f30e3bbf-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)
+	
+Operation:
+	Type:	Value Deleted
+	Correlation ID:	{92bff0d7-0c26-4384-abec-9e55851ecd07}
+	Application Correlation ID:	-"
+"10/23/2026 6:30:10 PM","5136","17066573","rlad-dc-fsiu.ad.rladpath.com","A directory service object was modified.
+	
+Subject:
+	Security ID:		S-1-5-21-1466586123-1960960237-480500863-1106
+	Account Name:		dung.admin
+	Account Domain:		AD
+	Logon ID:		0x3D6B600
+
+Directory Service:
+	Name:	ad.rladpath.com
+	Type:	Active Directory Domain Services
+	
+Object:
+	DN:	CN=GG_A3_ACL_Target,OU=Lab-Groups,OU=RLADPath-Lab,DC=ad,DC=rladpath,DC=com
+	GUID:	{fd226bec-ed9e-47c6-aeba-897e80ad8b58}
+	Class:	group
+	
+Attribute:
+	LDAP Display Name:	nTSecurityDescriptor
+	Syntax (OID):	2.5.5.15
+	Value:	O:DAG:DAD:AI(D;;DTSD;;;WD)(OA;;WP;bf9679c0-0de6-11d0-a285-00aa003049e2;;S-1-5-21-1466586123-1960960237-480500863-1139)(OA;;RP;46a9b11d-60ae-405a-b7e8-ff8a58d456d2;;S-1-5-32-560)(OA;;CR;ab721a55-1e2f-11d0-9819-00aa0040529b;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;DA)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;AO)(A;;LCRPLORC;;;PS)(A;;LCRPLORC;;;AU)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(OA;CIIOID;RP;4c164200-20c0-11d0-a768-00aa006e0529;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;4c164200-20c0-11d0-a768-00aa006e0529;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;5f202010-79a5-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;bc0ac240-79a9-11d0-9020-00c04fc2d4cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;59ba2f42-79a2-11d0-9020-00c04fc2d3cf;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIIOID;RP;037088f8-0ae1-11d2-b422-00a0c968f939;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;CIID;RPWP;5b47d60f-6090-40b2-9f37-2a4de88f3063;;S-1-5-21-1466586123-1960960237-480500863-526)(OA;CIID;RPWP;5b47d60f-6090-40b2-9f37-2a4de88f3063;;S-1-5-21-1466586123-1960960237-480500863-527)(OA;CIIOID;SW;9b026da6-0d3c-465c-8bee-5199d7165cba;bf967a86-0de6-11d0-a285-00aa003049e2;CO)(OA;CIIOID;SW;9b026da6-0d3c-465c-8bee-5199d7165cba;bf967a86-0de6-11d0-a285-00aa003049e2;PS)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a86-0de6-11d0-a285-00aa003049e2;ED)(OA;CIID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967a9c-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;RP;b7c69e6d-2cc7-11d2-854e-00a0c983f608;bf967aba-0de6-11d0-a285-00aa003049e2;ED)(OA;CIIOID;WP;ea1b7b93-5e48-46d5-bc6c-4df4fda78a35;bf967a86-0de6-11d0-a285-00aa003049e2;PS)(OA;CIIOID;LCRPLORC;;4828cc14-1437-45bc-9b07-ad6f015e5f28;RU)(OA;CIID;LCRPLORC;;bf967a9c-0de6-11d0-a285-00aa003049e2;RU)(OA;CIIOID;LCRPLORC;;bf967aba-0de6-11d0-a285-00aa003049e2;RU)(OA;OICIID;RPWP;3f78c3e5-f79a-46bd-a0b8-9d18116ddc79;;PS)(OA;CIID;RPWPCR;91e647de-d96f-4b70-9557-d63ff4f3ccd8;;PS)(A;CIID;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;S-1-5-21-1466586123-1960960237-480500863-519)(A;CIID;LC;;;RU)(A;CIID;CCLCSWRPWPLOCRSDRCWDWO;;;BA)S:AI(AU;CIIDSAFA;CCDCWPSDWDWO;;;AU)(OU;CIIOIDSA;WP;f30e3bbe-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)(OU;CIIOIDSA;WP;f30e3bbf-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)
+	
+Operation:
+	Type:	Value Added
+	Correlation ID:	{92bff0d7-0c26-4384-abec-9e55851ecd07}
+	Application Correlation ID:	-"
+"10/23/2026 6:32:45 PM","4662","17067219","rlad-dc-fsiu.ad.rladpath.com","An operation was performed on an object.
+
+Subject :
+	Security ID:		S-1-5-21-1466586123-1960960237-480500863-1106
+	Account Name:		dung.admin
+	Account Domain:		AD
+	Logon ID:		0x493CCDAF
+
+Object:
+	Object Server:		DS
+	Object Type:		%{19195a5b-6da0-11d0-afd3-00c04fd930c9}
+	Object Name:		%{4467cb4b-b287-45e2-9e56-3923314f64f9}
+	Handle ID:		0x0
+
+Operation:
+	Operation Type:		Object Access
+	Accesses:		Control Access
+				
+	Access Mask:		0x100
+	Properties:		Control Access
+		{771727b1-31b8-4cdf-ae62-4fe39fadf89e}
+			{612cb747-c0e8-4f92-9221-fdd5f15b550d}
+	{19195a5b-6da0-11d0-afd3-00c04fd930c9}
+
+
+Additional Information:
+	Parameter 1:		-
+	Parameter 2:		"
+"10/23/2026 6:39:30 PM","4670","17069123","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xa7c
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:39:30 PM","4670","17069125","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xaac
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:39:30 PM","4670","17069126","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x380
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;LS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-1544737700-199408000-2549878335-3519669259-381336952)"
+"10/23/2026 6:39:30 PM","4670","17069129","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xd24
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-3290392786-819420393-1694314755-3737624005-3552167228)"
+"10/23/2026 6:39:30 PM","4670","17069135","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x9d8
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:40:07 PM","4670","17069294","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x714
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-2952724807-2252311773-3412998076-2712868122-780978283)"
+"10/23/2026 6:40:07 PM","4670","17069303","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xb18
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-65843127-2189646064-2697706863-2125155322-3141006483)"
+"10/23/2026 6:41:20 PM","4670","17069654","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x820
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-864916184-135290571-3087830041-1716922880-4237303741)"
+"10/23/2026 6:41:20 PM","4670","17069668","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xcd0
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 6:41:21 PM","4670","17069670","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x970
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:43:22 PM","4670","17070209","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x74c
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 6:43:22 PM","4670","17070211","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x7c0
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:43:22 PM","4670","17070215","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xcd0
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 6:49:30 PM","4670","17072007","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xb00
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:49:30 PM","4670","17072011","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x8d4
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:49:30 PM","4670","17072012","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xb80
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;LS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-1544737700-199408000-2549878335-3519669259-381336952)"
+"10/23/2026 6:49:30 PM","4670","17072015","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xd04
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-3290392786-819420393-1694314755-3737624005-3552167228)"
+"10/23/2026 6:49:30 PM","4670","17072019","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xb34
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:55:07 PM","4670","17073629","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xd28
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-2952724807-2252311773-3412998076-2712868122-780978283)"
+"10/23/2026 6:55:08 PM","4670","17073636","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x3cc
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-65843127-2189646064-2697706863-2125155322-3141006483)"
+"10/23/2026 6:56:35 PM","4670","17074131","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xcf0
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-3290392786-819420393-1694314755-3737624005-3552167228)"
+"10/23/2026 6:57:22 PM","4670","17074340","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xcfc
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-864916184-135290571-3087830041-1716922880-4237303741)"
+"10/23/2026 6:57:22 PM","4670","17074358","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x664
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 6:57:23 PM","4670","17074362","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x478
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:59:24 PM","4670","17074955","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xc98
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 6:59:24 PM","4670","17074957","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xb2c
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:59:24 PM","4670","17074961","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xc1c
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 6:59:30 PM","4670","17074993","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xafc
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:59:30 PM","4670","17074994","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xbc0
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 6:59:30 PM","4670","17074995","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x83c
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;LS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-1544737700-199408000-2549878335-3519669259-381336952)"
+"10/23/2026 6:59:30 PM","4670","17074996","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xbbc
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:09:16 PM","4670","17077958","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x47c
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1949724575-2387902436-65106593-1201171665-3967308604)"
+"10/23/2026 7:09:21 PM","4662","17077983","rlad-dc-fsiu.ad.rladpath.com","An operation was performed on an object.
+
+Subject :
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x233B44
+
+Object:
+	Object Server:		DS
+	Object Type:		%{19195a5b-6da0-11d0-afd3-00c04fd930c9}
+	Object Name:		%{4467cb4b-b287-45e2-9e56-3923314f64f9}
+	Handle ID:		0x0
+
+Operation:
+	Operation Type:		Object Access
+	Accesses:		Control Access
+				
+	Access Mask:		0x100
+	Properties:		Control Access
+		{1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}
+	{19195a5b-6da0-11d0-afd3-00c04fd930c9}
+
+
+Additional Information:
+	Parameter 1:		-
+	Parameter 2:		"
+"10/23/2026 7:09:29 PM","4670","17078035","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x558
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:09:30 PM","4670","17078039","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x92c
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:09:30 PM","4670","17078042","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x984
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;LS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-1544737700-199408000-2549878335-3519669259-381336952)"
+"10/23/2026 7:09:30 PM","4670","17078045","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xd6c
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-3290392786-819420393-1694314755-3737624005-3552167228)"
+"10/23/2026 7:09:30 PM","4670","17078047","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x2d8
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:10:08 PM","4670","17078226","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x8d4
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-2952724807-2252311773-3412998076-2712868122-780978283)"
+"10/23/2026 7:10:08 PM","4670","17078235","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xce8
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-65843127-2189646064-2697706863-2125155322-3141006483)"
+"10/23/2026 7:13:24 PM","4670","17079137","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xc30
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-864916184-135290571-3087830041-1716922880-4237303741)"
+"10/23/2026 7:13:25 PM","4670","17079149","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xd24
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 7:13:25 PM","4670","17079153","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x9b4
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:15:26 PM","4670","17079665","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xae4
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 7:15:26 PM","4670","17079667","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xba8
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:15:26 PM","4670","17079671","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x744
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1851371743-411767070-3743290205-1090512353-603110601)"
+"10/23/2026 7:17:29 PM","4670","17080187","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x47c
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-1949724575-2387902436-65106593-1201171665-3967308604)"
+"10/23/2026 7:19:30 PM","4670","17080709","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xa18
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:19:30 PM","4670","17080711","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xbfc
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"
+"10/23/2026 7:19:30 PM","4670","17080712","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0x704
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;LS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-1544737700-199408000-2549878335-3519669259-381336952)"
+"10/23/2026 7:19:30 PM","4670","17080715","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xae4
+
+Process:
+	Process ID:	0x2f0
+	Process Name:	C:\Windows\System32\services.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;RCGXGR;;;BA)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-80-3290392786-819420393-1694314755-3737624005-3552167228)"
+"10/23/2026 7:19:30 PM","4670","17080717","rlad-dc-fsiu.ad.rladpath.com","Permissions on an object were changed.
+
+Subject:
+	Security ID:		S-1-5-18
+	Account Name:		RLAD-DC-FSIU$
+	Account Domain:		AD
+	Logon ID:		0x3E7
+
+Object:
+	Object Server:	Security
+	Object Type:	Token
+	Object Name:	-
+	Handle ID:	0xbc4
+
+Process:
+	Process ID:	0xe00
+	Process Name:	C:\Windows\System32\svchost.exe
+
+Permissions Change:
+	Original Security Descriptor:	D:(A;;GA;;;SY)(A;;GA;;;NS)
+	New Security Descriptor:	D:(A;;GA;;;SY)(A;;RC;;;OW)(A;;GA;;;S-1-5-86-615999462-62705297-2911207457-59056572-3668589837)"

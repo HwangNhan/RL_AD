@@ -1,0 +1,83 @@
+plan_version: choke-generation-plan-v1
+status: locked_before_generation
+purpose: Add train/development and holdout ADSynth graphs for choke_point_benchmark_v2 without relaxing any gate.
+
+adsynth:
+  source_path: C:\Users\NguyenNhan\Downloads\ADSynth-main\ADSynth-main
+  provenance_status: stock_verified
+  source_fingerprint_sha256: fe55786e418d1eb011eaba502ed6117c19dc411a7458466f8279b00dcf36a603
+  upstream_commit: d7019d08c1496f63b32098f4aa386247e265e62a
+  audit: outputs/adsynth_generation_audit/20261023T175521Z/ADSYNTH_AUDIT.md
+  files_compared_to_upstream: 115 of 115 identical
+
+generator:
+  entry_point: MainMenu.do_setparams then MainMenu.do_generate (classic on-prem generator)
+  wrapper: scripts/generate_adsynth_candidate.py
+  python_hash_seed: 0
+  cwd: temporary directory outside the ADSynth tree; no ADSynth file is edited
+  seed_parameter: seed (random.seed is applied by generate_data when seed > 0)
+  not_seed_controlled: [uuid4 object ids of GPO/OU/container, wall-clock timestamps, output file name]
+  converter: scripts/convert_adsynth_to_sharphound.py (deterministic, version 2.2.0)
+
+profile:
+  preset: adsynth/experiment_params/vul_1k.json
+  preset_sha256: c1f1483841ce1356859f881f18122f98eb1cbca64fe1e06062b72b3405d50dbb
+  size: 500 users, 300 computers, 30 GPOs
+  only_fields_changed: [seed, graph_name]
+  why_vulnerable_profile: the earlier secure_1k holdout offered only 12 entry/target pairs and no multi-route task
+
+seeds:
+  train_development: [2026102401, 2026102402, 2026102403, 2026102404]
+  holdout: [2026102411, 2026102412, 2026102413, 2026102414]
+  selection_seed: 20261024
+  order: sequential as listed; no seed is skipped, added or replaced after results are seen
+
+excluded_sources:
+  - file: 2026-10-23_16-52-53-078.json
+    reason: same topology as 2026-10-23_14-13-33-683.json (UP_efa823a54f6f4e44), same seed 1
+  - file: 2026-10-23_16-53-00-536.json
+    reason: same topology as 2026-10-23_14-14-25-886.json (UP_8124cd85d630496b), same seed 1
+  - registered_holdout_UP_8124cd85d630496b: shares 890 of 1107 node names with UP_efa823a54f6f4e44 (both seed 1); not an independent holdout
+
+existing_train_development_pairs:
+  source_run: outputs/choke_point_protocol_v2/20261023T174316Z
+  dataset_id: UP_efa823a54f6f4e44
+  rule: re-qualify the five pairs logged as qualified under the current gates; keep only those that still qualify
+
+task_contract:
+  target_classes: [tier0_group, high_privilege_group, domain_object, source_highvalue_object]
+  tier0_group: [Domain Admins, Enterprise Admins, Schema Admins, Enterprise Key Admins, Key Admins, Administrators, Domain Controllers]
+  high_privilege_group: [Account Operators, Server Operators, Backup Operators]
+  entry: low-privilege user or machine, not highvalue, outside Tier-0 and high-privilege groups, not at goal initially
+  horizon: 4
+  primary_k: 3
+  screen_limits: {max_states: 30000, max_seconds: 5.0, max_raw_paths: 30000}
+  official_limits: {max_states: 400000, max_seconds: 120.0, max_raw_paths: 400000}
+  gates:
+    - exact enumeration complete
+    - at least 2 canonical subsequence-minimal route families
+    - at least 5 internal candidates
+    - at least 1 hard internal choke point
+    - at least 2 negative candidates
+    - replay 100 percent
+    - no inconclusive candidate
+    - source graph and catalog unchanged by counterfactuals
+  selection: entry-disjoint per graph, at least 2 targets, structure only
+
+holdout_rule:
+  independent_graph: true
+  needs: four distinct entries and at least two distinct targets, all gates met
+  preflight_minimum: four entry-eligible entries and two eligible targets among structurally reachable pairs
+  used_for_tuning: false
+  choice: the first holdout seed in order that satisfies the rule; later holdout seeds are then unused
+
+stopping_rule:
+  train_development: stop generating when existing plus new qualified tasks can fill 12 entry-disjoint, target-diverse slots, or all four train/dev seeds are used
+  holdout: stop at the first satisfying holdout seed, or after all four holdout seeds
+  maximum_candidate_graphs: 8
+  on_exhaustion: insufficient_qualified_tasks; no extra seeds, no relaxed gates, no shared train/test graph
+
+output:
+  candidates: outputs/adsynth_generation_candidates/<run_id>/seed<seed>/{source,converted,snapshot}
+  per_candidate_files: [generator_config_seed<seed>.json, generation_receipt_seed<seed>.json, preflight.json, screening_log.csv]
+  registration: only graphs that contribute a selected task are registered (UP_ ids); nothing is published

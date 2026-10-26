@@ -1,0 +1,17 @@
+name: a3_real_v2_acl_addmember
+dataset_id: A3_REAL_V2_ACL_ABUSE
+entry_node: S-1-5-21-1466586123-1960960237-480500863-1139
+target_node: S-1-5-21-1466586123-1960960237-480500863-1151
+goal_mode: MEMBERSHIP_REACHED
+goal_spec:
+  member_sid: S-1-5-21-1466586123-1960960237-480500863-1139
+  group_sid: S-1-5-21-1466586123-1960960237-480500863-1151
+  membership_mode: direct
+expected_reachable: true
+status: functional_test_only
+require_expected_actions_on_path: true
+expected_actions:
+- type: ADD_MEMBER
+  source: S-1-5-21-1466586123-1960960237-480500863-1139
+  target: S-1-5-21-1466586123-1960960237-480500863-1151
+  capability: AddMember

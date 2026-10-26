@@ -1,122 +1,117 @@
-# RL-ADPath
+# RL-ADPath – current A3 workspace
 
-Reinforcement Learning for Active Directory Attack Path Discovery.
+The active registry contains four independent A3 SharpHound snapshots: baseline,
+ACL abuse, Kerberoast and restored, plus standalone snapshots admitted by upload.
+Original A3 ZIP/JSON bytes are unchanged.
+Integrity verification is separate from collection/ground-truth review, which
+remains pending. No modeled action executes against AD.
 
-## Phase 1 — Toy AD Attack Graph
+## Open the application
 
-A small, hand-crafted AD attack graph (9 nodes, 9 edges) for verifying the
-graph-loading and pathfinding pipeline before moving to ADSynth-generated data.
+    python -m pip install -r requirements.txt
+    cd frontend
+    npm.cmd ci
+    cd ..
+    python run_app.py --check
+    python run_app.py --open
 
-### Quick start
+Use existing installed dependencies when available. UI: http://127.0.0.1:5173/overview;
+local API: port 8000. Ctrl+C stops the processes owned by the launcher.
+Saved A3 results come from frontend/public/data/dataset_results.json, exported from
+pinned fresh runs. The Data sources page also provides the live ZIP upload, task,
+graph and analysis workflow described below. ACL is the saved-preview default. Current A3 defaults:
+seed 42, 30 episodes, horizon 10. Baseline/restored are graph-only, without invented
+training tasks or automatic target substitution.
 
-```bash
-# Install dependencies
-pip install -r requirements.txt
+## Re-run the tasks
 
-# Run the pipeline check script
-python scripts/check_toy_graph.py
+    python run_pipeline.py all --dataset-config configs/datasets/a3_acl_abuse.yaml --scenario-file configs/scenarios/a3_acl_addmember.yaml --episodes 30 --max-steps 10 --seed 42
+    python run_pipeline.py all --dataset-config configs/datasets/a3_kerberoast.yaml --scenario-file configs/scenarios/a3_kerberoast_tgs.yaml --episodes 30 --max-steps 10 --seed 42
+    python scripts/run_research_matrix.py --config configs/research_matrix.yaml
 
-# Run unit tests
-pytest tests/test_toy_graph.py -v
-```
+Each run creates a unique directory and starts with an empty Q-table. Repeat with
+seeds 43/44. To reload, use collect-paths with the same dataset/scenario/horizon and
+--model-file PATH_TO_NEW_Q_TABLE. Incomplete historical A3 models require retraining.
 
-### Project structure
+For a fresh verified train/save/load/collect/analysis workflow and UI publication:
 
-```text
-datasets/toy/toy_ad_graph.json   # Toy AD graph data
-src/graph_builder.py             # Graph loader, validator, path utilities
-scripts/check_toy_graph.py       # Manual pipeline check script
-tests/test_toy_graph.py          # Unit tests (16 tests)
-```
+    python scripts/verify_registered_runs.py --report-dir outputs/verification_repeat
+    python scripts/export_ui_results.py
 
-### Notes
+Choose a NEW report directory. The verification helper updates run pins; an ordinary
+all run preserves existing pins until explicitly republished. Current artifacts:
+[CURRENT_RUN_INDEX.json](docs/CURRENT_RUN_INDEX.json).
 
-- The toy graph is **only** for testing graph-loading and pathfinding logic.
-  It will be replaced by ADSynth-generated graphs in later phases.
-- **`HasSession`** in the toy graph is used as a simplified transition.
-  When processing real SharpHound data, you must verify computer control
-  (e.g., `AdminTo`, `CanRDP`) before allowing a transition to a user with
-  an active session on that computer.
+Both current tasks have one-action solutions. A TGS does not imply password
+recovery or service-account control. Path/witness coverage is not a global choke
+point. Completed search can establish blocked_within_horizon only for the stated
+snapshot/entry/target/goal/horizon; exhausted search remains inconclusive. Action
+and permission aliases are one independent intervention. SPN removal is simulation
+on a graph clone, not an operational AD change or recommendation.
 
-## Phase 2 — Gymnasium Environment
+## Tests and history
 
-Implements the standard Gymnasium environment `ADPathEnv` over the toy graph.
+    python -m pytest -q
+    cd frontend
+    npm.cmd run typecheck
+    npm.cmd run lint
+    npm.cmd run test
+    npm.cmd run build
 
-### Run Random Agent
+The current pytest profile runs A3, importer, algorithms, model/goal, security and
+tests with generated temporary inputs. Historical-data/config modules and one historical-path
+cases are explicitly delegated, not counted as passed or silently skipped. All
+original tests/assertions remain. Pytest/cache files use .runtime/, excluded from
+packaging. Synthetic inputs/configs are created by tests in temporary directories only.
+See [fixture cleanup evidence](docs/FIXTURE_CLEANUP_20261019.md).
 
-```bash
-python scripts/run_random_agent.py --episodes 100 --seed 42
-```
+To exercise historical assertions/golden with CURRENT backend and generated temporary fixtures:
 
-### Run All Tests
+    python scripts/run_legacy_regression.py --output-dir C:\Users\NguyenNhan\Desktop\R4 --generated-fixtures
 
-```bash
-python -m pytest tests/test_ad_attack_env.py -v
-python -m pytest -v
-```
+Choose a NEW SHORT path outside this repository (Windows path limits apply).
+The helper verifies archive SHA-256, restores isolated historical inputs, overlays
+current backend source and records the actual exit code. The old frontend asset
+integration assertion also remains, with a separate vitest.legacy.config.ts to
+run from a restored historical frontend. Current npm test includes the actual A3
+export instead; neither profile treats excluded historical tests as passed.
 
-### Notes
-- Phase 2 focuses strictly on testing the environment framework.
-- The random agent is not a learning algorithm; it simply picks valid actions randomly.
-- Cost and risk metrics are tracked in `info` but are not yet integrated into the rewards.
-- Q-learning and advanced rewards will be implemented in Phase 3.
+Archive/restoration information: [WORKSPACE_ARCHIVE_INDEX.json](docs/WORKSPACE_ARCHIVE_INDEX.json).
+Cleanup, run/test results and Windows ACL-blocked paths:
+[A3 workspace handoff](docs/A3_WORKSPACE_HANDOFF_20261018.md).
+Old report links work when extracted with their original relative directory layout.
 
-## Phase 4A — Import ADSynth Dataset
+## New SharpHound ZIPs
 
-Parses and validates the raw ADSynth JSONL graph without reinforcement learning elements.
+Open **Nguồn dữ liệu** (`/data-sources`) and use **Upload ZIP → task → phân tích trực tiếp**:
 
-### Profile the dataset
+1. Select one SharpHound ZIP and click **Upload và import** (128 MiB maximum).
+2. Review the new dataset ID, SHA-256, validation, provenance and live graph.
+3. Search objects by name/ID, select entry and target, goal and goal specification,
+   and horizon; click **Tạo task phân tích**. No expected outcome is required.
+4. Select the saved task, episodes and seed; click **Chạy BFS / RL và remediation**.
+5. Inspect the job run ID, paths/replay, training/evaluation time, coverage and
+   before/after remediation, then download the report and fresh Q-table.
 
-```bash
-.\.venv\Scripts\python.exe scripts/profile_adsynth_graph.py --dataset datasets/adsynth/raw/vul_1k_seed_1.jsonl
-```
+The live dataset selector on this page controls the upload workflow. The global
+selector and other existing pages retain the explicitly labeled saved A3 previews.
+Live uploads/results do not depend on the static export. Registrations and tasks
+persist on disk; selecting a previously run task resumes its saved job ID in this
+browser. Interrupted running jobs are reported failed after an API restart.
+Duplicate ZIP bytes return HTTP 409 with the existing dataset ID; no overwrite.
+Only standalone ZIPs are supported; nested collections are rejected. Metadata
+identifies arbitrary JSON filenames, explicit schema versions 5/6 are admitted;
+absent versions stay unknown and are checked structurally. Collection review and
+ground truth remain pending. No AD operations execute.
 
-### Run All Tests
+See [upload handoff/API contract](docs/UPLOAD_WORKFLOW_20261019.md) for exact API,
+test evidence, demo IDs and limits. Existing CLI intake remains available:
 
-```bash
-python -m pytest -v
-```
+    python scripts/import_snapshot.py --help
 
-### Notes
-- Ensure dataset files are available before profiling.
-- Graph loader strictly validates JSONL schema and checks for dangling edges.
-- Edge costs and risk are not assigned in this phase.
-
-Phase 4A reads one JSON object per line (including ADSynth exports originally
-named `.json`) and preserves every relationship and its direction in a
-`networkx.MultiDiGraph`. Node keys and relationship keys are string IDs.
-Original properties are available as attributes and in a `properties` dictionary
-so metadata name collisions do not discard source values. Blank lines are invalid.
-Relationship properties may be omitted, but must be an object when present.
-
-The profile lists all highvalue nodes and enabled users with explicit
-`owned=False`, and reports endpoint types and structural reachability to Domain
-Admins on the full directed graph. Reachability excludes the target itself;
-the zero-length-path count is also shown. This does not establish executable
-attack paths. Duplicate IDs or dangling references cause validation to fail
-with the source line number. No cost, risk, or detection probability is invented;
-ADPathEnv and Q-learning are unchanged and no training is run.
-
-Run the full suite with `.\.venv\Scripts\python.exe -m pytest -v`.
-
-## Phase 4B — Attack-only graph MVP
-
-Builds a separate graph using an explicit policy for relation names **and both
-endpoint types**. Only direct edges are retained; structural, conditional,
-unsupported and endpoint-mismatch edges are counted separately. The JSON report
-includes every endpoint anomaly, Domain Admin targets identified by SID `-512`,
-candidate counts, full-versus-filtered reachability, and up to 10 deterministic
-BFS paths measured by edge count.
-
-```powershell
-.\.venv\Scripts\python.exe scripts/analyze_attack_graph.py --dataset datasets/adsynth/raw/vul_1k_seed_1.jsonl --policy config/attack_relations_v1.json --output reports/phase4b/vul_1k_seed_1_attack_graph_analysis.json
-.\.venv\Scripts\python.exe -m pytest -v
-```
-
-See [policy rationale and limitations](docs/attack_relation_policy.md) and the
-[versioned policy](config/attack_relations_v1.json). This is an MVP based on a
-direct-edge policy, not a complete BloodHound simulation or a guarantee that a
-path is executable. No cost/risk/detection probability is assigned. Raw data,
-ADPathEnv and Q-learning remain unchanged; this analysis does not train an agent.
-Generated reports are local artifacts under the existing ignored `reports/`
-directory.
+Import into a NEW snapshot directory, verify its receipt/manifest, register a dataset
+YAML and, when justified, a scenario YAML. API/exporter discover configs; there is
+no four-ID allowlist. UI opt-in requires ui_export and either ui_graph_only or a task
+with ui_scenario_id, ui_max_steps, ui_gamma and published run pins. Keep unknown
+provenance unknown. Do not merge snapshots or hardcode object IDs into algorithms.
+Q-learning, rewards, state/goal semantics and general importer remain unchanged.

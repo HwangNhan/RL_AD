@@ -1,0 +1,609 @@
+{
+ "status": "completed",
+ "evaluationContract": "V2.2_CONTROLLED",
+ "contractCompatible": true,
+ "scopeNotice": "Mô hình hóa trên graph tổng hợp có kiểm soát (adsynth_derived_controlled); xác suất là giả định thiết kế, chưa hiệu chuẩn. Không thực thi gì trên Active Directory và không tạo khuyến nghị thay đổi hệ thống.",
+ "datasetClassification": {
+  "datasetClass": "adsynth_derived_controlled",
+  "synthetic": true,
+  "empirical": false,
+  "topologyOverlay": true,
+  "purpose": "adaptive_policy_benchmark"
+ },
+ "integrity": {
+  "passed": true,
+  "sourceZipSha256": "83498f40ae3e9f5b6f2295c73a7e1b24b34682d07b71b59960619565a89d1ae1",
+  "registrySha256": "4b63fb54f1300d4167c43f438a9692e4914cd52b739333df6bac3bbdfe7311be",
+  "configSha256": "117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b",
+  "riskTableSha256": "3d285c5ceaa73caee7c01b58e9f00c19838ad6285f93d14995f852ada1c61b7c",
+  "frozenEnvironment": "SecurityAwareEnvV22",
+  "riskFreezeSha256": "2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5",
+  "qFreezeSha256": "56b4205cc52fbea7e610218d769c38ea8a3c55a3ab4fb9334e13e039c2a8358f",
+  "lockedPlanSha256": "3d76c0636e90c7f801105ea242305df0be224499284290c6a6327f18e3ecc861",
+  "lockedPlan": "configs/v2_2_tuning_plan_v1.yaml",
+  "amendmentSha256": "1ce9ef38588414fc7a1243379022885669f63229d6479ad07003e4bdd1b632f4"
+ },
+ "task": {
+  "taskId": "t1_admin_vs_acl",
+  "entry": "S-1-5-21-883232822-274137685-4173207997-960100",
+  "entryName": "OV00C0@TESTLAB.LOCALE",
+  "target": "S-1-5-21-883232822-274137685-4173207997-512",
+  "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+  "goalMode": "OBJECT_CONTROL",
+  "horizon": 8,
+  "demoRole": "policy_primary",
+  "headline": "Policy comparison: tuyến admin so với tuyến ACL"
+ },
+ "sizes": {
+  "sliceActions": 107,
+  "catalogActions": 22122,
+  "decisionStates": 263
+ },
+ "training": {
+  "algorithm": "q_learning",
+  "episodesPerSeed": 10000,
+  "seeds": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "exploration": "epsilon_greedy",
+  "candidate": "C",
+  "configFrozen": true
+ },
+ "methods": {
+  "bfs": {
+   "label": "BFS (ít hop nhất)",
+   "role": "baseline",
+   "expectedReturn": 55.667743,
+   "goalProbability": 0.818802,
+   "blockedProbability": 0.099569,
+   "modeledDetections": 1.01282,
+   "expectedSteps": 5.021895,
+   "routeHops": 5,
+   "route": [
+    {
+     "actionId": "a9096d92aa740b9b3cb1705653b9e0a9aa50b8a0",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960100",
+     "sourceName": "OV00C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "targetName": "OV00U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "f2188b72e199f6e0b240ceb11aebebdd614d65af",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "sourceName": "OV00U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "targetName": "OV00C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ecaacae1e1d599151d00afcbe7970d38b07674fa",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "sourceName": "OV00C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "targetName": "OV00M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "d0f1ee4274b525cce60682096610b7c1597f2b6f",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "sourceName": "OV00M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "targetName": "OV00M2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "fa005a8fa4136d10b67cece4334a4b218147538a",
+     "type": "CONTROL_OBJECT",
+     "capability": "Owns",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "sourceName": "OV00M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-512",
+     "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+     "pSuccess": 0.95,
+     "pDetect": 0.1,
+     "effort": 1.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.004401
+  },
+  "static_dijkstra": {
+   "label": "Dijkstra tĩnh",
+   "role": "baseline",
+   "expectedReturn": 55.667743,
+   "goalProbability": 0.818802,
+   "blockedProbability": 0.099569,
+   "modeledDetections": 1.01282,
+   "expectedSteps": 5.021895,
+   "routeHops": 5,
+   "route": [
+    {
+     "actionId": "a9096d92aa740b9b3cb1705653b9e0a9aa50b8a0",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960100",
+     "sourceName": "OV00C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "targetName": "OV00U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "f2188b72e199f6e0b240ceb11aebebdd614d65af",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "sourceName": "OV00U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "targetName": "OV00C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ecaacae1e1d599151d00afcbe7970d38b07674fa",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "sourceName": "OV00C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "targetName": "OV00M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "d0f1ee4274b525cce60682096610b7c1597f2b6f",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "sourceName": "OV00M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "targetName": "OV00M2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "fa005a8fa4136d10b67cece4334a4b218147538a",
+     "type": "CONTROL_OBJECT",
+     "capability": "Owns",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "sourceName": "OV00M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-512",
+     "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+     "pSuccess": 0.95,
+     "pDetect": 0.1,
+     "effort": 1.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.004003
+  },
+  "replanning_dijkstra": {
+   "label": "Dijkstra lập lại kế hoạch",
+   "role": "baseline",
+   "expectedReturn": 60.86384,
+   "goalProbability": 0.881764,
+   "blockedProbability": 0.106042,
+   "modeledDetections": 1.06753,
+   "expectedSteps": 5.408668,
+   "routeHops": 5,
+   "route": [
+    {
+     "actionId": "a9096d92aa740b9b3cb1705653b9e0a9aa50b8a0",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960100",
+     "sourceName": "OV00C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "targetName": "OV00U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "f2188b72e199f6e0b240ceb11aebebdd614d65af",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "sourceName": "OV00U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "targetName": "OV00C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ecaacae1e1d599151d00afcbe7970d38b07674fa",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "sourceName": "OV00C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "targetName": "OV00M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "d0f1ee4274b525cce60682096610b7c1597f2b6f",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "sourceName": "OV00M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "targetName": "OV00M2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "fa005a8fa4136d10b67cece4334a4b218147538a",
+     "type": "CONTROL_OBJECT",
+     "capability": "Owns",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "sourceName": "OV00M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-512",
+     "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+     "pSuccess": 0.95,
+     "pDetect": 0.1,
+     "effort": 1.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.015011
+  },
+  "exact_dp": {
+   "label": "DP chính xác (oracle / cận trên)",
+   "role": "oracle",
+   "expectedReturn": 65.609691,
+   "goalProbability": 0.917877,
+   "blockedProbability": 0.068105,
+   "modeledDetections": 0.991672,
+   "expectedSteps": 5.714206,
+   "routeHops": 5,
+   "route": [
+    {
+     "actionId": "a9096d92aa740b9b3cb1705653b9e0a9aa50b8a0",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960100",
+     "sourceName": "OV00C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "targetName": "OV00U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "f2188b72e199f6e0b240ceb11aebebdd614d65af",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "sourceName": "OV00U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "targetName": "OV00C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ecaacae1e1d599151d00afcbe7970d38b07674fa",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "sourceName": "OV00C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "targetName": "OV00M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "d0f1ee4274b525cce60682096610b7c1597f2b6f",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "sourceName": "OV00M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "targetName": "OV00M2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "fa005a8fa4136d10b67cece4334a4b218147538a",
+     "type": "CONTROL_OBJECT",
+     "capability": "Owns",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "sourceName": "OV00M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-512",
+     "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+     "pSuccess": 0.95,
+     "pDetect": 0.1,
+     "effort": 1.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.008767
+  },
+  "q_learning": {
+   "label": "Q-learning (Candidate C, 10.000 episode/seed)",
+   "role": "learner",
+   "expectedReturn": 64.889349,
+   "goalProbability": 0.912972,
+   "blockedProbability": 0.072364,
+   "modeledDetections": 1.001155,
+   "expectedSteps": 5.706123,
+   "routeHops": 5,
+   "route": [
+    {
+     "actionId": "a9096d92aa740b9b3cb1705653b9e0a9aa50b8a0",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960100",
+     "sourceName": "OV00C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "targetName": "OV00U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "f2188b72e199f6e0b240ceb11aebebdd614d65af",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960101",
+     "sourceName": "OV00U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "targetName": "OV00C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ecaacae1e1d599151d00afcbe7970d38b07674fa",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960102",
+     "sourceName": "OV00C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "targetName": "OV00M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "d0f1ee4274b525cce60682096610b7c1597f2b6f",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960103",
+     "sourceName": "OV00M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "targetName": "OV00M2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "fa005a8fa4136d10b67cece4334a4b218147538a",
+     "type": "CONTROL_OBJECT",
+     "capability": "Owns",
+     "source": "S-1-5-21-883232822-274137685-4173207997-960106",
+     "sourceName": "OV00M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-512",
+     "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+     "pSuccess": 0.95,
+     "pDetect": 0.1,
+     "effort": 1.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 1.821339,
+   "qOverDp": 0.989021,
+   "routeAgreement": {
+    "seedsWithThisRoute": 5,
+    "seeds": 5
+   },
+   "seedValues": [
+    {
+     "seed": 21,
+     "expectedReturn": 64.407911,
+     "qOverDp": 0.981683,
+     "goalProbability": 0.909273,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.001767,
+     "trainingSeconds": 1.93554,
+     "episodes": 10000
+    },
+    {
+     "seed": 22,
+     "expectedReturn": 65.472508,
+     "qOverDp": 0.997909,
+     "goalProbability": 0.917601,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.000922,
+     "trainingSeconds": 1.707103,
+     "episodes": 10000
+    },
+    {
+     "seed": 23,
+     "expectedReturn": 63.862956,
+     "qOverDp": 0.973377,
+     "goalProbability": 0.905853,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.001334,
+     "trainingSeconds": 1.717244,
+     "episodes": 10000
+    },
+    {
+     "seed": 24,
+     "expectedReturn": 65.294188,
+     "qOverDp": 0.995191,
+     "goalProbability": 0.915709,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.00069,
+     "trainingSeconds": 1.729908,
+     "episodes": 10000
+    },
+    {
+     "seed": 25,
+     "expectedReturn": 65.409182,
+     "qOverDp": 0.996944,
+     "goalProbability": 0.916422,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.000915,
+     "trainingSeconds": 1.823962,
+     "episodes": 10000
+    }
+   ]
+  }
+ },
+ "policyComparison": {
+  "evaluator": "exact_expectation_same_environment",
+  "oracle": "exact_dp",
+  "winTieLoss": {
+   "bfs": {
+    "win": 5,
+    "tie": 0,
+    "loss": 0,
+    "seeds": 5,
+    "meanDifference": 9.221606
+   },
+   "static_dijkstra": {
+    "win": 5,
+    "tie": 0,
+    "loss": 0,
+    "seeds": 5,
+    "meanDifference": 9.221606
+   },
+   "replanning_dijkstra": {
+    "win": 5,
+    "tie": 0,
+    "loss": 0,
+    "seeds": 5,
+    "meanDifference": 4.025509
+   }
+  },
+  "qOverDpMean": 0.989021,
+  "qOverDpWorstSeed": 0.973377,
+  "exactValues": {
+   "dp": 65.609691,
+   "staticDijkstra": 55.667743,
+   "bfs": 55.667743,
+   "replanningDijkstra": 60.86384
+  }
+ },
+ "chokePointComparison": null,
+ "qualityGate": {
+  "policyGate": {
+   "pass": true,
+   "checks": {
+    "replay_validity": true,
+    "successful_seeds": true,
+    "mean_q_over_dp": true,
+    "seeds_q_over_dp": true,
+    "seeds_q_minus_static_positive": true,
+    "occupancy_weighted_switch_accuracy": true,
+    "no_wrong_switch_with_occupancy": true,
+    "invalid_actions": true,
+    "fallback_occupancy_mass": true,
+    "fallback_value_impact": true
+   },
+   "means": {
+    "q_over_dp": 0.989021,
+    "q_minus_static": 9.221606,
+    "q_minus_bfs": 9.221606,
+    "q_minus_replan": 4.025509,
+    "dp_regret": 0.720341,
+    "switch_accuracy_weighted": 0.984248,
+    "switch_accuracy_unweighted": 0.714286,
+    "fallback_occupancy_mass": 0.001126,
+    "fallback_state_count": 32.0
+   },
+   "worstQOverDp": 0.973377
+  },
+  "commonEvaluator": true,
+  "discriminative": true,
+  "adaptiveValueGap": 9.941947,
+  "minAdaptiveValueGap": 1.0,
+  "policySwitchStates": 14,
+  "reasons": []
+ },
+ "claimScope": {
+  "role": "policy_primary",
+  "policyClaimAllowed": true,
+  "policyIsDiagnosticOnly": false,
+  "chokePointClaimAllowed": false,
+  "note": "Task so sánh chính sách; không có xếp hạng choke point trong phạm vi bằng chứng đã khóa.",
+  "policyClaim": "q_beats_all_baselines_in_this_cluster",
+  "chokePointClaim": "not_applicable",
+  "dpIsOracleNotBaseline": true,
+  "universalSuperiorityClaimed": false
+ },
+ "limitations": [
+  "Graph là overlay topology tổng hợp dựng trên ADSynth, không phải dữ liệu thực nghiệm.",
+  "Mọi xác suất thành công/phát hiện là giả định thiết kế (calibrated = false), không đo từ một SOC thật.",
+  "DP chính xác là oracle (cận trên), không phải đối thủ mà Q-learning phải thắng.",
+  "Kết luận là theo cấu trúc (cluster), không theo từng lần chạy hay từng bản sao graph.",
+  "Hệ thống xếp hạng choke point; không tạo remediation và không thay đổi thư mục thật."
+ ],
+ "timingsSeconds": {
+  "exact_dp_and_baselines": 0.09,
+  "q_training_and_evaluation": 9.11
+ },
+ "totalSeconds": 9.32
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "source": "datasets\\A1\\source\\kap_original\\KAP-demo-01-Collect-20261008-060320-036f9292",
+    "files": [
+      {
+        "relative_path": "Collections\\KAP-demo-01-20261008-060323-31cd2ea2\\Collection.json",
+        "size": 758,
+        "sha256": "14f73349f02608b67b1c18453b3d5ec4186f00d3c624ebe6deb3b131379fae3f"
+      },
+      {
+        "relative_path": "Collections\\KAP-demo-01-20261008-060323-31cd2ea2\\collector-console.txt",
+        "size": 4566,
+        "sha256": "e421ef3807fb9291b87dc20bbd125ad9a54f871c4249cd7d9e254833e4773856"
+      },
+      {
+        "relative_path": "Collections\\KAP-demo-01-20261008-060323-31cd2ea2\\collector-help.txt",
+        "size": 286,
+        "sha256": "01ec29b6268e3c04e85640821ac0572ab0a025bc7c6b1a5479cd53dfec79853b"
+      },
+      {
+        "relative_path": "Collections\\KAP-demo-01-20261008-060323-31cd2ea2\\KAP-demo-01_20261008060324_BloodHound.zip",
+        "size": 39107,
+        "sha256": "c42aa2e1101958a87ed5291da48fb01e5605763917e8e65733b02b179128865a"
+      },
+      {
+        "relative_path": "Collections\\KAP-demo-01-20261008-060323-31cd2ea2\\KAP-demo-01_20261008060324_compstatus.csv",
+        "size": 12858,
+        "sha256": "72d4b9270843a7283552f010c122d06050b1f09414e2f87c45363099d1c90751"
+      },
+      {
+        "relative_path": "Collections\\KAP-demo-01-20261008-060323-31cd2ea2\\ZWM2OGU3YmUtNTdlMi00ZDg1LTgyMzktMjVlYTJjZWQ5OTg4.bin",
+        "size": 1950,
+        "sha256": "93ca76fa10d0d0a626cf5ac6dc45a883cc74d264edcaec843183fa22402b4add"
+      },
+      {
+        "relative_path": "Connectivity.csv",
+        "size": 445,
+        "sha256": "e9059b414f35780c0cd43a62be4a7d0cc54061d84c36e78317ec7568a1601f6b"
+      },
+      {
+        "relative_path": "Run.json",
+        "size": 642,
+        "sha256": "af00fba54486834717b656dd4420643a3d1ff356e66e8f8b35de4df6b480a33a"
+      },
+      {
+        "relative_path": "Transcript.txt",
+        "size": 5537,
+        "sha256": "f7c5d3a764aacf37560047c2eb44b517d8bc9d9e1affb81da608ae1d2ed66b5e"
+      }
+    ]
+  }
+]

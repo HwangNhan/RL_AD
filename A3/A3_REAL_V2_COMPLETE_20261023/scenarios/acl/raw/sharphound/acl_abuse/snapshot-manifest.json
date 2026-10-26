@@ -1,0 +1,45 @@
+﻿{
+    "schema_version":  1,
+    "script_version":  "1.0.1",
+    "dataset_id":  "A3_CHOKEPOINT_20261023_01",
+    "stage":  "A3",
+    "snapshot_role":  "acl_abuse",
+    "scenario_id":  "a3_acl_addmember",
+    "domain":  "ad.rladpath.com",
+    "collection":  {
+                       "collector_host":  "PC01",
+                       "collector_account":  "AD\\dung.admin",
+                       "sharphound_path":  "C:\\Users\\dung.admin\\Downloads\\SharpHound_v2.16.0_windows_x86\\SharpHound.exe",
+                       "sharphound_sha256":  "8FF1323436329D3D122926F3F1F5CB0F2F587EB515E1D4FB17459CEDF41E84DD",
+                       "sharphound_file_version":  "2.16.0",
+                       "collection_methods":  [
+                                                  "DCOnly"
+                                              ],
+                       "domain_controller":  "rlad-dc-fsiu.ad.rladpath.com",
+                       "utc_started":  "2026-10-23T11:32:43.9837478Z",
+                       "utc_completed":  "2026-10-23T11:32:48.2884898Z",
+                       "exit_code":  0
+                   },
+    "availability":  "ready",
+    "integrity":  "verified",
+    "expected_semantic_changes":  "AddMember: nhan2.user -\u003e GG_A3_ACL_Target",
+    "zip_files":  [
+                      {
+                          "file_name":  "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_BloodHound.zip",
+                          "size_bytes":  39439,
+                          "sha256":  "E5DDE5EACE00A25A07B7FC74854CA9DFC5E93BA8C601BC78B5C9732588508586",
+                          "entry_count":  7,
+                          "json_entry_count":  7,
+                          "json_entries":  [
+                                               "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_computers.json",
+                                               "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_containers.json",
+                                               "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_domains.json",
+                                               "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_gpos.json",
+                                               "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_groups.json",
+                                               "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_ous.json",
+                                               "A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_users.json"
+                                           ]
+                      }
+                  ],
+    "error":  null
+}

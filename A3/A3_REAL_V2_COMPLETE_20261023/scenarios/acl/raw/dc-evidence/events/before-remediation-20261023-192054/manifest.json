@@ -1,0 +1,29 @@
+﻿{
+    "configuration_id":  "A3_CHOKEPOINT_20261023_01",
+    "phase":  "before-remediation",
+    "host":  "RLAD-DC-FSIU",
+    "exported_utc":  "2026-10-23T12:21:01.7281767Z",
+    "start_record":  17066561,
+    "end_record":  17081135,
+    "oldest_record_currently_retained":  16110355,
+    "possible_rollover_gap":  false,
+    "event_count":  57,
+    "counts_by_id":  [
+                         {
+                             "EventId":  4662,
+                             "Count":  3
+                         },
+                         {
+                             "EventId":  4670,
+                             "Count":  51
+                         },
+                         {
+                             "EventId":  4737,
+                             "Count":  1
+                         },
+                         {
+                             "EventId":  5136,
+                             "Count":  2
+                         }
+                     ]
+}

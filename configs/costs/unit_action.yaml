@@ -1,0 +1,6 @@
+# Modeled effort in action units, not time, detection risk or exploit probability.
+# Every executable action costs one unit; Dijkstra and BFS have equivalent objectives here.
+version: unit-action-v1
+units: modeled action
+by_type: {}
+by_action: {}

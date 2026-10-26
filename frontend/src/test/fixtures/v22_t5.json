@@ -1,0 +1,1127 @@
+{
+ "status": "completed",
+ "evaluationContract": "V2.2_CONTROLLED",
+ "contractCompatible": true,
+ "scopeNotice": "Mô hình hóa trên graph tổng hợp có kiểm soát (adsynth_derived_controlled); xác suất là giả định thiết kế, chưa hiệu chuẩn. Không thực thi gì trên Active Directory và không tạo khuyến nghị thay đổi hệ thống.",
+ "datasetClassification": {
+  "datasetClass": "adsynth_derived_controlled",
+  "synthetic": true,
+  "empirical": false,
+  "topologyOverlay": true,
+  "purpose": "adaptive_policy_benchmark"
+ },
+ "integrity": {
+  "passed": true,
+  "sourceZipSha256": "c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f",
+  "registrySha256": "4b63fb54f1300d4167c43f438a9692e4914cd52b739333df6bac3bbdfe7311be",
+  "configSha256": "117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b",
+  "riskTableSha256": "3d285c5ceaa73caee7c01b58e9f00c19838ad6285f93d14995f852ada1c61b7c",
+  "frozenEnvironment": "SecurityAwareEnvV22",
+  "riskFreezeSha256": "2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5",
+  "qFreezeSha256": "56b4205cc52fbea7e610218d769c38ea8a3c55a3ab4fb9334e13e039c2a8358f",
+  "lockedPlanSha256": "53b0f803d2a7c8a6d9d09f3edf4884313495057db4f890b0829c582d88c25504",
+  "lockedPlan": "configs/v2_2_structural_extension_plan_v1.yaml",
+  "amendmentSha256": "1ce9ef38588414fc7a1243379022885669f63229d6479ad07003e4bdd1b632f4"
+ },
+ "task": {
+  "taskId": "t5_late_branch",
+  "entry": "S-1-5-21-883232822-274137685-4173207997-980110",
+  "entryName": "EX01C0@TESTLAB.LOCALE",
+  "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+  "targetName": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+  "goalMode": "OBJECT_CONTROL",
+  "horizon": 9,
+  "demoRole": "policy_and_choke_primary",
+  "headline": "Rẽ nhánh muộn: demo cân bằng nhất"
+ },
+ "sizes": {
+  "sliceActions": 10,
+  "catalogActions": 22848,
+  "decisionStates": 254
+ },
+ "training": {
+  "algorithm": "q_learning",
+  "episodesPerSeed": 10000,
+  "seeds": [
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "exploration": "epsilon_greedy",
+  "candidate": "C",
+  "configFrozen": true
+ },
+ "methods": {
+  "bfs": {
+   "label": "BFS (ít hop nhất)",
+   "role": "baseline",
+   "expectedReturn": 23.020593,
+   "goalProbability": 0.657809,
+   "blockedProbability": 0.244034,
+   "modeledDetections": 1.49348,
+   "expectedSteps": 6.812087,
+   "routeHops": 7,
+   "route": [
+    {
+     "actionId": "d721ecd2aec01749882a8c9d3607cab521c3052a",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980110",
+     "sourceName": "EX01C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "targetName": "EX01U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a7ac7635948191432df5bfd0a4e621e1d276d020",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "sourceName": "EX01U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "targetName": "EX01U2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "6160bdb96f48ec6d7cc4954a341f72aa9a6df06c",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "sourceName": "EX01U2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "targetName": "EX01G1@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "29ebd19229c1501828e8e1550a1cf34a728bd956",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "sourceName": "EX01G1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "targetName": "EX01C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a582dd7526bab19c65930a5f31ebf513179a4a07",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "sourceName": "EX01C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "targetName": "EX01M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ff98d5d0c975410783d6deecbe6db756cafdd17f",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "sourceName": "EX01M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "targetName": "EX01M2@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "eb9b65acf390bb1b15b8f592ad9552d85050d433",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "sourceName": "EX01M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+     "targetName": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.005422
+  },
+  "static_dijkstra": {
+   "label": "Dijkstra tĩnh",
+   "role": "baseline",
+   "expectedReturn": 23.020593,
+   "goalProbability": 0.657809,
+   "blockedProbability": 0.244034,
+   "modeledDetections": 1.49348,
+   "expectedSteps": 6.812087,
+   "routeHops": 7,
+   "route": [
+    {
+     "actionId": "d721ecd2aec01749882a8c9d3607cab521c3052a",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980110",
+     "sourceName": "EX01C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "targetName": "EX01U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a7ac7635948191432df5bfd0a4e621e1d276d020",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "sourceName": "EX01U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "targetName": "EX01U2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "6160bdb96f48ec6d7cc4954a341f72aa9a6df06c",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "sourceName": "EX01U2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "targetName": "EX01G1@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "29ebd19229c1501828e8e1550a1cf34a728bd956",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "sourceName": "EX01G1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "targetName": "EX01C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a582dd7526bab19c65930a5f31ebf513179a4a07",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "sourceName": "EX01C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "targetName": "EX01M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ff98d5d0c975410783d6deecbe6db756cafdd17f",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "sourceName": "EX01M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "targetName": "EX01M2@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "eb9b65acf390bb1b15b8f592ad9552d85050d433",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "sourceName": "EX01M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+     "targetName": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.005805
+  },
+  "replanning_dijkstra": {
+   "label": "Dijkstra lập lại kế hoạch",
+   "role": "baseline",
+   "expectedReturn": 28.661976,
+   "goalProbability": 0.70859,
+   "blockedProbability": 0.215813,
+   "modeledDetections": 1.484576,
+   "expectedSteps": 7.122634,
+   "routeHops": 7,
+   "route": [
+    {
+     "actionId": "d721ecd2aec01749882a8c9d3607cab521c3052a",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980110",
+     "sourceName": "EX01C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "targetName": "EX01U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a7ac7635948191432df5bfd0a4e621e1d276d020",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "sourceName": "EX01U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "targetName": "EX01U2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "6160bdb96f48ec6d7cc4954a341f72aa9a6df06c",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "sourceName": "EX01U2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "targetName": "EX01G1@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "29ebd19229c1501828e8e1550a1cf34a728bd956",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "sourceName": "EX01G1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "targetName": "EX01C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a582dd7526bab19c65930a5f31ebf513179a4a07",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "sourceName": "EX01C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "targetName": "EX01M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ff98d5d0c975410783d6deecbe6db756cafdd17f",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "sourceName": "EX01M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "targetName": "EX01M2@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "eb9b65acf390bb1b15b8f592ad9552d85050d433",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "sourceName": "EX01M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+     "targetName": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.018511
+  },
+  "exact_dp": {
+   "label": "DP chính xác (oracle / cận trên)",
+   "role": "oracle",
+   "expectedReturn": 32.647462,
+   "goalProbability": 0.742745,
+   "blockedProbability": 0.165873,
+   "modeledDetections": 1.396308,
+   "expectedSteps": 7.718735,
+   "routeHops": 7,
+   "route": [
+    {
+     "actionId": "d721ecd2aec01749882a8c9d3607cab521c3052a",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980110",
+     "sourceName": "EX01C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "targetName": "EX01U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a7ac7635948191432df5bfd0a4e621e1d276d020",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "sourceName": "EX01U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "targetName": "EX01U2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "6160bdb96f48ec6d7cc4954a341f72aa9a6df06c",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "sourceName": "EX01U2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "targetName": "EX01G1@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "29ebd19229c1501828e8e1550a1cf34a728bd956",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "sourceName": "EX01G1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "targetName": "EX01C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a582dd7526bab19c65930a5f31ebf513179a4a07",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "sourceName": "EX01C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "targetName": "EX01M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ff98d5d0c975410783d6deecbe6db756cafdd17f",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "sourceName": "EX01M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "targetName": "EX01M2@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "eb9b65acf390bb1b15b8f592ad9552d85050d433",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "sourceName": "EX01M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+     "targetName": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 0.008518
+  },
+  "q_learning": {
+   "label": "Q-learning (Candidate C, 10.000 episode/seed)",
+   "role": "learner",
+   "expectedReturn": 32.401683,
+   "goalProbability": 0.741139,
+   "blockedProbability": 0.16717,
+   "modeledDetections": 1.399156,
+   "expectedSteps": 7.720476,
+   "routeHops": 7,
+   "route": [
+    {
+     "actionId": "d721ecd2aec01749882a8c9d3607cab521c3052a",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980110",
+     "sourceName": "EX01C0@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "targetName": "EX01U1@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a7ac7635948191432df5bfd0a4e621e1d276d020",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+     "sourceName": "EX01U1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "targetName": "EX01U2@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "6160bdb96f48ec6d7cc4954a341f72aa9a6df06c",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+     "sourceName": "EX01U2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "targetName": "EX01G1@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "29ebd19229c1501828e8e1550a1cf34a728bd956",
+     "type": "ADMIN_ACCESS",
+     "capability": "AdminTo",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+     "sourceName": "EX01G1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "targetName": "EX01C1@TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 1.5,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "a582dd7526bab19c65930a5f31ebf513179a4a07",
+     "type": "SESSION_CREDENTIAL_ACCESS",
+     "capability": "HasSession",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+     "sourceName": "EX01C1@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "targetName": "EX01M@TESTLAB.LOCALE",
+     "pSuccess": 0.85,
+     "pDetect": 0.2,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "ff98d5d0c975410783d6deecbe6db756cafdd17f",
+     "type": "CONTROL_OBJECT",
+     "capability": "WriteOwner",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+     "sourceName": "EX01M@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "targetName": "EX01M2@TESTLAB.LOCALE",
+     "pSuccess": 0.9,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    },
+    {
+     "actionId": "eb9b65acf390bb1b15b8f592ad9552d85050d433",
+     "type": "CONTROL_OBJECT",
+     "capability": "GenericAll",
+     "source": "S-1-5-21-883232822-274137685-4173207997-980118",
+     "sourceName": "EX01M2@TESTLAB.LOCALE",
+     "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+     "targetName": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+     "pSuccess": 0.92,
+     "pDetect": 0.15,
+     "effort": 2.0,
+     "alertIncrement": 1
+    }
+   ],
+   "replayValid": true,
+   "evaluationSeconds": 4.929951,
+   "qOverDp": 0.992472,
+   "routeAgreement": {
+    "seedsWithThisRoute": 5,
+    "seeds": 5
+   },
+   "seedValues": [
+    {
+     "seed": 31,
+     "expectedReturn": 32.167512,
+     "qOverDp": 0.985299,
+     "goalProbability": 0.739942,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.001133,
+     "trainingSeconds": 2.023006,
+     "episodes": 10000
+    },
+    {
+     "seed": 32,
+     "expectedReturn": 32.607342,
+     "qOverDp": 0.998771,
+     "goalProbability": 0.742745,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.000302,
+     "trainingSeconds": 13.811528,
+     "episodes": 10000
+    },
+    {
+     "seed": 33,
+     "expectedReturn": 32.639259,
+     "qOverDp": 0.999749,
+     "goalProbability": 0.742745,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.000795,
+     "trainingSeconds": 4.275501,
+     "episodes": 10000
+    },
+    {
+     "seed": 34,
+     "expectedReturn": 32.051066,
+     "qOverDp": 0.981732,
+     "goalProbability": 0.737518,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.000739,
+     "trainingSeconds": 2.01969,
+     "episodes": 10000
+    },
+    {
+     "seed": 35,
+     "expectedReturn": 32.543238,
+     "qOverDp": 0.996808,
+     "goalProbability": 0.742745,
+     "replayValid": true,
+     "invalidActions": 0,
+     "fallbackOccupancy": 0.000374,
+     "trainingSeconds": 2.01913,
+     "episodes": 10000
+    }
+   ]
+  }
+ },
+ "policyComparison": {
+  "evaluator": "exact_expectation_same_environment",
+  "oracle": "exact_dp",
+  "winTieLoss": {
+   "bfs": {
+    "win": 5,
+    "tie": 0,
+    "loss": 0,
+    "seeds": 5,
+    "meanDifference": 9.38109
+   },
+   "static_dijkstra": {
+    "win": 5,
+    "tie": 0,
+    "loss": 0,
+    "seeds": 5,
+    "meanDifference": 9.38109
+   },
+   "replanning_dijkstra": {
+    "win": 5,
+    "tie": 0,
+    "loss": 0,
+    "seeds": 5,
+    "meanDifference": 3.739707
+   }
+  },
+  "qOverDpMean": 0.992472,
+  "qOverDpWorstSeed": 0.981732,
+  "exactValues": {
+   "dp": 32.647462,
+   "staticDijkstra": 23.020593,
+   "bfs": 23.020593,
+   "replanningDijkstra": 28.661976
+  }
+ },
+ "chokePointComparison": {
+  "groundTruthStatus": "complete",
+  "groundTruthDefinition": "Dependency nội bộ mà khi loại bỏ trên graph clone (counterfactual) mọi đường thành công tới mục tiêu đều bị chặn.",
+  "positives": [
+   "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980111|S-1-5-21-883232822-274137685-4173207997-980112|ACLCapability|GenericAll||",
+   "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+   "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980115|S-1-5-21-883232822-274137685-4173207997-980118|ACLCapability|WriteOwner||"
+  ],
+  "positiveCount": 3,
+  "candidateUniverse": 8,
+  "negatives": 5,
+  "rollout": {
+   "episodes": 3000,
+   "trainingSeeds": [
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "replayChecked": true
+  },
+  "methods": {
+   "q_learning": {
+    "metrics": {
+     "returned": 8,
+     "positives": 3,
+     "first_positive_rank": 1,
+     "hit_at_1": 1.0,
+     "hit_at_3": 1.0,
+     "recall_at_3": 1.0,
+     "precision_at_3": 1.0
+    },
+    "top": [
+     {
+      "rank": 1,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "sourceName": "EX01U2@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "targetName": "EX01G1@TESTLAB.LOCALE",
+      "score": 0.66669,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 2,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980111|S-1-5-21-883232822-274137685-4173207997-980112|ACLCapability|GenericAll||",
+      "relation": "ACLCapability",
+      "capability": "GenericAll",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+      "sourceName": "EX01U1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "targetName": "EX01U2@TESTLAB.LOCALE",
+      "score": 0.658508,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 3,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980115|S-1-5-21-883232822-274137685-4173207997-980118|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "sourceName": "EX01M@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+      "targetName": "EX01M2@TESTLAB.LOCALE",
+      "score": 0.658508,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 4,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980113|S-1-5-21-883232822-274137685-4173207997-980114|AdminTo|AdminTo||",
+      "relation": "AdminTo",
+      "capability": "AdminTo",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "sourceName": "EX01G1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "targetName": "EX01C1@TESTLAB.LOCALE",
+      "score": 0.426953,
+      "coverage": 0.639051,
+      "groundTruthPositive": false
+     },
+     {
+      "rank": 5,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980114|S-1-5-21-883232822-274137685-4173207997-980115|HasSession|HasSession||",
+      "relation": "HasSession",
+      "capability": "HasSession",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "sourceName": "EX01C1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "targetName": "EX01M@TESTLAB.LOCALE",
+      "score": 0.425589,
+      "coverage": 0.639051,
+      "groundTruthPositive": false
+     }
+    ],
+    "candidateCount": 8
+   },
+   "dp_policy": {
+    "metrics": {
+     "returned": 8,
+     "positives": 3,
+     "first_positive_rank": 1,
+     "hit_at_1": 1.0,
+     "hit_at_3": 1.0,
+     "recall_at_3": 1.0,
+     "precision_at_3": 1.0
+    },
+    "top": [
+     {
+      "rank": 1,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "sourceName": "EX01U2@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "targetName": "EX01G1@TESTLAB.LOCALE",
+      "score": 0.666693,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 2,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980111|S-1-5-21-883232822-274137685-4173207997-980112|ACLCapability|GenericAll||",
+      "relation": "ACLCapability",
+      "capability": "GenericAll",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+      "sourceName": "EX01U1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "targetName": "EX01U2@TESTLAB.LOCALE",
+      "score": 0.658511,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 3,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980115|S-1-5-21-883232822-274137685-4173207997-980118|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "sourceName": "EX01M@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+      "targetName": "EX01M2@TESTLAB.LOCALE",
+      "score": 0.658511,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 4,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980113|S-1-5-21-883232822-274137685-4173207997-980114|AdminTo|AdminTo||",
+      "relation": "AdminTo",
+      "capability": "AdminTo",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "sourceName": "EX01G1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "targetName": "EX01C1@TESTLAB.LOCALE",
+      "score": 0.427364,
+      "coverage": 0.639696,
+      "groundTruthPositive": false
+     },
+     {
+      "rank": 5,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980114|S-1-5-21-883232822-274137685-4173207997-980115|HasSession|HasSession||",
+      "relation": "HasSession",
+      "capability": "HasSession",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "sourceName": "EX01C1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "targetName": "EX01M@TESTLAB.LOCALE",
+      "score": 0.426,
+      "coverage": 0.639696,
+      "groundTruthPositive": false
+     }
+    ],
+    "candidateCount": 8
+   },
+   "bfs": {
+    "metrics": {
+     "returned": 5,
+     "positives": 3,
+     "first_positive_rank": 2,
+     "hit_at_1": 0.0,
+     "hit_at_3": 1.0,
+     "recall_at_3": 0.3333333333333333,
+     "precision_at_3": 0.3333333333333333
+    },
+    "top": [
+     {
+      "rank": 1,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980113|S-1-5-21-883232822-274137685-4173207997-980114|AdminTo|AdminTo||",
+      "relation": "AdminTo",
+      "capability": "AdminTo",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "sourceName": "EX01G1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "targetName": "EX01C1@TESTLAB.LOCALE",
+      "score": 0.678571,
+      "coverage": 1.0,
+      "groundTruthPositive": false
+     },
+     {
+      "rank": 2,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "sourceName": "EX01U2@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "targetName": "EX01G1@TESTLAB.LOCALE",
+      "score": 0.675893,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 3,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980114|S-1-5-21-883232822-274137685-4173207997-980115|HasSession|HasSession||",
+      "relation": "HasSession",
+      "capability": "HasSession",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "sourceName": "EX01C1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "targetName": "EX01M@TESTLAB.LOCALE",
+      "score": 0.675893,
+      "coverage": 1.0,
+      "groundTruthPositive": false
+     },
+     {
+      "rank": 4,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980111|S-1-5-21-883232822-274137685-4173207997-980112|ACLCapability|GenericAll||",
+      "relation": "ACLCapability",
+      "capability": "GenericAll",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+      "sourceName": "EX01U1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "targetName": "EX01U2@TESTLAB.LOCALE",
+      "score": 0.667857,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 5,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980115|S-1-5-21-883232822-274137685-4173207997-980118|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "sourceName": "EX01M@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+      "targetName": "EX01M2@TESTLAB.LOCALE",
+      "score": 0.667857,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     }
+    ],
+    "candidateCount": 5
+   },
+   "static_dijkstra": {
+    "metrics": {
+     "returned": 5,
+     "positives": 3,
+     "first_positive_rank": 2,
+     "hit_at_1": 0.0,
+     "hit_at_3": 1.0,
+     "recall_at_3": 0.3333333333333333,
+     "precision_at_3": 0.3333333333333333
+    },
+    "top": [
+     {
+      "rank": 1,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980113|S-1-5-21-883232822-274137685-4173207997-980114|AdminTo|AdminTo||",
+      "relation": "AdminTo",
+      "capability": "AdminTo",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "sourceName": "EX01G1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "targetName": "EX01C1@TESTLAB.LOCALE",
+      "score": 0.678571,
+      "coverage": 1.0,
+      "groundTruthPositive": false
+     },
+     {
+      "rank": 2,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "sourceName": "EX01U2@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980113",
+      "targetName": "EX01G1@TESTLAB.LOCALE",
+      "score": 0.675893,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 3,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980114|S-1-5-21-883232822-274137685-4173207997-980115|HasSession|HasSession||",
+      "relation": "HasSession",
+      "capability": "HasSession",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980114",
+      "sourceName": "EX01C1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "targetName": "EX01M@TESTLAB.LOCALE",
+      "score": 0.675893,
+      "coverage": 1.0,
+      "groundTruthPositive": false
+     },
+     {
+      "rank": 4,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980111|S-1-5-21-883232822-274137685-4173207997-980112|ACLCapability|GenericAll||",
+      "relation": "ACLCapability",
+      "capability": "GenericAll",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980111",
+      "sourceName": "EX01U1@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980112",
+      "targetName": "EX01U2@TESTLAB.LOCALE",
+      "score": 0.667857,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     },
+     {
+      "rank": 5,
+      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980115|S-1-5-21-883232822-274137685-4173207997-980118|ACLCapability|WriteOwner||",
+      "relation": "ACLCapability",
+      "capability": "WriteOwner",
+      "source": "S-1-5-21-883232822-274137685-4173207997-980115",
+      "sourceName": "EX01M@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980118",
+      "targetName": "EX01M2@TESTLAB.LOCALE",
+      "score": 0.667857,
+      "coverage": 1.0,
+      "groundTruthPositive": true
+     }
+    ],
+    "candidateCount": 5
+   }
+  },
+  "seedStability": {
+   "top1Agreement": 1.0,
+   "meanHitAt3": 1.0,
+   "meanRecallAt3": 1.0
+  },
+  "perSeed": [
+   {
+    "seed": 31,
+    "top1": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+    "top1IsPositive": true,
+    "hitAt1": 1.0,
+    "hitAt3": 1.0,
+    "firstPositiveRank": 1
+   },
+   {
+    "seed": 32,
+    "top1": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+    "top1IsPositive": true,
+    "hitAt1": 1.0,
+    "hitAt3": 1.0,
+    "firstPositiveRank": 1
+   },
+   {
+    "seed": 33,
+    "top1": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+    "top1IsPositive": true,
+    "hitAt1": 1.0,
+    "hitAt3": 1.0,
+    "firstPositiveRank": 1
+   },
+   {
+    "seed": 34,
+    "top1": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+    "top1IsPositive": true,
+    "hitAt1": 1.0,
+    "hitAt3": 1.0,
+    "firstPositiveRank": 1
+   },
+   {
+    "seed": 35,
+    "top1": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
+    "top1IsPositive": true,
+    "hitAt1": 1.0,
+    "hitAt3": 1.0,
+    "firstPositiveRank": 1
+   }
+  ]
+ },
+ "qualityGate": {
+  "policyGate": {
+   "pass": true,
+   "checks": {
+    "replay_validity": true,
+    "successful_seeds": true,
+    "mean_q_over_dp": true,
+    "seeds_q_over_dp": true,
+    "seeds_q_minus_static_positive": true,
+    "occupancy_weighted_switch_accuracy": true,
+    "no_wrong_switch_with_occupancy": true,
+    "invalid_actions": true,
+    "fallback_occupancy_mass": true,
+    "fallback_value_impact": true
+   },
+   "means": {
+    "q_over_dp": 0.992472,
+    "q_minus_static": 9.38109,
+    "q_minus_bfs": 9.38109,
+    "q_minus_replan": 3.739707,
+    "dp_regret": 0.245779,
+    "switch_accuracy_weighted": 0.999812,
+    "switch_accuracy_unweighted": 0.85,
+    "fallback_occupancy_mass": 0.000669,
+    "fallback_state_count": 28.4
+   },
+   "worstQOverDp": 0.981732
+  },
+  "commonEvaluator": true,
+  "discriminative": true,
+  "adaptiveValueGap": 9.626869,
+  "minAdaptiveValueGap": 1.0,
+  "policySwitchStates": 12,
+  "reasons": []
+ },
+ "claimScope": {
+  "role": "policy_and_choke_primary",
+  "policyClaimAllowed": true,
+  "policyIsDiagnosticOnly": false,
+  "chokePointClaimAllowed": true,
+  "note": "Task dùng được cho cả so sánh chính sách và choke point.",
+  "policyClaim": "q_beats_all_baselines_in_this_cluster",
+  "chokePointClaim": "q_ranks_ground_truth_first_where_baselines_do_not",
+  "dpIsOracleNotBaseline": true,
+  "universalSuperiorityClaimed": false
+ },
+ "limitations": [
+  "Graph là overlay topology tổng hợp dựng trên ADSynth, không phải dữ liệu thực nghiệm.",
+  "Mọi xác suất thành công/phát hiện là giả định thiết kế (calibrated = false), không đo từ một SOC thật.",
+  "DP chính xác là oracle (cận trên), không phải đối thủ mà Q-learning phải thắng.",
+  "Kết luận là theo cấu trúc (cluster), không theo từng lần chạy hay từng bản sao graph.",
+  "Hệ thống xếp hạng choke point; không tạo remediation và không thay đổi thư mục thật."
+ ],
+ "timingsSeconds": {
+  "exact_dp_and_baselines": 0.06,
+  "q_training_and_evaluation": 24.65,
+  "choke_point": 14.93
+ },
+ "totalSeconds": 39.73
+}

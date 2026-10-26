@@ -1,0 +1,4 @@
+﻿2026-10-23T19:53:27.0084571+07:00|INFORMATION|This version of SharpHound is compatible with the 5.0.0 Release of BloodHound
+2026-10-23T19:53:27.0241983+07:00|INFORMATION|SharpHound Version: 2.16.0.0
+2026-10-23T19:53:27.0241983+07:00|INFORMATION|SharpHound Common Version: 4.8.0.0
+SharpHound 2.16.0+5cfbc01c910a8afb5bb3aaf4d73f11ac99b61642

@@ -1,0 +1,39 @@
+{
+  "tool": "VerifyRestored.ps1",
+  "version": "1.2.0",
+  "execution_utc": "2026-10-18T06:54:00Z",
+  "domain_controller": "DC01.AD.RLADPATH.COM",
+  "operator": "AD\\dung.admin",
+  "checks": [
+    {
+      "target_type": "acl",
+      "object_name": "CN=GG_A3_ACL_TARGET,CN=Users,DC=ad,DC=rladpath,DC=com",
+      "object_sid": "S-1-5-21-1466586123-1960960237-480500863-1151",
+      "principal_sid": "S-1-5-21-1466586123-1960960237-480500863-1139",
+      "expected_rule_absent": true,
+      "current_rules_matching": 0,
+      "status": "passed_in_scope"
+    },
+    {
+      "target_type": "group_membership",
+      "group_sid": "S-1-5-21-1466586123-1960960237-480500863-1151",
+      "member_sid": "S-1-5-21-1466586123-1960960237-480500863-1139",
+      "is_member": false,
+      "status": "passed_in_scope"
+    },
+    {
+      "target_type": "spn",
+      "user_sid": "S-1-5-21-1466586123-1960960237-480500863-1116",
+      "user_sam": "svc_sql",
+      "tested_spn": "MSSQLSvc/db01.ad.rladpath.com:1433",
+      "spn_present": false,
+      "status": "passed_in_scope"
+    }
+  ],
+  "scope_summary": {
+    "tested_probes_restored": true,
+    "residual_test_artifacts": false,
+    "domain_wide_rollback_certified": false,
+    "certification_limitation": "Scope checks verify only the specific objects and permissions manipulated during testing (ACE, SPN, group membership). They do not certify entire directory state equivalence."
+  }
+}

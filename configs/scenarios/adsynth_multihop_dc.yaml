@@ -1,0 +1,21 @@
+name: adsynth_multihop_dc
+dataset_id: UP_43e41dd21ecb4860
+entry_node: S-1-5-21-883232822-274137685-4173207997-1161
+target_node: S-1-5-21-883232822-274137685-4173207997-1008
+goal_mode: OBJECT_CONTROL
+expected_reachable: true
+status: functional_test_only
+require_expected_actions_on_path: true
+expected_actions:
+- type: ADMIN_ACCESS
+  source: S-1-5-21-883232822-274137685-4173207997-1161
+  target: S-1-5-21-883232822-274137685-4173207997-1568
+  capability: AdminTo
+- type: SESSION_CREDENTIAL_ACCESS
+  source: S-1-5-21-883232822-274137685-4173207997-1568
+  target: S-1-5-21-883232822-274137685-4173207997-1037
+  capability: HasSession
+- type: ADMIN_ACCESS
+  source: S-1-5-21-883232822-274137685-4173207997-512
+  target: S-1-5-21-883232822-274137685-4173207997-1008
+  capability: AdminTo

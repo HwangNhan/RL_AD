@@ -1,0 +1,15 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261018064600
+Username: AD\dung.admin
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+**********************
+PS C:\> # Phase: Enable Kerberoast
+PS C:\> Set-ADUser -Identity "svc_sql" -ServicePrincipalNames @{Add="MSSQLSvc/db01.ad.rladpath.com:1433"}
+PS C:\> (Get-ADUser -Identity "svc_sql" -Properties servicePrincipalNames).servicePrincipalNames
+MSSQLSvc/db01.ad.rladpath.com:1433
+PS C:\> # SharpHound collection triggered for kerberoast
+**********************
+Windows PowerShell transcript end
+End time: 20261018064930
+**********************

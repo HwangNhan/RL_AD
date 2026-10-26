@@ -1,0 +1,28 @@
+﻿{
+    "dataset_id":  "A3_REAL_V2_COMPLETE_20261023",
+    "created_local":  "2026-10-23T20:12:18.7256183+07:00",
+    "assembler_host":  "PC01",
+    "assembler_account":  "ad\\dung.admin",
+    "sources":  [
+                    {
+                        "name":  "acl_bundle",
+                        "source":  "C:\\Users\\dung.admin\\Desktop\\A3_REAL_V2_ACL_SINGLE_20261023",
+                        "files":  71
+                    },
+                    {
+                        "name":  "kerberoast_snapshots",
+                        "source":  "C:\\Users\\dung.admin\\Desktop\\RLADPath-A3\\Collections\\A3_REAL_V2_KERBEROAST_20261023_01",
+                        "files":  36
+                    },
+                    {
+                        "name":  "kerberoast_dc_evidence",
+                        "source":  "\\\\rlad-dc-fsiu\\C$\\RLADPath\\Evidence\\A3\\A3_REAL_V2_KERBEROAST_20261023_01",
+                        "files":  15
+                    },
+                    {
+                        "name":  "kerberoast_endpoint_evidence",
+                        "source":  "\\\\NHAN2\\C$\\Users\\nhan2.user\\Desktop\\RLAD-Audit\\A3_REAL_V2_KERBEROAST_20261023_01",
+                        "files":  6
+                    }
+                ]
+}

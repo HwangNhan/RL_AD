@@ -1,0 +1,26 @@
+﻿{
+    "configuration_id":  "A3_CHOKEPOINT_20261023_01",
+    "phase":  "scaffold",
+    "start_record_id":  17063574,
+    "end_record_id":  17063621,
+    "event_count":  5,
+    "counts_by_event_id":  [
+                               {
+                                   "EventId":  4662,
+                                   "Count":  1
+                               },
+                               {
+                                   "EventId":  4728,
+                                   "Count":  1
+                               },
+                               {
+                                   "EventId":  4739,
+                                   "Count":  1
+                               },
+                               {
+                                   "EventId":  5136,
+                                   "Count":  2
+                               }
+                           ],
+    "exported_local":  "2026-10-23T18:22:04.9447933+07:00"
+}

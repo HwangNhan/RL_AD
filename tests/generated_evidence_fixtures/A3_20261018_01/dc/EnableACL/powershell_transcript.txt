@@ -1,0 +1,18 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261018063000
+Username: AD\dung.admin
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+**********************
+PS C:\> # Phase: Enable ACL Abuse
+PS C:\> $targetGroup = Get-ADGroup "GG_A3_ACL_TARGET"
+PS C:\> $user = Get-ADUser "nhan2.user"
+PS C:\> $acl = Get-Acl "AD:$($targetGroup.DistinguishedName)"
+PS C:\> $rule = New-Object System.DirectoryServices.ActiveDirectoryAccessRule($user.SID,"WriteProperty","Allow",[Guid]"bf9679c0-0de6-11d0-a285-00aa003049e2")
+PS C:\> $acl.AddAccessRule($rule)
+PS C:\> Set-Acl -Path "AD:$($targetGroup.DistinguishedName)" -AclObject $acl
+PS C:\> # SharpHound collection triggered for acl_abuse
+**********************
+Windows PowerShell transcript end
+End time: 20261018063620
+**********************

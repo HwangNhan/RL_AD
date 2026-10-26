@@ -1,0 +1,21 @@
+# Claim status of the V2.2 fixtures (kept outside the hash-locked fixture code on purpose).
+# Only alert_switch supports a primary V2.2 claim. Nothing here is used by acceptance or by the headline conclusion
+# unless it is listed under primary_claims.
+primary_claims: [alert_switch]
+fixtures:
+  alert_switch:
+    status: primary
+    excluded_from_primary_claims: false
+  failure_recovery_switch:
+    status: secondary
+    excluded_from_primary_claims: true
+    note: recovery switches are reported separately and are never counted in the primary acceptance.
+  failure_value_switch:
+    status: diagnostic_low_occupancy
+    excluded_from_primary_claims: true
+    note: >
+      It satisfies the written criteria only through a state with occupancy about 2e-5. switch_depth (7) counts every
+      action taken before the decision state, failed attempts included, while witness_length (6) is the length of the
+      successful minimal path that passes through the same AD state. The state has 3 controlled principals, so 2 successful
+      actions plus 5 failed attempts; the two numbers measure different things and the large depth is the reason the
+      occupancy is tiny. Not further optimised before Review 2.

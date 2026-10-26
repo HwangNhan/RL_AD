@@ -1,0 +1,24 @@
+2026-10-23T18:32:45.1361925+07:00|INFORMATION|This version of SharpHound is compatible with the 5.0.0 Release of BloodHound
+2026-10-23T18:32:45.1539160+07:00|INFORMATION|SharpHound Version: 2.16.0.0
+2026-10-23T18:32:45.1539160+07:00|INFORMATION|SharpHound Common Version: 4.8.0.0
+2026-10-23T18:32:45.2299181+07:00|INFORMATION|Resolved Collection Methods: Group, GPOLocalGroup, Trusts, ACL, Container, ObjectProps, CertServices
+2026-10-23T18:32:45.2545377+07:00|INFORMATION|Initializing SharpHound at 6:32 PM on 10/23/2026
+2026-10-23T18:32:45.6175015+07:00|INFORMATION|Flags: Group, GPOLocalGroup, Trusts, ACL, Container, ObjectProps, CertServices
+2026-10-23T18:32:45.6678332+07:00|INFORMATION|Beginning LDAP search for ad.rladpath.com
+2026-10-23T18:32:45.6678332+07:00|INFORMATION|Collecting AdminSDHolder data for ad.rladpath.com
+2026-10-23T18:32:45.7169167+07:00|INFORMATION|AdminSDHolder ACL hash 6A67A39C484BCA58A47C26378171CC5B3380FC5E calculated for ad.rladpath.com.
+2026-10-23T18:32:45.8357652+07:00|INFORMATION|[CommonLib ACLProc]Building GUID Cache for AD.RLADPATH.COM
+2026-10-23T18:32:46.2555210+07:00|INFORMATION|Beginning LDAP search for ad.rladpath.com Configuration NC
+2026-10-23T18:32:46.6632754+07:00|INFORMATION|Producer has finished, closing LDAP channel
+2026-10-23T18:32:46.6733415+07:00|INFORMATION|LDAP channel closed, waiting for consumers
+2026-10-23T18:32:47.3683693+07:00|INFORMATION|Consumers finished, closing output channel
+2026-10-23T18:32:47.4594166+07:00|INFORMATION|Output channel closed, waiting for output task to complete
+Closing writers
+2026-10-23T18:32:47.4983254+07:00|INFORMATION|Status: 368 objects finished (+368 368)/s -- Using 46 MB RAM
+2026-10-23T18:32:47.4983254+07:00|INFORMATION|Enumeration finished in 00:00:01.8357422
+2026-10-23T18:32:47.5463819+07:00|INFORMATION|Saving cache with stats: 20 ID to type mappings.
+ 1 name to SID mappings.
+ 0 machine sid mappings.
+ 4 sid to domain mappings.
+ 0 global catalog mappings.
+2026-10-23T18:32:47.5613646+07:00|INFORMATION|SharpHound Enumeration Completed at 6:32 PM on 10/23/2026! Happy Graphing!

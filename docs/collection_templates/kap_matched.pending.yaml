@@ -1,0 +1,23 @@
+# TEMPLATE ONLY: collect under the baseline's reviewed condition ID.
+status: pending_collection
+role: kap_matched
+dataset_id: null
+collection_condition_id: null
+matched_conditions_reviewed: false
+collection:
+  collector_account: null
+  collector_host: null
+  sharphound_version: null
+  collection_methods: []
+  exact_command: null
+  utc_started: null
+  utc_completed: null
+  completeness: pending_review
+availability:
+  expected_or_observed_online: []
+  observed_offline: []
+  non_windows: []
+  errors: []
+declared_changes: []
+observed_evidence: []
+exploit_success_verified: false

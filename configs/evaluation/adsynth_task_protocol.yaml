@@ -1,0 +1,12 @@
+protocol_version: adsynth-action-state-v3
+status: completed
+dataset_id: UP_43e41dd21ecb4860
+run_id: 20261022T110335704132Z_12a47666
+artifact: outputs/adsynth_task_discovery/20261022T110335704132Z_12a47666/protocol.json
+artifact_sha256: b2390dc03a0ad54e57f4949aa7ade2515302eb4d8e5d8ff8466ad1961f2028d4
+seed: 20261022
+task_counts:
+  total: 16
+  train: 8
+  development: 4
+  test: 4

@@ -1,0 +1,64 @@
+plan_version: v2_1-generation-plan-v1
+status: locked_before_generation
+purpose: Development graphs for V2.1 with the adaptive-opportunity gate; holdout seeds
+  stay unused until the task gate, reward/risk and Q-learning hyperparameters are
+  locked.
+adsynth:
+  source_path: C:\Users\NguyenNhan\Downloads\ADSynth-main\ADSynth-main
+  source_fingerprint_sha256: fe55786e418d1eb011eaba502ed6117c19dc411a7458466f8279b00dcf36a603
+  preset: adsynth/experiment_params/vul_1k.json
+  preset_sha256: c1f1483841ce1356859f881f18122f98eb1cbca64fe1e06062b72b3405d50dbb
+  only_fields_changed:
+  - seed
+  - graph_name
+profile: vul_1k
+development_seeds:
+- 2026102501
+- 2026102502
+- 2026102503
+- 2026102504
+holdout_candidate_seeds:
+- 2026102511
+- 2026102512
+forbidden_seeds:
+- 2026102411
+rules:
+- generate only the development seeds in the listed order
+- holdout seeds are not generated in this phase
+- no seed is skipped, added or replaced after results are seen
+- no Q-learning, no risk-table change, no official run in this phase
+tracked_files:
+  generator_wrapper:
+    path: scripts/generate_adsynth_candidate.py
+    sha256: b73ea739b2e021f43f58969572b5f26112a13420344f88996b4889e844d592a1
+  generator_source_audit:
+    path: scripts/audit_adsynth_source.py
+    sha256: d5081eeebb5f21c4e39be3aac8eed636314d743ac457fa9266706c5d507381d5
+  converter:
+    path: scripts/convert_adsynth_to_sharphound.py
+    sha256: 2d7b0e909e0e3dc8d97ac00a93fa7bc6b433d3c18629a113defb6feeb2e21474
+  importer:
+    path: src/rladpath/data/snapshot_importer.py
+    sha256: 6b1acdf922dc4f7fee405527e18d0df03acd20177ac8e790d1557963f9182880
+  intake:
+    path: src/rladpath/api/intake.py
+    sha256: 818217b3178823c55e4f6675b117bdb608c4bb53686fee0127260d81d42e5eb5
+  action_model:
+    path: src/rladpath/actions/action_model.py
+    sha256: 7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a
+  adaptive_gate:
+    path: src/rladpath/experiment_v2/adaptive_gate.py
+    sha256: b227c13d8a4b759b58bd98f2d22478da310c313fb7a82d8ed1926203ad80894c
+  v2_environment:
+    path: src/rladpath/experiment_v2/env_v3.py
+    sha256: a4b2e8f963540068b8004349c0422ed2de424676a4a5aad2ec390416c9c4fbf5
+  risk_table:
+    path: configs/v2_action_risk.yaml
+    sha256: db885df12ad6f7b7040f33f957079847d26b071dfd477eae6dd3962f62576a27
+  risk_table_a3:
+    path: configs/v2_action_risk_a3.yaml
+    sha256: 41dc76d5ad5686a7e57d617e7351d96d98d0a97ffb8e2789cffedb48dc27de8f
+  v2_config:
+    path: configs/v2.yaml
+    sha256: 57ef184c1f157ac88bedeea4e73cf0cfb5eafee755a3f381f62aa2e7f1431611
+plan_sha256: 38fd46949df5b4843d4eb0e0b4f832f6e905c549bc3e70a1fe1a72ab99f9332c

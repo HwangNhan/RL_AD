@@ -1,0 +1,33 @@
+amendment: v2_2_pilot_gate_amendment_v1
+applies_to: runs after this file was locked; the first pilot keeps its verdict failed_under_original_gate
+risk_freeze_sha256: 2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5
+pilot_verdict_sha256: 0ba789654e35d9327ed5c12cca6ce06c4100bae1c457bcc3aa8f8a0a5b3e7bbc
+reason: The original diagnostic gate counted a state reached with probability 1e-5
+  as much as one reached with probability 0.17 (unweighted switch accuracy) and any
+  uncovered state as a failure (fallback count = 0), while the objective is expected
+  return.
+gate:
+  replay_validity: 1.0
+  min_seeds_passing: 4
+  min_q_over_dp: 0.95
+  min_weighted_switch_accuracy: 0.9
+  max_wrong_switch_occupancy: 0.05
+  max_invalid_actions: 0
+  max_fallback_occupancy_mass: 0.02
+  max_fallback_value_impact_ratio: 0.005
+aggregate_rule: 'per cluster: the mean over the five seeds meets the threshold and
+  at least 4 of 5 seeds meet it; replay, invalid actions, fallback mass/impact and
+  wrong-switch occupancy must hold for every seed. q_minus_static must be > 0 in at
+  least 4 of 5 seeds.'
+secondary_reported:
+- unweighted_switch_accuracy
+- fallback_state_count
+- q_minus_bfs
+- q_minus_static
+- q_minus_replanning_dijkstra
+- dp_regret
+fallback_semantics: 'deterministic: first legal action by id; reads no DP, oracle,
+  label or ground truth; counted as part of the policy in exact evaluation. fallback_value_impact
+  is a diagnostic (value gain if the DP action were used at uncovered states) and
+  never part of the policy.'
+sha256: 1ce9ef38588414fc7a1243379022885669f63229d6479ad07003e4bdd1b632f4

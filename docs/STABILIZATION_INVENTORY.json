@@ -1,0 +1,406 @@
+[
+  {
+    "path": "gen_mocks.py",
+    "lines": 114
+  },
+  {
+    "path": "pytest.ini",
+    "lines": 5
+  },
+  {
+    "path": "README.md",
+    "lines": 129
+  },
+  {
+    "path": "requirements.txt",
+    "lines": 3
+  },
+  {
+    "path": "run_pipeline.py",
+    "lines": 42
+  },
+  {
+    "path": "scratch_vite_setup.py",
+    "lines": 156
+  },
+  {
+    "path": "smoke_train.py",
+    "lines": 13
+  },
+  {
+    "path": "docs/A1_COMPLETION_REPORT.md",
+    "lines": 199
+  },
+  {
+    "path": "docs/JSON_TO_ATTACK_GRAPH.md",
+    "lines": 79
+  },
+  {
+    "path": "docs/json_to_rl_pipeline.txt",
+    "lines": 43
+  },
+  {
+    "path": "docs/schema_report.md",
+    "lines": 56
+  },
+  {
+    "path": "docs/STABILIZATION_CHECKSUMS_BEFORE.json",
+    "lines": 151
+  },
+  {
+    "path": "frontend/API_REQUIREMENTS.md",
+    "lines": 49
+  },
+  {
+    "path": "frontend/DATA_MAPPING.md",
+    "lines": 60
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "lines": 2888
+  },
+  {
+    "path": "frontend/package.json",
+    "lines": 39
+  },
+  {
+    "path": "frontend/postcss.config.js",
+    "lines": 6
+  },
+  {
+    "path": "frontend/README.md",
+    "lines": 39
+  },
+  {
+    "path": "frontend/tailwind.config.ts",
+    "lines": 33
+  },
+  {
+    "path": "frontend/tsconfig.app.json",
+    "lines": 28
+  },
+  {
+    "path": "frontend/tsconfig.json",
+    "lines": 7
+  },
+  {
+    "path": "frontend/tsconfig.node.json",
+    "lines": 20
+  },
+  {
+    "path": "frontend/vite.config.ts",
+    "lines": 15
+  },
+  {
+    "path": "scripts/create_manifest.py",
+    "lines": 19
+  },
+  {
+    "path": "scripts/export_ui_results.py",
+    "lines": 94
+  },
+  {
+    "path": "scripts/generate_quality_report.py",
+    "lines": 103
+  },
+  {
+    "path": "scripts/organize_a1_dataset.py",
+    "lines": 645
+  },
+  {
+    "path": "scripts/package_a1.py",
+    "lines": 39
+  },
+  {
+    "path": "scripts/update_ui_data.py",
+    "lines": 117
+  },
+  {
+    "path": "tests/test_a1_datasets.py",
+    "lines": 76
+  },
+  {
+    "path": "tests/test_a1_semantic.py",
+    "lines": 102
+  },
+  {
+    "path": "tests/test_attack_path_env.py",
+    "lines": 80
+  },
+  {
+    "path": "tests/test_bfs_agent.py",
+    "lines": 120
+  },
+  {
+    "path": "tests/test_cli_integration.py",
+    "lines": 220
+  },
+  {
+    "path": "tests/test_data_validation.py",
+    "lines": 114
+  },
+  {
+    "path": "tests/test_graph_semantic_diff.py",
+    "lines": 98
+  },
+  {
+    "path": "tests/test_hygiene_ui_quality.py",
+    "lines": 64
+  },
+  {
+    "path": "tests/test_rl_metrics.py",
+    "lines": 35
+  },
+  {
+    "path": "ui/css/main.css",
+    "lines": 341
+  },
+  {
+    "path": "ui/js/data.js",
+    "lines": 29
+  },
+  {
+    "path": "ui/js/main.js",
+    "lines": 16
+  },
+  {
+    "path": "ui/js/router.js",
+    "lines": 17
+  },
+  {
+    "path": "ui/js/components/Layout.js",
+    "lines": 9
+  },
+  {
+    "path": "ui/js/mock/data.js",
+    "lines": 298
+  },
+  {
+    "path": "ui/js/pages/ADGraph.js",
+    "lines": 112
+  },
+  {
+    "path": "ui/js/pages/AttackPath.js",
+    "lines": 13
+  },
+  {
+    "path": "ui/js/pages/ChokePoints.js",
+    "lines": 12
+  },
+  {
+    "path": "ui/js/pages/Dashboard.js",
+    "lines": 14
+  },
+  {
+    "path": "ui/js/pages/QLearning.js",
+    "lines": 111
+  },
+  {
+    "path": "ui/js/pages/Settings.js",
+    "lines": 40
+  },
+  {
+    "path": "src/rladpath/pipeline.py",
+    "lines": 276
+  },
+  {
+    "path": "src/rladpath/scenarios.py",
+    "lines": 35
+  },
+  {
+    "path": "src/rladpath/actions/action_model.py",
+    "lines": 113
+  },
+  {
+    "path": "src/rladpath/agents/qlearning.py",
+    "lines": 106
+  },
+  {
+    "path": "src/rladpath/baselines/bfs.py",
+    "lines": 23
+  },
+  {
+    "path": "src/rladpath/data/dataset_loader.py",
+    "lines": 44
+  },
+  {
+    "path": "src/rladpath/data/manifest.py",
+    "lines": 71
+  },
+  {
+    "path": "src/rladpath/data/quality.py",
+    "lines": 31
+  },
+  {
+    "path": "src/rladpath/data/semantic_diff.py",
+    "lines": 99
+  },
+  {
+    "path": "src/rladpath/data/validator.py",
+    "lines": 40
+  },
+  {
+    "path": "src/rladpath/env/attack_path_env.py",
+    "lines": 102
+  },
+  {
+    "path": "src/rladpath/graph/capability_graph.py",
+    "lines": 139
+  },
+  {
+    "path": "legacy/src/analyze_acl_actions.py",
+    "lines": 170
+  },
+  {
+    "path": "legacy/src/analyze_choke_points.py",
+    "lines": 184
+  },
+  {
+    "path": "legacy/src/attack_path_env.py",
+    "lines": 186
+  },
+  {
+    "path": "legacy/src/audit_capability_graph.py",
+    "lines": 160
+  },
+  {
+    "path": "legacy/src/build_capability_graph.py",
+    "lines": 328
+  },
+  {
+    "path": "legacy/src/build_mvp_graph.py",
+    "lines": 146
+  },
+  {
+    "path": "legacy/src/collect_attack_paths.py",
+    "lines": 257
+  },
+  {
+    "path": "legacy/src/define_rl_actions.py",
+    "lines": 182
+  },
+  {
+    "path": "legacy/src/evaluate_qlearning.py",
+    "lines": 259
+  },
+  {
+    "path": "legacy/src/inspect_acls.py",
+    "lines": 130
+  },
+  {
+    "path": "legacy/src/inspect_localgroups.py",
+    "lines": 231
+  },
+  {
+    "path": "legacy/src/inspect_sessions.py",
+    "lines": 73
+  },
+  {
+    "path": "legacy/src/simulate_remediation.py",
+    "lines": 422
+  },
+  {
+    "path": "legacy/src/test_env_mvp.py",
+    "lines": 90
+  },
+  {
+    "path": "legacy/src/test_paths.py",
+    "lines": 110
+  },
+  {
+    "path": "legacy/src/test_qlearning.py",
+    "lines": 115
+  },
+  {
+    "path": "legacy/src/test_reward.py",
+    "lines": 88
+  },
+  {
+    "path": "legacy/src/test_state_tabular.py",
+    "lines": 92
+  },
+  {
+    "path": "legacy/src/train_qlearning.py",
+    "lines": 178
+  },
+  {
+    "path": "frontend/src/App.tsx",
+    "lines": 34
+  },
+  {
+    "path": "frontend/src/index.css",
+    "lines": 9
+  },
+  {
+    "path": "frontend/src/lucide.d.ts",
+    "lines": 1
+  },
+  {
+    "path": "frontend/src/main.tsx",
+    "lines": 13
+  },
+  {
+    "path": "frontend/src/adapters/a1-results-adapter.ts",
+    "lines": 56
+  },
+  {
+    "path": "frontend/src/pages/AttackGraphPage.tsx",
+    "lines": 603
+  },
+  {
+    "path": "frontend/src/pages/DataSourcesPage.tsx",
+    "lines": 113
+  },
+  {
+    "path": "frontend/src/pages/OverviewPage.tsx",
+    "lines": 118
+  },
+  {
+    "path": "frontend/src/pages/PathAnalysisPage.tsx",
+    "lines": 220
+  },
+  {
+    "path": "frontend/src/pages/PlannedFeaturePage.tsx",
+    "lines": 19
+  },
+  {
+    "path": "frontend/src/services/mock-data-provider.ts",
+    "lines": 70
+  },
+  {
+    "path": "frontend/src/types/index.ts",
+    "lines": 61
+  },
+  {
+    "path": "frontend/src/utils/cn.ts",
+    "lines": 6
+  },
+  {
+    "path": "frontend/src/components/layout/Layout.tsx",
+    "lines": 114
+  },
+  {
+    "path": "configs/scenarios/A1.yaml",
+    "lines": 7
+  },
+  {
+    "path": "configs/scenarios/A2.yaml",
+    "lines": 9
+  },
+  {
+    "path": "configs/scenarios/asrep.yaml",
+    "lines": 10
+  },
+  {
+    "path": "configs/scenarios/kerberoast.yaml",
+    "lines": 11
+  },
+  {
+    "path": "configs/scenarios/local_admin.yaml",
+    "lines": 27
+  },
+  {
+    "path": "configs/scenarios/toy.yaml",
+    "lines": 7
+  }
+]

@@ -1,0 +1,65 @@
+﻿import { Routes, Route, Navigate } from 'react-router-dom'
+import {lazy,Suspense} from 'react'
+import Layout from '@/components/layout/Layout'
+import OverviewPage from '@/pages/OverviewPage'
+import DataPage from '@/pages/DataPage'
+import AnalysisWorkspacePage from '@/pages/AnalysisWorkspacePage'
+import UnifiedAnalysisProgressPage from '@/pages/UnifiedAnalysisProgressPage'
+import LegacyAnalysisWorkspacePage from '@/pages/LegacyAnalysisWorkspacePage'
+import ResultsPage from '@/pages/ResultsPage'
+import UnifiedResultPage,{UnifiedResultLandingPage} from '@/pages/UnifiedResultPage'
+import EvidencePage from '@/pages/EvidencePage'
+import AnalysisHistoryPage from '@/pages/AnalysisHistoryPage'
+import LegacyAnalysisHistoryPage from '@/pages/LegacyAnalysisHistoryPage'
+import DataSourcesPage from '@/pages/DataSourcesPage'
+import PathAnalysisPage from '@/pages/PathAnalysisPage'
+import SystemInfoPage from '@/pages/SystemInfoPage'
+import ResearchPage from '@/pages/ResearchPage'
+import VerifiedResearchPage from '@/pages/VerifiedResearchPage'
+import Review2Page from '@/pages/Review2Page'
+import RlDevelopmentPage from '@/pages/RlDevelopmentPage'
+import LiveProvider from '@/state/LiveProvider'
+import AnalysisProvider from '@/state/AnalysisProvider'
+import DisplayModeProvider from '@/state/DisplayModeProvider'
+const AttackGraphPage=lazy(()=>import('@/pages/AttackGraphPage'))
+
+function App() {
+  return (
+    <LiveProvider><AnalysisProvider><DisplayModeProvider><Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Navigate to="/overview" replace />} />
+        <Route path="overview" element={<OverviewPage />} />
+        <Route path="data" element={<DataPage />} />
+        <Route path="analysis" element={<AnalysisWorkspacePage />} />
+        <Route path="analysis/:runId" element={<UnifiedAnalysisProgressPage />} />
+        <Route path="analysis-legacy" element={<LegacyAnalysisWorkspacePage />} />
+        <Route path="results" element={<UnifiedResultLandingPage />} />
+        <Route path="results/:runId" element={<UnifiedResultPage />} />
+        <Route path="results-legacy" element={<ResultsPage />} />
+        <Route path="review2" element={<Review2Page />} />
+        <Route path="rl-development" element={<RlDevelopmentPage />} />
+        <Route path="history" element={<AnalysisHistoryPage />} />
+        <Route path="history-legacy" element={<LegacyAnalysisHistoryPage />} />
+        <Route path="evidence" element={<EvidencePage />} />
+        <Route path="data-sources" element={<DataSourcesPage />} />
+        <Route path="attack-graph" element={<Suspense fallback={<p role="status" className="p-8">Đang tải mô-đun đồ thị…</p>}><AttackGraphPage defaultTab="graph" /></Suspense>} />
+        <Route path="graph" element={<Navigate to="/attack-graph" replace />} />
+        <Route path="path-analysis" element={<PathAnalysisPage />} />
+        
+        {/* Các trang thực nghiệm đọc cùng báo cáo, trình bày theo từng mục. */}
+        <Route path="rl-training" element={<ResearchPage focus="Huấn luyện RL" />} />
+        <Route path="choke-points" element={<ResearchPage focus="Ứng viên nút thắt" />} />
+        <Route path="remediation" element={<ResearchPage focus="Mô phỏng khắc phục" />} />
+        <Route path="benchmark" element={<ResearchPage />} />
+        <Route path="reports" element={<ResearchPage focus="Báo cáo thực nghiệm" />} />
+        <Route path="verified-research" element={<VerifiedResearchPage />} />
+        <Route path="architecture" element={<SystemInfoPage />} />
+        <Route path="settings" element={<SystemInfoPage settings />} />
+        
+        <Route path="*" element={<div className="p-8">404 · Không tìm thấy trang</div>} />
+      </Route>
+    </Routes></DisplayModeProvider></AnalysisProvider></LiveProvider>
+  )
+}
+
+export default App

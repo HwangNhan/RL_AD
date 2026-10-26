@@ -1,0 +1,24 @@
+# Contract template only; not collected data and never auto-registered.
+# Select one role; do not invent SID, SPN, hashes or review evidence.
+schema_version: 1
+dataset_id: null
+stage: A3
+snapshot_role: baseline
+scenario_id: null
+status: placeholder_unreviewed
+source_type: sharphound_zip
+collection:
+  collector_host: null
+  collector_account: null
+  sharphound_version: null
+  collection_methods: null
+  utc_started: null
+  utc_completed: null
+  completeness: pending_review
+availability: null
+integrity:
+  source_zip_name: null
+  source_zip_sha256: null
+  json_sha256: {}
+expected_semantic_changes: []
+ground_truth_review: pending_review

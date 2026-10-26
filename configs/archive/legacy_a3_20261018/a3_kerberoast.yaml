@@ -1,0 +1,20 @@
+dataset_id: A3_KERBEROAST_27b8bf1928f4b778
+stage: A3
+snapshot_role: kerberoast
+dataset_dir: A3/normalized/kerberoast/json
+manifest: A3/normalized/kerberoast/manifest.yaml
+output_dir: outputs/A3_current/20261018T160413Z/kerberoast
+baseline_dir: A3/normalized/baseline/json
+visibility: private
+role: experiment
+collection_status: lab_kerberoast
+ui_export: true
+ui_label: A3 – Kerberoast/TGS
+ui_role: kerberoast
+ui_scenario_id: a3_kerberoast_tgs
+ui_max_steps: 10
+ui_gamma: 0.9
+ui_run_id: 20261018T160901824850Z_136428fb
+ui_analysis_run_id: 20261018T161554708428Z_5ffcab6c
+ui_episodes: 30
+ui_seed: 42

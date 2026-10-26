@@ -1,0 +1,30 @@
+id: A1_screening_budget_v1
+kind: reliability_amendment
+supersedes_for_these_files: A1_reliability_v1
+created_at: '2026-10-26T07:27:01.042738+00:00'
+scientific_change: false
+statement: Restores the pre-amendment operational screening budget (enumeration cap,
+  exact-DP cap) and makes the gate verdict tri-state. No change to the environment,
+  learning algorithm, hyperparameters, seeds, episodes, reward/risk, baselines, gate
+  thresholds, minimal-path or dependency definitions, historical artifacts/configs,
+  UI or data.
+files:
+- path: src/rladpath/experiment_v2/v22.py
+  old_sha256: 9a65611af5b68550666e4924734634d1e8efbadb040fbc447e54210d436f3da1
+  new_sha256: a25cb57b9a7adfb617cad35391c878c74f761fc30119a67a490c645c8d76b106
+  legacy_copy: legacy_sources/src/rladpath/experiment_v2/v22.py
+  locked_in:
+  - configs/v2_2_generation_plan.yaml
+  - configs/v2_2_q_config_frozen_v1.yaml
+  - configs/v2_2_risk_freeze.yaml
+  - configs/v2_2_structural_extension_plan_v1.yaml
+  - configs/v2_3_tuning_plan_v1.yaml
+  change: 'screening budget: enumeration bounded by its operational cap AND the shared
+    absolute deadline; the exact DP starts from what enumeration left over and records
+    dp_budget_seconds. No gate threshold changed.'
+also_changed_unlocked:
+- path: src/rladpath/experiment_v2/auto_analysis.py
+  sha256: 5ede8d8cf22c4aa0a1aa72c1333d323b300f2adae9a57cc65453d416bada5974
+- path: src/rladpath/experiment_v2/auto_task_selection.py
+  sha256: 5a32fcb961c1cba2ab1d0c76e0a10604021de7ae8411802beb97294ab68affa6
+manifest_sha256: 8742d7bbdf782d7d03138db43a8ddffb33ad7719ecf502c467b04d3dd8791b62

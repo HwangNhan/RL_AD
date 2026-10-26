@@ -1,0 +1,165 @@
+# Experiment V2 configuration. Every number here is a modeled assumption (calibrated: false).
+# Workflow: `python scripts/run_v2.py tasks` fills the selected-task block at the end of this file from structure only,
+# then `lock` records the config hash. Evaluation refuses to run on an unlocked or modified config.
+version: v2-1
+status: locked           # set by `lock` after the task list was fixed from structure only
+config_sha256: 4c0712115b2fd1581f4125fc0d891be5dc1bf2c24e835fdd20ab087a396b33c4
+lock_version: 2
+locked_files:
+  configs/v2_action_risk.yaml: db885df12ad6f7b7040f33f957079847d26b071dfd477eae6dd3962f62576a27
+  configs/v2_action_risk_a3.yaml: 41dc76d5ad5686a7e57d617e7351d96d98d0a97ffb8e2789cffedb48dc27de8f
+lock_history:
+  - previous_config_sha256: cb29e58a9c1ae5060309ee254a67a49835dad428cfe9d808b41d3356b177ac94
+    previous_scheme: config_only
+    reason: "extend the lock to the content of the two action-risk tables (v2 and a3 supplement); no value of the experiment changed"
+    relocked_at: "2026-10-24T07:02:40Z"
+calibrated: false
+
+data:
+  development:   {name: dev_1413,    raw: datasets/2026-10-23_14-13-33-683.json, sha256: 1ee87de97772a90e6cde2c97d959ea90d397af5522090e04e59f68753adeaccb}
+  report:        {name: report_1414, raw: datasets/2026-10-23_14-14-25-886.json, sha256: 041641348b41d5effe2ba262f7bf028f77795f1227f74120b7c08fce67187b50}
+  output_root: outputs/v2
+  action_table: configs/v2_action_risk.yaml
+
+env:                       # SecurityAwareEnvV3
+  # Locked after the step (a) search (outputs/v2/env_tuning/gap_search.json): old 3 / 0.5 -> new 2 / 1.5.
+  # Reason: a more active SOC model (lower block threshold, detection sensitivity rising with the alert level).
+  # It was NOT chosen because it gave the largest DP-vs-static gap. On the 2-hop trial task the gap stayed below the
+  # pre-declared criterion (gap > 2*SE and >= 1.0): 0.07 -> 0.27 -> 0.52 -> 1.00 (SE 0.25-0.73), which is expected for
+  # a short route and is not a model error. No fourth tightening was run.
+  k_alert: 1.5             # p_detect = min(1, p_base * (1 + k * alert_level))   [was 0.5]
+  alert_threshold: 2       # alert >= threshold blocks the operation (episode ends)   [was 3]
+  soc_block_penalty: 50.0
+  abandon_uses_dead_end_penalty: true
+reward:
+  profile: R3_SECURITY_AWARE_V1
+  goal: 100.0
+  step: -1.0
+  effort_weight: 1.0
+  detection_weight: 4.0
+  failure_penalty: -5.0
+  dead_end_penalty: -10.0
+
+tasks:
+  horizon: 6
+  selection_seed: 20261024
+  per_file_wanted: 12      # goal 8-15 per file
+  max_pairs: 3000
+  screen_seconds: 600
+  screen_pair_seconds: 5.0
+  screen_max_states: 30000
+  min_route_groups: 2
+  risk_measure: block_probability_v3   # P(blocked before goal) along the route under the locked env parameters
+  min_risk_spread: 0.10                # unchanged threshold; the measure now depends on k_alert and alert_threshold
+  max_per_target: 4
+  selection_basis: structure_and_modeled_exposure_only
+
+baselines:
+  dijkstra_lambda: 1.0
+  dijkstra_effort_weight: 1.0
+  replan_observes_alert: true
+  planner_max_states: 20000
+  planner_max_seconds: 30
+exact_dp:
+  max_states: 300000
+
+q_learning:
+  train_seeds: [5001, 5002, 5003, 5004, 5005]
+  # Pre-lock calibration of the Q-learning budget (documented in summary.md): evaluated on evaluation seeds disjoint from
+  # the final ones (77,000,000+i, 20,000 episodes, 5 training seeds), tasks 1 and 3 only. Fixed alpha 0.2 flapped in the
+  # stochastic environment (per-seed mean 64.9-76.6, DOMAIN ADMINS -3.3 vs DP -1.17). Visit-based alpha 0.5/sqrt(n):
+  # 76.48 (DP 76.85) and -1.74 (DP -1.17). More episodes did not help.
+  episodes: 3000
+  alpha: 0.5
+  alpha_schedule: visit
+  gamma: 1.0
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.999
+  exploration: epsilon_greedy
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+
+evaluation:
+  episodes: 50000          # reference sample size for every simulated method (SE ~0.2-0.35 return units)
+  seed_base: 9000000       # common random numbers: seed_base + i for every method
+  trial: {tasks: 1, episodes: 200, q_episodes: 1500, q_seeds: 1}
+
+choke:                     # step 6: ranking from policy rollouts, compared with graph baselines and exact ground truth
+  rollout_episodes: 20000
+  topk: [1, 3, 5]
+  posture_episodes: 10000
+  retrain_seeds: [5001, 5002, 5003]
+  ground_truth_limits: {max_states: 400000, max_seconds: 120.0, max_raw_paths: 400000}
+
+sensitivity:
+  detection_scale: [0.7, 1.3]
+  alert_threshold: [2, 4]
+ablation:
+  additive_env: {k_alert: 0.0, alert_threshold: 99, soc_block_penalty: 0.0}
+
+# --- selected tasks (written by run_v2.py tasks) ---
+selected_tasks:
+  note: 'Single evaluation set: all 4 tasks qualified on dev_1413 (14-13). report_1414
+    (14-14) yielded 0 tasks at every goal mode (288/300 scheduled pairs rejected by
+    the entry gate, the other 12 have a single minimal path), so there is no train/development/holdout
+    split. Selection used structure and modeled exposure only.'
+  selection_criteria:
+    min_route_groups: 2
+    min_risk_spread: 0.1
+    risk_measure: block_probability_v3
+    branching_point_required: true
+    per_task_enumeration_budget: 30000 states / 5 s
+  tasks:
+  - task_id: v2_3325dfb60e4f26
+    dataset: dev_1413
+    entry: S-1-5-21-883232822-274137685-4173207997-1814
+    target: TESTLAB.LOCALE-S-1-5-32-544
+    entry_name: T1 DEFAULT APPLICATION SERVER@TESTLAB.LOCALE
+    target_name: ADMINISTRATORS@TESTLAB.LOCALE
+    horizon: 6
+    goal_mode: OBJECT_CONTROL
+    minimal_paths: 40
+    route_groups: 13
+    block_spread: 0.4
+    branching_points: 3
+    max_branching_factor: 16
+  - task_id: v2_7848609870e53f
+    dataset: dev_1413
+    entry: S-1-5-21-883232822-274137685-4173207997-1638
+    target: TESTLAB.LOCALE-S-1-5-32-544
+    entry_name: WS-00080@TESTLAB.LOCALE
+    target_name: ADMINISTRATORS@TESTLAB.LOCALE
+    horizon: 6
+    goal_mode: OBJECT_CONTROL
+    minimal_paths: 40
+    route_groups: 13
+    block_spread: 0.4
+    branching_points: 3
+    max_branching_factor: 16
+  - task_id: v2_3894e9bbba1787
+    dataset: dev_1413
+    entry: S-1-5-21-883232822-274137685-4173207997-1161
+    target: S-1-5-21-883232822-274137685-4173207997-512
+    entry_name: KFURLER00151@TESTLAB.LOCALE
+    target_name: DOMAIN ADMINS@TESTLAB.LOCALE
+    horizon: 6
+    goal_mode: OBJECT_CONTROL
+    minimal_paths: 39
+    route_groups: 13
+    block_spread: 0.19999999999999996
+    branching_points: 3
+    max_branching_factor: 15
+  - task_id: v2_f81083beca0ed8
+    dataset: dev_1413
+    entry: S-1-5-21-883232822-274137685-4173207997-1570
+    target: TESTLAB.LOCALE-S-1-5-32-544
+    entry_name: WS-00036@TESTLAB.LOCALE
+    target_name: ADMINISTRATORS@TESTLAB.LOCALE
+    horizon: 6
+    goal_mode: OBJECT_CONTROL
+    minimal_paths: 40
+    route_groups: 13
+    block_spread: 0.4
+    branching_points: 3
+    max_branching_factor: 16

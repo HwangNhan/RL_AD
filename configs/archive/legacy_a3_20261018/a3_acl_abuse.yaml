@@ -1,0 +1,20 @@
+dataset_id: A3_ACL_ABUSE_835df651ac2b71bf
+stage: A3
+snapshot_role: acl_abuse
+dataset_dir: A3/normalized/acl_abuse/json
+manifest: A3/normalized/acl_abuse/manifest.yaml
+output_dir: outputs/A3_current/20261018T160413Z/acl_abuse
+baseline_dir: A3/normalized/baseline/json
+visibility: private
+role: experiment
+collection_status: lab_acl_abuse
+ui_export: true
+ui_label: A3 – ACL Abuse
+ui_role: primary
+ui_scenario_id: a3_acl_addmember
+ui_max_steps: 10
+ui_gamma: 0.9
+ui_run_id: 20261018T160857933869Z_a633e5ba
+ui_analysis_run_id: 20261018T161554217595Z_b47557e3
+ui_episodes: 30
+ui_seed: 42

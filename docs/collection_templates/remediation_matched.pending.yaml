@@ -1,0 +1,25 @@
+# TEMPLATE ONLY: this is a future lab observation, distinct from graph simulation.
+status: pending_collection
+role: remediation_matched
+dataset_id: null
+collection_condition_id: null
+matched_conditions_reviewed: false
+collection:
+  collector_account: null
+  collector_host: null
+  sharphound_version: null
+  collection_methods: []
+  exact_command: null
+  utc_started: null
+  utc_completed: null
+  completeness: pending_review
+availability:
+  expected_or_observed_online: []
+  observed_offline: []
+  non_windows: []
+  errors: []
+baseline_dataset_id: null
+kap_dataset_id: null
+approved_change_record: null
+observed_privilege_removal: null
+exploit_success_verified: false

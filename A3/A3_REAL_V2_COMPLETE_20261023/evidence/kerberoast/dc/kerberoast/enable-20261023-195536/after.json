@@ -1,0 +1,27 @@
+﻿{
+    "configuration_id":  "A3_REAL_V2_KERBEROAST_20261023_01",
+    "phase":  "kerberoast_enabled",
+    "completed_local":  "2026-10-23T19:55:47.6730861+07:00",
+    "starting_security_record_id":  17091166,
+    "ending_security_record_id":  17091214,
+    "account":  "svc_sql",
+    "account_sid":  "S-1-5-21-1466586123-1960960237-480500863-1116",
+    "distinguished_name":  "CN=SQL Service Lab,OU=Lab-ServiceAccounts,OU=RLADPath-Lab,DC=ad,DC=rladpath,DC=com",
+    "enabled":  true,
+    "service_principal_names":  [
+                                    "MSSQLSvc/rlad-sql.ad.rladpath.com:1433"
+                                ],
+    "expected_spn":  "MSSQLSvc/rlad-sql.ad.rladpath.com:1433",
+    "exact_expected_spn_count":  1,
+    "unexpected_spns":  [
+
+                        ],
+    "password_never_expires":  true,
+    "password_last_set":  "2026-09-17T04:37:16.2054404+07:00",
+    "admin_count":  null,
+    "member_of":  [
+
+                  ],
+    "relevant_event_count":  1,
+    "evidence_directory":  "C:\\RLADPath\\Evidence\\A3\\A3_REAL_V2_KERBEROAST_20261023_01\\kerberoast\\enable-20261023-195536"
+}

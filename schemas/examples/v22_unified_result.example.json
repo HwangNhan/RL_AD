@@ -1,0 +1,181 @@
+{
+  "contract_version": "RL_ADPATH_V2_2_UNIFIED",
+  "run_id": "u2b1f6e4a5c7d4890aa11",
+  "analysis_level": "adaptive_comparison",
+  "ground_truth_status": "complete",
+  "comparison_status": "eligible",
+  "dataset": {
+    "dataset_id": "UP_c35f66d88a14ea39",
+    "entry": "S-1-5-21-883232822-274137685-4173207997-980110",
+    "entry_name": "EX01C0@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+    "target_name": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+    "goal_mode": "OBJECT_CONTROL",
+    "horizon": 9,
+    "action_model_version": "a3-capabilities-v2"
+  },
+  "integrity": {
+    "risk_frozen": true,
+    "q_frozen": true,
+    "risk_freeze_sha256": "2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5",
+    "q_freeze_sha256": "56b4205cc52fbea7e610218d769c38ea8a3c55a3ab4fb9334e13e039c2a8358f",
+    "source_zip_sha256": "c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f"
+  },
+  "graph_summary": {"nodes": 339, "edges": 1052, "actions": 745, "slice_actions": 94},
+  "routes": [
+    {"method": "q_learning", "hops": 7, "steps": [
+      {"action_id": "a1", "type": "SESSION_CREDENTIAL_ACCESS", "capability": "HasSession",
+       "source_id": "S-1-5-21-883232822-274137685-4173207997-980110", "source_name": "EX01C0",
+       "target_id": "S-1-5-21-883232822-274137685-4173207997-980111", "target_name": "EX01U1"},
+      {"action_id": "a2", "type": "CONTROL_OBJECT", "capability": "GenericAll",
+       "source_id": "S-1-5-21-883232822-274137685-4173207997-980111", "source_name": "EX01U1",
+       "target_id": "S-1-5-21-883232822-274137685-4173207997-980119", "target_name": "EX01HVCOMPUTER"}
+    ]},
+    {"method": "bfs", "hops": 7, "steps": []}
+  ],
+  "adaptive_gate": {
+    "pass": true,
+    "reasons": [],
+    "adaptive_value_gap": 9.626869,
+    "min_adaptive_value_gap": 1.0,
+    "policy_switch_states": 4,
+    "uses_q_table_or_outcomes": false
+  },
+  "methods": {
+    "bfs": {"role": "baseline", "objective": "minimize_hop_count", "expected_return": 23.020593,
+      "goal_probability": 0.657809, "replay_valid": true, "evaluator": "exact_expectation_same_environment"},
+    "dijkstra": {"role": "baseline", "objective": "minimize_static_additive_cost", "expected_return": 23.020593,
+      "goal_probability": 0.657809, "replay_valid": true, "evaluator": "exact_expectation_same_environment"},
+    "q_learning": {"role": "learner", "objective": "maximize_discounted_state_dependent_return",
+      "expected_return": 32.401683, "goal_probability": 0.741139, "replay_valid": true,
+      "evaluator": "exact_expectation_same_environment"},
+    "exact_dp": {"role": "oracle", "objective": "upper_bound_not_a_baseline", "expected_return": 32.647462,
+      "goal_probability": 0.742745, "replay_valid": true, "evaluator": "exact_expectation_same_environment"}
+  },
+  "win_tie_loss": {
+    "bfs": {"win": 5, "tie": 0, "loss": 0, "seeds": 5},
+    "dijkstra": {"win": 5, "tie": 0, "loss": 0, "seeds": 5},
+    "replanning_dijkstra": {"win": 5, "tie": 0, "loss": 0, "seeds": 5}
+  },
+  "choke_points": [
+    {
+      "identity": {"kind": "transition_dependency", "subtype": "permission_dependency",
+        "source": "S-1-5-21-...980112", "target": "S-1-5-21-...980113", "relation": "ACLCapability",
+        "capability": "WriteOwner"},
+      "scope": "internal_dependency",
+      "coverage": 1.0,
+      "counterfactual": {"status": "complete_unreachable", "paths_after_removal": 0},
+      "removal_reachability": "unreachable",
+      "ground_truth_status": "complete",
+      "label": "hard_internal_choke_point",
+      "replay_evidence": {"all_paths_replayed": true, "source_graph_unchanged": true}
+    }
+  ],
+  "limitations": [
+    "Graph là overlay topology tổng hợp dựng trên ADSynth, không phải dữ liệu thực nghiệm.",
+    "Mọi xác suất thành công/phát hiện là giả định thiết kế (calibrated = false).",
+    "DP chính xác là oracle (cận trên), không phải đối thủ mà Q-learning phải thắng.",
+    "Hệ thống xếp hạng choke point; không tạo remediation và không thay đổi thư mục thật."
+  ],
+  "artifact_manifest": {
+    "result_path": "outputs/analysis_runs/u2b1f6e4a5c7d4890aa11/result.json",
+    "config_files": {
+      "risk_freeze": "configs/v2_2_risk_freeze.yaml",
+      "q_freeze": "configs/v2_2_q_config_frozen_v1.yaml",
+      "environment": "configs/v2_2.yaml"
+    }
+  },
+  "workflow": {
+    "workflow_version": "auto-analysis-workflow-v1",
+    "mode": "auto",
+    "source_filename": "v22_ext_2026102701.zip",
+    "source_zip_sha256": "c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f",
+    "dataset_id": "UP_c35f66d88a14ea39",
+    "dataset_reused": false,
+    "parent_run_id": null,
+    "stages": ["receiving_zip", "validating_zip", "importing_dataset", "building_graph", "discovering_task",
+      "enumerating_paths", "validating_choke_points", "checking_adaptive_gate", "training",
+      "evaluating_baselines", "replaying", "committing_evidence", "completed"],
+    "elapsed_seconds": 18.4
+  },
+  "task_selection": {
+    "selector_version": "auto-task-selection-v1",
+    "uses_q_table_or_outcomes": false,
+    "mode": "auto",
+    "outcome": "selected",
+    "candidate_pairs_considered": 3,
+    "shortlisted_pairs": 12,
+    "complete_pairs": 3,
+    "reachable_pairs": 2,
+    "adaptive_pairs": 1,
+    "inconclusive_pairs": 0,
+    "selected": {
+      "entry": "S-1-5-21-883232822-274137685-4173207997-980110",
+      "entry_name": "EX01C0@TESTLAB.LOCALE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-980119",
+      "target_name": "EX01HVCOMPUTER.TESTLAB.LOCALE",
+      "goal_mode": "OBJECT_CONTROL",
+      "horizon": 9,
+      "target_security_class": "source_highvalue_object",
+      "entry_security_class": "low_privilege_machine",
+      "route_count": 2,
+      "choke_point_count": 9,
+      "hard_choke_point_count": 4,
+      "adaptive_gate_pass": true,
+      "ground_truth_status": "complete"
+    },
+    "selection_reasons": [
+      "exact enumeration completed (complete_reachable)",
+      "entry low_privilege_machine reaches a source_highvalue_object target",
+      "2 minimal route(s) replayed",
+      "4 hard choke point(s) confirmed by counterfactual removal",
+      "adaptive-opportunity gate passed"
+    ],
+    "rejected_reason_counts": {"target:not Tier-0 and not marked high value by the source": 1104},
+    "search_budgets": {"max_pairs": 12, "max_targets": 12, "max_entries_per_target": 6,
+      "max_states_per_pair": 20000, "max_seconds_per_pair": 8.0, "max_total_seconds": 90.0, "max_distance": 10},
+    "effective_search_limits": {"max_states": 20000, "max_seconds": 8.0},
+    "considered_pairs": [],
+    "tie_break_digest": "6921fed248c3424eb94988a81113491950274ed72e27dbe04311ea1e3dff910f",
+    "selection_seconds": 1.42
+  },
+  "training_summary": {
+    "trained": true,
+    "candidate": "C",
+    "episodes_per_seed": 10000,
+    "exploration": "epsilon_greedy",
+    "alpha": 0.5,
+    "gamma": 1.0,
+    "alpha_schedule": "visit",
+    "reverse_episode_replay": true,
+    "seeds": [21, 22, 23, 24, 25],
+    "seed_count": 5,
+    "completed_seeds": 5,
+    "config_frozen": true,
+    "seed_source": {"plan": "configs/v2_2_tuning_plan_v1.yaml", "key": "confirmation_training_seeds"},
+    "seed_values": [
+      {"seed": 21, "expectedReturn": 32.631172, "qOverDp": 0.999501, "replayValid": true},
+      {"seed": 22, "expectedReturn": 32.565608, "qOverDp": 0.997493, "replayValid": true},
+      {"seed": 23, "expectedReturn": 32.580066, "qOverDp": 0.997936, "replayValid": true},
+      {"seed": 24, "expectedReturn": 32.587292, "qOverDp": 0.998157, "replayValid": true},
+      {"seed": 25, "expectedReturn": 32.222977, "qOverDp": 0.986998, "replayValid": true}
+    ],
+    "expected_return": 32.517423,
+    "q_over_dp": 0.996017,
+    "goal_probability": 0.742193,
+    "replay_valid": true,
+    "seconds_per_seed": 2.084827
+  },
+  "evidence_summary": {
+    "integrity": {"risk_frozen": true, "q_frozen": true},
+    "artifact_manifest": {"result_path": "outputs/analysis_runs/u2b1f6e4a5c7d4890aa11/result.json"},
+    "ground_truth_status": "complete",
+    "choke_point_count": 9,
+    "hard_choke_point_count": 4,
+    "all_methods_replay_valid": true,
+    "replay_evidence_present": true,
+    "limitations": [
+      "Graph là overlay topology tổng hợp dựng trên ADSynth, không phải dữ liệu thực nghiệm."
+    ]
+  }
+}

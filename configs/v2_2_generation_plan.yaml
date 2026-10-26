@@ -1,0 +1,88 @@
+plan_version: v2_2-generation-plan-v1
+status: locked_before_generation
+purpose: 'V2.2 controlled adaptive benchmark: stock ADSynth vul_1k base graphs (seed,
+  graph_name only) plus a declared deterministic overlay. Holdout seeds stay unused
+  until task gate, risk table and Q-learning hyperparameters are locked.'
+adsynth:
+  source_path: C:\Users\NguyenNhan\Downloads\ADSynth-main\ADSynth-main
+  source_fingerprint_sha256: fe55786e418d1eb011eaba502ed6117c19dc411a7458466f8279b00dcf36a603
+  preset: adsynth/experiment_params/vul_1k.json
+  preset_sha256: c1f1483841ce1356859f881f18122f98eb1cbca64fe1e06062b72b3405d50dbb
+  only_fields_changed:
+  - seed
+  - graph_name
+profile: vul_1k
+development_seeds:
+- 2026102601
+- 2026102602
+- 2026102603
+- 2026102604
+holdout_candidate_seeds:
+- 2026102611
+- 2026102612
+forbidden_seeds:
+- 2026102411
+- 2026102412
+- 2026102413
+- 2026102414
+- 2026102501
+- 2026102502
+- 2026102503
+- 2026102504
+rules:
+- generate only the development seeds in the listed order
+- holdout seeds are not generated in this phase
+- no seed is skipped, added or replaced after results are seen
+- no Q-learning, no risk-table change, no official run in this phase
+tracked_files:
+  generator_wrapper:
+    path: scripts/generate_adsynth_candidate.py
+    sha256: b73ea739b2e021f43f58969572b5f26112a13420344f88996b4889e844d592a1
+  generator_source_audit:
+    path: scripts/audit_adsynth_source.py
+    sha256: d5081eeebb5f21c4e39be3aac8eed636314d743ac457fa9266706c5d507381d5
+  converter:
+    path: scripts/convert_adsynth_to_sharphound.py
+    sha256: 2d7b0e909e0e3dc8d97ac00a93fa7bc6b433d3c18629a113defb6feeb2e21474
+  importer:
+    path: src/rladpath/data/snapshot_importer.py
+    sha256: 6b1acdf922dc4f7fee405527e18d0df03acd20177ac8e790d1557963f9182880
+  action_model:
+    path: src/rladpath/actions/action_model.py
+    sha256: 7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a
+  adaptive_gate:
+    path: src/rladpath/experiment_v2/adaptive_gate.py
+    sha256: b227c13d8a4b759b58bd98f2d22478da310c313fb7a82d8ed1926203ad80894c
+  v2_environment:
+    path: src/rladpath/experiment_v2/env_v3.py
+    sha256: a4b2e8f963540068b8004349c0422ed2de424676a4a5aad2ec390416c9c4fbf5
+  v22_environment_and_audit:
+    path: src/rladpath/experiment_v2/v22.py
+    sha256: 9a65611af5b68550666e4924734634d1e8efbadb040fbc447e54210d436f3da1
+  v22_overlay:
+    path: src/rladpath/experiment_v2/overlay_v22.py
+    sha256: 1fa8b81e2deeafac9c6aea6b5b7d26a1531ef0b492a2085583500fbbddd8038a
+  v22_fixtures:
+    path: src/rladpath/experiment_v2/fixtures_v22.py
+    sha256: 0b0ec3ac69a34d75066b592372c102b56acfd4728fea454552a86e43cedd14ff
+  v22_runner:
+    path: scripts/run_v22_dev.py
+    sha256: a2ef5e38639557f610e0544f1fb5204e95276110d094109c5d5c8a12dc1087c2
+  v22_config:
+    path: configs/v2_2.yaml
+    sha256: 117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b
+  v22_risk_table:
+    path: configs/v2_2_action_risk.yaml
+    sha256: 3d285c5ceaa73caee7c01b58e9f00c19838ad6285f93d14995f852ada1c61b7c
+dataset_class:
+  dataset_class: adsynth_derived_controlled
+  synthetic: true
+  empirical: false
+  topology_overlay: true
+  purpose: adaptive_policy_benchmark
+overlay_templates:
+- t1_admin_vs_acl
+- t2_two_step_prefix
+- t3_admin_vs_acl_variant
+modules_per_template: 2
+plan_sha256: 4636d33c492f6251ddae29da803072729ed97dce15141f9ad5533926d68212ad

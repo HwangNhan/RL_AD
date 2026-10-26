@@ -1,0 +1,18 @@
+﻿{
+    "configuration_id":  "A3_REAL_V2_KERBEROAST_20261023_01",
+    "phase":  "before_kerberoast_rollback",
+    "recorded_local":  "2026-10-23T20:03:56.1409164+07:00",
+    "starting_security_record_id":  17093519,
+    "account":  "svc_sql",
+    "account_sid":  "S-1-5-21-1466586123-1960960237-480500863-1116",
+    "distinguished_name":  "CN=SQL Service Lab,OU=Lab-ServiceAccounts,OU=RLADPath-Lab,DC=ad,DC=rladpath,DC=com",
+    "service_principal_names":  [
+                                    "MSSQLSvc/rlad-sql.ad.rladpath.com:1433"
+                                ],
+    "expected_removed_spn":  "MSSQLSvc/rlad-sql.ad.rladpath.com:1433",
+    "password_never_expires":  true,
+    "password_last_set":  "2026-09-17T04:37:16.2054404+07:00",
+    "member_of":  [
+
+                  ]
+}

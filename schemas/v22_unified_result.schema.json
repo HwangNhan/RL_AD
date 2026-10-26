@@ -1,0 +1,290 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://rl-adpath.local/schemas/v22_unified_result.schema.json",
+  "title": "RL_ADPATH_V2_2_UNIFIED result",
+  "type": "object",
+  "required": ["contract_version", "run_id", "analysis_level", "ground_truth_status", "comparison_status",
+    "dataset", "integrity", "graph_summary", "routes", "adaptive_gate", "methods", "choke_points",
+    "limitations", "artifact_manifest"],
+  "additionalProperties": true,
+  "properties": {
+    "contract_version": {"const": "RL_ADPATH_V2_2_UNIFIED"},
+    "run_id": {"type": "string", "minLength": 1},
+    "analysis_level": {"enum": ["adaptive_comparison", "path_and_choke_point", "unreachable", "inconclusive"]},
+    "ground_truth_status": {"enum": ["complete", "inconclusive", "not_applicable"]},
+    "comparison_status": {"enum": ["eligible", "not_eligible", "not_run", "inconclusive"]},
+    "dataset": {
+      "type": "object",
+      "required": ["dataset_id", "entry", "entry_name", "target", "target_name", "goal_mode", "horizon"],
+      "properties": {
+        "dataset_id": {"type": "string"},
+        "entry": {"type": "string"}, "entry_name": {"type": "string"},
+        "target": {"type": "string"}, "target_name": {"type": "string"},
+        "goal_mode": {"type": "string"}, "horizon": {"type": "integer", "minimum": 1},
+        "action_model_version": {"type": "string"}
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["risk_frozen", "q_frozen"],
+      "properties": {
+        "risk_frozen": {"type": "boolean"}, "q_frozen": {"type": "boolean"},
+        "risk_freeze_sha256": {"type": "string"}, "q_freeze_sha256": {"type": "string"},
+        "source_zip_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "graph_summary": {
+      "type": "object",
+      "properties": {
+        "nodes": {"type": "integer", "minimum": 0}, "edges": {"type": "integer", "minimum": 0},
+        "actions": {"type": "integer", "minimum": 0}, "slice_actions": {"type": "integer", "minimum": 0}
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["method", "hops", "steps"],
+        "properties": {
+          "method": {"type": "string"},
+          "hops": {"type": "integer", "minimum": 0},
+          "steps": {"type": "array", "items": {
+            "type": "object",
+            "required": ["action_id", "type", "source_name", "target_name"],
+            "properties": {
+              "action_id": {"type": "string"}, "type": {"type": "string"}, "capability": {"type": ["string", "null"]},
+              "source_name": {"type": "string"}, "target_name": {"type": "string"},
+              "source_id": {"type": ["string", "null"]}, "target_id": {"type": ["string", "null"]}
+            }
+          }}
+        }
+      }
+    },
+    "adaptive_gate": {
+      "type": "object",
+      "required": ["pass", "reasons", "uses_q_table_or_outcomes"],
+      "properties": {
+        "pass": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "adaptive_value_gap": {"type": ["number", "null"]},
+        "min_adaptive_value_gap": {"type": "number"},
+        "policy_switch_states": {"type": "integer", "minimum": 0},
+        "uses_q_table_or_outcomes": {"const": false}
+      }
+    },
+    "methods": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["role", "objective", "expected_return", "replay_valid"],
+        "properties": {
+          "role": {"enum": ["baseline", "oracle", "learner"]},
+          "objective": {"type": "string"},
+          "expected_return": {"type": ["number", "null"]},
+          "goal_probability": {"type": ["number", "null"]},
+          "replay_valid": {"type": "boolean"},
+          "evaluator": {"type": "string"}
+        }
+      }
+    },
+    "win_tie_loss": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["win", "tie", "loss", "seeds"],
+        "properties": {
+          "win": {"type": "integer", "minimum": 0}, "tie": {"type": "integer", "minimum": 0},
+          "loss": {"type": "integer", "minimum": 0}, "seeds": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "choke_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["identity", "scope", "coverage", "ground_truth_status", "label"],
+        "properties": {
+          "identity": {
+            "type": "object",
+            "required": ["kind", "subtype", "source", "target", "relation"],
+            "properties": {
+              "kind": {"type": "string"}, "subtype": {"enum": ["permission_dependency", "observed_relation", "capability_dependency"]},
+              "source": {"type": "string"}, "target": {"type": "string"}, "relation": {"type": "string"},
+              "capability": {"type": ["string", "null"]},
+              "key": {"type": ["string", "null"],
+                      "description": "Canonical dependency identity; distinguishes parallel edges."},
+              "source_name": {"type": "string"}, "target_name": {"type": "string"}
+            }
+          },
+          "scope": {"enum": ["internal_dependency", "terminal_transition"]},
+          "coverage": {"type": "number", "minimum": 0, "maximum": 1},
+          "counterfactual": {
+            "type": ["object", "null"],
+            "properties": {
+              "status": {"enum": ["complete_reachable", "complete_unreachable", "inconclusive_timeout",
+                "inconclusive_max_states", "replay_failed", "removal_not_applicable"]},
+              "paths_after_removal": {"type": ["integer", "null"], "minimum": 0}
+            }
+          },
+          "removal_reachability": {"enum": ["reachable", "unreachable", "inconclusive", "not_checked"]},
+          "ground_truth_status": {"enum": ["complete", "inconclusive", "not_checked"]},
+          "label": {"enum": ["hard_internal_choke_point", "hard_terminal_transition", "high_impact_dependency",
+            "not_choke_point", "inconclusive"]},
+          "replay_evidence": {"type": "object"}
+        }
+      }
+    },
+    "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "artifact_manifest": {
+      "type": "object",
+      "properties": {
+        "result_path": {"type": ["string", "null"]},
+        "config_files": {"type": "object"}
+      }
+    },
+    "workflow": {
+      "description": "Present on an auto workflow run (POST /api/analysis/upload); absent on a manual run.",
+      "type": "object",
+      "required": ["workflow_version", "mode"],
+      "properties": {
+        "workflow_version": {"type": "string"},
+        "mode": {"enum": ["auto", "manual"]},
+        "source_filename": {"type": ["string", "null"]},
+        "source_zip_sha256": {"type": ["string", "null"]},
+        "dataset_id": {"type": ["string", "null"]},
+        "dataset_reused": {"type": "boolean"},
+        "parent_run_id": {"type": ["string", "null"]},
+        "stages": {"type": "array", "items": {"type": "string"}},
+        "elapsed_seconds": {"type": ["number", "null"]}
+      }
+    },
+    "task_selection": {
+      "description": "Auto-selection receipt. uses_q_table_or_outcomes is always false: the selector is structural.",
+      "type": "object",
+      "required": ["selector_version", "uses_q_table_or_outcomes", "outcome"],
+      "properties": {
+        "selector_version": {"type": "string"},
+        "uses_q_table_or_outcomes": {"const": false},
+        "mode": {"enum": ["auto", "manual"]},
+        "outcome": {"enum": ["selected", "unreachable", "inconclusive", "no_eligible_target"]},
+        "candidate_pairs_considered": {"type": "integer", "minimum": 0},
+        "shortlisted_pairs": {"type": "integer", "minimum": 0},
+        "complete_pairs": {"type": "integer", "minimum": 0},
+        "reachable_pairs": {"type": "integer", "minimum": 0},
+        "adaptive_pairs": {"type": "integer", "minimum": 0},
+        "inconclusive_pairs": {"type": "integer", "minimum": 0},
+        "selected": {"type": ["object", "null"]},
+        "selection_reasons": {"type": "array", "items": {"type": "string"}},
+        "rejected_reason_counts": {"type": "object"},
+        "search_budgets": {"type": "object"},
+        "effective_search_limits": {"type": "object"},
+        "considered_pairs": {"type": "array"},
+        "tie_break_digest": {"type": "string"},
+        "selection_seconds": {"type": ["number", "null"]}
+      }
+    },
+    "training_summary": {
+      "description": "Only what the run really produced. A metric the contract does not define stays absent, never 0.",
+      "type": "object",
+      "required": ["trained"],
+      "properties": {
+        "trained": {"type": "boolean"},
+        "not_trained_reason": {"type": "string"},
+        "candidate": {"type": "string"},
+        "episodes_per_seed": {"type": "integer", "minimum": 1},
+        "exploration": {"type": "string"},
+        "seeds": {"type": "array", "items": {"type": "integer"}},
+        "seed_count": {"type": "integer", "minimum": 0},
+        "completed_seeds": {"type": "integer", "minimum": 0},
+        "seed_values": {"type": "array"},
+        "expected_return": {"type": ["number", "null"]},
+        "q_over_dp": {"type": ["number", "null"]},
+        "goal_probability": {"type": ["number", "null"]},
+        "replay_valid": {"type": ["boolean", "null"]},
+        "seconds_per_seed": {"type": ["number", "null"]},
+        "first_success_episode": {"type": ["integer", "null"], "minimum": 1},
+        "mean_training_success_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "max_q_table_size": {"type": ["integer", "null"], "minimum": 0},
+        "reward_curves": {"type": "array"},
+        "convergence": {"type": ["object", "null"]},
+        "config_frozen": {"type": "boolean"}
+      }
+    },
+    "graph_provenance": {
+      "type": "object",
+      "required": ["graph_sha256", "bridge_roundtrip_verified", "database_verified", "neo4j_execution"],
+      "properties": {
+        "graph_sha256": {"type": "string", "minLength": 64, "maxLength": 64},
+        "bridge_roundtrip_verified": {"type": "boolean"},
+        "database_verified": {"type": "boolean"},
+        "neo4j_execution": {"type": "string"},
+        "graph_source": {"type": "string"}
+      }
+    },
+    "risk_matrix": {"type": "array", "items": {"type": "object"}},
+    "remediation_analysis": {
+      "type": "object",
+      "required": ["metric", "scope", "baseline_paths", "top_candidates"],
+      "properties": {
+        "metric": {"type": "string"}, "scope": {"type": "string"},
+        "baseline_paths": {"type": "integer", "minimum": 0},
+        "evaluated_candidates": {"type": "integer", "minimum": 0},
+        "top_candidates": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "evidence_summary": {
+      "type": "object",
+      "properties": {
+        "integrity": {"type": ["object", "null"]},
+        "artifact_manifest": {"type": ["object", "null"]},
+        "ground_truth_status": {"type": ["string", "null"]},
+        "choke_point_count": {"type": "integer", "minimum": 0},
+        "hard_choke_point_count": {"type": "integer", "minimum": 0},
+        "all_methods_replay_valid": {"type": ["boolean", "null"]},
+        "replay_evidence_present": {"type": ["boolean", "null"]},
+        "limitations": {"type": ["array", "null"]}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"analysis_level": {"const": "adaptive_comparison"}}},
+      "then": {
+        "required": ["methods", "win_tie_loss"],
+        "properties": {
+          "comparison_status": {"const": "eligible"},
+          "adaptive_gate": {"properties": {"pass": {"const": true}}},
+          "methods": {"required": ["q_learning", "bfs", "dijkstra"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"analysis_level": {"const": "path_and_choke_point"}}},
+      "then": {
+        "properties": {
+          "comparison_status": {"const": "not_eligible"},
+          "adaptive_gate": {"required": ["pass", "reasons"]},
+          "methods": {"maxProperties": 0},
+          "win_tie_loss": false
+        }
+      }
+    },
+    {
+      "if": {"properties": {"analysis_level": {"const": "unreachable"}}},
+      "then": {
+        "properties": {
+          "ground_truth_status": {"const": "complete"},
+          "routes": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"analysis_level": {"const": "inconclusive"}}},
+      "then": {
+        "properties": {
+          "ground_truth_status": {"not": {"const": "complete"}}
+        }
+      }
+    }
+  ]
+}

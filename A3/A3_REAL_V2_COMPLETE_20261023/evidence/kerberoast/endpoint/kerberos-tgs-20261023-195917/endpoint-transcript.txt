@@ -1,0 +1,281 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261023195917
+Username: AD\nhan2.user
+RunAs User: AD\nhan2.user
+Configuration Name: 
+Machine: NHAN2 (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 9460
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+=== IDENTITY ===
+ad\nhan2.user
+Nhan2
+2026-10-23T19:59:17.6773681+07:00
+
+=== TICKETS BEFORE ===
+
+Current LogonId is 0:0x6b78b
+
+Cached Tickets: (6)
+
+#0>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: krbtgt/AD.RLADPATH.COM @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x60a10000 -> forwardable forwarded renewable pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:53:11 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x2 -> DELEGATION
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#1>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: krbtgt/AD.RLADPATH.COM @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40e10000 -> forwardable renewable initial pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:53:10 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x1 -> PRIMARY
+	Kdc Called: RLAD-DC-FSIU
+
+#2>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: ldap/rlad-dc-fsiu.ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:16 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#3>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: cifs/rlad-dc-fsiu.ad.rladpath.com/ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:16 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#4>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: LDAP/rlad-dc-fsiu.ad.rladpath.com/ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:15 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#5>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: cifs/rlad-dc-fsiu.ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:11 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+=== REQUEST TGS ===
+
+Current LogonId is 0:0x6b78b
+A ticket to MSSQLSvc/rlad-sql.ad.rladpath.com:1433 has been retrieved successfully.
+
+Cached Tickets: (7)
+
+#0>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: krbtgt/AD.RLADPATH.COM @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40e10000 -> forwardable renewable initial pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:59:17 (local)
+	End Time:   10/24/2026 5:59:17 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x1 -> PRIMARY
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#1>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: krbtgt/AD.RLADPATH.COM @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x60a10000 -> forwardable forwarded renewable pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:53:11 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x2 -> DELEGATION
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#2>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: MSSQLSvc/rlad-sql.ad.rladpath.com:1433 @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a10000 -> forwardable renewable pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:59:17 (local)
+	End Time:   10/24/2026 5:59:17 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#3>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: ldap/rlad-dc-fsiu.ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:16 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#4>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: cifs/rlad-dc-fsiu.ad.rladpath.com/ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:16 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#5>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: LDAP/rlad-dc-fsiu.ad.rladpath.com/ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:15 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#6>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: cifs/rlad-dc-fsiu.ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:11 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+=== TICKETS AFTER ===
+
+Current LogonId is 0:0x6b78b
+
+Cached Tickets: (7)
+
+#0>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: krbtgt/AD.RLADPATH.COM @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40e10000 -> forwardable renewable initial pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:59:17 (local)
+	End Time:   10/24/2026 5:59:17 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x1 -> PRIMARY
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#1>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: krbtgt/AD.RLADPATH.COM @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x60a10000 -> forwardable forwarded renewable pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:53:11 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x2 -> DELEGATION
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#2>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: MSSQLSvc/rlad-sql.ad.rladpath.com:1433 @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a10000 -> forwardable renewable pre_authent name_canonicalize
+	Start Time: 10/23/2026 19:59:17 (local)
+	End Time:   10/24/2026 5:59:17 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#3>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: ldap/rlad-dc-fsiu.ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:16 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#4>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: cifs/rlad-dc-fsiu.ad.rladpath.com/ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:16 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#5>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: LDAP/rlad-dc-fsiu.ad.rladpath.com/ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:15 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+#6>	Client: nhan2.user @ AD.RLADPATH.COM
+	Server: cifs/rlad-dc-fsiu.ad.rladpath.com @ AD.RLADPATH.COM
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a50000 -> forwardable renewable pre_authent ok_as_delegate name_canonicalize
+	Start Time: 10/23/2026 19:53:11 (local)
+	End Time:   10/24/2026 5:53:10 (local)
+	Renew Time: 10/30/2026 19:53:10 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0
+	Kdc Called: rlad-dc-fsiu.ad.rladpath.com
+
+=== TGS REQUEST SUMMARY ===
+
+
+Account                     : ad\nhan2.user
+Endpoint                    : NHAN2
+SPN                         : MSSQLSvc/rlad-sql.ad.rladpath.com:1433
+RequestExitCode             : 0
+TicketFoundAfter            : True
+EvidenceDirectory           : C:\Users\nhan2.user\Desktop\RLAD-Audit\A3_REAL_V2_KERBEROAST_20261023_01\kerberos-tgs-202
+                              61023-195917
+CredentialRecoveryPerformed : False
+
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261023195922
+**********************

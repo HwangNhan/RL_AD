@@ -1,0 +1,27 @@
+# TEMPLATE ONLY: not registered, no collection has been performed.
+status: pending_collection
+role: matched_baseline
+dataset_id: null
+collection_condition_id: null
+matched_conditions_reviewed: false
+collection:
+  collector_account: null
+  collector_host: null
+  sharphound_version: null
+  binary_sha256: null
+  collection_methods: []
+  exact_command: null
+  utc_started: null
+  utc_completed: null
+  completeness: pending_review
+  exit_code: null
+availability:
+  expected_or_observed_online: []
+  observed_offline: []
+  non_windows: []
+  errors: []
+review:
+  time_proximity_accepted: false
+  same_hosts_and_permissions: false
+  source_hashes_recorded: false
+  notes: null

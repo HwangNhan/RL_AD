@@ -1,0 +1,41 @@
+# Modeled per-action security parameters for experiment V2 (all values are ASSUMPTIONS, calibrated: false).
+# Where an entry exists in rladpath.risk_profiles.DEFAULT_ACTION_SECURITY_PARAMETERS the numbers are copied from it
+# (provenance names the key). HasSession has no entry there; its numbers are a new modeled assumption.
+# mitre_technique / windows_event_id are reference labels for auditability only; they do not calibrate the numbers.
+version: v2-action-risk-1
+calibrated: false
+parameter_status: designed_ordinal_assumption
+actions:
+  - {type: SESSION_CREDENTIAL_ACCESS, capability: HasSession, success_probability: 0.85, detection_probability: 0.40,
+     effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1003.001, windows_event_id: "4624",
+     provenance: new_modeled_assumption}
+  - {type: CONTROL_OBJECT, capability: GenericAll, success_probability: 0.92, detection_probability: 0.50,
+     effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1222.001, windows_event_id: "5136",
+     provenance: risk_profiles.GenericAll}
+  - {type: CONTROL_OBJECT, capability: WriteDacl, success_probability: 0.90, detection_probability: 0.60,
+     effort_cost: 2.5, alert_increment: 1, retryable: true, mitre_technique: T1222.001, windows_event_id: "5136",
+     provenance: risk_profiles.WriteDacl}
+  - {type: CONTROL_OBJECT, capability: WriteOwner, success_probability: 0.90, detection_probability: 0.55,
+     effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1222.001, windows_event_id: "5136",
+     provenance: risk_profiles.WriteOwner}
+  - {type: CONTROL_OBJECT, capability: GenericWrite, success_probability: 0.90, detection_probability: 0.45,
+     effort_cost: 1.5, alert_increment: 1, retryable: true, mitre_technique: T1098, windows_event_id: "5136",
+     provenance: risk_profiles.GenericWrite}
+  - {type: CONTROL_OBJECT, capability: Owns, success_probability: 0.95, detection_probability: 0.35,
+     effort_cost: 1.0, alert_increment: 1, retryable: true, mitre_technique: T1222.001, windows_event_id: "4662",
+     provenance: risk_profiles.Owns}
+  - {type: ADMIN_ACCESS, capability: AdminTo, success_probability: 0.92, detection_probability: 0.50,
+     effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1021.002, windows_event_id: "4624",
+     provenance: risk_profiles.GenericAll (ACTION_SECURITY_ALIASES maps ADMIN_ACCESS)}
+  - {type: ASREP_ROAST, capability: dontreqpreauth, success_probability: 0.85, detection_probability: 0.70,
+     effort_cost: 3.5, alert_increment: 2, retryable: false, mitre_technique: T1558.004, windows_event_id: "4768",
+     provenance: risk_profiles.Kerberoast (ACTION_SECURITY_ALIASES maps ASREP_ROAST)}
+  - {type: KERBEROAST, capability: hasspn, success_probability: 0.85, detection_probability: 0.70,
+     effort_cost: 3.5, alert_increment: 2, retryable: false, mitre_technique: T1558.003, windows_event_id: "4769",
+     provenance: risk_profiles.Kerberoast}
+  - {type: DIRECTORY_REPLICATION_ACCESS, capability: GetChanges+GetChangesAll, success_probability: 0.80,
+     detection_probability: 0.90, effort_cost: 5.0, alert_increment: 3, retryable: false,
+     mitre_technique: T1003.006, windows_event_id: "4662", provenance: risk_profiles.GetChangesAll}
+  - {type: ADD_MEMBER, capability: AddMember, success_probability: 0.95, detection_probability: 0.45,
+     effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1098, windows_event_id: "4728",
+     provenance: risk_profiles.AddMember}

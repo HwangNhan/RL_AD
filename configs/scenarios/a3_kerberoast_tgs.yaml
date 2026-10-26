@@ -1,0 +1,15 @@
+name: a3_kerberoast_tgs
+dataset_id: A3_KERBEROAST_27b8bf1928f4b778
+entry_node: S-1-5-21-1466586123-1960960237-480500863-1139
+target_node: S-1-5-21-1466586123-1960960237-480500863-1116
+goal_mode: TGS_ACQUIRED
+expected_reachable: true
+status: functional_test_only
+require_expected_actions_on_path: true
+expected_actions:
+- type: KERBEROAST
+  source: S-1-5-21-1466586123-1960960237-480500863-1139
+  target: S-1-5-21-1466586123-1960960237-480500863-1116
+  capability: hasspn
+goal_spec:
+  target_sid: S-1-5-21-1466586123-1960960237-480500863-1116

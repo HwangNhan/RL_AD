@@ -1,0 +1,129 @@
+{
+  "archive_directory": "C:\\Users\\NguyenNhan\\Desktop\\RL-ADPath_Archives\\RL-ADPath_20261018T155257247889Z",
+  "archive": {
+    "archive": "C:\\Users\\NguyenNhan\\Desktop\\RL-ADPath_Archives\\RL-ADPath_20261018T155257247889Z\\repository_before.zip",
+    "sha256": "5669773d05bb416d18c42b2fcd73de6551008ea7f53d395597d6f60ccc895820",
+    "files": 8298,
+    "bytes": 80928218,
+    "verified_all_members": true
+  },
+  "purpose": "Historical datasets/configs/source/tests and all prior acceptance evidence; verified before cleanup",
+  "restore": "Extract repository_before.zip into a new external directory; preserve relative paths; install requirements and frontend lockfile dependencies.",
+  "temporary_policy": "Prior pytest/development basetemp folders are reproducible; unique validation logs and outputs are inside the verified archive.",
+  "kept_inputs": [
+    "A3/normalized/baseline",
+    "A3/normalized/acl_abuse",
+    "A3/normalized/kerberoast",
+    "A3/normalized/restored",
+    "outputs/uploads (all existing uploaded datasets)"
+  ],
+  "archived_inputs": [
+    "datasets/A1",
+    "datasets/ADSynth_Large",
+    "A3/normalized/oct16_standalone",
+    "raw",
+    "outputs (historical)",
+    "validation_20261018",
+    "validation_security_20261018"
+  ],
+  "regression_workspace": "C:/Users/NguyenNhan/Desktop/R2",
+  "historical_regression_final": {
+    "backend_passed": 443,
+    "frontend_integration_passed": 1,
+    "current_backend_overlay": true
+  },
+  "cleanup_blocked": [
+    {
+      "path": "outputs/a3green1",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\a3green1'",
+      "removed": false
+    },
+    {
+      "path": "outputs/a3red",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\a3red'",
+      "removed": false
+    },
+    {
+      "path": "outputs/p1_snapshot_20261017",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\p1_snapshot_20261017\\\\historical_A1_intake'",
+      "removed": false
+    },
+    {
+      "path": "outputs/refactor_phase01",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\refactor_phase01\\\\after\\\\test_workdir_preserved'",
+      "removed": false
+    },
+    {
+      "path": "outputs/t22f64",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\t22f64'",
+      "removed": false
+    },
+    {
+      "path": "outputs/t50ecf",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\t50ecf'",
+      "removed": false
+    },
+    {
+      "path": "outputs/t6c0cb",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\t6c0cb'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tea2e1",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tea2e1'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tfinal1",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tfinal1'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tp1a",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tp1a'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tp1b",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tp1b'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tp1cred",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tp1cred'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tp1final",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tp1final'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tp1full",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tp1full'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tp1pred",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tp1pred'",
+      "removed": false
+    },
+    {
+      "path": "outputs/tui2",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\outputs\\\\tui2'",
+      "removed": false
+    },
+    {
+      "path": ".pytest_tmp",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\.pytest_tmp'",
+      "removed": false
+    },
+    {
+      "path": ".refactor_green",
+      "reason": "[WinError 5] Access is denied: 'C:\\\\Users\\\\NguyenNhan\\\\Desktop\\\\A1\\\\.refactor_green'",
+      "removed": false
+    }
+  ],
+  "archive_scope_note": "All 8298 archived readable files verified. ACL-inaccessible historical directories could not be inventoried and remain untouched in workspace; their contents are not claimed archived.",
+  "fixture_cleanup_receipt": "outputs/cleanup_fixtures/20261019T024616950419Z/before.json"
+}

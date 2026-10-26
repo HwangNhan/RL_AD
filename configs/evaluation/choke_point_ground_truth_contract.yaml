@@ -1,0 +1,118 @@
+contract_version: choke-point-ground-truth-v1
+status: engine_implemented
+test_split_labels_generated: false
+purpose: Independent labels for predicted choke points. Evidence for prediction quality, never remediation.
+
+independence:
+  forbidden_label_sources: [bfs, dijkstra, q_learning]
+  label_source: exact_action_state_enumeration
+  environment: original AttackPathEnv, original action model, declared horizon
+  graph_mutation: never; every counterfactual dependency validation runs on a clone
+
+candidate_identity:
+  kind: transition_dependency
+  subtypes: [permission_dependency, observed_relation, capability_dependency]
+  fields: [kind, subtype, source, target, relation, capability, qualifier]
+  required: [kind, subtype, source, target, relation]
+  optional: [capability, qualifier.object_type, qualifier.property_guid]
+  stable_object_identifiers: true
+  normalized: true
+  same_normalizer_for: [q_learning, bfs, dijkstra]
+  subtype_meaning:
+    permission_dependency: source permission or relation consumed by an action (ACL right, AdminTo, HasSession, DCSync)
+    observed_relation: graph MemberOf edge used as a membership witness
+    capability_dependency: account property consumed by an action (SPN, no-preauth)
+
+levels:
+  primary_candidate_universe: transition_dependency
+  node_candidates: excluded_from_primary_top_k
+  secondary_tables: [permission_dependency, observed_relation, capability_dependency]
+  report_subtype_counts: true
+
+scopes:
+  primary: internal_dependency
+  secondary: all_dependency
+  internal_dependency_excludes: [target_node, terminal_transition_into_target]
+  terminal_rule: candidate target equals the task target
+
+successful_path_set:
+  enumeration: exact
+  must_be_complete: true
+  path_kind: subsequence_minimal_successful_action_path
+  not_globally_shortest: true
+  stop_at_first_goal: true
+  no_action_after_goal: true
+  no_state_neutral_action: true
+  proper_subsequence_rule: no proper ordered subsequence of the path also reaches the goal
+  longer_paths_kept_when_not_redundant: true
+  canonicalized_by: normalized dependency sequence
+  every_path_replayed_in_original_env: true
+
+labels:
+  hard_internal_choke_point:
+    scope: internal_dependency
+    reachable_before: true
+    appears_in_every_successful_path: true
+    unreachable_after_counterfactual_removal: true
+    search_complete_before_and_after: true
+    all_paths_replay: true
+  hard_terminal_transition:
+    scope: terminal_transition
+    note: secondary scope only; excluded from primary metrics
+  high_impact_dependency:
+    secondary_label_only: true
+    min_path_coverage: 0.8000
+    min_success_path_reduction: 0.5000
+    requires_complete_counterfactual_search: true
+  not_choke_point: otherwise
+  inconclusive: counterfactual search incomplete or removal not applicable
+
+ground_truth_status:
+  complete: exact enumeration finished and every path replayed
+  inconclusive: [inconclusive_max_states, inconclusive_timeout, replay_failed]
+  not_applicable: task has no choke-point ground-truth role
+  search_status_values: [complete_reachable, complete_unreachable, inconclusive_max_states, inconclusive_timeout, replay_failed]
+  inconclusive_tasks_in_metric_denominator: false
+
+task_eligibility:
+  official_task_requires: at_least_one_hard_internal_choke_point
+
+metrics:
+  primary_label: hard_internal_choke_point
+  primary_scope: internal_dependency
+  precision_at_k: [1, 3]
+  recall_at_k: [1, 3]
+  hit_at_k: [1, 3]
+  report_rank_of_ground_truth: true
+  report_subtype_breakdown: true
+  acceptance_criteria_not_results:
+    replay_validity: 1.0
+    hit_at_3: 0.90
+    mean_precision_at_3: 0.80
+    median_rank_of_ground_truth: 2
+    seed_stability: 0.90
+
+comparison_scorer:
+  methods: [q_learning, bfs, dijkstra]
+  shared: [graph, entry, target, horizon, action_model, top_k, ground_truth, max_paths, replay_contract, candidate_normalizer]
+  features: [coverage, visit_frequency, centrality]
+  initial_weights: {coverage: 0.60, visit_frequency: 0.25, centrality: 0.15}
+  weights_frozen: false
+  tune_on: [train, development]
+  freeze_before_test: true
+  q_value_margin: rl_diagnostic_only_not_in_score
+  single_path_methods_report: evidence_scope=single_path
+
+a3_labels:
+  A3_REAL_V2_ACL_REPLICATION:
+    ground_truth_status: reference_label
+    scope: internal_dependency
+    candidate: {kind: transition_dependency, subtype: permission_dependency, source: nhan2.user,
+                target: GG_A3_ACL_Target, relation: ACLCapability, capability: AddMember}
+    structural_observed_dependency: MemberOf GG_A3_ACL_Target -> GG_RLAD_Replication (same exact contract)
+    terminal_transition: replication capability (secondary all_dependency scope only)
+    claim: modeled replication-capable state only; no replication or DCSync executed
+  A3_REAL_V2_KERBEROAST_TGS:
+    choke_point_ground_truth_status: not_applicable
+    validation_role: action_and_event_corroboration
+    credential_recovery: false
