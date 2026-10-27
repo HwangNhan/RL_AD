@@ -472,10 +472,16 @@ def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
                 'adaptive_gate_pass': None, 'adaptive_gate_reasons': [], 'budget_exhausted_stage': 'enumeration',
                 'choke_points_labelled': False}
     started = perf_counter()
+    # One absolute deadline for the whole exact enumeration of this pair: min(selector deadline, pair start + the
+    # per-pair budget), since limits['max_seconds'] is already capped by what the selector has left. `max_seconds`
+    # alone bounds only the raw search; the deadline also bounds canonicalisation and the subsequence-minimality
+    # replay, which otherwise ran unbounded on route-rich pairs. Same perf_counter clock as the callee.
+    pair_deadline = started + limits['max_seconds']
     env = AttackPathEnv(graph, actions, candidate['entry'], candidate['target'], candidate['horizon'],
                         candidate['goal_mode'], action_model_version=ACTION_MODEL_VERSION)
     found = gt.enumerate_minimal_paths(env, {'max_states': limits['max_states'],
-                                             'max_seconds': limits['max_seconds']}, use_slice=True)
+                                             'max_seconds': limits['max_seconds']}, use_slice=True,
+                                       deadline=pair_deadline)
     complete = found['status'] in ('complete_reachable', 'complete_unreachable')
     surveyed = {
         **candidate,
@@ -497,7 +503,11 @@ def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
                          'entry': candidate['entry'], 'target': candidate['target'],
                          'horizon': int(candidate['horizon']), 'goal_mode': candidate['goal_mode']}
     surveyed['_enumeration'] = found
-    surveyed['_timing'] = {'enumeration_seconds': round(perf_counter() - started, 3)}
+    surveyed['_timing'] = {'enumeration_seconds': round(perf_counter() - started, 3),
+                           'enumeration_budget_seconds': round(limits['max_seconds'], 3),
+                           'enumeration_status': found['status'],
+                           'raw_path_count': found.get('raw_path_count'),
+                           'timed_out_in': found.get('timed_out_in')}
     if gate is not None and surveyed['reachable'] is True:
         gate_started = perf_counter()
         # The gate gets what is left of the selector's single deadline (never the per-pair search cap, which cut
@@ -524,10 +534,13 @@ def label_choke_points(graph, actions, row, *, budgets, remaining_seconds=None):
         return {**row, 'budget_exhausted_stage': 'counterfactual'}
     env = AttackPathEnv(graph, actions, row['entry'], row['target'], row['horizon'], row['goal_mode'],
                         action_model_version=ACTION_MODEL_VERSION)
-    # choke_point_ground_truth.py is fingerprinted (configs/evaluation/choke_point_predictor_frozen_v1.json), so
-    # label_task cannot take a whole-call deadline; only its per-enumeration cap is bounded by the time left.
+    # label_task accepts the selector's absolute deadline (amendment A1_reliability_v1): it is shared by the base
+    # search and every counterfactual removal, and a removal not finished in time makes the whole ground truth
+    # inconclusive instead of recording a reduction from an unfinished search. The per-enumeration cap is kept.
     started = perf_counter()
-    label = gt.label_task(env, max_states=limits['max_states'], max_seconds=limits['max_seconds'], use_slice=True)
+    timed = {} if remaining_seconds is None else {'deadline': started + float(remaining_seconds)}
+    label = gt.label_task(env, max_states=limits['max_states'], max_seconds=limits['max_seconds'], use_slice=True,
+                          **timed)
     hard = [c for c in label['candidates']
             if c['label'] in ('hard_internal_choke_point', 'hard_terminal_transition')]
     return {**row, '_label': label, '_limits': limits,
@@ -686,6 +699,9 @@ def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock
         'pairs_generated': counts['pairs_generated'],
         'candidate_pairs_considered': len(verified),
         'shortlisted_pairs': len(candidates),
+        # Shortlisted pairs never surveyed because the selector stopped first (deadline or an adaptive task found);
+        # they are unknown, neither negative nor unreachable.
+        'unvisited_pairs': len(candidates) - len(verified),
         'prescreened_pairs': len(screened),
         'prescreen_seconds': counts['prescreen_seconds'],
         'prescreen_truncated': counts['prescreen_truncated'],

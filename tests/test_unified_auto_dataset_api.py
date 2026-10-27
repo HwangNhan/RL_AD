@@ -148,32 +148,30 @@ def make_auto_run(run_root: Path, run_id: str, status: str):
 
 
 @pytest.mark.parametrize('status', ['completed', 'failed', 'interrupted'])
-def test_soft_delete_hides_terminal_auto_runs_without_deleting_artifacts(client, status):
+def test_delete_permanently_removes_terminal_auto_runs(client, status):
     http, _, _, tmp_path = client
     run_id = ({'completed': 'a', 'failed': 'b', 'interrupted': 'c'}[status]) * 32
     directory = make_auto_run(tmp_path / 'analysis_runs', run_id, status)
-    before = (directory / 'result.json').read_bytes() if status == 'completed' else None
+    sibling = make_auto_run(tmp_path / 'analysis_runs', '9' * 32, 'completed')
 
     response = http.request('DELETE', f'/api/analysis/{run_id}/history')
     assert response.status_code == 200, response.text
-    assert response.json() == {'status': 'hidden_from_history', 'runId': run_id}
-    tombstone = json.loads((directory / 'history_tombstone.json').read_text(encoding='utf-8'))
-    assert tombstone['run_id'] == run_id
-    assert tombstone['reason'] == 'user_removed_from_history'
-    assert tombstone['history_deleted_at']
+    assert response.json() == {'status': 'deleted', 'runId': run_id}
+    assert not directory.exists()
     assert run_id not in {row['runId'] for row in http.get('/api/analysis/history').json()['runs']}
-    assert directory.is_dir() and (directory / 'manifest.json').is_file()
+    assert http.get(f'/api/analysis/{run_id}/result').status_code == 404
+    assert sibling.is_dir() and (sibling / 'result.json').is_file()
 
-    if status == 'completed':
-        assert (directory / 'result.json').read_bytes() == before
-        result = http.get(f'/api/analysis/{run_id}/result')
-        assert result.status_code == 200 and result.json()['sentinel'] == 'unchanged'
-    else:
-        assert (directory / 'error.json').is_file()
+    assert http.request('DELETE', f'/api/analysis/{run_id}/history').status_code == 404
 
-    repeated = http.request('DELETE', f'/api/analysis/{run_id}/history')
-    assert repeated.status_code == 200
-    assert repeated.json() == response.json()
+
+def test_delete_also_removes_a_run_hidden_by_the_old_tombstone(client):
+    http, _, _, tmp_path = client
+    run_id = '8' * 32
+    directory = make_auto_run(tmp_path / 'analysis_runs', run_id, 'completed')
+    (directory / 'history_tombstone.json').write_text(json.dumps({'run_id': run_id}), encoding='utf-8')
+    assert http.request('DELETE', f'/api/analysis/{run_id}/history').json() == {'status': 'deleted', 'runId': run_id}
+    assert not directory.exists()
 
 
 def test_soft_delete_supports_manual_unified_but_not_controlled_jobs(client):
@@ -188,9 +186,9 @@ def test_soft_delete_supports_manual_unified_but_not_controlled_jobs(client):
     (controlled / 'result.json').write_text(json.dumps({'run_id': controlled_id}), encoding='utf-8')
 
     assert http.request('DELETE', f'/api/analysis/{manual_id}/history').status_code == 200
-    assert (manual / 'result.json').is_file()
+    assert not manual.exists()
     assert http.request('DELETE', f'/api/analysis/{controlled_id}/history').status_code == 404
-    assert not (controlled / 'history_tombstone.json').exists()
+    assert (controlled / 'result.json').is_file()
 
 
 def test_soft_delete_rejects_running_missing_and_invalid_run_ids(client):

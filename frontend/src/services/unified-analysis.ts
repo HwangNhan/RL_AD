@@ -22,7 +22,7 @@ export interface RouteStep {
 export interface Route {method:string;hops:number;steps:RouteStep[]}
 
 export interface AdaptiveGate {
-  pass:boolean;reasons:string[];adaptive_value_gap?:number|null;min_adaptive_value_gap?:number
+  pass:boolean|null;status?:string;reasons:string[];adaptive_value_gap?:number|null;min_adaptive_value_gap?:number
   policy_switch_states?:number;uses_q_table_or_outcomes:false
 }
 
@@ -66,8 +66,13 @@ export interface ChokePoint {
 }
 
 export interface UnifiedDataset {
-  dataset_id:string;entry:string;entry_name:string;target:string;target_name:string
-  goal_mode:string;horizon:number;action_model_version?:string
+  dataset_id:string;entry:string|null;entry_name:string|null;target:string|null;target_name:string|null
+  goal_mode:string|null;horizon:number|null;action_model_version?:string
+}
+/** A pair that explains a "no task selected" outcome. It is never the official task. */
+export interface DiagnosticCandidate {
+  entry?:string|null;entry_name?:string|null;target?:string|null;target_name?:string|null
+  goal_mode?:string|null;horizon?:number|null;search_status?:string;note?:string
 }
 export interface UnifiedIntegrity {risk_frozen:boolean;q_frozen:boolean;risk_freeze_sha256?:string;q_freeze_sha256?:string;source_zip_sha256?:string|null}
 export interface GraphSummary {nodes?:number;edges?:number;actions?:number;slice_actions?:number}
@@ -83,7 +88,7 @@ export interface TaskSelectionSection {
   selector_version:string;uses_q_table_or_outcomes:false;mode?:'auto'|'manual'
   outcome:'selected'|'unreachable'|'inconclusive'|'no_eligible_target'
   candidate_pairs_considered?:number;shortlisted_pairs?:number;complete_pairs?:number;reachable_pairs?:number
-  adaptive_pairs?:number;inconclusive_pairs?:number
+  adaptive_pairs?:number;inconclusive_pairs?:number;unvisited_pairs?:number
   selected?:Record<string,unknown>|null;selection_reasons?:string[]
   rejected_reason_counts?:Record<string,number>;search_budgets?:Record<string,number>
   effective_search_limits?:Record<string,number>;tie_break_digest?:string;selection_seconds?:number|null
@@ -105,14 +110,14 @@ export interface TrainingSummarySection {
 }
 export interface EvidenceSummarySection {
   integrity?:UnifiedIntegrity|null;artifact_manifest?:ArtifactManifest|null;ground_truth_status?:string|null
-  choke_point_count?:number;hard_choke_point_count?:number;all_methods_replay_valid?:boolean|null
+  choke_point_count?:number|null;hard_choke_point_count?:number|null;all_methods_replay_valid?:boolean|null
   replay_evidence_present?:boolean|null;limitations?:string[]|null
 }
 
 export interface UnifiedResult {
   contract_version:'RL_ADPATH_V2_2_UNIFIED';run_id:string;analysis_level:AnalysisLevel
   ground_truth_status:GroundTruthStatus;comparison_status:ComparisonStatus
-  dataset:UnifiedDataset;integrity:UnifiedIntegrity;graph_summary:GraphSummary
+  dataset:UnifiedDataset;task_status?:TaskStatus;diagnostic_candidate?:DiagnosticCandidate|null;integrity:UnifiedIntegrity;graph_summary:GraphSummary
   routes:Route[];adaptive_gate:AdaptiveGate;methods:Record<string,MethodResult>
   win_tie_loss?:Record<string,WinTieLoss>;choke_points:ChokePoint[];limitations:string[]
   artifact_manifest:ArtifactManifest
@@ -140,7 +145,7 @@ export interface UnifiedHistoryRow {
   status:string;finishedAt:string;analysisLevel:AnalysisLevel|null;comparisonStatus:ComparisonStatus|null
   sourceFilename?:string|null;sourceZipSha256?:string|null;datasetReused?:boolean|null;parentRunId?:string|null
   phase?:string;label?:string;fraction?:number;startedAt?:string|null;elapsedSeconds?:number|null
-  chokePointCount?:number|null;qOverDp?:number|null;winTieLoss?:Record<string,WinTieLoss>|null
+  taskStatus?:TaskStatus|null;chokePointCount?:number|null;diagnosticCandidate?:DiagnosticCandidate|null;qOverDp?:number|null;winTieLoss?:Record<string,WinTieLoss>|null
   error?:{code:string;message:string}
 }
 
@@ -175,6 +180,34 @@ export function isUnifiedResult(value:unknown):value is UnifiedResult {
     && r.analysis_level && r.dataset && r.integrity && Array.isArray(r.routes) && r.adaptive_gate
     && r.methods && typeof r.methods==='object' && Array.isArray(r.choke_points) && Array.isArray(r.limitations))
 }
+
+export type TaskStatus = 'selected'|'not_selected'|'legacy_unknown'
+/** Read-side adapter. Only explicit evidence (marker, diagnostic candidate, receipt, manual mode) says whether a
+ *  task was selected; the analysis level never does. Without evidence a legacy result stays `legacy_unknown`. */
+export function taskStatusOf(r:UnifiedResult):TaskStatus {
+  const marker = r.task_status
+  if (marker === 'selected' || marker === 'not_selected') return marker
+  if (r.diagnostic_candidate) return 'not_selected'
+  const receipt = r.task_selection as {selected?:unknown}|undefined
+  if (receipt && 'selected' in receipt) return receipt.selected ? 'selected' : 'not_selected'
+  if (r.workflow?.mode === 'manual') return 'selected'
+  if (r.analysis_level !== 'inconclusive' && r.analysis_level !== 'unreachable' && r.dataset?.entry) return 'selected'
+  return 'legacy_unknown'
+}
+export const hasSelectedTask = (r:UnifiedResult) => taskStatusOf(r) !== 'not_selected' && Boolean(r.dataset?.entry && r.dataset?.target)
+export function diagnosticCandidateOf(r:UnifiedResult):DiagnosticCandidate|null {
+  if (taskStatusOf(r) !== 'not_selected') return null
+  if (r.diagnostic_candidate) return r.diagnostic_candidate
+  return r.dataset?.entry ? {...r.dataset} : null
+}
+/** Gate wording: only an evaluated, selected task can read as passed or failed. */
+export function gateText(r:UnifiedResult,passed='Đạt',failed='Chưa đạt'):string {
+  const status = taskStatusOf(r)
+  if (status === 'not_selected' || r.adaptive_gate.pass === null || r.adaptive_gate.pass === undefined) return 'Chưa kết luận'
+  if (status === 'legacy_unknown' && r.analysis_level === 'inconclusive') return 'Chưa kết luận'
+  return r.adaptive_gate.pass ? passed : failed
+}
+export const NO_TASK_MESSAGE = 'Chưa xác định được task phù hợp trong phạm vi đã khảo sát.'
 
 export const analysisLevelLabel:Record<AnalysisLevel,string> = {
   adaptive_comparison:'So sánh thích ứng (có cơ hội chính sách thay đổi theo trạng thái)',
@@ -252,9 +285,10 @@ export async function startAutoAnalysisForDataset(datasetId:string):Promise<Unif
   return apiJson('/api/analysis/auto',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({datasetId})}) as Promise<UnifiedJob>
 }
-export async function hideUnifiedHistory(runId:string):Promise<{status:'hidden_from_history';runId:string}> {
+/** Permanently deletes a finished run and all of its artifacts on the server (not a hide). */
+export async function deleteUnifiedRun(runId:string):Promise<{status:'deleted';runId:string}> {
   return apiJson(`/api/analysis/${encodeURIComponent(runId)}/history`,{method:'DELETE'}) as Promise<{
-    status:'hidden_from_history';runId:string
+    status:'deleted';runId:string
   }>
 }
 /** Re-run the same dataset as a new run; the parent run is never overwritten. */

@@ -5,13 +5,17 @@ import {Link,useNavigate} from 'react-router-dom'
 import {LoaderCircle,RefreshCw} from 'lucide-react'
 import {useDisplayMode} from '@/state/display-mode'
 import {
-  getUnifiedHistory,hideUnifiedHistory,NO_DATA,num,retryAutoAnalysis,stageLabel,type UnifiedHistoryRow,
+  deleteUnifiedRun,getUnifiedHistory,NO_DATA,num,retryAutoAnalysis,stageLabel,type UnifiedHistoryRow,
 } from '@/services/unified-analysis'
 import {useLiveSession} from '@/state/live-context'
 
 type Filter = 'all'|'running'|'completed'|'unfinished'
 const FILTERS:[Filter,string][] = [['all','Tất cả'],['running','Đang chạy'],['completed','Hoàn tất'],
   ['unfinished','Không hoàn tất']]
+/** `not_selected` comes from the API (receipt/marker evidence), never from the analysis level. */
+const noTask = (row:UnifiedHistoryRow) => row.status === 'completed' && row.taskStatus === 'not_selected'
+const chokeCell = (row:UnifiedHistoryRow) => row.status === 'completed' && row.chokePointCount == null
+  ? 'Chưa kết luận' : row.chokePointCount ?? NO_DATA
 const LEVEL_TEXT:Record<string,string> = {
   adaptive_comparison:'So sánh thích ứng',path_and_choke_point:'Đường và nút thắt',
   unreachable:'Không có đường',inconclusive:'Chưa kết luận',
@@ -53,9 +57,12 @@ export default function AnalysisHistoryPage() {
     navigate(`/results/${encodeURIComponent(row.runId)}`)
   }
 
-  async function hide(row:UnifiedHistoryRow) {
-    if(row.status==='running'||!window.confirm('Xóa lượt chạy này khỏi danh sách lịch sử?\nArtifact và bằng chứng vẫn được giữ.'))return
-    try { await hideUnifiedHistory(row.runId);setRows(current=>current.filter(item=>item.runId!==row.runId)) }
+  async function remove(row:UnifiedHistoryRow) {
+    if(row.status==='running'||!window.confirm('Xóa vĩnh viễn lượt chạy này?\nKết quả, bằng chứng và mọi file của lượt chạy sẽ bị xóa khỏi máy và không khôi phục được. Dataset không bị xóa.'))return
+    try {
+      await deleteUnifiedRun(row.runId);setRows(current=>current.filter(item=>item.runId!==row.runId))
+      if(live?.selection.runId===row.runId)live.publish({datasetId:live.selection.datasetId,runId:'',artifactStatus:'empty'})
+    }
     catch(value){setError(String(value))}
   }
 
@@ -97,13 +104,15 @@ export default function AnalysisHistoryPage() {
         <td>{new Date(row.finishedAt).toLocaleString('vi-VN')}</td>
         <td>{row.sourceFilename ?? (row.mode === 'manual' ? 'thủ công' : NO_DATA)}</td>
         <td>{row.datasetId ?? NO_DATA}</td>
-        <td title={`${row.entry ?? ''} → ${row.target ?? ''}`}>
-          {row.entryName ?? row.entry ?? NO_DATA} → {row.targetName ?? row.target ?? NO_DATA}</td>
+        {noTask(row) ? <td data-testid="history-no-task">Chưa chọn được task</td>
+          : <td title={`${row.entry ?? ''} → ${row.target ?? ''}`}>
+            {row.entryName ?? row.entry ?? NO_DATA} → {row.targetName ?? row.target ?? NO_DATA}
+            {row.taskStatus === 'legacy_unknown' && <span className="block text-[11px] text-neutral">kết quả cũ, chưa xác định task</span>}</td>}
         <td>{STATUS_TEXT[row.status] ?? row.status}
           {row.status === 'running' && row.phase && <span className="block text-[11px] text-neutral">
             {row.label ?? stageLabel[row.phase] ?? row.phase}</span>}</td>
         <td>{row.analysisLevel ? LEVEL_TEXT[row.analysisLevel] ?? row.analysisLevel : NO_DATA}</td>
-        <td className="text-right">{row.chokePointCount ?? NO_DATA}</td>
+        <td className="text-right" data-testid="history-choke">{chokeCell(row)}</td>
         <td className="text-right">{num(row.qOverDp)}</td>
         <td className="text-right">{row.elapsedSeconds === null || row.elapsedSeconds === undefined
           ? NO_DATA : `${row.elapsedSeconds}s`}</td>
@@ -111,7 +120,7 @@ export default function AnalysisHistoryPage() {
           <button type="button" className="secondary-button" disabled={row.status !== 'completed'}
             onClick={() => open(row)}>Mở</button>
           <button type="button" className="secondary-button" disabled={row.status==='running'}
-            onClick={() => void hide(row)}>Xóa khỏi lịch sử</button>
+            onClick={() => void remove(row)}>Xóa vĩnh viễn</button>
           {research && row.mode === 'auto' && row.status !== 'running' && <button type="button"
             className="secondary-button" onClick={() => void retry(row)}>Chạy lại</button>}
         </td>

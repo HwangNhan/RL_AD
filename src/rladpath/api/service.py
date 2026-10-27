@@ -1324,6 +1324,20 @@ def _ensure_auto_watchdog():
             thread.start();_AUTO_WATCHDOG['thread']=thread
 
 
+def _task_status(result,selection=None):
+    """`selected` | `not_selected` | `legacy_unknown`, from explicit evidence only."""
+    if not result:return None
+    if result.get('task_status') in ('selected','not_selected'):return result['task_status']
+    if result.get('diagnostic_candidate'):return 'not_selected'
+    receipt=result.get('task_selection') or selection or {}
+    if 'selected' in receipt:return 'selected' if receipt['selected'] else 'not_selected'
+    mode=(result.get('workflow') or {}).get('mode')
+    if mode=='manual':return 'selected'  # a pair the user specified is the task
+    if result.get('analysis_level') not in ('inconclusive','unreachable') and (result.get('dataset') or {}).get('entry'):
+        return 'selected'
+    return 'legacy_unknown'
+
+
 def _auto_row(directory,*,include_result=False):
     """One auto workflow run, read from its artifacts only. Never recomputes and never retrains."""
     manifest=_v2_read(directory/'manifest.json')
@@ -1361,7 +1375,14 @@ def _auto_row(directory,*,include_result=False):
             try:popped[0].wait(timeout=5)
             except subprocess.TimeoutExpired:pass
     selection=_v2_read(directory/'task_selection.json') or {}
-    chosen=(result or {}).get('dataset') or (selection.get('selected') or {})
+    task_status=_task_status(result,selection)
+    # Only a receipt (or an explicit marker) can say "no task was selected"; the level alone never does. A legacy
+    # result without that evidence keeps what it stored and is flagged `legacy_unknown` (artifact is never rewritten).
+    no_task=task_status=='not_selected'
+    chosen={} if no_task else (result or {}).get('dataset') or (selection.get('selected') or {})
+    diagnostic=((result or {}).get('diagnostic_candidate') or (result or {}).get('dataset')) if no_task else None
+    stored_chokes=len((result or {}).get('choke_points') or []) if result else None
+    unverified=no_task or (task_status=='legacy_unknown' and (result or {}).get('analysis_level')=='inconclusive')         or ((result or {}).get('analysis_level')=='inconclusive' and not stored_chokes)
     methods=(result or {}).get('methods') or {}
     finished=datetime.fromtimestamp(directory.stat().st_mtime,timezone.utc).isoformat()
     row={'runId':run_id,'contractVersion':UNIFIED_CONTRACT,'mode':'auto',
@@ -1379,7 +1400,9 @@ def _auto_row(directory,*,include_result=False):
          'timeoutSeconds':AUTO_TIMEOUT_SECONDS,
          'analysisLevel':(result or {}).get('analysis_level'),
          'comparisonStatus':(result or {}).get('comparison_status'),
-         'chokePointCount':len((result or {}).get('choke_points') or []) if result else None,
+         'taskStatus':task_status if result else None,
+         'chokePointCount':None if unverified else stored_chokes,
+         'diagnosticCandidate':{k:diagnostic.get(k) for k in ('entry','entry_name','target','target_name')} if diagnostic else None,
          'qOverDp':(methods.get('q_learning') or {}).get('qOverDp'),
          'winTieLoss':(result or {}).get('win_tie_loss')}
     if error is not None:row['error']={k:error.get(k) for k in ('code','message')}
@@ -1737,22 +1760,32 @@ def _unified_history_directory(run_id):
 
 
 @app.delete('/api/analysis/{run_id}/history')
-def hide_unified_history(run_id:str):
-    """Hide a terminal unified run from history without deleting any run artifact."""
+def delete_unified_history(run_id:str):
+    """Permanently delete a terminal unified run: its whole run directory and every artifact in it.
+
+    Runs hidden earlier with a history_tombstone.json are deleted the same way. The dataset is not touched."""
     directory,mode=_unified_history_directory(run_id)
-    tombstone=directory/'history_tombstone.json'
-    if tombstone.is_file():
-        return {'status':'hidden_from_history','runId':run_id}
+    procs=AUTO_PROCS if mode=='auto' else UNIFIED_PROCS
+    def refuse_if_running():
+        with V2_LOCK:
+            active=procs.get(run_id)
+            if active is not None and active[0].poll() is None:
+                raise HTTPException(409,'A running analysis cannot be deleted')
+    refuse_if_running()
+    if not (directory/'history_tombstone.json').is_file():
+        record=_auto_row(directory) if mode=='auto' else unified_status(run_id)
+        if record is None:raise HTTPException(404,'Analysis not found')
+        if record['status']=='running':raise HTTPException(409,'A running analysis cannot be deleted')
+    refuse_if_running()
     with V2_LOCK:
-        active=(AUTO_PROCS if mode=='auto' else UNIFIED_PROCS).get(run_id)
-        if active is not None and active[0].poll() is None:
-            raise HTTPException(409,'A running analysis cannot be hidden from history')
-    record=_auto_row(directory) if mode=='auto' else unified_status(run_id)
-    if record is None:raise HTTPException(404,'Analysis not found')
-    if record['status']=='running':raise HTTPException(409,'A running analysis cannot be hidden from history')
-    _write_json_atomic(tombstone,{'run_id':run_id,'history_deleted_at':utc(),
-                                  'reason':'user_removed_from_history'})
-    return {'status':'hidden_from_history','runId':run_id}
+        # only the run's own directory directly under its runs root, never a link pointing elsewhere
+        if directory.is_symlink() or directory.name!=run_id or directory.resolve().parent!=directory.parent.resolve():
+            raise HTTPException(400,'Refusing to delete an unexpected path')
+        try:shutil.rmtree(directory)
+        except OSError as exc:
+            raise HTTPException(503,f'Could not delete run {run_id}: {exc.__class__.__name__}; retry later') from exc
+        procs.pop(run_id,None)
+    return {'status':'deleted','runId':run_id}
 
 
 @app.get('/api/analysis/{run_id}')

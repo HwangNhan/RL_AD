@@ -3,6 +3,7 @@ import {useNavigate} from 'react-router-dom'
 import {CheckCircle2,Database,FileArchive,RefreshCw,UploadCloud,X} from 'lucide-react'
 import {ApiError,apiJson} from '@/services/research-report'
 import {startAutoAnalysisForDataset} from '@/services/unified-analysis'
+import UnifiedRunner from '@/components/unified/UnifiedRunner'
 import {useLiveSession} from '@/state/live-context'
 import {useDisplayMode} from '@/state/display-mode'
 import {evaluateDatasetIntegrity} from '@/utils/dataset-status'
@@ -36,6 +37,7 @@ export default function DataPage() {
     } catch { /* local cache is optional */ }
     return []
   })
+  const [manualOpen,setManualOpen] = useState(false)
   const [file,setFile] = useState<File|null>(null)
   const [localHash,setLocalHash] = useState('')
   const [busy,setBusy] = useState(false)
@@ -285,6 +287,15 @@ export default function DataPage() {
       {analysisError && <div className="run-error" data-testid="analysis-error"><p role="alert">{analysisError}</p>
         {research&&<details><summary>Chi tiết kỹ thuật</summary><code>{analysisError}</code></details>}
         <button onClick={() => void startAnalysis()}><RefreshCw size={14}/> Thử lại</button></div>}
+      {dataset && ready && <div className="space-y-2" data-testid="manual-check-section">
+        <button type="button" className="secondary-button" aria-expanded={manualOpen}
+          onClick={() => setManualOpen(value => !value)}>
+          {manualOpen ? 'Ẩn kiểm tra thủ công' : 'Kiểm tra thủ công một cặp (nâng cao)'}</button>
+        {manualOpen && <>
+          <p className="text-xs text-neutral">Tự chọn entry và target. Hệ thống dùng cùng quy trình kiểm chứng; việc huấn luyện
+            vẫn do chính sách của backend quyết định, không phụ thuộc lựa chọn ở đây.</p>
+          <UnifiedRunner datasetId={dataset.id}/></>}
+      </div>}
     </section>
   </div>
 }

@@ -2,7 +2,7 @@ import {lazy,Suspense,useState} from 'react'
 import {AlertTriangle,CheckCircle2,HelpCircle,Info,ShieldCheck} from 'lucide-react'
 import {useDisplayMode} from '@/state/display-mode'
 import {
-  analysisLevelLabel,formatGateReason,methodObjectiveLabel,num,NO_DATA,pct,roleLabel,shortHash,UNIFIED_CONTRACT,
+  analysisLevelLabel,diagnosticCandidateOf,formatGateReason,gateText,hasSelectedTask,NO_TASK_MESSAGE,taskStatusOf,methodObjectiveLabel,num,NO_DATA,pct,roleLabel,shortHash,UNIFIED_CONTRACT,
   type Route,type UnifiedResult,
 } from '@/services/unified-analysis'
 import ChokePointList from './ChokePointList'
@@ -41,10 +41,14 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
   return <div className="space-y-4" data-testid="unified-result">
     <div className="result-header">
       <h2 className="text-lg font-semibold">{LEVEL_HEADLINE[result.analysis_level] ?? result.analysis_level}</h2>
-      <p className="text-sm mt-1">
+      {hasSelectedTask(result) ? <p className="text-sm mt-1">
         <strong>{result.dataset.entry_name}</strong> → <strong>{result.dataset.target_name}</strong>
         {' · '}{result.dataset.goal_mode}{research && ` · horizon ${result.dataset.horizon}`}
-      </p>
+        {taskStatusOf(result) === 'legacy_unknown' && <span className="text-xs text-neutral" data-testid="legacy-task">
+          {' '}(kết quả cũ: chưa xác định đây có phải task đã được chọn hay không)</span>}
+      </p> : <>
+        <p className="text-sm mt-1" data-testid="no-task-notice">{NO_TASK_MESSAGE}</p>
+        <DiagnosticCandidateNote result={result}/></>}
       {research && <p className="text-xs text-neutral mt-1">
         <span className="contract-badge controlled" data-testid="contract-badge">{UNIFIED_CONTRACT}</span>{' '}
         run {result.run_id} · analysis_level <strong>{result.analysis_level}</strong> · ground truth{' '}
@@ -77,6 +81,28 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
     {tab === 'remediation' && <RemediationView result={result}/>}
     {tab === 'evidence' && <EvidenceView result={result}/>}
   </div>
+}
+
+function DiagnosticCandidateNote({result}:{result:UnifiedResult}) {
+  const diagnostic = diagnosticCandidateOf(result)
+  if (!diagnostic) return null
+  return <details className="text-xs text-neutral mt-1" data-testid="diagnostic-candidate">
+    <summary>Cặp chẩn đoán (không phải task đã chọn)</summary>
+    <p>{`${diagnostic.entry_name ?? diagnostic.entry ?? NO_DATA} → ${diagnostic.target_name ?? diagnostic.target ?? NO_DATA}`}
+      {diagnostic.search_status ? ` · ${diagnostic.search_status}` : ''}</p></details>
+}
+
+function SurveySummary({result}:{result:UnifiedResult}) {
+  const receipt = result.task_selection
+  if (!receipt) return null
+  const count = (value:number|undefined) => typeof value === 'number' ? value.toLocaleString('vi-VN') : DASH
+  return <dl className="locked-fields" data-testid="survey-summary" aria-label="Tóm tắt khảo sát">
+    <div><dt>Đã xét</dt><dd>{count(receipt.candidate_pairs_considered)}</dd></div>
+    <div><dt>Hoàn tất</dt><dd>{count(receipt.complete_pairs)}</dd></div>
+    <div><dt>Có đường</dt><dd>{count(receipt.reachable_pairs)}</dd></div>
+    <div><dt>Chưa kết luận</dt><dd>{count(receipt.inconclusive_pairs)}</dd></div>
+    <div><dt>Chưa xét</dt><dd>{count(receipt.unvisited_pairs)}</dd></div>
+  </dl>
 }
 
 function LevelNotice({result}:{result:UnifiedResult}) {
@@ -117,19 +143,20 @@ function Overview({result,research,onFocus}:{result:UnifiedResult;research:boole
           is the minimal-route count the selected task was verified with. */}
       <div><dt>Đường tấn công</dt><dd data-testid="route-count">
         {typeof routeCount === 'number' ? `${routeCount} tuyến` : NO_DATA}</dd></div>
-      <div><dt>Nút thắt đã kiểm chứng</dt><dd>{hard.length}</dd></div>
-      <div><dt>Cơ hội thích ứng</dt><dd>{result.adaptive_gate.pass ? 'Đạt' : 'Chưa đạt'}</dd></div>
+      <div><dt>Nút thắt đã kiểm chứng</dt><dd>{taskStatusOf(result) === 'not_selected' || (level === 'inconclusive' && hard.length === 0) ? 'Chưa kết luận' : hard.length}</dd></div>
+      <div><dt>Cơ hội thích ứng</dt><dd>{gateText(result)}</dd></div>
       {level === 'adaptive_comparison' && <div><dt>Q/DP</dt><dd>{num(q?.qOverDp)}</dd></div>}
       {level === 'adaptive_comparison' && <div><dt>Replay</dt>
         <dd>{q?.replay_valid === undefined ? NO_DATA : q.replay_valid ? 'Hợp lệ' : 'Không hợp lệ'}</dd></div>}
     </dl>
+    {taskStatusOf(result) === 'not_selected' && <SurveySummary result={result}/>}
     {top && <p className="text-sm">Nút thắt quan trọng nhất:{' '}
       <strong>{top.identity.source_name ?? top.identity.source} → {top.identity.target_name ?? top.identity.target}</strong>
       {' '}({top.identity.capability || top.identity.relation}){' '}
       <button type="button" className="secondary-button" onClick={() => onFocus(`${top.identity.source}|${top.identity.target}`)}>
         Xem trên đồ thị
       </button></p>}
-    {!result.adaptive_gate.pass && result.adaptive_gate.reasons.length > 0 && <div className="text-xs text-neutral space-y-1">
+    {result.adaptive_gate.pass !== true && result.adaptive_gate.reasons.length > 0 && <div className="text-xs text-neutral space-y-1">
       <p>Lý do chưa đủ cơ hội thích ứng:</p>
       <ul className="list-disc pl-5">{result.adaptive_gate.reasons.map((reason,index) =>
         <li key={index}>{formatGateReason(reason)}</li>)}</ul>
@@ -252,7 +279,7 @@ function Comparison({result}:{result:UnifiedResult}) {
     <div>
       <h3 className="font-semibold text-sm mb-1">Bằng chứng cơ hội thích ứng</h3>
       <dl className="locked-fields">
-        <div><dt>Đạt gate</dt><dd>{result.adaptive_gate.pass ? 'Có' : 'Không'}</dd></div>
+        <div><dt>Đạt gate</dt><dd>{gateText(result,'Có','Không')}</dd></div>
         <div><dt>Policy switch states</dt><dd>{result.adaptive_gate.policy_switch_states ?? NO_DATA}</dd></div>
         <div><dt>Adaptive value gap</dt><dd>{num(result.adaptive_gate.adaptive_value_gap)}</dd></div>
       </dl>

@@ -127,14 +127,14 @@ it('history navigates instead of loading inline and disables deletion for runnin
     if(url==='/api/analysis/history') return json({contractVersion:'RL_ADPATH_V2_2_UNIFIED',runs:[
       {...job,status:'completed',finishedAt:'2026-10-25T00:00:00Z',analysisLevel:'path_and_choke_point'},
       {...job,runId:'RUN_2',status:'running',finishedAt:'2026-10-25T00:00:01Z'}]})
-    if(url==='/api/analysis/RUN_1/history'&&init?.method==='DELETE') return json({status:'hidden_from_history',runId:'RUN_1'})
+    if(url==='/api/analysis/RUN_1/history'&&init?.method==='DELETE') return json({status:'deleted',runId:'RUN_1'})
     throw new Error(`unexpected ${url}`)
   })
   render(<MemoryRouter initialEntries={['/history']}><Providers><Routes><Route path="history" element={<AnalysisHistoryPage/>}/>
     <Route path="results/:runId" element={<RouteProbe/>}/></Routes></Providers></MemoryRouter>)
   const rows=await screen.findAllByTestId('history-row')
-  expect(within(rows[0]).getByRole('button',{name:'Xóa khỏi lịch sử'})).toBeEnabled()
-  expect(within(rows[1]).getByRole('button',{name:'Xóa khỏi lịch sử'})).toBeDisabled()
+  expect(within(rows[0]).getByRole('button',{name:'Xóa vĩnh viễn'})).toBeEnabled()
+  expect(within(rows[1]).getByRole('button',{name:'Xóa vĩnh viễn'})).toBeDisabled()
   fireEvent.click(within(rows[0]).getByRole('button',{name:'Mở'}))
   expect(await screen.findByTestId('route')).toHaveTextContent('/results/RUN_1')
   expect(calls.some(value=>value.includes('/result'))).toBe(false)
@@ -146,12 +146,12 @@ it('soft-deletes a terminal history row without calling the legacy delete endpoi
     const url=String(input);calls.push(`${init?.method??'GET'} ${url}`)
     if(url==='/api/analysis/history') return json({contractVersion:'RL_ADPATH_V2_2_UNIFIED',runs:[
       {...job,status:'completed',finishedAt:'2026-10-25T00:00:00Z',analysisLevel:'path_and_choke_point'}]})
-    if(url==='/api/analysis/RUN_1/history'&&init?.method==='DELETE') return json({status:'hidden_from_history',runId:'RUN_1'})
+    if(url==='/api/analysis/RUN_1/history'&&init?.method==='DELETE') return json({status:'deleted',runId:'RUN_1'})
     throw new Error(`unexpected ${url}`)
   })
   render(<MemoryRouter><Providers><AnalysisHistoryPage/></Providers></MemoryRouter>)
   const row=await screen.findByTestId('history-row')
-  fireEvent.click(within(row).getByRole('button',{name:'Xóa khỏi lịch sử'}))
+  fireEvent.click(within(row).getByRole('button',{name:'Xóa vĩnh viễn'}))
   await waitFor(()=>expect(screen.queryByTestId('history-row')).not.toBeInTheDocument())
   expect(calls).toContain('DELETE /api/analysis/RUN_1/history')
   expect(calls.some(value=>value.includes('/api/analyses/'))).toBe(false)

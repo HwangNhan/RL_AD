@@ -14,7 +14,7 @@ from rladpath.data.manifest import read_manifest, verify_manifest
 
 
 CACHE_FORMAT_VERSION = "rladpath-graph-cache-v1"
-PARSER_VERSION = "sharphound-loader-v1"
+PARSER_VERSION = "sharphound-loader-v2"  # v2: AdminTo from local-group identity, not display name
 GRAPH_SCHEMA_VERSION = "capability-multidigraph-v1"
 _LOCKS: dict[str, Lock] = {}
 _LOCKS_GUARD = Lock()

@@ -52,8 +52,8 @@ function elements(result:UnifiedResult,mode:Mode) {
     nodes.set(id,{id,label,highValue})
     return id
   }
-  addNode(result.dataset.entry,result.dataset.entry_name)
-  addNode(result.dataset.target,result.dataset.target_name,true)
+  addNode(result.dataset.entry,result.dataset.entry_name ?? '')
+  addNode(result.dataset.target,result.dataset.target_name ?? '',true)
 
   let steps = 0
   for (const route of routesFor(result,mode)) {

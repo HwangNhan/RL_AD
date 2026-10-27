@@ -2,6 +2,16 @@ import networkx as nx
 from collections import defaultdict
 from rladpath.data.validator import is_builtin_placeholder
 
+def is_local_administrators(group_id, computer_id):
+    """True only for this computer's own RID-544 group, or the BUILTIN Administrators SID form (domain controllers).
+
+    A group that merely ends in -544 under another prefix, or whose name contains "administrators", is not
+    evidence of local admin rights."""
+    if not isinstance(group_id, str) or not group_id:
+        return False
+    return (isinstance(computer_id, str) and group_id == f'{computer_id}-544')         or group_id == 'S-1-5-32-544' or group_id.endswith('-S-1-5-32-544')
+
+
 def build_multigraph(loaded_data, action_model_version='a1-capabilities-v2'):
     """
     Builds a NetworkX MultiDiGraph from loaded JSON dataset.
@@ -90,9 +100,8 @@ def build_multigraph(loaded_data, action_model_version='a1-capabilities-v2'):
     for obj in loaded_data.get('computers', []):
         comp_id = obj.get('ObjectIdentifier')
         for lg in obj.get('LocalGroups', []):
-            lg_id = lg.get('ObjectIdentifier', '')
-            lg_name = lg.get('Name', '').lower()
-            if lg_id.endswith('-544') or 'administrators' in lg_name:
+            # Identity only: a display name can be localised, renamed or reused by another group.
+            if is_local_administrators(lg.get('ObjectIdentifier'), comp_id):
                 for m in lg.get('Results', []):
                     m_id = m.get('ObjectIdentifier')
                     if m_id and m_id in id_map:

@@ -18,9 +18,9 @@
       "required": ["dataset_id", "entry", "entry_name", "target", "target_name", "goal_mode", "horizon"],
       "properties": {
         "dataset_id": {"type": "string"},
-        "entry": {"type": "string"}, "entry_name": {"type": "string"},
-        "target": {"type": "string"}, "target_name": {"type": "string"},
-        "goal_mode": {"type": "string"}, "horizon": {"type": "integer", "minimum": 1},
+        "entry": {"type": ["string", "null"]}, "entry_name": {"type": ["string", "null"]},
+        "target": {"type": ["string", "null"]}, "target_name": {"type": ["string", "null"]},
+        "goal_mode": {"type": ["string", "null"]}, "horizon": {"type": ["integer", "null"], "minimum": 1},
         "action_model_version": {"type": "string"}
       }
     },
@@ -64,7 +64,7 @@
       "type": "object",
       "required": ["pass", "reasons", "uses_q_table_or_outcomes"],
       "properties": {
-        "pass": {"type": "boolean"},
+        "pass": {"type": ["boolean", "null"]}, "status": {"type": "string"},
         "reasons": {"type": "array", "items": {"type": "string"}},
         "adaptive_value_gap": {"type": ["number", "null"]},
         "min_adaptive_value_gap": {"type": "number"},
@@ -238,8 +238,8 @@
         "integrity": {"type": ["object", "null"]},
         "artifact_manifest": {"type": ["object", "null"]},
         "ground_truth_status": {"type": ["string", "null"]},
-        "choke_point_count": {"type": "integer", "minimum": 0},
-        "hard_choke_point_count": {"type": "integer", "minimum": 0},
+        "choke_point_count": {"type": ["integer", "null"], "minimum": 0},
+        "hard_choke_point_count": {"type": ["integer", "null"], "minimum": 0},
         "all_methods_replay_valid": {"type": ["boolean", "null"]},
         "replay_evidence_present": {"type": ["boolean", "null"]},
         "limitations": {"type": ["array", "null"]}

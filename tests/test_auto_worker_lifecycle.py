@@ -205,9 +205,9 @@ def test_retry_is_refused_while_another_run_is_active(runs, spawned):
     assert len(spawned) == 1
 
 
-def test_a_running_run_cannot_be_hidden_from_history(runs, spawned):
+def test_a_running_run_cannot_be_deleted(runs, spawned):
     row = start_dataset_run()
     with pytest.raises(api.HTTPException) as refused:
-        call(api.hide_unified_history, row['runId'])
+        call(api.delete_unified_history, row['runId'])
     assert refused.value.status_code == 409
-    assert not (runs / row['runId'] / 'history_tombstone.json').exists()
+    assert (runs / row['runId'] / 'manifest.json').is_file()

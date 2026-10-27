@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react'
 import {Link,Navigate,useParams} from 'react-router-dom'
 import UnifiedResultView from '@/components/unified/UnifiedResultView'
-import {getUnifiedResult,isUnifiedResult,type UnifiedResult} from '@/services/unified-analysis'
+import {getUnifiedResult,hasSelectedTask,isUnifiedResult,type UnifiedResult} from '@/services/unified-analysis'
 import {useLiveSession} from '@/state/live-context'
 
 export default function UnifiedResultPage() {
@@ -27,7 +27,7 @@ export default function UnifiedResultPage() {
   return <div className="workspace space-y-6"><header className="page-heading"><div><p className="eyebrow">KẾT QUẢ</p>
     <h1 className="text-2xl font-bold mt-2">Kết quả phân tích</h1>
     {result&&<p className="text-sm text-neutral mt-2">Dataset <strong>{result.dataset.dataset_id}</strong> ·{' '}
-      {result.dataset.entry_name} → {result.dataset.target_name} · Run <code>{runId.slice(0,12)}</code> ·{' '}
+      {hasSelectedTask(result)?`${result.dataset.entry_name} → ${result.dataset.target_name}`:'Chưa chọn được task'} · Run <code>{runId.slice(0,12)}</code> ·{' '}
       {result.analysis_level}{result.workflow?.elapsed_seconds!=null&&` · ${result.workflow.elapsed_seconds}s`}</p>}</div>
     <Link className="secondary-button" to="/history">Lịch sử</Link></header>
     {!result&&!error&&<p role="status">Đang tải kết quả…</p>}

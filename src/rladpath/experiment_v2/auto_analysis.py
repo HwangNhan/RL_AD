@@ -208,19 +208,27 @@ def commit_terminal_result(request, out_dir, graph, receipt, integrity, qf, seed
         'analysis_level': 'inconclusive' if inconclusive else 'unreachable',
         'ground_truth_status': 'inconclusive' if inconclusive else 'complete',
         'comparison_status': 'inconclusive' if inconclusive else 'not_run',
-        'dataset': {'dataset_id': request['datasetId'], 'entry': pair['entry'], 'entry_name': name(pair['entry']),
-                    'target': pair['target'], 'target_name': name(pair['target']), 'goal_mode': pair['goal_mode'],
-                    'horizon': pair['horizon'], 'action_model_version': selection.ACTION_MODEL_VERSION},
+        # No task was selected: the official task fields stay null. The pair that explains the outcome is kept apart.
+        'dataset': {'dataset_id': request['datasetId'], 'entry': None, 'entry_name': None, 'target': None,
+                    'target_name': None, 'goal_mode': None, 'horizon': None,
+                    'action_model_version': selection.ACTION_MODEL_VERSION},
+        'task_status': 'not_selected',
+        'diagnostic_candidate': {'entry': pair['entry'], 'entry_name': name(pair['entry']),
+                                 'target': pair['target'], 'target_name': name(pair['target']),
+                                 'goal_mode': pair['goal_mode'], 'horizon': pair['horizon'],
+                                 'search_status': pair['search_status'],
+                                 'note': 'Cặp dùng để giải thích kết quả, không phải bài toán đã được chọn.'},
         'graph_summary': {'nodes': graph.number_of_nodes(), 'edges': graph.number_of_edges()},
         'routes': [], 'methods': {}, 'choke_points': [],
-        'adaptive_gate': {'pass': False, 'reasons': [reason], 'uses_q_table_or_outcomes': False},
+        'adaptive_gate': {'pass': None, 'status': 'inconclusive' if inconclusive else 'not_evaluated',
+                         'reasons': [reason], 'uses_q_table_or_outcomes': False},
         'limitations': unified_v22.LIMITATIONS,
         'artifact_manifest': {'result_path': str(Path(out_dir) / 'result.json'), 'config_files': {
             'risk_freeze': 'configs/v2_2_risk_freeze.yaml', 'q_freeze': 'configs/v2_2_q_config_frozen_v1.yaml',
             'environment': 'configs/v2_2.yaml'}},
     }
     summary = training_summary(result, qf, seeds)
-    evidence = evidence_summary(result)
+    evidence = {**evidence_summary(result), 'choke_point_count': None, 'hard_choke_point_count': None}  # not verified != 0
     result.update(
         workflow={'workflow_version': WORKFLOW_VERSION, 'mode': 'auto', 'source_filename': request.get('sourceFilename'),
                   'source_zip_sha256': request.get('sourceZipSha256'), 'dataset_id': request['datasetId'],
