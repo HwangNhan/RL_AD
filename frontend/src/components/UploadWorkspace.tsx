@@ -153,7 +153,7 @@ export default function UploadWorkspace({pollMilliseconds=1000}:{pollMillisecond
       <label className="block">Horizon <input aria-label="Horizon" type="number" min="1" max="100" value={horizon} onChange={e=>setHorizon(Number(e.target.value))}/></label>
       <button className="secondary-button" disabled={!source||!target||source===target} onClick={()=>void createTask()}>Tạo task phân tích</button>
       <label className="block">Task đã lưu <select aria-label="Task đã lưu" value={taskId} onChange={e=>selectTask(e.target.value)}><option value="">Chọn task / tạo task khác</option>{tasks.map(t=><option key={t.id} value={t.id}>{t.title} · {t.id}</option>)}</select></label>
-      {task&&<><pre className="text-xs whitespace-pre-wrap break-all">{json(task)}</pre><label>Episodes <input type="number" min="1" max="10000" value={episodes} onChange={e=>setEpisodes(Number(e.target.value))}/></label><label>Seed <input type="number" value={seed} onChange={e=>setSeed(Number(e.target.value))}/></label><button className="primary-button" disabled={running} onClick={()=>void start()}>Chạy BFS / RL và remediation</button></>}
+      {task&&<><pre className="text-xs whitespace-pre-wrap break-all">{json(task)}</pre><label>Episodes <input type="number" min="1" max="10000" value={episodes} onChange={e=>setEpisodes(Number(e.target.value))}/></label><label>Seed <input type="number" value={seed} onChange={e=>setSeed(Number(e.target.value))}/></label><button className="primary-button" disabled={running} onClick={()=>void start()}>Chạy Dijkstra / RL và remediation</button></>}
     </>}
     {job&&<p role="status">Run ID: {job.run_id} · {job.status}</p>}
     {job?.status==='poll_error'&&<button onClick={()=>setJob({...job,status:'queued'})}>Thử polling lại</button>}
@@ -174,17 +174,17 @@ function LiveGraphView({graph,focus,path=[],residual=[]}:{graph:LiveGraph;focus:
 }
 
 function LiveResults({artifacts,graph,runId}:{artifacts:Row;graph:LiveGraph;runId:string}){
-  const report=record(artifacts['analysis_report.json']),bfs=record(report.bfs),ranking=record(report.security_choke_points)
+  const report=record(artifacts['analysis_report.json']),search=record(report.dijkstra),ranking=record(report.security_choke_points)
   const reward=record(report.reward_contract),weights=record(reward.weights)
   const [method,setMethod]=useState('RL')
   const runs=Array.isArray(report.runs)?report.runs as Row[]:[],remediations=Array.isArray(report.remediation)?report.remediation as Row[]:[]
   const chosen=method==='RL'?record(runs[0]?.trained):record(report[method.toLowerCase()])
   const selectedPath=Array.isArray(chosen.path)?chosen.path.map(String):[]
-  const residual=record(remediations[0]?.after_bfs).path
+  const residual=record(remediations[0]?.after_dijkstra).path
   const label=(id:string)=>{const a=graph.actions.find(a=>a.id===id||a.action_id===id);return a?`${a.type}: ${a.source} → ${a.target}`:id}
   const path=(value:Row)=>Array.isArray(value.path)?value.path.map(id=>label(String(id))).join(' → '):'Không có đường được trả về'
   return <section aria-label="Kết quả upload trực tiếp" className="space-y-4"><h3 className="text-xl font-semibold">Kết quả phân tích · {runId}</h3><pre className="text-xs whitespace-pre-wrap">{json({dataset:report.dataset_id,task:report.task_id,entry:report.source_id,target:report.target_id,goal:report.goal_spec,horizon:report.max_steps,limits:report.limits})}</pre>
-    <div aria-label="Path algorithm">{['RL','BFS','Dijkstra'].map(value=><button key={value} aria-pressed={method===value} onClick={()=>setMethod(value)}>{value}</button>)}</div>
+    <div aria-label="Path algorithm">{['RL','Dijkstra'].map(value=><button key={value} aria-pressed={method===value} onClick={()=>setMethod(value)}>{value}</button>)}</div>
     <LiveGraphView graph={graph} focus={String(report.source_id??'')} path={selectedPath} residual={Array.isArray(residual)?residual.map(String):[]}/>
     <details><summary>Data ? capability ? action ? effect ? goal</summary><p>Membership and TGS are separate effects; neither implies account control. Operational success remains a model assumption.</p>{selectedPath.map(id=><details key={id}><summary>{label(id)}</summary><pre className="text-xs whitespace-pre-wrap">{json({action:graph.actions.find(a=>a.id===id||a.action_id===id),evidence:(Array.isArray(chosen.action_evidence)?chosen.action_evidence:Array.isArray(record(chosen.score).action_evidence)?record(chosen.score).action_evidence:[]) as unknown,goal:report.goal_spec})}</pre></details>)}</details>
     <article className="detail-card">
@@ -192,12 +192,12 @@ function LiveResults({artifacts,graph,runId}:{artifacts:Row;graph:LiveGraph;runI
       <p className="text-sm mt-1">Profile: <strong>{String(reward.profile??report.reward_profile??'unknown')}</strong> ({String(reward.version??report.reward_configuration_version??'unknown')}) · Trạng thái: <span className="text-accent font-medium">{String(reward.parameter_status??report.reward_parameter_status??'model assumption')}</span> (Giả định mô hình dẫn hướng policy; không suy diễn xác suất phát hiện hay khai thác thực tế)</p>
       <p className="text-xs text-neutral mt-2">Weights: {json(weights)} ? Gamma {String(record(report.hyperparameters).gamma??'unknown')}</p>
       <p>Parameter source: {String(reward.parameter_source??'Historical report does not record a reviewed parameter source')}</p>
-      <p className="text-xs text-neutral mt-1">Mục tiêu thuật toán: BFS tối ưu số action · Dijkstra tối ưu chi phí không âm · Q-learning tối ưu return chiết khấu R1</p>
+      <p className="text-xs text-neutral mt-1">Mục tiêu thuật toán: Dijkstra tối ưu chi phí không âm · Q-learning tối ưu return chiết khấu R1</p>
     </article>
-    {[['BFS',bfs],['Dijkstra',record(report.dijkstra)]].map(([name,value])=><article key={String(name)} className="detail-card"><h4>{String(name)} · {reachability(value as Row)}</h4><p>{path(value as Row)}</p><p>Replay: {record((value as Row).score).valid===true?'valid':(value as Row).reachable===true?'xem bằng chứng replay':'không có đường thành công để replay'}</p><details><summary>Planner và replay</summary><pre className="text-xs whitespace-pre-wrap">{json(value)}</pre></details></article>)}
+    {[['Dijkstra',search]].map(([name,value])=><article key={String(name)} className="detail-card"><h4>{String(name)} · {reachability(value as Row)}</h4><p>{path(value as Row)}</p><p>Replay: {record((value as Row).score).valid===true?'valid':(value as Row).reachable===true?'xem bằng chứng replay':'không có đường thành công để replay'}</p><details><summary>Planner và replay</summary><pre className="text-xs whitespace-pre-wrap">{json(value)}</pre></details></article>)}
     {runs.map((r,i)=><article key={i} className="detail-card"><h4>RL seed {String(r.seed)} · {String(r.status)}</h4><p>Training: {String(r.training_seconds??'unknown')} s · Evaluation: {String(record(r.trained).evaluation_seconds??'unknown')} s</p><p>{record(r.trained).success===true?'Đạt goal':'RL chưa đạt goal; không suy ra unreachable'}</p><p>{path(record(r.trained))}</p><details><summary>RL và bằng chứng replay / membership / ticket</summary><pre className="text-xs whitespace-pre-wrap">{json(r)}</pre></details><a href={`/api/jobs/${runId}/artifacts/q_table_seed_${r.seed}.json`}>Tải Q-table seed {String(r.seed)}</a></article>)}
     <h4 className="font-semibold">Ứng viên nút thắt · độ phủ đường khảo sát</h4><p>Coverage 100% trên các đường đã khảo sát không chứng minh nút thắt toàn cục.</p><pre className="text-xs whitespace-pre-wrap">{json(ranking)}</pre>
-    {remediations.map((r,i)=><article key={i} className="detail-card"><h4>{String(r.conclusion)} · {String(r.candidate_id)}</h4><RemediationEvidence remediation={r} before={bfs} risk={false}/><p>Can thiệp SPN chỉ là mô phỏng, chưa xác nhận an toàn vận hành.</p><p>Đường thay thế: {path(record(r.after_bfs))}</p><details><summary>Giới hạn tìm kiếm và replay trước–sau</summary><pre className="text-xs whitespace-pre-wrap">{json(r)}</pre></details></article>)}
+    {remediations.map((r,i)=><article key={i} className="detail-card"><h4>{String(r.conclusion)} · {String(r.candidate_id)}</h4><RemediationEvidence remediation={r} before={search} risk={false}/><p>Can thiệp SPN chỉ là mô phỏng, chưa xác nhận an toàn vận hành.</p><p>Đường thay thế: {path(record(r.after_dijkstra))}</p><details><summary>Giới hạn tìm kiếm và replay trước–sau</summary><pre className="text-xs whitespace-pre-wrap">{json(r)}</pre></details></article>)}
     <details><summary>Giới hạn và điều kiện so sánh</summary><pre className="text-xs whitespace-pre-wrap">{json({limitations:report.limitations,comparison:report.comparison_protocol})}</pre></details>
     <div className="flex flex-wrap gap-4">{['reward_trace.json','analysis_report.json','run_metadata.json','research_report.html','benchmark.csv','remediation.csv'].map(name=><a key={name} href={`/api/jobs/${runId}/artifacts/${name}`}>Tải {name}</a>)}</div>
   </section>

@@ -74,7 +74,7 @@ export function buildAnalysisReport(result:Row):string {
     for (const reason of gate.reasons as string[]) put(`- Lý do: ${reason}`)
   put()
 
-  const keys = ['q_learning','bfs','dijkstra','replanning_dijkstra','exact_dp'].filter(key => methods[key])
+  const keys = ['q_learning','dijkstra','replanning_dijkstra','exact_dp'].filter(key => methods[key])
   if (keys.length) {
     put(`## 4. So sánh phương pháp`)
     put()

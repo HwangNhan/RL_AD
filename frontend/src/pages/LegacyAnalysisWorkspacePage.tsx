@@ -32,7 +32,7 @@ interface DiscoveredScenario {
   maxSteps?: number
 }
 const goalModes = ['OBJECT_CONTROL','PRIVILEGE_REACHED','REPLICATION_REACHED','MEMBERSHIP_REACHED','TGS_ACQUIRED','TICKET_OBTAINED']
-const phases = ['Chuẩn hóa dữ liệu','Tạo NetworkX graph','Kiểm tra BFS','Kiểm tra Dijkstra','Huấn luyện Q-learning','Greedy evaluation','Replay validation','Choke-point analysis','Tạo báo cáo']
+const phases = ['Chuẩn hóa dữ liệu','Tạo NetworkX graph','Kiểm tra Dijkstra','Huấn luyện Q-learning','Greedy evaluation','Replay validation','Choke-point analysis','Tạo báo cáo']
 
 export default function LegacyAnalysisWorkspacePage({pollMilliseconds=1000}:{pollMilliseconds?:number}) {
   const live = useLiveSession()
@@ -481,7 +481,7 @@ export default function LegacyAnalysisWorkspacePage({pollMilliseconds=1000}:{pol
 
           <div className="scenario-grid">
             <label>
-              Planner seconds (Giới hạn BFS/Dijkstra)
+              Planner seconds (Giới hạn Dijkstra)
               <input
                 aria-label="Planner seconds"
                 type="number"

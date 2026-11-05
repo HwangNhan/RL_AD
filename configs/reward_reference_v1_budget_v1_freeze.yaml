@@ -1,0 +1,74 @@
+# reward_reference_v1 budget_v1 — ADOPTED configuration (new flow, new version). This file does NOT edit, supersede or
+# overwrite r5_final_freeze.yaml (C5, historical) or configs/v2_2_q_config_frozen_v1.yaml (the unrelated historical V2.2
+# flow, different reward/environment). Both of those stay exactly as they are.
+status: ADOPTED
+adopted_at: 2026-11-04T03:26:48Z (UTC)
+adopted_reason: >
+  User instruction "triển khai" (2026-11-04), after reviewing the episode-budget pilot's raw results
+  (outputs/review3/R3_OVERNIGHT_RESULTS.md section 39-41). B1 is adopted, not B2: B1 reaches essentially the same quality as
+  B2 (mean return 90.268 vs 90.248) for about 57% of B2's training time (109.7 s vs 191.2 s per run, measured with 6 parallel
+  workers). Note: the pilot's own locked decision rule (configs/episode_budget_pilot_v1.yaml) literally returned
+  BUDGET_INSUFFICIENT, because of a strict (1e-9) monotonicity check that a single run's 0.12-point swing between two tied-
+  optimal actions failed by 0.02 points at the mean level — this is noise in a near-optimal regime, not evidence against B1.
+  That literal verdict and this adoption decision are both recorded; this file does not retroactively change the pilot's
+  own recorded decision.
+
+what_this_is: >
+  The C5 hyperparameters (alpha, schedule, gamma, epsilon schedule, exploration, replay), trained for MORE episodes (100,000
+  instead of C5's 50,000 — the "B1" budget of the episode-budget pilot). Nothing else about the environment, reward, MDP,
+  trainer or evaluator changed. Same trainer (q_trainer_counted, counter_mode c5_shared, bit-identical to the locked
+  q_trainer.py), same reward_reference_v1 base profile, same H = d* + 1.
+
+scope_validated: >
+  ONLY the 2 pilot tasks: entry tail 1026 (group 1) and 1039 (group 2) of the 15 development entries, seeds 1-3 (6 runs at
+  this budget). NOT validated on the other 13 development entries, NOT on any of the 41 report entries, NOT on seeds outside
+  1-3, NOT on seeds 101-105 (never read).
+scope_not_validated:
+  - the other 13 development entries (groups 3-8 and the remaining members of groups 1-2)
+  - the 41 report entries (never opened)
+  - any seed outside {1, 2, 3}
+  - any task outside reward_reference_v1 base / H = d*+1
+not_allowed:
+  - generalisation to the 13 untested development entries without a new pilot
+  - generalisation to the 41 report entries without a new plan and the owner's approval
+  - claiming this beats Dijkstra on tasks where it has not been measured
+  - retuning or re-selecting beta/budget without a new locked plan (rules below)
+
+hyper_parameters:  # identical to C5 (read live from r5_final_freeze.yaml at the time of the episode-budget pilot)
+  alpha: 0.5
+  alpha_schedule: visit
+  epsilon_decay: 0.9999389158169231
+  epsilon_min: 0.4
+  epsilon_start: 1.0
+  exploration: count_based
+  gamma: 1.0
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+episodes: 100000   # B1 (x2 of C5's 50,000); B2 (x4, 200,000) measured no further gain over B1 (see evidence)
+trainer:
+  name: q_trainer_counted (counter_mode c5_shared; bit-identical to the locked q_trainer.py / C5)
+  version: counted-v1
+  source_sha256: 32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd
+environment_unchanged: reward_reference_v1 base profile, H = d*+1, gamma 1, alpha 0.5 visit schedule, goal filter,
+  transitions, probabilities, retryable/terminal semantics, decision-v3 state representation, split-v1 RNG protocol,
+  FastTrainEnv training wrapper, exact evaluator (reward_reference_exact.evaluate + pilot_v22.q_chooser, greedy, no bonus)
+
+evidence:
+  pilot_plan: {path: configs/episode_budget_pilot_v1.yaml, sha256: f96a1c1c64c72ea41c1bfb96307eb2c86a504fbab3195df32b7d3b5b99eccac5}
+  results_file: outputs/review3/R3_OVERNIGHT_RESULTS.md, sections 36-41
+  pilot_literal_decision: BUDGET_INSUFFICIENT (strict monotonicity check; see adopted_reason above)
+  measured_b1_mean_return: 90.268   # 6 runs: entries 1026 + 1039, seeds 1-3
+  measured_b1_mean_dp_gap: 0.041    # vs DP_full (oracle), was 7.78 at C5's 50,000 episodes
+  measured_b1_vs_dijkstra:
+    '1026': {dijkstra_return: 83.051, q_mean_return: 90.228, q_wins_by: 7.18, runs_q_beats_dijkstra: '6/6'}
+    '1039': {dijkstra_return: 90.309, q_mean_return: 90.309, note: 'Dijkstra already equals DP_full on this task; Q ties it exactly, 6/6'}
+  measured_b1_mean_train_seconds: 109.7   # per run, 6 parallel workers; C5 was 45.75 s
+  measured_b1_bottleneck_resolution: '4/6 runs chose a DP-optimal action at the ~2,350-action bottleneck state (C5: 0/6)'
+
+rules:
+  - no retuning, no re-selection of budget/beta/hyperparameters under this file; a new value needs a new locked plan
+  - a later failure of this configuration (on a new task, seed, or wider scope) is reported, not quietly tuned away
+  - this file is never edited after being written; a changed scope or budget is a new file, a new version
+  - does not touch, read during training, or depend on DP / Dijkstra / optimal actions (post-hoc diagnostics only)
+  - extending scope_validated beyond the 2 pilot tasks requires a new plan and the owner's explicit approval
+sha256_of_this_file: see outputs/review3/R3_OVERNIGHT_RESULTS.md section 42 (a self-referential hash cannot be embedded here)

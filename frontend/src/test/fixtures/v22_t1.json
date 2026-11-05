@@ -54,85 +54,6 @@
   "configFrozen": true
  },
  "methods": {
-  "bfs": {
-   "label": "BFS (ít hop nhất)",
-   "role": "baseline",
-   "expectedReturn": 55.667743,
-   "goalProbability": 0.818802,
-   "blockedProbability": 0.099569,
-   "modeledDetections": 1.01282,
-   "expectedSteps": 5.021895,
-   "routeHops": 5,
-   "route": [
-    {
-     "actionId": "a9096d92aa740b9b3cb1705653b9e0a9aa50b8a0",
-     "type": "SESSION_CREDENTIAL_ACCESS",
-     "capability": "HasSession",
-     "source": "S-1-5-21-883232822-274137685-4173207997-960100",
-     "sourceName": "OV00C0@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-960101",
-     "targetName": "OV00U1@TESTLAB.LOCALE",
-     "pSuccess": 0.85,
-     "pDetect": 0.2,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "f2188b72e199f6e0b240ceb11aebebdd614d65af",
-     "type": "ADMIN_ACCESS",
-     "capability": "AdminTo",
-     "source": "S-1-5-21-883232822-274137685-4173207997-960101",
-     "sourceName": "OV00U1@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-960102",
-     "targetName": "OV00C1@TESTLAB.LOCALE",
-     "pSuccess": 0.92,
-     "pDetect": 0.15,
-     "effort": 1.5,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "ecaacae1e1d599151d00afcbe7970d38b07674fa",
-     "type": "SESSION_CREDENTIAL_ACCESS",
-     "capability": "HasSession",
-     "source": "S-1-5-21-883232822-274137685-4173207997-960102",
-     "sourceName": "OV00C1@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-960103",
-     "targetName": "OV00M@TESTLAB.LOCALE",
-     "pSuccess": 0.85,
-     "pDetect": 0.2,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "d0f1ee4274b525cce60682096610b7c1597f2b6f",
-     "type": "CONTROL_OBJECT",
-     "capability": "GenericAll",
-     "source": "S-1-5-21-883232822-274137685-4173207997-960103",
-     "sourceName": "OV00M@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-960106",
-     "targetName": "OV00M2@TESTLAB.LOCALE",
-     "pSuccess": 0.92,
-     "pDetect": 0.15,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "fa005a8fa4136d10b67cece4334a4b218147538a",
-     "type": "CONTROL_OBJECT",
-     "capability": "Owns",
-     "source": "S-1-5-21-883232822-274137685-4173207997-960106",
-     "sourceName": "OV00M2@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-512",
-     "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
-     "pSuccess": 0.95,
-     "pDetect": 0.1,
-     "effort": 1.0,
-     "alertIncrement": 1
-    }
-   ],
-   "replayValid": true,
-   "evaluationSeconds": 0.004401
-  },
   "static_dijkstra": {
    "label": "Dijkstra tĩnh",
    "role": "baseline",
@@ -516,13 +437,6 @@
   "evaluator": "exact_expectation_same_environment",
   "oracle": "exact_dp",
   "winTieLoss": {
-   "bfs": {
-    "win": 5,
-    "tie": 0,
-    "loss": 0,
-    "seeds": 5,
-    "meanDifference": 9.221606
-   },
    "static_dijkstra": {
     "win": 5,
     "tie": 0,
@@ -543,7 +457,6 @@
   "exactValues": {
    "dp": 65.609691,
    "staticDijkstra": 55.667743,
-   "bfs": 55.667743,
    "replanningDijkstra": 60.86384
   }
  },
@@ -566,7 +479,6 @@
    "means": {
     "q_over_dp": 0.989021,
     "q_minus_static": 9.221606,
-    "q_minus_bfs": 9.221606,
     "q_minus_replan": 4.025509,
     "dp_regret": 0.720341,
     "switch_accuracy_weighted": 0.984248,

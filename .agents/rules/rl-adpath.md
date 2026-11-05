@@ -10,7 +10,7 @@
 7. Mỗi commit một ý. Cuối cùng báo cáo: file đã sửa, test đã thêm, lệnh đã chạy kèm kết quả thật, rủi ro còn lại. Lệnh nào không chạy được thì nói rõ, không suy đoán kết quả.
 
 ## Quy tắc bổ sung
-11. Không thêm khóa mới vào `bfs_result.json`, `learned_path.json` hay entries của `q_table.json` cho R1: golden test băm canonical các file này. Chỉ thêm khóa khi giai đoạn nói rõ và cập nhật baseline có chủ đích.
+11. Không thêm khóa mới vào `shortest_path_result.json`, `learned_path.json` hay entries của `q_table.json` cho R1: golden test băm canonical các file này. Chỉ thêm khóa khi giai đoạn nói rõ và cập nhật baseline có chủ đích.
 12. Không tự bịa số liệu khoa học (xác suất phát hiện, độ khai thác). Chỉ tạo schema, trình nạp, validator và file mẫu đánh dấu `placeholder_unreviewed`. Giá trị thật do tôi điền kèm nguồn.
 13. Không thêm thư viện mới (kể cả hypothesis, recharts, jest-axe) khi chưa nêu lý do trong plan và được tôi duyệt.
 14. Quy trình: Implementation Plan -> chờ tôi duyệt -> Task List -> test-first -> Walkthrough -> dừng. Một giai đoạn mỗi conversation.

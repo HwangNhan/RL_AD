@@ -9,7 +9,6 @@ cytoscape.use(fcose)
 /** One colour per method plus the choke-point accent, so a viewer can read the picture without the legend. */
 const METHOD_COLOR:Record<string,string> = {
   q_learning:'#a855f7',            // tím
-  bfs:'#3b82f6',                   // xanh dương
   dijkstra:'#14b8a6',              // xanh ngọc
   replanning_dijkstra:'#eab308',   // vàng
   exact_dp:'#94a3b8',              // oracle: xám nhạt, không phải baseline
@@ -17,7 +16,7 @@ const METHOD_COLOR:Record<string,string> = {
 const CHOKE_COLOR = '#ef4444'
 const MAX_FULL_GRAPH_STEPS = 400  // never try to lay out an unbounded graph in the result view
 
-type Mode = 'q_learning'|'bfs'|'dijkstra'|'replanning_dijkstra'|'choke_only'|'all'
+type Mode = 'q_learning'|'dijkstra'|'replanning_dijkstra'|'choke_only'|'all'
 
 interface Props {
   result:UnifiedResult
@@ -108,7 +107,7 @@ const STYLE:StylesheetJson = [
   {selector:'.focused',style:{width:7,'line-color':'#fb923c','target-arrow-color':'#fb923c',opacity:1}},
 ]
 
-const MODES:[Mode,string][] = [['all','Tất cả tuyến'],['q_learning','Q-learning'],['bfs','BFS'],
+const MODES:[Mode,string][] = [['all','Tất cả tuyến'],['q_learning','Q-learning'],
   ['dijkstra','Dijkstra'],['replanning_dijkstra','Replanning'],['choke_only','Chỉ nút thắt']]
 
 export default function UnifiedResultGraph({result,focus,research = false,onInspect}:Props) {
@@ -182,7 +181,6 @@ export default function UnifiedResultGraph({result,focus,research = false,onInsp
     </p>}
     <ul className="flex flex-wrap gap-3 text-[11px] text-neutral" aria-label="Chú giải đồ thị">
       <li><span style={{color:METHOD_COLOR.q_learning}}>■</span> Q-learning</li>
-      <li><span style={{color:METHOD_COLOR.bfs}}>■</span> BFS</li>
       <li><span style={{color:METHOD_COLOR.dijkstra}}>■</span> Dijkstra</li>
       <li><span style={{color:METHOD_COLOR.replanning_dijkstra}}>■</span> Replanning</li>
       <li><span style={{color:CHOKE_COLOR}}>■</span> Nút thắt đã kiểm chứng</li>

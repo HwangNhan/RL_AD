@@ -6,7 +6,7 @@ from rladpath.data.dataset_loader import load_dataset
 from rladpath.graph.capability_graph import build_multigraph
 from rladpath.actions.action_model import build_action_candidates
 from rladpath.env.attack_path_env import AttackPathEnv
-from rladpath.baselines.bfs import check_reachability_bfs
+from rladpath.reachability import shortest_action_path
 from rladpath.agents.qlearning import QLearningAgent
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +16,7 @@ def test_rl_metrics(tmp_path):
     graph = build_multigraph(load_dataset(make_inputs(tmp_path)[2]))
     actions = build_action_candidates(graph)
     env = AttackPathEnv(graph, actions, 'S-1-User1', 'S-1-Domain1', max_steps=20)
-    reachable, baseline = check_reachability_bfs(env)
+    reachable, baseline = shortest_action_path(env)
     assert reachable and len(baseline) == 2
     agent = QLearningAgent(env, seed=42)
     history = agent.train(200)

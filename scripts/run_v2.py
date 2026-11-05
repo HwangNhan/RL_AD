@@ -68,10 +68,6 @@ def cmd_trial(args):
     bl = cfg['baselines']
     rows = {}
     started = perf_counter()
-    bfs = pol.static_bfs_path(env, bl['planner_max_states'], bl['planner_max_seconds'])
-    rows['bfs'] = {'plan_status': bfs['status'], 'plan_seconds': perf_counter() - started,
-                   **pol.evaluate(env, pol.StaticPath(env, bfs.get('path'), 'bfs'), seeds)}
-    started = perf_counter()
     dj = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'], bl['planner_max_states'],
                                   bl['planner_max_seconds'])
     rows['dijkstra'] = {'plan_status': dj['status'], 'plan_seconds': perf_counter() - started,
@@ -94,7 +90,7 @@ def cmd_trial(args):
                             'dp_expected_return': dp['value'], **pol.evaluate(env, pol.TablePolicy(env, dp['table']), seeds)}
     except pol.TooLarge as error:
         rows['exact_dp'] = {'status': 'not_computed', 'reason': str(error)}
-    paths = {'bfs': bfs.get('path'), 'dijkstra': dj.get('path')}
+    paths = {'dijkstra': dj.get('path')}
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out = ROOT / cfg['data']['output_root'] / 'trial' / run_id
     out.mkdir(parents=True)
@@ -132,16 +128,14 @@ def cmd_gap(args):
         env = build_env(cfg, table, graph, actions, task, env_override=variant)
         dp = pol.exact_dp(env, cfg['exact_dp']['max_states'])
         dj = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'])
-        bfs = pol.static_bfs_path(env)
         static = pol.evaluate(env, pol.StaticPath(env, dj.get('path'), 'dijkstra'), seeds)
-        bfs_row = pol.evaluate(env, pol.StaticPath(env, bfs.get('path'), 'bfs'), seeds)
         replan = pol.evaluate(env, pol.ReplanDijkstra(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'],
                                                       bl['replan_observes_alert']), seeds)
         import statistics
         se = statistics.stdev(static['returns']) / len(seeds) ** 0.5
         gap = dp['value'] - static['mean_return']
         row = {'env': variant, 'dp_expected_return': round(dp['value'], 3), 'dp_states': dp['states'],
-               'dijkstra_static': round(static['mean_return'], 3), 'bfs': round(bfs_row['mean_return'], 3),
+               'dijkstra_static': round(static['mean_return'], 3),
                'dijkstra_replan': round(replan['mean_return'], 3), 'gap_dp_minus_static': round(gap, 3),
                'static_standard_error': round(se, 3), 'gap_opens': bool(gap > 2 * se and gap >= 1.0),
                'static_goal_rate': static['goal_rate'], 'static_blocked_rate': static['blocked_rate'],
@@ -296,7 +290,7 @@ def cmd_relock(args):
 
 
 def cmd_run(args):
-    """Step 5: BFS, static Dijkstra, replanning Dijkstra, tabular Q-learning and exact DP on the 4 locked tasks."""
+    """Step 5: static Dijkstra, replanning Dijkstra, tabular Q-learning and exact DP on the 4 locked tasks."""
     import csv
     import statistics
     from rladpath.experiment_v2 import benchmark as bm
@@ -323,10 +317,6 @@ def cmd_run(args):
                          'abandon_rate': result['abandon_rate'], 'mean_detections': result['mean_detections'],
                          'mean_steps': result['mean_steps'], **more})
 
-        t0 = perf_counter()
-        bfs = pol.static_bfs_path(env, bl['planner_max_states'], bl['planner_max_seconds'])
-        record('bfs', pol.evaluate(env, pol.StaticPath(env, bfs.get('path'), 'bfs'), seeds),
-               plan_seconds=perf_counter() - t0, plan_status=bfs['status'])
         t0 = perf_counter()
         dj = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'], bl['planner_max_states'],
                                       bl['planner_max_seconds'])
@@ -357,22 +347,20 @@ def cmd_run(args):
                      'q_seed_spread': max(r['mean_return'] for r in qseed_rows if r['task_id'] == tid)
                      - min(r['mean_return'] for r in qseed_rows if r['task_id'] == tid)})
         per_task[tid] = returns
-        for a, b, label in (('exact_dp', 'dijkstra', 'dp_vs_dijkstra'), ('bfs', 'dijkstra', 'bfs_vs_dijkstra'),
+        for a, b, label in (('exact_dp', 'dijkstra', 'dp_vs_dijkstra'),
                             ('dijkstra_replan', 'dijkstra', 'replan_vs_dijkstra'), ('q_learning', 'dijkstra', 'q_vs_dijkstra'),
                             ('q_learning', 'exact_dp', 'q_vs_dp')):
             s = bm.paired_stats(returns[a], returns[b])
             stats.append({'task_id': tid, 'comparison': label, 'mean_diff': s['mean_diff'], 'paired_se': s['paired_se'],
                           'ci95_low': s['ci95'][0], 'ci95_high': s['ci95'][1], 'z': s['z'],
                           'a_better_share': s['a_better_share']})
-        mech += bm.mechanism_rows(env, table, bfs.get('path') or [], f'{tid}:bfs')
         mech += bm.mechanism_rows(env, table, dj.get('path') or [], f'{tid}:dijkstra')
-        extra['bfs_route'] = bm.route_summary(env, bfs.get('path') or [])
         extra['dijkstra_route'] = bm.route_summary(env, dj.get('path') or [])
         per_task[tid + ':routes'] = extra
         print(tid, 'done', round(perf_counter() - started_all), 's', flush=True)
 
     task_stats = {}
-    for label in ('dp_vs_dijkstra', 'bfs_vs_dijkstra', 'replan_vs_dijkstra', 'q_vs_dijkstra', 'q_vs_dp'):
+    for label in ('dp_vs_dijkstra', 'replan_vs_dijkstra', 'q_vs_dijkstra', 'q_vs_dp'):
         diffs = [r['mean_diff'] for r in stats if r['comparison'] == label]
         low, high = bm.task_bootstrap_ci(diffs)
         task_stats[label] = {'task_mean_diffs': diffs, 'mean': statistics.fmean(diffs),
@@ -427,17 +415,15 @@ def cmd_dptable(args):
             print(rows[-1], flush=True)
             continue
         dj = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'])
-        bfs = pol.static_bfs_path(env)
         static = pol.evaluate(env, pol.StaticPath(env, dj.get('path'), 'dijkstra'), seeds)
-        bfs_row = pol.evaluate(env, pol.StaticPath(env, bfs.get('path'), 'bfs'), seeds)
         replan = pol.evaluate(env, pol.ReplanDijkstra(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'],
                                                       bl['replan_observes_alert']), seeds)
         se = statistics.stdev(static['returns']) / len(seeds) ** 0.5
         gap = dp['value'] - static['mean_return']
         rows.append({'task_id': task['task_id'], 'goal_mode': task['goal_mode'], 'target': task['target_name'],
-                     'hops_bfs': len(bfs.get('path') or []), 'hops_dijkstra': len(dj.get('path') or []),
+                     'hops_dijkstra': len(dj.get('path') or []),
                      'dp_states': dp['states'], 'dp_expected_return': round(dp['value'], 3),
-                     'dijkstra_static': round(static['mean_return'], 3), 'bfs_static': round(bfs_row['mean_return'], 3),
+                     'dijkstra_static': round(static['mean_return'], 3),
                      'dijkstra_replan': round(replan['mean_return'], 3), 'gap_dp_minus_static': round(gap, 3),
                      'static_se': round(se, 3), 'gap_opens': bool(gap > 2 * se and gap >= 1.0)})
         print(rows[-1], flush=True)

@@ -9,7 +9,6 @@ of Gymnasium compliance.
 
 `--max-steps H` (default 100) sets the task horizon. Every attempted action,
 including an invalid action, consumes one step. Default training, greedy
-evaluation and BFS use the same H. Reaching the goal exactly at H succeeds.
 
 For a transition from elapsed count t:
 
@@ -28,7 +27,6 @@ available action is also complete. `reset()` begins a new episode.
 The pure `transition(state, action_id, elapsed_steps)` applies completion to its
 supplied state/time, without a mutable done latch. It may replay an earlier
 nonterminal state even when the live environment is currently complete. This
-preserves BFS/greedy evaluation independence from mutable training state.
 
 ## Reward, Bellman target and recorded return
 
@@ -98,17 +96,12 @@ Revisit state augmentation/model compatibility before supporting stochastic
 no-op actions, variable durations, control loss, arbitrary resumed states or
 shared policies across different horizons/goals. No migration is introduced by T1.
 
-## Evaluation and BFS interpretation
 
-Default greedy evaluation uses epsilon=0 and the same H as training/BFS. It does
-not mutate Q, training RNG, epsilon or the live environment. BFS remains a
 bounded shortest-action-count reference with identical goal/transition rules.
-`optimal_against_bfs` keeps its existing action-length meaning.
 
 `evaluate(max_steps=h)` with h < H explicitly requests a shorter observation.
 Its `max_steps` termination reason and recorded reward describe that shortened
 rollout; failure to reach goal within h does not prove unreachability within H.
-It does not change the trained task horizon, model or BFS reference. Default
 pipeline comparisons use H, not such an override.
 
 ## Test-first verification and scope
@@ -116,7 +109,6 @@ pipeline comparisons use H, not such an override.
 `tests/test_t1_time_state_contract.py` verifies the production trainer/transition:
 nonzero successor Q, alpha=1/.25 updates, all completion boundaries, invalid
 actions, initial completion conventions, reset recovery, pure replay, valid
-history/state invariants, fixed-horizon train/eval/BFS agreement, and discounted
 versus recorded returns. Fixtures are in-memory synthetic tests; no dataset is
 added or modified.
 

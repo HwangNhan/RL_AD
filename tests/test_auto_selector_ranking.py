@@ -89,6 +89,25 @@ def test_an_unreachable_or_incomplete_candidate_never_outranks_a_reachable_one()
     assert sel._rank(reachable) > sel._rank(incomplete)
 
 
+def test_a_completed_non_adaptive_gate_outranks_an_inconclusive_gate():
+    base = {'search_complete': True, 'reachable': True, 'has_hard_choke_point': False,
+            'route_count': 2, 'shared_branching_states': 1,
+            'target_security_class': 'source_highvalue_object', 'digest': 'a'}
+    completed = {**base, 'adaptive_gate_pass': False}
+    inconclusive = {**base, 'adaptive_gate_pass': None, 'has_hard_choke_point': True, 'digest': 'b'}
+    assert sel._rank(completed) > sel._rank(inconclusive)
+
+
+def test_coverage_counts_limits_inside_counterfactual_searches():
+    rows = [
+        {'search_status': 'complete_reachable', '_label': {'candidates': [
+            {'counterfactual': {'status': 'inconclusive_timeout'}}]}},
+        {'search_status': 'complete_reachable', '_label': {'candidates': [
+            {'counterfactual': {'status': 'inconclusive_max_states'}}]}},
+    ]
+    assert sel._limit_counts(rows) == (1, 1)
+
+
 # ------------------------------------------------------------------------------------------------ shortlist
 
 
@@ -142,6 +161,10 @@ def test_the_receipt_reports_the_rank_components_of_the_selected_task():
     for field in ('target_count', 'pairs_generated', 'shortlisted_pairs', 'complete_pairs', 'reachable_pairs',
                   'adaptive_pairs', 'inconclusive_pairs', 'elapsed_seconds', 'stop_reason'):
         assert field in receipt, f'receipt is missing {field}'
+    assert receipt['selection_classification'] == 'adaptive_verified'
+    assert receipt['selection_purpose'] == 'adaptive_comparison'
+    for field in ('selection_scope', 'not_evaluated_pairs', 'timeout_pairs', 'state_limit_pairs'):
+        assert field in receipt
 
 
 @pytest.mark.parametrize('forbidden', ['q_table', 'qOverDp', 'win_tie_loss', 'expected_return', 'seedValues'])

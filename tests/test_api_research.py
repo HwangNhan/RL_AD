@@ -116,11 +116,7 @@ def test_get_latest_benchmark_returns_choke_and_amortized():
     assert amortized['comparison_valid'] is False
     assert amortized['comparison_status'] == 'unavailable_incomparable_outcomes'
     assert amortized['validation']['q_learning']['replay_passed'] is True
-    assert amortized['validation']['bfs']['status'] == 'inconclusive'
-    assert amortized['break_even']['n_star_cold_bfs'] is None
-    assert amortized['break_even']['n_star_warm_bfs'] is None
-    assert all(row['speedup_ratio'] is None for row in amortized['amortized_table_cold_bfs'])
-    for method_name in ('bfs_single_path', 'dijkstra_single_path'):
+    for method_name in ('dijkstra_single_path',):
         method = res['choke_point']['analysis']['methods'][method_name]
         assert method['planner_status'] == 'inconclusive'
         assert method['method_status'] == 'inconclusive_no_ranked_path'

@@ -30,7 +30,7 @@ def test_r3_report_exports_real_evaluation_replay_planner_scores_and_contract(tm
     assert len(run['evaluation_seeds']) == 20
     assert run['replay_passed_count'] + run['replay_failed_count'] == run['successful_evaluations']
     assert run['failed_trace_count'] == 20 - run['successful_evaluations']
-    for name in ('bfs', 'dijkstra'):
+    for name in ('dijkstra',):
         planner = report[name]
         if planner['status'] == 'found':
             assert planner['replay']['success'] is True
@@ -51,7 +51,7 @@ def test_r3_report_exports_real_evaluation_replay_planner_scores_and_contract(tm
         assert representative['evaluation_seed'] in run['evaluation_seeds']
         assert report['comparison']['methods']['q_learning']['representative_path_score']['valid'] is True
     assert report['risk_profile_id'] == 'balanced'
-    if report['bfs']['path_length'] == 1:
+    if report['dijkstra']['path_length'] == 1:
         assert report['task_role'] == 'smoke_integration'
 
 

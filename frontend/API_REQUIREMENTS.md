@@ -29,7 +29,7 @@ do not use their old payload names or endpoint shapes for implementation.
 
 ## Path Analysis
 `POST /api/path-analysis`
-- Request payload: `{ datasetId, source, target, algorithm (BFS|Dijkstra) }`
+- Request payload: `{ datasetId, source, target, algorithm (Dijkstra) }`
 - Response: Returns calculated attack path, hop count, and modeled costs.
 
 ## RL Training & Execution

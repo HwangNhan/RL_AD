@@ -161,7 +161,6 @@ function PathContent({isLive}: {isLive: boolean}) {
           <label className="text-sm">Thuật toán
             <select aria-label="Thuật toán" className="block bg-background border border-border p-2 mt-2 rounded" value={selection.algorithm} onChange={e=>updateSelection({algorithm:e.target.value as Algorithm})}>
               <option value="qlearning">Q-learning dạng bảng</option>
-              <option value="bfs">BFS</option>
               <option value="dijkstra">Dijkstra có trọng số</option>
             </select>
           </label>

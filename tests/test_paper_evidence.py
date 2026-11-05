@@ -57,7 +57,7 @@ def test_learning_aggregate_preserves_raw_values():
 
 
 def test_baseline_has_no_training_seed_pseudoreplication_and_bootstraps_eval_seeds():
-    rows=[{'checkpoint_episode':0,'method':'bfs','training_seed':None,'evaluation_seed':i,'return':float(i),
+    rows=[{'checkpoint_episode':0,'method':'dijkstra','training_seed':None,'evaluation_seed':i,'return':float(i),
            'success':True,'replay_valid':True,'detection':i%2,'effort':1,'execution_steps':2,
            'learned_action_count':0,'fallback_action_count':0} for i in range(30)]
     result=aggregate(rows)[0]
@@ -71,10 +71,10 @@ def test_learned_coverage_is_part_of_full_convergence_gate():
     rows=[{'learned_action_count':19,'fallback_action_count':1}]
     assert learned_action_rate(rows)==.95
     gate=dict(success_rate=.9,replay_validity=1.0,successful_training_seed_rate=.8,learned_action_rate=.94,
-              moving_mean_stable=True,mean_return=2,bfs_mean_return=1,dijkstra_mean_return=1,
-              ci95_vs_bfs_lower=.1,ci95_vs_dijkstra_lower=.1)
+              moving_mean_stable=True,mean_return=2,dijkstra_mean_return=1,
+              ci95_vs_dijkstra_lower=.1)
     assert not full_convergence_gate(gate)
-    gate['learned_action_rate']=.95; gate['ci95_vs_bfs_lower']=0
+    gate['learned_action_rate']=.95; gate['ci95_vs_dijkstra_lower']=0
     assert not full_convergence_gate(gate)
 
 

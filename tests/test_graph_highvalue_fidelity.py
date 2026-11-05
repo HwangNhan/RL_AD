@@ -32,7 +32,9 @@ def test_an_object_without_the_property_is_not_high_value():
     data = snapshot(True)
     del data['computers'][0]['Properties']['highvalue']
     graph = build_multigraph(data, action_model_version='a3-capabilities-v2')
-    assert graph.nodes['S-1-5-21-9-9-9-1101'].get('highvalue') is False
+    node = graph.nodes['S-1-5-21-9-9-9-1101']
+    # GD6: a missing property is missing (None), not a confirmed False; either way it is not high value.
+    assert node.get('highvalue') is None and node['highvalue_status'] == 'missing' and node.get('highvalue') is not True
 
 
 def test_a_high_value_object_becomes_an_eligible_target():

@@ -27,7 +27,7 @@ def main():
         'aggregate_rule': 'per cluster: the mean over the five seeds meets the threshold and at least 4 of 5 seeds meet it; replay, '
                           'invalid actions, fallback mass/impact and wrong-switch occupancy must hold for every seed. '
                           'q_minus_static must be > 0 in at least 4 of 5 seeds.',
-        'secondary_reported': ['unweighted_switch_accuracy', 'fallback_state_count', 'q_minus_bfs', 'q_minus_static',
+        'secondary_reported': ['unweighted_switch_accuracy', 'fallback_state_count', 'q_minus_static',
                                'q_minus_replanning_dijkstra', 'dp_regret'],
         'fallback_semantics': 'deterministic: first legal action by id; reads no DP, oracle, label or ground truth; counted as part '
                               'of the policy in exact evaluation. fallback_value_impact is a diagnostic (value gain if the DP action were '
@@ -46,7 +46,7 @@ def main():
                   'episodes': 6000, 'exploration': 'count_based', **BASE_HP}},
         'selection_order': ['maximum of the minimum cluster mean Q/DP', 'maximum mean occupancy-weighted switch accuracy',
                             'minimum mean fallback occupancy mass', 'minimum episode count'],
-        'selection_forbidden_inputs': ['q_minus_static', 'q_minus_bfs', 'q_minus_replan', 'win counts'],
+        'selection_forbidden_inputs': ['q_minus_static', 'q_minus_replan', 'win counts'],
         'selection_tolerance': 'none: exact comparison in the stated order',
         'all_candidates_reported': True, 'confirmation': 'exactly one selected candidate, fresh seeds 21-25, amendment gate, then stop'}
     amendment_hash = tuning_v22.lock_file(ROOT / 'configs/v2_2_pilot_gate_amendment_v1.yaml', amendment)

@@ -90,7 +90,6 @@ export interface UnifiedAnalysisViewModel {
   explorationStrategy: string | null
   reverseEpisodeReplay: boolean | null
   qLearning: UnifiedQLearningViewModel
-  bfs: UnifiedPlannerViewModel
   dijkstra: UnifiedPlannerViewModel
   comparison: UnifiedComparisonViewModel
   chokePoints: UnifiedChokePointCandidate[]
@@ -238,17 +237,17 @@ function parseChokePoints(raw: Record<string, unknown>): UnifiedChokePointCandid
       ? (remCand.path_coverage as number)
       : null
 
-    const beforeBfs = rem ? safeRecord(rem.before_bfs) : null
-    const afterBfs = rem ? safeRecord(rem.after_bfs) : null
+    const beforeSearch = rem ? safeRecord(rem.before_dijkstra) : null
+    const afterSearch = rem ? safeRecord(rem.after_dijkstra) : null
 
     let beforeStatus: string | null = null
-    if (beforeBfs) {
-      beforeStatus = beforeBfs.reachable === true ? 'Found' : beforeBfs.reachable === false ? 'Unreachable' : 'Inconclusive'
+    if (beforeSearch) {
+      beforeStatus = beforeSearch.reachable === true ? 'Found' : beforeSearch.reachable === false ? 'Unreachable' : 'Inconclusive'
     }
 
     let afterStatus: string | null = null
-    if (afterBfs) {
-      afterStatus = afterBfs.reachable === true ? 'Found' : afterBfs.reachable === false ? 'Unreachable' : 'Inconclusive'
+    if (afterSearch) {
+      afterStatus = afterSearch.reachable === true ? 'Found' : afterSearch.reachable === false ? 'Unreachable' : 'Inconclusive'
     }
 
     const sampleReplay = safeRecord(rem?.sample_replay)
@@ -257,17 +256,17 @@ function parseChokePoints(raw: Record<string, unknown>): UnifiedChokePointCandid
       const inv = Number(sampleReplay.invalidated ?? 0)
       const tot = Number(sampleReplay.total ?? 0)
       replayStatus = inv > 0 ? `Đạt (chặn ${inv}/${tot} đường)` : `Chưa chặn (0/${tot})`
-    } else if (afterBfs) {
-      replayStatus = (afterBfs.reachable === false || afterBfs.status === 'unreachable') ? 'Đạt' : 'Chưa đạt'
+    } else if (afterSearch) {
+      replayStatus = (afterSearch.reachable === false || afterSearch.status === 'unreachable') ? 'Đạt' : 'Chưa đạt'
     }
 
     let alternativePath: string | null = null
-    if (afterBfs) {
-      if (afterBfs.reachable === false || afterBfs.status === 'unreachable') {
+    if (afterSearch) {
+      if (afterSearch.reachable === false || afterSearch.status === 'unreachable') {
         alternativePath = 'Không có đường thay thế'
-      } else if (Array.isArray(afterBfs.path) && afterBfs.path.length > 0) {
-        alternativePath = `Có (${afterBfs.path.length} bước)`
-      } else if (afterBfs.reachable === true || afterBfs.status === 'found') {
+      } else if (Array.isArray(afterSearch.path) && afterSearch.path.length > 0) {
+        alternativePath = `Có (${afterSearch.path.length} bước)`
+      } else if (afterSearch.reachable === true || afterSearch.status === 'found') {
         alternativePath = 'Có đường thay thế'
       }
     }
@@ -326,7 +325,6 @@ export function adaptAnalysisReport(reportRaw: unknown): UnifiedAnalysisViewMode
     ? r.reverse_episode_replay
     : null
 
-  const bfs = parsePlanner(r.bfs)
   const dijkstra = parsePlanner(r.dijkstra)
 
   const rawComp = safeRecord(r.comparison)
@@ -553,7 +551,6 @@ export function adaptAnalysisReport(reportRaw: unknown): UnifiedAnalysisViewMode
     explorationStrategy,
     reverseEpisodeReplay,
     qLearning,
-    bfs,
     dijkstra,
     comparison,
     chokePoints,

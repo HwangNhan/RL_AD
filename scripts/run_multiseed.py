@@ -49,7 +49,7 @@ def main():
             history = directory / 'training_history.json'
             if learned.exists():
                 path = json.loads(learned.read_text(encoding='utf-8'))
-                row.update({key: path[key] for key in ['success', 'path_length', 'total_reward', 'expected_action_seen', 'optimal_against_bfs']})
+                row.update({key: path[key] for key in ['success', 'path_length', 'total_reward', 'expected_action_seen', 'optimal_against_shortest_path']})
                 row['learned_actions'] = path['actions']
             if history.exists():
                 episodes = json.loads(history.read_text(encoding='utf-8'))['items']

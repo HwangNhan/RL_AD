@@ -173,6 +173,12 @@
         "reachable_pairs": {"type": "integer", "minimum": 0},
         "adaptive_pairs": {"type": "integer", "minimum": 0},
         "inconclusive_pairs": {"type": "integer", "minimum": 0},
+        "timeout_pairs": {"type": "integer", "minimum": 0},
+        "state_limit_pairs": {"type": "integer", "minimum": 0},
+        "not_evaluated_pairs": {"type": "integer", "minimum": 0},
+        "selection_scope": {"enum": ["complete", "partial"]},
+        "selection_classification": {"enum": ["adaptive_verified", "path_verified_non_adaptive", "path_verified_gate_inconclusive", "no_verified_task"]},
+        "selection_purpose": {"enum": ["adaptive_comparison", "path_and_choke_point", null]},
         "selected": {"type": ["object", "null"]},
         "selection_reasons": {"type": "array", "items": {"type": "string"}},
         "rejected_reason_counts": {"type": "object"},
@@ -232,6 +238,35 @@
         "top_candidates": {"type": "array", "items": {"type": "object"}}
       }
     },
+    "task_status": {"enum": ["selected", "not_selected"]},
+    "diagnostic_candidate": {"type": ["object", "null"]},
+    "evidence_level": {"enum": ["exact", "verified_path_partial", "scalable_summary"],
+      "description": "exact: enumeration (and counterfactuals) complete. verified_path_partial: at least one route replayed in AttackPathEnv but exact work incomplete. scalable_summary: only graph statistics and coverage."},
+    "verified_route": {
+      "type": ["object", "null"],
+      "required": ["steps", "hops", "minimality_proven", "replay"],
+      "properties": {
+        "method": {"type": "string"},
+        "evidence_level": {"const": "verified_path_partial"},
+        "minimality_proven": {"const": false},
+        "hops": {"type": "integer", "minimum": 1},
+        "replay": {"type": "object", "required": ["valid", "goal_reached"],
+          "properties": {"valid": {"const": true}, "goal_reached": {"const": true}, "steps_checked": {"type": "integer"}}},
+        "steps": {"type": "array", "minItems": 1, "items": {"type": "object",
+          "required": ["action_id", "type", "source_name", "target_name"],
+          "properties": {"action_id": {"type": "string"}, "type": {"type": "string"}, "capability": {"type": ["string", "null"]},
+            "source_name": {"type": "string"}, "target_name": {"type": "string"},
+            "source_id": {"type": ["string", "null"]}, "target_id": {"type": ["string", "null"]}}}}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "selected_task": {"type": "object"},
+        "shortlist": {"type": "object"},
+        "universe": {"type": "object"}
+      }
+    },
     "evidence_summary": {
       "type": "object",
       "properties": {
@@ -239,7 +274,10 @@
         "artifact_manifest": {"type": ["object", "null"]},
         "ground_truth_status": {"type": ["string", "null"]},
         "choke_point_count": {"type": ["integer", "null"], "minimum": 0},
+        "candidate_count": {"type": ["integer", "null"], "minimum": 0},
         "hard_choke_point_count": {"type": ["integer", "null"], "minimum": 0},
+        "not_choke_point_count": {"type": ["integer", "null"], "minimum": 0},
+        "inconclusive_choke_point_count": {"type": ["integer", "null"], "minimum": 0},
         "all_methods_replay_valid": {"type": ["boolean", "null"]},
         "replay_evidence_present": {"type": ["boolean", "null"]},
         "limitations": {"type": ["array", "null"]}
@@ -254,7 +292,7 @@
         "properties": {
           "comparison_status": {"const": "eligible"},
           "adaptive_gate": {"properties": {"pass": {"const": true}}},
-          "methods": {"required": ["q_learning", "bfs", "dijkstra"]}
+          "methods": {"required": ["q_learning", "dijkstra"]}
         }
       }
     },

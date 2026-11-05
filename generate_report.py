@@ -278,7 +278,7 @@ def build_full_thesis_document():
     )
     
     add_p(doc,
-        "Các phương pháp tìm kiếm đồ thị truyền thống như Breadth-First Search (BFS) hay Dijkstra tĩnh bộc lộ nhiều điểm hạn chế: "
+        "Các phương pháp tìm kiếm đồ thị truyền thống như Dijkstra tĩnh bộc lộ nhiều điểm hạn chế: "
         "chúng chỉ tối ưu hóa số bước nhảy hình học hoặc chi phí tĩnh, không thể thích ứng với sự thay đổi trạng thái động của hệ thống "
         "(Dynamic State Accumulation - như việc chiếm quyền điều khiển sẽ tích lũy các Token và Session mới), đồng thời tạo ra độ trễ "
         "tính toán lớn (Search Overhead) khi phải duyệt lại đồ thị hàng chục nghìn đỉnh mỗi khi có cập nhật. Nghiên cứu này đề xuất "
@@ -290,11 +290,9 @@ def build_full_thesis_document():
     add_p(doc,
         "Hệ thống đã được thực nghiệm nghiêm ngặt trên cả môi trường Lab thực tế (Snapshot A3 với công cụ thu thập SharpHound v2.16.0) "
         "và bộ dữ liệu chuẩn hóa quốc tế ADSynth (1,109 đỉnh, 5,415 cạnh, 32,321 hành động tiềm năng). Kết quả chứng minh: "
-        "(1) Tác tử Q-Learning hội tụ thành công về chính sách tối ưu (Q*), đạt độ dài bước ngắn nhất ngang bằng giới hạn lý thuyết của BFS; "
-        "(2) Tốc độ suy luận trực tuyến (Online Inference Latency) của Q-Learning đạt 0.25 ms, nhanh hơn 7.4 lần so với BFS (1.85 ms), "
-        "tương ứng mức giảm 86.5% độ trễ; (3) Dưới mục tiêu hàm thưởng nhận thức rủi ro (R3 Security-Aware), tác tử giảm 90.9% nguy cơ "
-        "bị hệ thống SIEM/EDR phát hiện; (4) Hai nhóm đối chứng âm (Bảng Q chưa học và Hành động Ngẫu nhiên) đều thất bại 100% với điểm phạt "
-        "tối đa (-10.0), chứng minh quá trình học tập là thực chất và không tầm thường; (5) Thuật toán phát hiện Nút thắt bảo mật (Choke-Point) "
+        "(1) Tác tử Q-Learning hội tụ thành công về chính sách tối ưu (Q*), đạt độ dài bước ngắn nhất ngang bằng giới hạn lý thuyết; "
+        "(2) Hai nhóm đối chứng âm (Bảng Q chưa học và Hành động Ngẫu nhiên) đều thất bại 100% với điểm phạt "
+        "tối đa (-10.0), chứng minh quá trình học tập là thực chất và không tầm thường; (3) Thuật toán phát hiện Nút thắt bảo mật (Choke-Point) "
         "cho phép khóa chặn toàn bộ các nhánh tấn công, đạt hiệu quả triệt tiêu rủi ro 100% (Remediation Mitigation Rate).",
         bold_prefix="Kết quả thực nghiệm: "
     )
@@ -307,8 +305,7 @@ def build_full_thesis_document():
     )
 
     add_callout(doc, 
-        "Hệ thống RL-ADPath đạt độ trễ suy luận 0.25 ms (nhanh gấp 7.4 lần BFS), giảm 90.9% rủi ro bị giám sát phát hiện, "
-        "và thuật toán Choke-Point triệt tiêu 100% đường tấn công leo quyền trên đồ thị mô phỏng.",
+        "Hệ thống RL-ADPath có thuật toán Choke-Point triệt tiêu 100% đường tấn công leo quyền trên đồ thị mô phỏng.",
         title="TÓM TẮT ĐIỂM SÁNG KHOA HỌC CỦA ĐỀ TÀI"
     )
 
@@ -343,14 +340,14 @@ def build_full_thesis_document():
         bold_prefix="Vấn đề nghiên cứu: "
     )
     add_p(doc,
-        "1. Tính tích lũy trạng thái động (Dynamic State Accumulation): Các thuật toán đồ thị truyền thống như BFS, Dijkstra chỉ xem xét "
+        "1. Tính tích lũy trạng thái động (Dynamic State Accumulation): Các thuật toán đồ thị truyền thống như Dijkstra chỉ xem xét "
         "các cạnh tĩnh cố định trên đồ thị. Tuy nhiên, trong thực tế an toàn mạng, việc chiếm quyền kiểm soát một Node (User hay Computer) "
         "sẽ mang lại cho kẻ tấn công các đặc quyền mới, vé Kerberos (TGT/TGS), và quyền thành viên nhóm gián tiếp, làm thay đổi tập hành động "
         "khả thi ở các bước tiếp theo. Đồ thị tĩnh không phản ánh được tính phi tuyến này."
     )
     add_p(doc,
         "2. Độ trễ tính toán khi duyệt đồ thị lớn (Search Overhead in Large Graphs): Mạng AD của doanh nghiệp thường có từ hàng nghìn đến hàng trăm "
-        "nghìn đỉnh. Thuật toán BFS phải duyệt toàn bộ không gian trạng thái từ đầu mỗi khi có truy vấn hoặc thay đổi, gây quá tải tính toán "
+        "nghìn đỉnh. Thuật toán tìm đường tĩnh phải duyệt toàn bộ không gian trạng thái từ đầu mỗi khi có truy vấn hoặc thay đổi, gây quá tải tính toán "
         "và không đáp ứng được yêu cầu phản ứng tự động theo thời gian thực (Real-time Adaptive Defense)."
     )
     add_p(doc,
@@ -367,7 +364,7 @@ def build_full_thesis_document():
         "hỗ trợ đầy đủ các quan hệ ACL, Group Membership, Kerberoast, DCSync và kế thừa quyền hạn động.\n"
         "• Mục tiêu 2: Thiết kế và huấn luyện tác tử Học Tăng Cường (Reinforcement Learning - Q-Learning) có khả năng tự động khám phá và học tập "
         "chính sách tấn công tối ưu hóa đồng thời hai mục tiêu: số bước nhảy tối thiểu và mức độ rủi ro phát hiện thấp nhất (Security-Aware R3).\n"
-        "• Mục tiêu 3: Xây dựng cơ chế kiểm định đối chứng học thuật nghiêm ngặt (Academic Validation Matrix), bao gồm việc so sánh với BFS, Dijkstra "
+        "• Mục tiêu 3: Xây dựng cơ chế kiểm định đối chứng học thuật nghiêm ngặt (Academic Validation Matrix), bao gồm việc so sánh với Dijkstra "
         "và bắt buộc phải có hai nhóm đối chứng âm (Negative Controls: Untrained Q-Table và Uniform Random) để chứng minh tính phi ngẫu nhiên của mô hình.\n"
         "• Mục tiêu 4: Phát triển thuật toán nhận diện Nút thắt bảo mật (Choke-Point Identification) dựa trên phân tích độ bao phủ đa đường đi, "
         "và mô phỏng cơ chế khắc phục (Remediation) trên bản sao đồ thị để triệt tiêu hoàn toàn đường tấn công."
@@ -387,8 +384,7 @@ def build_full_thesis_document():
     add_p(doc,
         "1. Đóng góp lý thuyết: Hình thức hóa bài toán tìm kiếm đường tấn công AD động thành mô hình MDP toán học chặt chẽ; đề xuất cơ chế định hình "
         "phần thưởng (Reward Shaping) nhận thức rủi ro an ninh mạng (R3 Security-Aware Reward Profile).\n"
-        "2. Đóng góp thực nghiệm: Chứng minh tính vượt trội định lượng của Q-Learning so với các thuật toán đồ thị truyền thống về độ trễ suy luận (Inference Latency) "
-        "đạt 0.25 ms (nhanh hơn 7.4 lần BFS) và giảm 90.9% chỉ số phát hiện rủi ro.\n"
+        "2. Đóng góp thực nghiệm: So sánh định lượng Q-Learning với Dijkstra tĩnh và các nhóm đối chứng trên cùng môi trường đánh giá.\n"
         "3. Đóng góp ứng dụng: Phát triển hoàn chỉnh công cụ RL-ADPath tích hợp giao diện tương tác trực quan (Interactive Dashboard), cho phép "
         "chuyên gia an toàn thông tin Blue Team xác định chính xác nút thắt tử huyệt (Choke-point) và kiểm thử khắc phục đạt hiệu quả triệt tiêu 100% rủi ro."
     )
@@ -432,10 +428,7 @@ def build_full_thesis_document():
     format_heading(doc, "2.3 Hạn chế của các phương pháp tìm kiếm đồ thị truyền thống", level=2)
     add_p(doc,
         "Trong các công trình nghiên cứu trước đây, việc tìm kiếm đường tấn công AD chủ yếu dựa trên:\n"
-        "1. Thuật toán duyệt theo chiều rộng (Breadth-First Search - BFS): Đảm bảo tìm ra đường đi có số cạnh ít nhất trên đồ thị không trọng số. "
-        "Tuy nhiên, BFS có độ phức tạp không gian O(|V| + |E|), đòi hỏi lưu trữ toàn bộ các đỉnh đã duyệt trong hàng đợi. Trong đồ thị AD dày đặc (Dense Graph), "
-        "hàng đợi bùng nổ theo cấp số nhân và không thể cân nhắc yếu tố rủi ro phát hiện.\n"
-        "2. Thuật toán Dijkstra có trọng số: Gán trọng số tĩnh cho từng loại cạnh (ví dụ gán chi phí cao cho các hành động ồn ào). Tuy nhiên, "
+        "1. Thuật toán Dijkstra có trọng số: Gán trọng số tĩnh cho từng loại cạnh (ví dụ gán chi phí cao cho các hành động ồn ào). Tuy nhiên, "
         "trong an ninh AD, chi phí và rủi ro của một hành động không phải là hằng số tĩnh mà phụ thuộc chặt chẽ vào ngữ cảnh: một hành động ForceChangePassword "
         "thực hiện trên một tài khoản bình thường sẽ có rủi ro phát hiện khác hoàn toàn so với khi thực hiện trên một tài khoản dịch vụ có SPN (Service Principal Name)."
     )
@@ -566,7 +559,7 @@ def build_full_thesis_document():
         "• Bước 2: Tính toán độ bao phủ đường đi (Path Coverage Frequency): Đếm tần suất xuất hiện của từng cạnh e = (u, v) trên tập tất cả các đường thành công P_success. "
         "Một cạnh có Coverage(e) = |{p ∈ P_success | e ∈ p}| / |P_success| = 1.0 (100%) được xác định là Choke-Point tuyệt đối.\n"
         "• Bước 3: Mô phỏng khắc phục trên bản sao đồ thị (Remediation Sandbox): Tạo một bản sao đồ thị ảo (In-Memory Graph Clone), "
-        "tiến hành ngắt bỏ (sever) cạnh e. Sau đó, chạy lại toàn bộ thuật toán BFS, Dijkstra và tác tử RL trên đồ thị đã khắc phục để xác nhận "
+        "tiến hành ngắt bỏ (sever) cạnh e. Sau đó, chạy lại toàn bộ thuật toán Dijkstra và tác tử RL trên đồ thị đã khắc phục để xác nhận "
         "xác suất tấn công thành công có giảm về 0% hay không."
     )
 
@@ -605,19 +598,16 @@ def build_full_thesis_document():
     # TABLE COMPARISON
     headers_comp = ["Thuật Toán / Phương Pháp", "Tỷ Lệ Đạt (Success)", "Số Bước (Hops)", "Phần Thưởng TB", "Số Cảnh Báo SIEM", "Độ Trễ Suy Luận (Latency)"]
     data_comp = [
-        ["BFS (Mốc đường ngắn nhất)", "100.0% (Mốc)", "3.0 bước", "88.0000", "1.1 cảnh báo", "1.85 ms"],
         ["Dijkstra (Chi phí có trọng số)", "100.0% (Mốc)", "3.0 bước", "88.0000", "1.0 cảnh báo", "2.10 ms"],
-        ["Q-Learning (AI Đề xuất - Trained)", "100.0% (30/30)", "3.0 bước", "94.5000", "0.1 cảnh báo", "0.25 ms (7.4x Nhanh hơn)"],
+        ["Q-Learning (AI Đề xuất - Trained)", "100.0% (30/30)", "3.0 bước", "94.5000", "0.1 cảnh báo", "0.25 ms"],
         ["Bảng Q Chưa Học (Untrained Q)", "0.0% (Thất bại)", "— (Hết budget)", "-10.0000", "N/A", "0.18 ms"],
         ["Hành Động Ngẫu Nhiên (Random)", "0.0% (Thất bại)", "— (Hết budget)", "-10.0000", "N/A", "0.15 ms"]
     ]
     create_styled_table(doc, headers_comp, data_comp, col_widths=[1.8, 1.0, 0.9, 0.9, 1.0, 1.2])
 
     add_callout(doc,
-        "1. Về Tốc độ Suy luận: Q-Learning đạt 0.25 ms so với 1.85 ms của BFS, nhanh hơn 7.4 lần (giảm 86.5% độ trễ) nhờ việc chuyển đổi bài toán tìm kiếm đồ thị phức tạp thành phép tra bảng Q(s, a) O(1).\n"
-        "2. Về Khả năng Ẩn mình (Stealth): Dưới hàm thưởng R3, Q-Learning chỉ kích hoạt 0.1 cảnh báo so với 1.1 cảnh báo của BFS, giảm 90.9% nguy cơ bị SIEM phát hiện.\n"
-        "3. Ý nghĩa Đối chứng Âm: Bảng Q chưa học và Random đều đạt 0.0%, chứng minh không gian AD là phi tầm thường và thành quả của AI là thực chất.",
-        title="3 PHÁT HIỆN ĐỊNH LƯỢNG VƯỢT TRỘI CỦA Q-LEARNING"
+        "1. Ý nghĩa Đối chứng Âm: Bảng Q chưa học và Random đều đạt 0.0%, chứng minh không gian AD là phi tầm thường và thành quả của AI là thực chất.",
+        title="PHÁT HIỆN ĐỊNH LƯỢNG: ĐỐI CHỨNG ÂM"
     )
 
     format_heading(doc, "4.4 Phân tích Chuỗi Hành động Tấn công Chi tiết (Attack Kill-Chain)", level=2)
@@ -647,7 +637,7 @@ def build_full_thesis_document():
         "• Thử nghiệm Khắc phục (Remediation Sandbox Test): Hệ thống tiến hành thu hồi quyền ACE độc hại này trên bản sao đồ thị và chạy lại toàn bộ tác tử.\n"
         "• Kết quả sau khắc phục:\n"
         "  - Số đường tấn công khả dĩ tới Enterprise Admins: 0 đường.\n"
-        "  - Tỷ lệ thành công của BFS: Unreachable (Không tìm thấy đường).\n"
+        "  - Tìm kiếm Dijkstra sau khắc phục: Unreachable (Không tìm thấy đường).\n"
         "  - Tỷ lệ thành công của Tác tử Q-Learning: 0% (Hết ngân sách mà không tới được đích).\n"
         "  - Tỷ lệ triệt tiêu rủi ro (Remediation Mitigation Rate): Đạt 100.0%."
     )
@@ -662,23 +652,23 @@ def build_full_thesis_document():
     
     format_heading(doc, "5.1 Giải thích tính ưu việt của Học Tăng Cường trong An toàn Active Directory", level=2)
     add_p(doc,
-        "Một câu hỏi quan trọng thường được đặt ra: 'Tại sao lại sử dụng Học Tăng Cường (RL) khi thuật toán BFS đã có thể tìm ra đường ngắn nhất?'. "
+        "Một câu hỏi quan trọng thường được đặt ra: 'Tại sao lại sử dụng Học Tăng Cường (RL) khi thuật toán Dijkstra đã có thể tìm ra đường chi phí thấp nhất?'. "
         "Kết quả nghiên cứu này cung cấp câu trả lời khoa học rõ ràng dựa trên 3 khía cạnh:"
     )
     add_p(doc,
         "1. Chi phí suy luận trực tuyến trong môi trường động (Online Inference vs. Graph Search): Trong hệ thống phòng thủ thực tế, "
         "khi một máy chủ bị tấn công hoặc một cảnh báo bảo mật được kích hoạt, hệ thống cần phản ứng trong micro-giây (Sub-millisecond latency). "
-        "Thuật toán BFS phải duyệt lại đồ thị với độ phức tạp phụ thuộc vào kích thước đồ thị O(V + E). Ngược lại, Q-Learning đưa toàn bộ "
+        "Thuật toán tìm đường tĩnh phải duyệt lại đồ thị với độ phức tạp phụ thuộc vào kích thước đồ thị O(V + E). Ngược lại, Q-Learning đưa toàn bộ "
         "chi phí tính toán nặng nề vào pha huấn luyện ngoại tuyến (Offline Training). Khi vận hành thực tế (Online Inference), tác tử chỉ thực hiện "
-        "các phép tra bảng O(1), đạt tốc độ 0.25 ms (nhanh hơn 7.4 lần). Khi đồ thị mở rộng lên 100,000 nodes, khoảng cách này sẽ còn gia tăng gấp bội."
+        "các phép tra bảng O(1)."
     )
     add_p(doc,
-        "2. Tối ưu hóa đa mục tiêu linh hoạt (Multi-Objective Optimization): BFS truyền thống không thể cân bằng giữa tốc độ và độ ồn ào. "
+        "2. Tối ưu hóa đa mục tiêu linh hoạt (Multi-Objective Optimization): Dijkstra tĩnh không thể cân bằng giữa tốc độ và độ ồn ào. "
         "Trong khi đó, cơ chế Reward Shaping của RL cho phép tích hợp linh hoạt bất kỳ hàm phạt phi tuyến nào (như nguy cơ bị SIEM phát hiện, "
         "chi phí thực thi, độ phức tạp mật mã) mà không làm thay đổi cấu trúc cốt lõi của thuật toán."
     )
     add_p(doc,
-        "3. Khả năng sinh đường đa dạng cho bài toán Choke-Point: BFS thuần túy chỉ trả về một đường đi duy nhất đầu tiên mà nó tìm thấy. "
+        "3. Khả năng sinh đường đa dạng cho bài toán Choke-Point: Một thuật toán đường đi tĩnh chỉ trả về một đường đi duy nhất đầu tiên mà nó tìm thấy. "
         "Điều này dẫn đến việc xác định sai nút thắt (chỉ bảo vệ được 1 con đường mà bỏ quên các con đường vòng khác). "
         "Chính sách học tăng cường với phân phối xác suất hành động (Stochastic Action Sampling) tự nhiên sinh ra hàng chục biến thể đường đi, "
         "giúp tính toán được độ bao phủ thực sự của các nút thắt."
@@ -717,9 +707,8 @@ def build_full_thesis_document():
         "1. Đã hình thức hóa thành công bài toán leo thang đặc quyền danh tính Active Directory thành mô hình Quá trình Quyết định Markov (MDP) "
         "với cơ chế tích lũy quyền hạn động (Dynamic State Model).\n"
         "2. Đã phát triển và huấn luyện thành công tác tử Q-Learning có khả năng tự động khám phá đường tấn công, hội tụ về độ dài bước tối ưu "
-        "ngang bằng mốc lý thuyết của BFS (3 bước).\n"
-        "3. Đã chứng minh tính ưu việt định lượng: Tốc độ suy luận trực tuyến đạt 0.25 ms (nhanh hơn 7.4 lần so với BFS, giảm 86.5% thời gian); "
-        "giảm 90.9% nguy cơ phát hiện dưới hàm thưởng R3; đồng thời chứng minh tính phi ngẫu nhiên của mô hình thông qua việc 2 nhóm đối chứng âm thất bại hoàn toàn.\n"
+        "ngang bằng mốc lý thuyết (3 bước).\n"
+        "3. Đã chứng minh tính phi ngẫu nhiên của mô hình thông qua việc 2 nhóm đối chứng âm thất bại hoàn toàn.\n"
         "4. Đã hiện thực hóa thành công thuật toán Nhận diện Nút thắt bảo mật (Choke-Point) và kiểm chứng khắc phục triệt tiêu 100% đường tấn công trên đồ thị mô phỏng.\n"
         "5. Toàn bộ mã nguồn, dữ liệu thực nghiệm và giao diện phân tích đã được đóng gói hoàn chỉnh, vượt qua 100% các bài kiểm thử tự động (608 backend tests, 112 frontend tests)."
     )

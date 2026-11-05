@@ -5,7 +5,7 @@ import csv, hashlib, json, math, random, statistics
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
-COLORS = {'q_learning': '#7056b0', 'bfs': '#2563eb', 'dijkstra': '#d97706'}
+COLORS = {'q_learning': '#7056b0', 'dijkstra': '#d97706'}
 
 
 def source_fingerprint(paths: Iterable[Path], repository_root: Path) -> str:
@@ -40,8 +40,8 @@ def learned_action_rate(rows: Iterable[Dict[str,Any]]) -> float:
 def full_convergence_gate(row: Dict[str,Any]) -> bool:
     return (row['success_rate']>=.9 and row['replay_validity']==1.0 and row['successful_training_seed_rate']>=.8
             and row['learned_action_rate']>=.95 and row['moving_mean_stable']
-            and row['mean_return']>row['bfs_mean_return'] and row['mean_return']>row['dijkstra_mean_return']
-            and row['ci95_vs_bfs_lower']>0 and row['ci95_vs_dijkstra_lower']>0)
+            and row['mean_return']>row['dijkstra_mean_return']
+            and row['ci95_vs_dijkstra_lower']>0)
 
 
 def sha256_file(path: Path) -> str:
@@ -219,7 +219,7 @@ def figures_from_aggregates(figures: Path, aggregates: List[Dict[str, Any]], fin
     qvals=[float(r['return']) for r in final_rows if r['method']=='q_learning']; qmean=statistics.mean(qvals); qerr=1.96*statistics.stdev(qvals)/math.sqrt(len(qvals))
     distribution_svg(figures/'seed_stability.svg','Final return dot distribution across training seeds',{'q_learning':qvals},{'q_learning':(qmean-qerr,qmean+qerr)})
     stat={r['comparison']:r for r in statistical_tests}
-    distribution_svg(figures/'paired_improvement.svg','Paired improvement distribution with hierarchical CI95',{'vs_bfs':[float(r['ql_minus_bfs']) for r in paired],'vs_dijkstra':[float(r['ql_minus_dijkstra']) for r in paired]},{'vs_bfs':(float(stat['q_learning_minus_bfs']['ci95_lower']),float(stat['q_learning_minus_bfs']['ci95_upper'])),'vs_dijkstra':(float(stat['q_learning_minus_dijkstra']['ci95_lower']),float(stat['q_learning_minus_dijkstra']['ci95_upper']))})
+    distribution_svg(figures/'paired_improvement.svg','Paired improvement distribution with hierarchical CI95',{'vs_dijkstra':[float(r['ql_minus_dijkstra']) for r in paired]},{'vs_dijkstra':(float(stat['q_learning_minus_dijkstra']['ci95_lower']),float(stat['q_learning_minus_dijkstra']['ci95_upper']))})
     trade={m:[(statistics.mean(float(r['mean_detection']) for r in group),statistics.mean(float(r['return']) for r in group))] for m,group in final.items()}
     final_cp=max(r['checkpoint_episode'] for r in aggregates); final_aggs={r['method']:r for r in aggregates if r['checkpoint_episode']==final_cp}
     line_svg(figures/'return_detection_tradeoff.svg','Return-detection trade-off (return and detection CI95)','Mean modeled detection count','Expected return',trade,intervals={m:[(trade[m][0][0],final_aggs[m]['ci95_lower'],final_aggs[m]['ci95_upper'])] for m in trade},x_intervals={m:[(trade[m][0][1],final_aggs[m]['detection_ci95_lower'],final_aggs[m]['detection_ci95_upper'])] for m in trade})

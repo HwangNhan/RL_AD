@@ -21,7 +21,7 @@ def test_confirmation_statement_records_n3_and_the_narrow_margin():
     s = qf.verify_q_freeze()['confirmation_statement']
     assert 'n = 3' in s['independent_units'] and s['max_incorrect_switch_occupancy'] < s['incorrect_switch_occupancy_threshold']
     assert round(s['max_incorrect_switch_occupancy'], 4) == 0.0494
-    assert (s['beats_bfs'], s['beats_static_dijkstra'], s['beats_replanning_dijkstra']) == ('15/15', '15/15', '15/15')
+    assert (s['beats_static_dijkstra'], s['beats_replanning_dijkstra']) == ('15/15', '15/15')
     assert round(s['q_over_dp_range'][0], 3) == 0.957 and 0.999 <= s['q_over_dp_range'][1] < 1.0
     assert 'better than exact DP' in s['not_allowed']
 

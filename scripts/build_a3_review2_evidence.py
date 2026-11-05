@@ -62,9 +62,8 @@ def per_seed_ranking(cfg, table):
         print('seed', seed, 'AddMember rank', rank, flush=True)
     bl = cfg['baselines']
     baselines = {}
-    for name, path in (('bfs', pol.static_bfs_path(env, bl['planner_max_states'], bl['planner_max_seconds']).get('path')),
-                       ('static_dijkstra', pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'],
-                                                                    bl['planner_max_states'], bl['planner_max_seconds']).get('path'))):
+    for name, path in (('static_dijkstra', pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'],
+                                                                    bl['planner_max_states'], bl['planner_max_seconds']).get('path')),):
         ranking = choke_run.internal(ck.ranking_from_evidence(env.base_env, [{'actions': path, 'weight': 1}] if path else []),
                                      task['target'])
         baselines[name] = next((r['rank'] for r in ranking if r['key'] == key), None)

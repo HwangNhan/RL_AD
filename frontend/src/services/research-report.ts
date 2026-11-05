@@ -6,7 +6,7 @@ export interface ResearchReport {
   analysis_schema_version: number;
   source_id: string; target_id: string; goal_mode: string; goal_interpretation?: string;
   max_steps: number; action_model_version: string; objective_note?: string;
-  bfs: Record<string, unknown>; dijkstra: Record<string, unknown>;
+  dijkstra: Record<string, unknown>;
   trainability: Record<string, unknown>; summary: Record<string, unknown>;
   runs: Record<string, unknown>[]; security_choke_points: Record<string, unknown>;
   remediation: Record<string, unknown>[]; limitations: string[];
@@ -25,14 +25,14 @@ export function parseResearchReport(value: unknown): ResearchReport {
       if (typeof r[key] !== 'string') throw new Error('Invalid report ' + key)
     }
     if (!Number.isInteger(r.max_steps) || Number(r.max_steps) < 1) throw new Error('Invalid report horizon')
-    for (const key of ['bfs','dijkstra','trainability','summary','security_choke_points']) {
+    for (const key of ['dijkstra','trainability','summary','security_choke_points']) {
       if (!r[key] || typeof r[key] !== 'object' || Array.isArray(r[key])) throw new Error('Invalid report '+key)
     }
     for (const key of ['runs','remediation']) {
       if (!Array.isArray(r[key]) || r[key].some(v=>!v || typeof v !== 'object' || Array.isArray(v))) throw new Error('Invalid report '+key)
     }
     for(const row of r.remediation as Record<string,unknown>[]) {
-      for(const key of ['candidate','after_bfs'])if(!row[key] || typeof row[key]!=='object' || Array.isArray(row[key]))throw new Error('Invalid remediation '+key)
+      for(const key of ['candidate','after_dijkstra'])if(!row[key] || typeof row[key]!=='object' || Array.isArray(row[key]))throw new Error('Invalid remediation '+key)
       if(row.old_policy_evaluation!==null && row.old_policy_evaluation!==undefined && (typeof row.old_policy_evaluation!=='object' || Array.isArray(row.old_policy_evaluation)))throw new Error('Invalid old policy evaluation')
     }
     const ranking=(r.security_choke_points as Record<string,unknown>).ranking
@@ -50,7 +50,7 @@ export function parseResearchReport(value: unknown): ResearchReport {
       if (typeof r[key] !== 'string') throw new Error('Invalid report ' + key)
     }
     if (!Number.isInteger(r.max_steps) || Number(r.max_steps) < 1) throw new Error('Invalid report horizon')
-    for (const key of ['bfs','dijkstra','summary']) {
+    for (const key of ['dijkstra','summary']) {
       if (!r[key] || typeof r[key] !== 'object' || Array.isArray(r[key])) throw new Error('Invalid report '+key)
     }
     if (!Array.isArray(r.runs) || r.runs.some(v=>!v || typeof v !== 'object' || Array.isArray(v))) throw new Error('Invalid report runs')

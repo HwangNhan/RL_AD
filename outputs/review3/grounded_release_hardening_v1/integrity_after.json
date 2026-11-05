@@ -1,0 +1,132 @@
+{
+ "taken": "2026-11-05 14:47:52 +0700",
+ "before_taken": "2026-11-05 13:49:39 +0700",
+ "evidence_match_manifest": true,
+ "old_locked_match_records": true,
+ "groups": {
+  "evidence": {
+   "files": 26,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "old_locked": {
+   "files": 32,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "final_evaluation_v1": {
+   "files": 9,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "baseline_alignment_v1": {
+   "files": 10,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "active_config": {
+   "files": 4,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "rl_core": {
+   "files": 10,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "tables_figures": {
+   "files": 36,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "history_reports": {
+   "files": 36,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "final_submission_v1": {
+   "files": 12,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "final_delivery_v1": {
+   "files": 17,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "a3_raw_zips": {
+   "files": 6,
+   "frozen": true,
+   "unchanged": true,
+   "changed": []
+  },
+  "app_modules": {
+   "files": 3,
+   "frozen": false,
+   "unchanged": false,
+   "changed": [
+    "src/rladpath/api/grounded_v2_api.py",
+    "src/rladpath/api/process_identity.py",
+    "src/rladpath/experiment_v2/grounded_analysis_v1.py"
+   ]
+  },
+  "source_backend": {
+   "files": 180,
+   "frozen": false,
+   "unchanged": false,
+   "changed": [
+    "run_app.py",
+    "src/rladpath/api/grounded_v2_api.py",
+    "src/rladpath/api/process_identity.py",
+    "src/rladpath/experiment_v2/grounded_analysis_v1.py",
+    "src/rladpath/experiment_v2/grounded_release_lock.py"
+   ]
+  },
+  "source_frontend": {
+   "files": 156,
+   "frozen": false,
+   "unchanged": false,
+   "changed": [
+    "frontend/src/App.tsx",
+    "frontend/src/components/layout/Layout.tsx",
+    "frontend/src/index.css",
+    "frontend/src/test/demo-mode.test.tsx",
+    "frontend/src/test/project-ui.test.tsx",
+    "frontend/src/test/review2-ux.test.tsx",
+    "frontend/src/test/rl-development.test.tsx",
+    "frontend/src/test/unified-analysis.test.tsx"
+   ]
+  },
+  "tests": {
+   "files": 228,
+   "frozen": false,
+   "unchanged": false,
+   "changed": [
+    "tests/conftest.py",
+    "tests/test_grounded_release_flow.py",
+    "tests/test_grounded_release_integrity.py",
+    "tests/test_grounded_release_portability.py",
+    "tests/test_grounded_v2_integration.py"
+   ]
+  },
+  "readme": {
+   "files": 1,
+   "frozen": false,
+   "unchanged": false,
+   "changed": [
+    "README.md"
+   ]
+  }
+ },
+ "all_frozen_unchanged": true
+}

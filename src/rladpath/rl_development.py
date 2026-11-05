@@ -29,7 +29,7 @@ V2_3_CONFIRMATION = 'outputs/v2_3/confirmation/20261024T104201Z/confirmation_res
 
 # Same comparison rule the unified result uses for its win/tie/loss table (unified_v22.run_methods).
 TIE_EPSILON = 1e-9
-BASELINES = (('bfs', 'q_minus_bfs'), ('static_dijkstra', 'q_minus_static'),
+BASELINES = (('static_dijkstra', 'q_minus_static'),
              ('replanning_dijkstra', 'q_minus_replan'))
 
 
@@ -178,7 +178,6 @@ def _extension(r):
     choke = {row.get('task_id'): {'ground_truth_status': row.get('ground_truth_status'),
                                   'universe_size': row.get('universe_size'),
                                   'q_learning': (row.get('metrics') or {}).get('q_learning'),
-                                  'bfs': (row.get('metrics') or {}).get('bfs'),
                                   'static_dijkstra': (row.get('metrics') or {}).get('static_dijkstra')}
              for row in result.get('choke_validation', [])}
     clusters = []

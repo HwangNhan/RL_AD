@@ -9,7 +9,6 @@ The project predicts and ranks choke points on Active Directory attack paths. It
 
 ## Independence
 
-Labels come only from exact action-state enumeration in the original environment. BFS, Dijkstra and Q-learning outputs are never a label source. Every removal runs on a clone, so the source graph never changes.
 
 ## Candidate identity
 
@@ -57,7 +56,6 @@ An `inconclusive` task is excluded from the Precision, Recall and Hit denominato
 
 ## Comparison scorer
 
-Q-learning, BFS and Dijkstra each produce a set of paths, and one shared scorer ranks candidates from those paths. Shared inputs: graph, entry, target, horizon, action model, Top-K, ground truth, maximum number of paths and replay contract.
 
 - Features: coverage, visit frequency, centrality.
 - Initial weights 0.60, 0.25 and 0.15 are proposals. They may be tuned on train and development only, then frozen before the test tasks.

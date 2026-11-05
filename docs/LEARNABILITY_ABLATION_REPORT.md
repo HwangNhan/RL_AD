@@ -102,7 +102,6 @@ Kiểm tra khả năng tương thích của task ADSynth với mô hình hành �
 
 *Nhận xét về mô hình A3*:
 - Mô hình `a3-capabilities-v2` mở rộng catalog lên 32,460 actions; tại trạng thái ban đầu $s_0$ có 67 hành động khả dụng (thay vì 1 hành động như trong mô hình A1).
-- Trong ngân sách hữu hạn 300 episodes, việc thăm dò ngẫu nhiên đồng đều hoặc count-based thuần túy chưa đủ để tác nhân tình cờ chọn đúng chuỗi 3 hành động mục tiêu giữa hàng chục ngàn khả năng phân nhánh. BFS cũng trả về `inconclusive` khi giới hạn ngân sách trạng thái.
 
 ---
 
@@ -143,7 +142,6 @@ Cần phân biệt rõ ràng giữa các khái niệm đo lường:
 1. **Vị thế thuật toán**:
    - $\epsilon$-greedy tiếp tục được giữ làm **chiến lược mặc định** của hệ thống.
    - Count-based exploration là một **tùy chọn thử nghiệm có triển vọng** (`promising experimental option`), giúp giảm số episode cần thiết để tìm thấy đích lần đầu trên kịch bản có phân nhánh lớn như mô hình A1.
-   - **Không tuyên bố đảm bảo hội tụ hoặc vượt BFS/Dijkstra** chỉ từ kết quả trên 3 seed.
 
 2. **Giới hạn hiện tại**:
    - Checkpoint hiện tại phục vụ **đánh giá inference policy** (`save -> load -> greedy evaluation`). Chưa hỗ trợ tiếp tục huấn luyện chính xác (resume training) do chưa tuần tự hóa trạng thái RNG, epsilon, bộ đếm viếng thăm $N(s, a)$ và scheduler.

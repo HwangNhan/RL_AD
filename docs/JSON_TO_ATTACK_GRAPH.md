@@ -50,17 +50,14 @@ the direct-control set size minus one. Invalid actions break that invariant;
 pure transitions require the actual elapsed count. See T1_TIME_STATE_CONTRACT.md.
 No theoretical convergence or scalability claim is made.
 
-Pure transition(state, action_id, depth) serves BFS and greedy evaluation without
 mutating the environment. step delegates to it and records history.
 Invalid actions preserve control but consume a step. R1 uses goal +100, step -1,
 dead end -10 and invalid action -5. Goal/dead end terminate; a budget cutoff
-truncates an otherwise active episode. BFS tracks state/path/depth per queue item,
 respects max_steps and returns the shortest action-count path. Goal at the exact
 budget boundary succeeds. Truncated/dead-end transitions are not expanded.
 
 Q-learning uses a private seeded RNG. Evaluation is separate, epsilon=0,
 with deterministic tie breaking, no Q-updates, bounded steps and loop detection.
-A path is optimal_against_bfs only when successful and equal in length to BFS.
 
 | Snapshot | Nodes | Edges | Actions |
 |---|---:|---:|---:|

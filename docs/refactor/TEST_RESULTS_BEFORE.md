@@ -93,9 +93,7 @@ dist/assets/AttackGraphPage-BQaE4yJS.js  449.41 kB │ gzip: 142.65 kB
 C:\Users\NguyenNhan\AppData\Local\Programs\Python\Python314\python.exe run_pipeline.py all --dataset-config configs/datasets/toy.yaml --scenario-file configs/scenarios/toy.yaml --seed 42 --episodes 100 --max-steps 20 --output-dir C:\Users\NguyenNhan\Desktop\A1\outputs\refactor_phase01\before\pipelines\toy
 Validation passed.
 Graph: 7 nodes, 5 edges, 3 actions
-BFS reachable: True; action length: 2
 Training Q-learning: seed=42, episodes=100, R1
-Learned path: success=True, length=2, optimal_against_bfs=True
 Artifacts: C:\Users\NguyenNhan\Desktop\A1\outputs\refactor_phase01\before\pipelines\toy\TOYGRAPH\TOY-01\seed_42\20261016T113520854376Z_12965d72
 
 
@@ -115,9 +113,7 @@ WARNING: Pass-the-Hash was not verified
 WARNING: Exploit success was not tested
 WARNING: This dataset is not an A3 release
 Graph: 316 nodes, 919 edges, 642 actions
-BFS reachable: True; action length: 2
 Training Q-learning: seed=42, episodes=100, R1
-Learned path: success=True, length=2, optimal_against_bfs=True
 Artifacts: C:\Users\NguyenNhan\Desktop\A1\outputs\refactor_phase01\before\pipelines\kap\A1_KAP_DEMO_01\KAP-COMBINED-WIN02\seed_42\20261016T113521225903Z_b9ed7053
 
 
@@ -130,9 +126,7 @@ C:\Users\NguyenNhan\AppData\Local\Programs\Python\Python314\python.exe run_pipel
 Validation passed.
 WARNING: biased_collection: B0 versus V3 comparison is limited
 Graph: 339 nodes, 1049 edges, 739 actions
-BFS reachable: True; action length: 3
 Training Q-learning: seed=42, episodes=100, R1
-Learned path: success=True, length=3, optimal_against_bfs=True
 Artifacts: C:\Users\NguyenNhan\Desktop\A1\outputs\refactor_phase01\before\pipelines\e1\E1_ENTERPRISE_MAIN\ENTERPRISE-SESSION-PATH-01\seed_42\20261016T113521636049Z_fb0ed6f9
 
 

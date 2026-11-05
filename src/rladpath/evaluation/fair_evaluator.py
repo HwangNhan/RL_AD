@@ -30,7 +30,7 @@ from rladpath.planning import plan, replay
 
 
 def _planner_expected_score(env: SecurityAwareEnv, algorithm: str, max_states: int, max_seconds: float, gamma: float) -> Optional[Dict[str, Any]]:
-    """Compute deterministic expected-path score for a planner (BFS or Dijkstra)."""
+    """Compute deterministic expected-path score for a planner (Dijkstra)."""
     costs = None
     if algorithm == 'dijkstra':
         costs = {
@@ -134,14 +134,12 @@ def evaluate_all_policies(
 ) -> Dict[str, Dict[str, Any]]:
     """Evaluate every policy on the same env/seeds/reward and return separated metrics.
 
-    The keys of ``policies`` are method names (e.g. 'q_learning', 'bfs', 'random').
+    The keys of ``policies`` are method names (e.g. 'q_learning', 'dijkstra', 'random').
     """
     # Pre-compute expected path scores for planners
-    bfs_score = _planner_expected_score(env, 'bfs', max_states, planner_seconds, gamma)
     dijkstra_score = _planner_expected_score(env, 'dijkstra', max_states, planner_seconds, gamma)
 
     planner_scores = {
-        'bfs': bfs_score,
         'dijkstra_effort': dijkstra_score,
     }
 

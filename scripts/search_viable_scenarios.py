@@ -60,15 +60,15 @@ print(f"Total users: {len(all_users)}")
 
 viable_scenarios = []
 
-# Test BFS forward from user using only non-kerberoast actions or limited kerberoast
+# Test forward search from user using only non-kerberoast actions or limited kerberoast
 # To avoid the 31,000 Kerberoast fan-out explosion during search!
-def find_path_bfs(u, target, goal_mode, max_depth=5):
+def find_path_layered(u, target, goal_mode, max_depth=5):
     env = AttackPathEnv(G, act_dict, u, target, goal_mode=goal_mode, max_steps=max_depth)
     s0 = env.initial_state()
     if env.is_goal(s0):
         return None  # Trivial: already satisfied in initial state
     
-    # Fast BFS forward
+    # Fast forward search
     queue = deque([(s0, [])])
     visited = {s0}
     
@@ -111,7 +111,7 @@ found_count = 0
 for u in all_users:
     u_name = G.nodes[u].get('name')
     for target, target_name, goal_mode in high_values:
-        path = find_path_bfs(u, target, goal_mode, max_depth=5)
+        path = find_path_layered(u, target, goal_mode, max_depth=5)
         if path and len(path) >= 2:
             found_count += 1
             print(f"\n[+] SCENARIO FOUND #{found_count}:")

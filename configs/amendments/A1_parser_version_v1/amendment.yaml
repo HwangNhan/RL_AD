@@ -1,0 +1,16 @@
+id: A1_parser_version_v1
+kind: metadata_amendment
+scientific_change: false
+supersedes_for_these_files: A1_reliability_v1
+statement: New uploads record the shared parser version. Historical metadata, locked
+  configs, algorithms and earlier amendments are unchanged.
+files:
+- path: src/rladpath/api/intake.py
+  old_sha256: 818217b3178823c55e4f6675b117bdb608c4bb53686fee0127260d81d42e5eb5
+  new_sha256: 2ff1e775ca2df499ec0a22adee1fe86b10a45688d866699d2d50f58e7c63c4b8
+  legacy_copy: legacy_sources/src/rladpath/api/intake.py
+  locked_in:
+  - configs/v2_1_generation_plan.yaml
+  patch_baseline: patch_baseline/src/rladpath/api/intake.py
+  patch_baseline_sha256: 87f8e873e8c3c80a02c3c44ea72756611c31a022c587ac7baad04af5263fa52c
+manifest_sha256: 78a86705f77c456074052dba564cf51d53aef466536a7c212518e9a9f68dfe71

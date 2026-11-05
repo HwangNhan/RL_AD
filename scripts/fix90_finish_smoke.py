@@ -13,8 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_Q_OVER_DP = 0.989531
-BASELINES = ('bfs', 'dijkstra', 'replanning_dijkstra')
-METHODS = {'q_learning', 'bfs', 'dijkstra', 'replanning_dijkstra', 'exact_dp'}
+BASELINES = ('dijkstra', 'replanning_dijkstra')
+METHODS = {'q_learning', 'dijkstra', 'replanning_dijkstra', 'exact_dp'}
 
 
 def fetch(base, path, method='GET'):

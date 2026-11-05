@@ -34,13 +34,8 @@ export interface RawPathAction {
 export interface RawLearnedPath {
   entry_node: string; target_node: string; entry_name?: string; target_name?: string;
   success: boolean; path_length?: number | null; total_reward?: number;
-  goal_mode?: RawGoalMode; bfs_length?: number | null;
+  goal_mode?: RawGoalMode; shortest_path_length?: number | null;
   termination_reason?: string; actions: RawPathAction[]
-}
-export interface RawBfs {
-  reachable: boolean; entry_node: string; target_node: string; entry_name?: string;
-  target_name?: string; path_length?: number | null; actions: RawPathAction[];
-  goal_mode?: RawGoalMode
 }
 export interface RawRun {
   actions?: RawPathAction[];
@@ -50,7 +45,7 @@ export interface RawRun {
   metadata?: RawMetadata; provenance?: RawProvenance; eligible_for_a3?: boolean;
   validation?: {passed?: boolean; schema_version?: number};
   graph_summary?: {nodes?: number | null; edges?: number | null; actions?: number | null};
-  graph?: RawGraph; path?: RawLearnedPath; paths?: RawLearnedPath[]; bfs?: RawBfs;
+  graph?: RawGraph; path?: RawLearnedPath; paths?: RawLearnedPath[];
   history?: {episode: number; episode_return: number; episode_length: number; success: boolean; epsilon: number}[]
 }
 export interface RawExport {schema_version: 2; runs: RawRun[]; missing?: string[]; exported_at?: string; source?: string}

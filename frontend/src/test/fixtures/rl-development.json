@@ -86,7 +86,6 @@
    "data": {
     "verdict": "failed_under_original_gate",
     "comparisons": {
-     "q_beats_bfs": 15,
      "q_beats_static_dijkstra": 15,
      "q_beats_replanning_dijkstra": 15,
      "total": 15
@@ -129,7 +128,6 @@
     ],
     "selection_forbidden_inputs": [
      "q_minus_static",
-     "q_minus_bfs",
      "q_minus_replan",
      "win counts"
     ],
@@ -172,12 +170,6 @@
          0.9560588193019628
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -222,12 +214,6 @@
          0.9831815706325371
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -272,12 +258,6 @@
          0.9450194142015106
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -340,12 +320,6 @@
          0.9569811259271167
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -390,12 +364,6 @@
          0.9995407161349745
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -440,12 +408,6 @@
          0.9599010975619358
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -508,12 +470,6 @@
          0.9869293312291229
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -558,12 +514,6 @@
          0.9995871273672412
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -608,12 +558,6 @@
          0.962086137048804
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -676,12 +620,6 @@
          0.9898419247434911
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -726,12 +664,6 @@
          0.9975372646751527
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -776,12 +708,6 @@
          0.964772187109435
         ],
         "win_tie_loss": {
-         "bfs": {
-          "win": 5,
-          "tie": 0,
-          "loss": 0,
-          "seeds": 5
-         },
          "static_dijkstra": {
           "win": 5,
           "tie": 0,
@@ -873,12 +799,6 @@
        0.9969439197518979
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -902,7 +822,6 @@
       "exact_values": {
        "dp": 65.6096905167345,
        "static_dijkstra": 55.66774306436454,
-       "bfs": 55.66774306436454,
        "replanning_dijkstra": 60.86384023053051
       }
      },
@@ -928,12 +847,6 @@
        0.9995290326873902
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -957,7 +870,6 @@
       "exact_values": {
        "dp": 48.643064528670024,
        "static_dijkstra": 40.15059844925398,
-       "bfs": 40.15059844925398,
        "replanning_dijkstra": 44.6424657095404
       }
      },
@@ -983,12 +895,6 @@
        0.9925241906231436
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1012,7 +918,6 @@
       "exact_values": {
        "dp": 67.515736211571,
        "static_dijkstra": 57.07236969903675,
-       "bfs": 57.07236969903675,
        "replanning_dijkstra": 62.52222121919855
       }
      }
@@ -1066,12 +971,6 @@
        0.9187367719741422
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 4,
-        "tie": 0,
-        "loss": 1,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 4,
         "tie": 0,
@@ -1095,7 +994,6 @@
       "exact_values": {
        "dp": 62.552630484048706,
        "static_dijkstra": 55.66774306436454,
-       "bfs": 55.66774306436454,
        "replanning_dijkstra": 59.86542323491785
       },
       "adaptive_gate_pass": true,
@@ -1110,21 +1008,6 @@
         "precision_at_1": 1.0,
         "recall_at_1": 1.0,
         "hit_at_1": 1.0,
-        "precision_at_3": 0.3333333333333333,
-        "recall_at_3": 1.0,
-        "hit_at_3": 1.0,
-        "precision_at_5": 0.2,
-        "recall_at_5": 1.0,
-        "hit_at_5": 1.0
-       },
-       "bfs": {
-        "returned": 3,
-        "positives": 1,
-        "scored": true,
-        "first_positive_rank": 3,
-        "precision_at_1": 0.0,
-        "recall_at_1": 0.0,
-        "hit_at_1": 0.0,
         "precision_at_3": 0.3333333333333333,
         "recall_at_3": 1.0,
         "hit_at_3": 1.0,
@@ -1171,12 +1054,6 @@
        0.9968075875408665
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1200,7 +1077,6 @@
       "exact_values": {
        "dp": 32.647462019182285,
        "static_dijkstra": 23.020592810012516,
-       "bfs": 23.020592810012516,
        "replanning_dijkstra": 28.661976247658227
       },
       "adaptive_gate_pass": true,
@@ -1217,21 +1093,6 @@
         "hit_at_1": 1.0,
         "precision_at_3": 1.0,
         "recall_at_3": 1.0,
-        "hit_at_3": 1.0,
-        "precision_at_5": 0.6,
-        "recall_at_5": 1.0,
-        "hit_at_5": 1.0
-       },
-       "bfs": {
-        "returned": 5,
-        "positives": 3,
-        "scored": true,
-        "first_positive_rank": 2,
-        "precision_at_1": 0.0,
-        "recall_at_1": 0.0,
-        "hit_at_1": 0.0,
-        "precision_at_3": 0.3333333333333333,
-        "recall_at_3": 0.3333333333333333,
         "hit_at_3": 1.0,
         "precision_at_5": 0.6,
         "recall_at_5": 1.0,
@@ -1276,12 +1137,6 @@
        0.7207928064019968
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 4,
-        "tie": 0,
-        "loss": 1,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 4,
         "tie": 0,
@@ -1305,7 +1160,6 @@
       "exact_values": {
        "dp": 32.318788548677766,
        "static_dijkstra": 14.310330882758452,
-       "bfs": 14.310330882758452,
        "replanning_dijkstra": 24.201066789946793
       },
       "adaptive_gate_pass": true,
@@ -1323,21 +1177,6 @@
         "precision_at_3": 0.3333333333333333,
         "recall_at_3": 1.0,
         "hit_at_3": 1.0,
-        "precision_at_5": 0.2,
-        "recall_at_5": 1.0,
-        "hit_at_5": 1.0
-       },
-       "bfs": {
-        "returned": 5,
-        "positives": 1,
-        "scored": true,
-        "first_positive_rank": 5,
-        "precision_at_1": 0.0,
-        "recall_at_1": 0.0,
-        "hit_at_1": 0.0,
-        "precision_at_3": 0.0,
-        "recall_at_3": 0.0,
-        "hit_at_3": 0.0,
         "precision_at_5": 0.2,
         "recall_at_5": 1.0,
         "hit_at_5": 1.0
@@ -1679,12 +1518,6 @@
        0.9974895277902016
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1707,7 +1540,6 @@
       "switch_accuracy_weighted_mean": 0.9714838106937638,
       "exact_values": {
        "dp": 65.6096905167345,
-       "bfs": 55.66774306436454,
        "static_dijkstra": 55.66774306436454,
        "replanning_dijkstra": 60.86384023053051
       }
@@ -1734,12 +1566,6 @@
        0.9802379275391965
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1762,7 +1588,6 @@
       "switch_accuracy_weighted_mean": 0.9828299212541822,
       "exact_values": {
        "dp": 48.643064528670024,
-       "bfs": 40.15059844925398,
        "static_dijkstra": 40.15059844925398,
        "replanning_dijkstra": 44.6424657095404
       }
@@ -1789,12 +1614,6 @@
        0.9831890245932514
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1817,7 +1636,6 @@
       "switch_accuracy_weighted_mean": 0.9976675809100749,
       "exact_values": {
        "dp": 67.515736211571,
-       "bfs": 57.07236969903675,
        "static_dijkstra": 57.07236969903675,
        "replanning_dijkstra": 62.52222121919855
       }
@@ -1844,12 +1662,6 @@
        0.960061493823782
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1872,7 +1684,6 @@
       "switch_accuracy_weighted_mean": 0.9027062846574347,
       "exact_values": {
        "dp": 62.552630484048706,
-       "bfs": 55.66774306436454,
        "static_dijkstra": 55.66774306436454,
        "replanning_dijkstra": 59.86542323491785
       }
@@ -1899,12 +1710,6 @@
        0.9992657108210676
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1927,7 +1732,6 @@
       "switch_accuracy_weighted_mean": 0.9948069695004088,
       "exact_values": {
        "dp": 32.647462019182285,
-       "bfs": 23.020592810012516,
        "static_dijkstra": 23.020592810012516,
        "replanning_dijkstra": 28.661976247658227
       }
@@ -1954,12 +1758,6 @@
        0.7486650578636639
       ],
       "win_tie_loss": {
-       "bfs": {
-        "win": 5,
-        "tie": 0,
-        "loss": 0,
-        "seeds": 5
-       },
        "static_dijkstra": {
         "win": 5,
         "tie": 0,
@@ -1982,7 +1780,6 @@
       "switch_accuracy_weighted_mean": 0.7715748750153891,
       "exact_values": {
        "dp": 32.318788548677766,
-       "bfs": 14.310330882758452,
        "static_dijkstra": 14.310330882758452,
        "replanning_dijkstra": 24.201066789946793
       }

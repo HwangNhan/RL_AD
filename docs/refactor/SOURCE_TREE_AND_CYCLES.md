@@ -10,7 +10,6 @@ src/rladpath/agents/qlearning.py
 src/rladpath/analysis.py
 src/rladpath/api/main.py
 src/rladpath/api/service.py
-src/rladpath/baselines/bfs.py
 src/rladpath/data/dataset_config.py
 src/rladpath/data/dataset_loader.py
 src/rladpath/data/integrity.py
@@ -78,7 +77,6 @@ tests/test_api_research.py
 tests/test_artifact_contract.py
 tests/test_attack_path_env.py
 tests/test_baseline_golden.py
-tests/test_bfs_agent.py
 tests/test_cli_integration.py
 tests/test_data_validation.py
 tests/test_enterprise_integration.py

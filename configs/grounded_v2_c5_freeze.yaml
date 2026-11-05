@@ -1,0 +1,27 @@
+# FROZEN 2026-11-04 (owner: "Freeze grounded-v2 C5 hiện tại. Không tuning Q thêm."). Do not edit; a change needs a new file.
+status: FROZEN
+method:
+  official_name: Goal-aware filtered Q-learning
+  data_name: q_goal_aware_filtered
+  description: "Tabular Q-learning combined with goal-aware finite-horizon reachability pruning."
+reward_profile: reward_profile_rigaki_goel_v1        # configs/reward_profile_rigaki_goel_v1.yaml
+trainer: grounded_q_trainer_v2.train -> q_trainer_counted (counted-v1, counter_mode c5_shared), filtered=True
+hyper_parameters:
+  alpha: 0.5
+  alpha_schedule: visit
+  gamma: 1.0
+  epsilon_start: 1.0
+  epsilon_min: 0.4
+  epsilon_decay: 0.9999389158169231
+  exploration: count_based
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+episodes: 50000
+state_representation: "decision-v3 (GroundedEnv.decision_key = AD state incl. remaining_steps, failed edges, detected)"
+inference: pilot_v22.q_chooser (greedy Q, smallest-id ties, smallest legal id for an unknown state), unfiltered GroundedEnv
+evidence:
+  pilot_plan: {path: outputs/reward_reference_v2_grounded/plan_pilot_v1.yaml, sha256: f89febdfa766694d6a0ed40775a3649f7c9af5a33a7c2de4d50d2a3cd04b015d}
+  pilot_runs_q_sha256: outputs/reward_reference_v2_grounded/pilot_v1/runs.jsonl (q_sha256 of every run; reproduced bit for bit by telemetry_v1 and td_repair_v1 C0)
+  pilot_decision: NO_OVERALL_RETURN_WIN (Q 50.64 vs Dijkstra static-abort 56.78 on expected attacker return)
+  td_repair_v1: TD_REPAIR_NO_WINNER (alpha floor / replay x4 / forced coverage all worse than this config)
+no_further_tuning: true

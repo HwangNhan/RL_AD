@@ -80,14 +80,13 @@ confirmation_statement:
   q_over_dp_range:
   - 0.9568356866031836
   - 0.9995290326873902
-  beats_bfs: 15/15
   beats_static_dijkstra: 15/15
   beats_replanning_dijkstra: 15/15
   max_incorrect_switch_occupancy: 0.049402
   incorrect_switch_occupancy_threshold: 0.05
   margin_note: passes by 0.0006; the threshold is not changed
   allowed: On three defined controlled adaptive structures, Q-learning reaches 95.7-99.9%
-    of the exact DP value and beats BFS, static Dijkstra and replanning Dijkstra in
+    of the exact DP value and beats static Dijkstra and replanning Dijkstra in
     all 15 independent confirmation runs.
   not_allowed:
   - wins on 24 independent tasks

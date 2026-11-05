@@ -15,7 +15,7 @@ export interface Review2Release {
       top_choke_point:Record<string,{top_key:string;positives:string[]}>}
     supported_policy_claim:{scope:string;q_wins_against:Record<string,Sourced<string>>;replay_validity:Sourced<number>
       invalid_actions:Sourced<number>;per_cluster:Record<string,ClusterPolicy>;exact_dp_role:string;independent_units:string}
-    v23_ablation:{status:Sourced<string>;q_beats_bfs_static:Sourced<string>;q_beats_replanning:Sourced<string>
+    v23_ablation:{status:Sourced<string>;q_beats_static:Sourced<string>;q_beats_replanning:Sourced<string>
       strict_gate_clusters_passed:Sourced<string>;t6_mean_q_over_dp:Sourced<number>;conclusion:string;final_configuration:boolean}
     source_hashes?:Record<string,string>
   }
@@ -38,7 +38,7 @@ const short=(key:unknown)=>{
   const p=key.split('|')
   return p.length>5?`${p[4]} ${p[5]||''} …${p[2].slice(-5)} → …${p[3].slice(-5)}`.trim():key
 }
-const label:Record<string,string>={bfs:'BFS',static_dijkstra:'Dijkstra tĩnh',replanning_dijkstra:'Dijkstra lập lại kế hoạch'}
+const label:Record<string,string>={static_dijkstra:'Dijkstra tĩnh',replanning_dijkstra:'Dijkstra lập lại kế hoạch'}
 
 /** The fields every part of the page reads; a release without them is shown as incomplete instead of crashing. */
 function missingFields(d:unknown):string[]{
@@ -91,7 +91,7 @@ export default function Review2Page(){
 
     <section className="detail-card space-y-2 min-w-0" aria-label="Dự đoán choke point">
       <h2 className="font-semibold">1. Dự đoán choke point (t4–t6)</h2>
-      <Scroll><table aria-label="Chỉ số choke point"><thead><tr><th>Chỉ số</th><th>Q-learning</th><th>BFS / Dijkstra tĩnh</th></tr></thead><tbody>
+      <Scroll><table aria-label="Chỉ số choke point"><thead><tr><th>Chỉ số</th><th>Q-learning</th><th>Dijkstra tĩnh</th></tr></thead><tbody>
         <tr><td>Hit@1</td><td>{pct(c.q_hit_at_1.value)}</td><td>{pct(c.baseline_hit_at_1.value)}</td></tr>
         <tr><td>Hit@3</td><td>{pct(c.q_hit_at_3.value)}</td><td>{pct(c.baseline_hit_at_3.value)}</td></tr>
         <tr><td>Hạng positive đầu tiên</td><td>#{num(c.q_first_positive_rank.value,0)}</td><td>trung vị #{num(c.baseline_median_first_positive_rank.value,1)}</td></tr>
@@ -107,7 +107,7 @@ export default function Review2Page(){
       <h2 className="font-semibold">2. So sánh chính sách (t1, t2, t3, t5)</h2>
       <p>Q-learning thắng {Object.entries(p.q_wins_against).map(([k,x])=>`${label[k]??k} ${text(x?.value)}`).join(' · ')} lượt so sánh seed–cluster.
         Replay hợp lệ {pct(p.replay_validity.value)}, hành động không hợp lệ {num(p.invalid_actions.value,0)}.</p>
-      <Source item={p.q_wins_against.bfs}/>
+      <Source item={p.q_wins_against.static_dijkstra}/>
       {research&&<Scroll><table aria-label="Giá trị chính sách theo cluster"><thead><tr><th>Cluster</th><th>Q/DP trung bình</th><th>Q/DP thấp nhất</th></tr></thead><tbody>
         {Object.entries(p.per_cluster).map(([name,x])=><tr key={name}><td className="break-all">{name}</td><td>{pct(x?.mean_q_over_dp?.value)}</td><td>{pct(x?.min_q_over_dp?.value)}</td></tr>)}
       </tbody></table></Scroll>}
@@ -128,7 +128,7 @@ export default function Review2Page(){
       <h2 className="font-semibold">4. Giới hạn</h2>
       <p className="text-sm">V2.3 là thử nghiệm mở rộng (ngân sách huấn luyện theo kích thước không gian trạng thái), <strong>không được chọn làm cấu hình final</strong>.</p>
       {research&&<p className="text-xs break-words">V2.3: trạng thái {text(v.status.value)}; gate đạt {text(v.strict_gate_clusters_passed?.value)} cluster;
-        t6 Q/DP {num(v.t6_mean_q_over_dp?.value)}; thắng BFS/Dijkstra tĩnh {text(v.q_beats_bfs_static?.value)}, thắng Dijkstra lập lại kế hoạch
+        t6 Q/DP {num(v.t6_mean_q_over_dp?.value)}; thắng Dijkstra tĩnh {text(v.q_beats_static?.value)}, thắng Dijkstra lập lại kế hoạch
         {' '}{text(v.q_beats_replanning?.value)}; kết luận {text(v.conclusion)}.</p>}
       <ul className="text-sm list-disc pl-5">{(research?items:items.slice(0,4).concat(items.slice(-1))).map(item=><li key={item}>{text(item)}</li>)}</ul>
     </section>

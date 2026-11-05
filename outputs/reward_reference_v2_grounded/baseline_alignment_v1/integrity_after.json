@@ -1,0 +1,20 @@
+{
+ "plan_sha256": "7efe5f11204ca6398d627919548f31775b177abe8f0dd2e1ce845f5d2703ba43",
+ "complete": true,
+ "rows": 123,
+ "expected_rows": 123,
+ "invariant_violations": [],
+ "dijkstra_hop_above_no_stop_dp_rows": 0,
+ "padding": {
+  "dijkstra_hop_rows_padded": 0,
+  "dijkstra_hop_padded_edges": 0,
+  "greedy_topo_rows_padded": 0
+ },
+ "old_locked_dependencies_unchanged": true,
+ "inputs_unchanged": true,
+ "final_evaluation_v1_unchanged": true,
+ "alignment_files_unchanged": true,
+ "q_retrained": false,
+ "q_rows_reused": 123,
+ "report_entries_new": false
+}

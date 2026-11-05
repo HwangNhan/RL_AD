@@ -27,8 +27,11 @@ export default function UnifiedAnalysisProgressPage({pollMilliseconds=1000,retry
       try {
         const next=await getUnifiedStatus(runId,abort.signal)
         if(abort.signal.aborted)return
+        if(next.mode==='manual'&&next.datasetId) {
+          try {sessionStorage.removeItem('rladpath-manual-pending:'+next.datasetId)} catch { /* optional storage */ }
+        }
         failures=0;setLost(null);setJob(next);setError('')
-        const artifactStatus=next.status==='completed'?'ready':next.status
+        const artifactStatus=next.status==='completed'?'ready':next.status==='resumable'?'interrupted':next.status
         publish?.({runId,datasetId:next.datasetId??'',artifactStatus})
         if(next.status==='running')schedule(pollMilliseconds)
       } catch(value) {

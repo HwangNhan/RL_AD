@@ -58,7 +58,6 @@ it('keeps a live run across pages and refresh without saved fallback', async () 
           goal_spec: {},
           max_steps: 10,
           runs: [],
-          bfs: {status: 'found', reachable: true, path: ['act1'], path_length: 1, total_cost: 1},
           dijkstra: {status: 'found', reachable: true, path: ['act1'], path_length: 1, total_cost: 1},
           remediation: [],
           security_choke_points: {unique_paths: 1, ranking: []},

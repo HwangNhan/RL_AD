@@ -56,7 +56,7 @@ def main():
     clusters = run_candidate(refs, tasks, plan['candidates'][winner], plan['confirmation_training_seeds'], amendment)
     confirmation = {'plan_sha256': plan['sha256'], 'amendment_sha256': amendment['sha256'], 'selected_candidate': winner,
                     'hyperparameters': plan['candidates'][winner], 'training_seeds': plan['confirmation_training_seeds'],
-                    'exact_values': [{'cluster': t['cluster'], 'dp': r.v_dp, 'static_dijkstra': r.v_static, 'bfs': r.v_bfs,
+                    'exact_values': [{'cluster': t['cluster'], 'dp': r.v_dp, 'static_dijkstra': r.v_static,
                                       'replanning_dijkstra': r.v_replan} for t, r in zip(tasks, refs)],
                     'clusters': clusters, 'pass': all(c['gate']['pass'] for c in clusters)}
     (out / 'confirmation_result.json').write_text(json.dumps(confirmation, indent=1, default=str), encoding='utf-8')

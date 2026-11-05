@@ -90,6 +90,7 @@ export default function UnifiedUploadFlow({pollMilliseconds=1000}:{pollMilliseco
         <h2 className="font-semibold">Upload và phân tích</h2>
         <p className="text-sm text-neutral mt-1">Chọn một tệp ZIP SharpHound. Hệ thống sẽ tự kiểm tra dữ liệu, dựng
           graph, chọn mục tiêu có ý nghĩa, kiểm chứng nút thắt, và chỉ huấn luyện RL khi bài toán có cơ hội thích ứng.</p>
+        <p className="text-xs text-neutral mt-1" data-testid="upload-standard-note">Upload trực tiếp luôn chạy phân tích tiêu chuẩn. Muốn phân tích sâu hoặc tự chọn task có kiểm tra, hãy dùng trang Dữ liệu sau khi dataset đã được đăng ký.</p>
       </div>
       <label className="upload-dropzone block cursor-pointer rounded-lg border border-dashed border-border p-6 text-center"
         onDragOver={event => event.preventDefault()}

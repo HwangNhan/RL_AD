@@ -1,4 +1,4 @@
-"""Comprehensive regression test suite for BFS and Dijkstra baseline planners.
+"""Comprehensive regression test suite for the Dijkstra baseline planners.
 
 Mandated by Audit A1(10) Phase 1 & 2 closure:
 1. No cumulative rounding in Dijkstra search (micro-difference A_expensive=1.0000004 vs Z_cheaper=1.0000001).
@@ -19,7 +19,6 @@ from rladpath.env.security_aware_env import SecurityAwareEnv
 from rladpath.risk_profiles import ActionSecurityParameters
 from rladpath.benchmark.security_aware_benchmark import create_security_aware_benchmark_graph
 from rladpath.policies.baseline_policies import (
-    BFSHopPolicy,
     DijkstraEffortPolicy,
     DijkstraRiskStaticPolicy,
     evaluate_policy_stochastic,
@@ -256,7 +255,7 @@ def test_planner_deep_immutability():
     state_deep = copy.deepcopy(state)
     
     # Run all baseline planners
-    for pol in [BFSHopPolicy(), DijkstraEffortPolicy(), DijkstraRiskStaticPolicy()]:
+    for pol in [DijkstraEffortPolicy(), DijkstraRiskStaticPolicy()]:
         _ = pol.select_action(state, env)
         
     # Check deep immutability
@@ -335,26 +334,6 @@ def test_dijkstra_unreachable_goal():
     assert act_no_fb is None
     assert policy_no_fb.last_planner_status == 'unreachable'
     assert policy_no_fb.last_fallback_used is False
-
-
-def test_bfs_hop_fifo_and_horizon_exhaustion():
-    """BFS-hop must find minimum hops and respect horizon."""
-    edges = [
-        {'id': 'ACT_2HOP_1', 'u': 'ENTRY', 'v': 'N1', 'effort': 5.0},
-        {'id': 'ACT_2HOP_2', 'u': 'N1', 'v': 'TARGET', 'effort': 5.0},
-        {'id': 'ACT_3HOP_1', 'u': 'ENTRY', 'v': 'N2', 'effort': 1.0},
-        {'id': 'ACT_3HOP_2', 'u': 'N2', 'v': 'N3', 'effort': 1.0},
-        {'id': 'ACT_3HOP_3', 'u': 'N3', 'v': 'TARGET', 'effort': 1.0},
-    ]
-    env = make_custom_test_env(edges, max_steps=2)
-    bfs = BFSHopPolicy()
-    assert bfs.select_action(env.initial_state(), env) == 'ACT_2HOP_1'
-
-    # Horizon=1: Neither path fits
-    env_short = make_custom_test_env(edges, max_steps=1)
-    bfs_no_fb = BFSHopPolicy(allow_fallback=False)
-    assert bfs_no_fb.select_action(env_short.initial_state(), env_short) is None
-    assert bfs_no_fb.last_planner_status == 'unreachable'
 
 
 # 6. Exact reproduction of Audit A1(10) baseline discrepancy

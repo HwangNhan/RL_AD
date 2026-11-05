@@ -53,7 +53,7 @@ def run(output,root=None,max_tasks=16):
             except ValueError as exc:tasks.append({'task_id':identity,'dataset_id':config['dataset_id'],'classification':'unsupported_goal','reason':str(exc)})
     document={'protocol':protocol,'tasks':tasks}
     (output/'a3_task_survey.json').write_text(json.dumps(document,indent=2),encoding='utf-8')
-    write_csv(output/'a3_task_survey.csv',tasks,['dataset_id','snapshot_role','task_id','classification','initial_legal_action_count','unique_successful_paths','alternative_path_count','bfs','dijkstra','resource_limits'])
+    write_csv(output/'a3_task_survey.csv',tasks,['dataset_id','snapshot_role','task_id','classification','initial_legal_action_count','unique_successful_paths','alternative_path_count','dijkstra','resource_limits'])
     (output/'model_explanation.json').write_text(json.dumps(explanations,indent=2),encoding='utf-8')
     write_csv(output/'model_explanation.csv',explanations,list(explanations[0]) if explanations else ['action_id'])
     print('Tasks',len(tasks),'classes',{k:sum(r['classification']==k for r in tasks) for k in sorted({r['classification'] for r in tasks})})

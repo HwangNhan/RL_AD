@@ -1,0 +1,189 @@
+plan_version: baseline-alignment-v1
+created: 2026-11-04 21:36:49 +0700
+amendment: outputs/reward_reference_v2_grounded/baseline_alignment_v1/AMENDMENT.md (made AFTER the holdout; disclosed)
+final_plan_sha256: 578ceb28db2994e03c16aab3ed55bc52ec35fd3ab9da1bf9657cb6c77fa04b7a
+files:
+  src/rladpath/experiment_v2/traditional_baselines_v1.py: 27acec7b1ef733103a4bebfb132fa23695b30a756c3720505ab68c482805db2d
+  tests/test_traditional_baselines_v1.py: cc4e74294b6780881dc6055e9719a5b51bb5ac2be703a8b3afeb3fb844e553d4
+  scripts/reward_grounded_v2_baseline_alignment.py: 0765e167f094f785c5d2a7373604f2e2a68b6366e546aa5dcb14d61e2f7fdea3
+  scripts/reward_grounded_v2_final.py: 7edb99cc194e1e9ad993b40cfb068867af84894bff4356f0c6bcbf14b86e1b0f
+  scripts/reward_grounded_v2_final_report.py: 8787564f46908013de323b4e44d148c96631a44de51218d6e32da16d703369be
+  src/rladpath/experiment_v2/choke_ranking_v1.py: 6846c87a5247a07236b4c31e37276264b64e2c156b5faf565f1b1f8e34540973
+  outputs/reward_reference_v2_grounded/baseline_alignment_v1/AMENDMENT.md: 2a6487434c701a962bbb65cf07e80e7a3ac3f53b827820154819f1adb859f4cb
+inputs:
+  outputs/reward_reference_v2_grounded/final_evaluation_v1/final_runs.jsonl.gz: 5eb94eb5226b9e40b0b629d8499f33037d9b9b585b6a78d614402a4f94fedee0
+  outputs/reward_reference_v2_grounded/final_evaluation_v1/plan.yaml: 578ceb28db2994e03c16aab3ed55bc52ec35fd3ab9da1bf9657cb6c77fa04b7a
+  outputs/reward_reference_v2_grounded/final_evaluation_v1/complete_benchmark.csv: fa12df058499175b677a25b823b1db19ba828319b9a0035e51080fcaaea5914b
+  outputs/reward_reference_v2_grounded/final_evaluation_v1/rl_strengths.csv: fb489abd083eafe16be1c3a19c5f3a9f0a1f0510f5c5d85239f571feb7fb86eb
+  outputs/reward_reference_v2_grounded/final_evaluation_v1/limitations.csv: c8abd56dd3a54a06f056a6fda7d69820327d088d437e3304e00cbe59e65a1a26
+  outputs/review3/R3_FINAL_RL_RESULTS.md: baafe2f5423ae82e140e09b69dac4416fc81e055e82f104b6970c2f8cafc4020
+q: frozen grounded-v2 C5 holdout results read from final_runs.jsonl.gz; no training, no rerun of the 615 Q runs
+holdout:
+  entries:
+  - '1047'
+  - '1052'
+  - '1060'
+  - '1061'
+  - '1063'
+  - '1070'
+  - '1072'
+  - '1080'
+  - '1082'
+  - '1092'
+  - '1094'
+  - '1106'
+  - '1108'
+  - '1110'
+  - '1113'
+  - '1118'
+  - '1136'
+  - '1137'
+  - '1155'
+  - '1158'
+  - '1159'
+  - '1165'
+  - '1168'
+  - '1172'
+  - '1178'
+  - '1180'
+  - '1193'
+  - '1197'
+  - '1206'
+  - '1247'
+  - '1255'
+  - '1257'
+  - '1261'
+  - '1269'
+  - '1280'
+  - '1285'
+  - '1289'
+  - '1305'
+  - '1308'
+  - '2336'
+  - '3678'
+  manifests:
+  - 20261111
+  - 20261112
+  - 20261113
+  groups:
+    1:
+    - '1047'
+    - '1080'
+    - '1159'
+    - '1168'
+    - '1261'
+    2:
+    - '1052'
+    - '1108'
+    - '1308'
+    3:
+    - '1060'
+    - '1106'
+    - '1180'
+    - '1269'
+    - '1285'
+    - '1289'
+    4:
+    - '1061'
+    - '1113'
+    - '1137'
+    - '1158'
+    - '1193'
+    - '1280'
+    5:
+    - '1063'
+    - '1070'
+    - '1094'
+    - '1118'
+    - '1165'
+    - '1206'
+    - '1247'
+    - '1305'
+    6:
+    - '1072'
+    - '1082'
+    - '1092'
+    - '1110'
+    - '1136'
+    - '1178'
+    - '1255'
+    - '1257'
+    7:
+    - '1155'
+    - '1172'
+    8:
+    - '1197'
+    9:
+    - '2336'
+    10:
+    - '3678'
+  seeds_q:
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  baseline_seeds: 'none: deterministic policies, one evaluation per task x manifest'
+baselines:
+  traditional_dijkstra:
+    name: Traditional static fewest-hop Dijkstra
+    cost: 1
+    reads: graph topology (available actions + structural successor), start, goal
+    tie_break: lexicographically smallest sequence of stable edge identities (grounded_transition_v2.edge_key)
+    execution: planned once, never re-planned; static-abort on failure / illegal next action (exact evaluator)
+  traditional_greedy:
+    name: Traditional topology-only Greedy
+    heuristic: h(x) = unweighted hop distance from AD state x to the goal within the horizon (infinity otherwise)
+    choice: argmin over LEGAL actions of (h(structural successor), edge identity); after a failure it re-chooses among the remaining
+      legal actions
+    reads: topology, goal, legal actions only
+forbidden:
+- ps / pf / pd
+- reward
+- Q-table
+- DP
+- evaluator results
+- remediation results before ranking
+metrics:
+- expected return
+- P(goal)
+- P(detected)
+- expected actions
+- cold inference latency
+- warm/cached latency
+- peak serving RAM (cold) and cached-path RAM
+- training time (0 for baselines)
+- choke top-3 delta_V
+- choke top-3 delta_P_goal
+- alternative-edge coverage
+- share of entries with no path to goal after top-3 removal
+choke:
+  ranking: 'exact expected occupancy of the baseline policy itself (Dijkstra: its fewest-hop path; Greedy: its policy); Q: reused from
+    the final run'
+  allowlist: all 4,366 slice actions
+  budget: 3
+  padding: zero-occupancy candidates in edge_key order, counted per baseline
+  evaluator: grounded_exact_eval_v2.solve on the clone
+aggregation: task -> group per manifest -> manifests -> unweighted mean over the 10 structural groups (final plan); Q tasks first averaged
+  over seeds 101-105
+comparison: 'paired difference Q - baseline over the 10 groups: mean, 95% t-interval (t_0.975,9 = 2.262), groups W/T/L, tasks W/T/L'
+q_win_rule: difference favours Q AND the 95% CI excludes 0 AND Q is better in >= 6/10 groups (unchanged after results)
+invariants:
+- DP before removal == final run DP value within 1e-9
+- manifest SHA == registered
+- exact identity <= 1e-9
+- Greedy (non-stopping) <= DP + 1e-9
+- exactly 3 removed edges inside the allowlist
+- 'static-abort Dijkstra may exceed the no-stop DP (known oracle class limitation): reported, not an invariant'
+outputs:
+- AMENDMENT.md
+- plan.yaml
+- integrity_before.json
+- traditional_baseline_results.csv
+- traditional_group_summary.csv
+- main_benchmark.csv
+- rl_strengths_traditional.csv
+- limitations_traditional.csv
+- BASELINE_ALIGNMENT_REPORT.md
+- integrity_after.json
+stop_rule: No Q retraining, no baseline change after results, no new entries, no extra algorithms.

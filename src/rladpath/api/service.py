@@ -1,5 +1,6 @@
-﻿"""Local/private research API using registered inputs and persisted worker jobs."""
+"""Local/private research API using registered inputs and persisted worker jobs."""
 import asyncio
+from contextlib import asynccontextmanager
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 import json
@@ -8,16 +9,17 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 from threading import BoundedSemaphore,Lock,Thread
 from typing import Literal
 import uuid
 import tempfile
-from time import perf_counter, sleep
+from time import perf_counter, sleep, time
 from urllib.parse import unquote
 import yaml
-from fastapi import FastAPI,HTTPException,Request
+from fastapi import FastAPI,Header,HTTPException,Query,Request
 from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -26,6 +28,11 @@ from rladpath.data.dataset_loader import load_dataset
 from rladpath.data.collector_metadata import collector_metadata
 from rladpath.data.manifest import read_manifest
 from rladpath.data.quality import dataset_quality
+from rladpath.api import dataset_quarantine
+from rladpath.experiment_v2 import analysis_profiles, candidate_universe, resumable_search
+from rladpath.experiment_v2 import retry_checkpoint, task_scope
+from rladpath.experiment_v2 import task_recommendations as task_recommendations_module
+from rladpath.api.process_identity import start_token as process_start_token
 from rladpath.graph.capability_graph import build_multigraph
 from rladpath.actions.action_model import build_action_candidates
 from rladpath.scenarios import validate_scenario, resolve_and_validate_goal_spec
@@ -48,6 +55,8 @@ from rladpath.analysis_history import (AnalysisHistoryError, persist_result_mani
 from rladpath.graph_cache import (GRAPH_SCHEMA_VERSION, PARSER_VERSION,
                                   load_or_build)
 from rladpath.data.dataset_config import load_dataset_config
+from rladpath.data import data_quality_report
+from rladpath.data.loader import OPTIONAL_TYPES
 
 from rladpath.paths import CODE_ROOT, data_root, stored_path
 from rladpath.risk_profiles import canonical_action_security_type
@@ -56,15 +65,20 @@ ROOT=data_root()
 CONFIG_DATASETS_DIR=ROOT/'configs/datasets'
 JOBS_DIR=ROOT/'outputs/api_jobs'
 UPLOADS_DIR=ROOT/'outputs/uploads'
+# GD9.1: deleting a dataset MOVES it here (config, backing directory, derived outputs) with a tombstone and an append-only audit log.
+DATASET_TRASH_DIR=ROOT/'outputs/dataset_trash'
+UPLOAD_ANALYSIS_DIR=ROOT/'outputs/upload_analysis'
+ANALYSIS_TASKS_DIR=ROOT/'outputs/analysis_tasks'
 TASKS_DIR=ROOT/'outputs/analysis_tasks'
 GRAPH_CACHE_DIR=ROOT/'outputs/graph_cache'
 MAX_UPLOAD_BYTES=ImportLimits().max_archive_bytes
 UPLOAD_SLOT=BoundedSemaphore(1)
 # The staging -> snapshot rename lives in snapshot_importer.py / intake.py, which protected configs fingerprint,
 # so the service can only retry the whole transactional admit() (it cleans up after itself and publishes to the
-# registry last). Only Windows access/sharing/lock violations are retried, within ~2 s of backoff in total.
+# registry last). Only Windows access/sharing/lock violations are retried. The attempt count and backoff are the
+# bound: time spent inside the protected commit primitive must not silently consume the service retry allowance.
 INTAKE_RETRY_WINERRORS=frozenset({5,32,33})
-INTAKE_RETRY_BACKOFF=(0.5,1.5)
+INTAKE_RETRY_BACKOFF=(0.1,0.2,0.4,0.8)
 INTAKE_MAX_ATTEMPTS=len(INTAKE_RETRY_BACKOFF)+1
 INTAKE_DIAGNOSTICS=ROOT/'outputs/upload_diagnostics/intake_attempts.jsonl'
 
@@ -114,16 +128,16 @@ def _cleanup_incoming(incoming):
 
 
 async def _admit_with_retry(source,started):
-    """Run the transactional admit(); retry only transient Windows access/sharing errors within the budget.
+    """Run the transactional admit(); retry only transient Windows access/sharing errors a finite number of times.
 
     Returns the dataset id. Raises DuplicateUpload / ValueError unchanged, IntakeFilesystemError for OSError.
     Every attempt is logged (operation, attempt, elapsed, errno/winerror, paths, chain, leftover staging); the ZIP
     content is never logged.
     """
-    budget_end=perf_counter()+sum(INTAKE_RETRY_BACKOFF)+1.0
     for attempt in range(1,INTAKE_MAX_ATTEMPTS+1):
         began=perf_counter()
         row={'at':datetime.now(timezone.utc).isoformat(),'operation':'intake.admit','attempt':attempt,
+             'attempt_total':INTAKE_MAX_ATTEMPTS,
              'source_name':source.name,'ok':False,'errno':None,'winerror':None,'paths':[],'retryable':False,
              'leftover_staging':[]}
         try:
@@ -149,7 +163,6 @@ async def _admit_with_retry(source,started):
             if not retryable:raise IntakeFilesystemError(exc,attempt,False) from exc
             if attempt==INTAKE_MAX_ATTEMPTS:raise IntakeFilesystemError(exc,attempt,True) from exc
             wait=INTAKE_RETRY_BACKOFF[attempt-1]
-            if perf_counter()+wait>budget_end:raise IntakeFilesystemError(exc,attempt,True) from exc
             await asyncio.sleep(wait)
     raise AssertionError('unreachable')
 EXECUTOR=ThreadPoolExecutor(max_workers=1,thread_name_prefix='rladpath-job')
@@ -157,9 +170,17 @@ SLOTS=BoundedSemaphore(2)
 ACTIVE=set()
 LOCK=Lock()
 JOB_IO_LOCK=Lock()
-app=FastAPI(title='RL-ADPath local research API',version='0.2.0')
+@asynccontextmanager
+async def _lifespan(_app):
+    _recover_runs_on_startup()  # defined below; looked up when the app starts
+    yield
+
+
+app=FastAPI(title='RL-ADPath local research API',version='0.2.0',lifespan=_lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],
                    allow_methods=['GET','POST','DELETE'],allow_headers=['Content-Type','X-Upload-Filename'])
+from rladpath.api import rr_runs  # noqa: E402  read-only rr-pipeline-v1 runs
+app.include_router(rr_runs.router)
 
 
 @app.post('/api/datasets/upload',status_code=201)
@@ -299,8 +320,8 @@ def discover_scenarios(graph, actions, max_results=5):
                     hops = len(p) - 1
                     if 1 <= hops <= 6:
                         env = AttackPathEnv(graph, actions, src_id, target_id, max_steps=max(10, hops + 5), goal_mode='OBJECT_CONTROL')
-                        bfs_check = plan(env, 'bfs', max_states=150, max_seconds=0.1)
-                        if bfs_check.get('status') != 'found':
+                        reach_check = plan(env, 'dijkstra', max_states=150, max_seconds=0.1)
+                        if reach_check.get('status') != 'found':
                             continue
                         seen.add((src_id, target_id))
                         path_summary = " -> ".join([graph.nodes.get(x, {}).get('name', x) for x in p])
@@ -434,6 +455,25 @@ def dataset_delete_capability(config):
             'deleteBlockReason': 'Dataset hệ thống được bảo vệ' if protected else None}
 
 
+# Registered before `/api/datasets/{dataset_id}` so the literal path `deletions` is never read as a dataset id.
+@app.get('/api/datasets/deletions')
+def list_dataset_deletions():
+    """Quarantined (recoverable) dataset deletions, newest transactions last. Read-only."""
+    return {'deletions': dataset_quarantine.list_deletions(DATASET_TRASH_DIR), 'auditIntact': dataset_quarantine.audit_is_intact(DATASET_TRASH_DIR)}
+
+
+@app.post('/api/datasets/deletions/{transaction_id}/restore', status_code=200)
+def restore_deleted_dataset(transaction_id: str):
+    """Explicitly put a quarantined dataset back. Refuses to overwrite, verifies hashes first, and cannot be repeated."""
+    try:
+        result = dataset_quarantine.restore(transaction_id, DATASET_TRASH_DIR)
+    except dataset_quarantine.QuarantineError as error:
+        raise HTTPException(error.status, {'code': error.code, 'message': str(error)}) from error
+    clear_dataset_cache(result['dataset_id'])
+    clear_dataset_cache()
+    return result
+
+
 @app.get('/api/datasets/{dataset_id}')
 def get_dataset_summary(dataset_id:str):
     if dataset_id in _DATASET_SUMMARY_CACHE:
@@ -452,6 +492,7 @@ def get_dataset_summary(dataset_id:str):
             'graphCache':_GRAPH_CACHE_META.get(dataset_id),
             **r3_readiness,
             'stateModel':'ADState: control, memberships, tickets, remaining steps' if config['action_model_version']=='a3-capabilities-v2' else 'direct-control set with derived membership privileges'}
+    summary.update(data_quality_block(dataset_id))
     if imported:
         conversion=graph_artifact(config,'conversion_report.json')
         summary.update(imported,objectCount=sum(conversion['raw_object_counts'].values()),
@@ -477,56 +518,40 @@ def _r3_readiness(config,actions):
 
 
 @app.delete('/api/datasets/{dataset_id}', status_code=200)
-def delete_dataset(dataset_id: str):
+def delete_dataset(dataset_id: str, x_request_id: str | None = Header(default=None)):
+    """Move a dataset into quarantine (recoverable). Nothing is unlinked; the response carries the transaction id that restores it."""
     config, conf_path = get_dataset_config(dataset_id)
     capability = dataset_delete_capability(config)
     if not capability['canDelete']:
         raise HTTPException(403, 'Dataset hệ thống được bảo vệ, không thể xóa.')
     _assert_dataset_has_no_active_run(dataset_id)
-    # Recoverable transaction. The config is parked next to itself (same filesystem, so the move is atomic) and
-    # only unlinked once the data is really gone; if the data cannot be removed the config comes straight back,
-    # which is what stops a half-finished delete from turning the dataset into a dangling registry entry.
-    parked = conf_path.with_name(f'.deleting-{dataset_id}.yaml') if conf_path.is_file() else None
-    if parked is not None:
-        conf_path.replace(parked)
-    upload_dir = UPLOADS_DIR / dataset_id
-    try:
-        if upload_dir.is_dir():
-            shutil.rmtree(upload_dir)  # no ignore_errors: a failure here must be visible
-        if upload_dir.exists():
-            raise OSError(f'{upload_dir} still exists after removal')
-    except OSError as exc:
-        if parked is not None:
-            parked.replace(conf_path)  # fail closed: the dataset stays registered and intact
-        clear_dataset_cache(dataset_id)
-        raise HTTPException(500, f'Không xóa được dữ liệu dataset, đã khôi phục đăng ký: {exc}') from exc
-
-    if parked is not None:
-        parked.unlink(missing_ok=True)
-    clear_dataset_cache(dataset_id)
-
-    # Derived artifacts are best-effort, but an incomplete cleanup is reported rather than hidden.
-    warnings = []
-    analysis_dir = ROOT / 'outputs/upload_analysis' / dataset_id
-    if analysis_dir.is_dir():
-        try:
-            shutil.rmtree(analysis_dir)
-        except OSError as exc:
-            warnings.append(f'Không dọn được {analysis_dir.name}: {exc}')
-    task_root = ROOT / 'outputs/analysis_tasks'
-    if task_root.is_dir():
-        for task_dir in sorted(task_root.glob('*')):
+    items = [{'kind': 'config', 'path': conf_path, 'required': True},
+             {'kind': 'backing', 'path': UPLOADS_DIR / dataset_id, 'required': True},
+             {'kind': 'derived', 'path': UPLOAD_ANALYSIS_DIR / dataset_id, 'required': False}]
+    if ANALYSIS_TASKS_DIR.is_dir():
+        for task_dir in sorted(ANALYSIS_TASKS_DIR.glob('*')):
             tfile = task_dir / 'task.json'
-            if not (task_dir.is_dir() and tfile.is_file()):
-                continue
             try:
-                if json.loads(tfile.read_text(encoding='utf-8')).get('dataset_id') == dataset_id:
-                    shutil.rmtree(task_dir)
-            except (OSError, ValueError) as exc:
-                warnings.append(f'Không dọn được task {task_dir.name}: {exc}')
-    result = {'status': 'deleted', 'dataset_id': dataset_id}
-    if warnings:
-        result['warnings'] = warnings
+                if task_dir.is_dir() and tfile.is_file() and json.loads(tfile.read_text(encoding='utf-8')).get('dataset_id') == dataset_id:
+                    items.append({'kind': 'derived', 'path': task_dir, 'required': False})
+            except (OSError, ValueError):
+                continue
+    try:
+        source = {k: v for k, v in (upload_record(config) or {}).items() if k in ('sourceZipName', 'sha256')}
+    except Exception:  # noqa: BLE001 - provenance is best-effort, never a reason to refuse
+        source = {}
+    try:
+        tombstone = dataset_quarantine.quarantine(dataset_id, items, DATASET_TRASH_DIR, source=source,
+                                                  correlation_id=x_request_id if isinstance(x_request_id, str) else None)
+    except dataset_quarantine.QuarantineError as error:
+        clear_dataset_cache(dataset_id)
+        raise HTTPException(error.status, f'Không chuyển được dataset vào thùng rác, dataset vẫn còn đăng ký: {error}') from error
+    clear_dataset_cache(dataset_id)
+    result = {'status': 'quarantined', 'dataset_id': dataset_id, 'transactionId': tombstone['transaction_id'], 'restorable': True,
+              'restoreEndpoint': f"/api/datasets/deletions/{tombstone['transaction_id']}/restore",
+              'message': 'Dataset đã được chuyển vào thùng rác và có thể phục hồi bằng mã giao dịch này.'}
+    if tombstone['warnings']:
+        result['warnings'] = tombstone['warnings']
     return result
 
 
@@ -560,7 +585,7 @@ def check_path(dataset_id: str, source: str, target: str):
         return {'connected': False, 'hops': None}
     try:
         env = AttackPathEnv(graph, actions, source, target, max_steps=15, goal_mode='OBJECT_CONTROL')
-        res = plan(env, 'bfs', max_states=150, max_seconds=0.15)
+        res = plan(env, 'dijkstra', max_states=150, max_seconds=0.15)
         if res.get('status') == 'found':
             return {'connected': True, 'hops': len(res.get('path', []))}
     except Exception:
@@ -713,8 +738,7 @@ def execute_job(directory,record,command):
             report_path=metadata[-1].parent/'analysis_report.json'
             if report_path.is_file():
                 report=json.loads(report_path.read_text(encoding='utf-8'))
-                record['metrics']={'bfs_status':report.get('bfs',{}).get('status'),
-                                   'dijkstra_status':report.get('dijkstra',{}).get('status'),
+                record['metrics']={'dijkstra_status':report.get('dijkstra',{}).get('status'),
                                    'rl_runs':len(report.get('runs',[])),
                                    'choke_candidates':len(report.get('security_choke_points',{}).get('ranking',[]))}
             record['result_manifest']='result_manifest.json'
@@ -846,7 +870,7 @@ def get_job_result(run_id:str):
         resolved=(directory/artifact_dir).resolve()
         if directory.resolve() not in resolved.parents:raise HTTPException(422,'Artifact directory escapes job root')
         metadata=resolved/'run_metadata.json'
-        for name in ['run_metadata.json','graph_summary.json','bfs_result.json','learned_path.json','analysis_report.json']:
+        for name in ['run_metadata.json','graph_summary.json','shortest_path_result.json','learned_path.json','analysis_report.json']:
             path=metadata.parent/name
             if path.is_file():result['artifacts'][name]=json.loads(path.read_text(encoding='utf-8'))
     return result
@@ -901,7 +925,7 @@ def get_analysis_result(analysis_id:str):
         artifact_dir,manifest=validate_result(directory,record)
     except AnalysisHistoryError as exc:raise HTTPException(422,str(exc)) from exc
     artifacts={}
-    for name in ('run_metadata.json','graph_summary.json','bfs_result.json','learned_path.json','analysis_report.json'):
+    for name in ('run_metadata.json','graph_summary.json','shortest_path_result.json','learned_path.json','analysis_report.json'):
         path=artifact_dir/name
         if path.is_file():artifacts[name]=json.loads(path.read_text(encoding='utf-8'))
     return {'analysis':public_record(record),'result_manifest':manifest,'artifacts':artifacts}
@@ -935,7 +959,7 @@ def delete_analysis(analysis_id:str):
 @app.get('/api/jobs/{run_id}/artifacts/{name}')
 def download_artifact(run_id:str,name:str):
     allowed={'benchmark.csv','risk_matrix.csv','risk_training_history.csv','evaluation_checkpoints.csv','remediation.csv',
-             'reward_trace.json','research_report.html','analysis_report.json','run_metadata.json','learned_path.json','bfs_result.json',
+             'reward_trace.json','research_report.html','analysis_report.json','run_metadata.json','learned_path.json','shortest_path_result.json',
              'graph_summary.json','conversion_report.json','validation_report.json','nodes.json','edges.json','action_catalog.json',
              'security_parameters.json'}
     if name not in allowed and not re.fullmatch(r'(security_)?q_table_seed_-?\d+\.json',name):raise HTTPException(404,'Artifact not available for download')
@@ -947,7 +971,7 @@ def download_artifact(run_id:str,name:str):
 
 
 class PathRequest(TrainingRequest):
-    algorithm:Literal['bfs','dijkstra','untrained','random']='bfs'
+    algorithm:Literal['dijkstra','untrained','random']='dijkstra'
 
 
 @app.post('/api/path-analysis')
@@ -960,7 +984,7 @@ def path_analysis(req:PathRequest):
                           goal_spec=scenario['goalSpec'],action_model_version=graph.graph.get('action_model_version'))
     except ValueError as exc:
         raise HTTPException(422,str(exc)) from exc
-    if req.algorithm in ('bfs','dijkstra'):return plan(env,req.algorithm,max_states=req.maxStates,max_seconds=req.plannerSeconds)
+    if req.algorithm=='dijkstra':return plan(env,req.algorithm,max_states=req.maxStates,max_seconds=req.plannerSeconds)
     return evaluate(env,QLearningAgent(env,seed=req.seed) if req.algorithm=='untrained' else None,random_seed=req.seed,gamma=req.gamma)
 
 
@@ -1245,15 +1269,152 @@ class UnifiedAnalyzeRequest(BaseModel):
     waitSeconds:float=Field(default=0,ge=0,le=120)
 
 
-class AutoDatasetAnalysisRequest(BaseModel):
-    """Start the frozen auto workflow from an already-registered dataset."""
+SCENARIOS_DIR=ROOT/'configs/scenarios'
+DATA_QUALITY_DIR=Path(os.environ['RLADPATH_DATA_QUALITY_DIR']) if os.environ.get('RLADPATH_DATA_QUALITY_DIR') else ROOT/'outputs/data_quality'
+
+
+class TaskSelectionFields(BaseModel):
+    """How the task is chosen. Absent means `auto`; every other combination is refused before a run exists."""
     model_config=ConfigDict(extra='forbid')
+    taskSelectionMode:Literal['auto','registered_scenario','user_selected_validated']='auto'
+    scenarioId:str|None=Field(default=None,min_length=1,max_length=200)
+    entry:str|None=Field(default=None,min_length=1,max_length=500)
+    target:str|None=Field(default=None,min_length=1,max_length=500)
+    goalMode:str|None=Field(default=None,min_length=1,max_length=64)
+    horizon:int|None=None
+
+    @model_validator(mode='after')
+    def _combination(self):
+        mode=self.taskSelectionMode
+        given={name for name in ('scenarioId','entry','target','goalMode','horizon') if getattr(self,name) is not None}
+        if mode=='auto':
+            required,allowed=set(),set()
+        elif mode=='registered_scenario':
+            required,allowed={'scenarioId'},{'scenarioId'}
+        else:
+            required,allowed={'entry','target','goalMode','horizon'},{'entry','target','goalMode','horizon'}
+        if required-given:raise ValueError(f'taskSelectionMode={mode} requires {sorted(required-given)}')
+        if given-allowed:raise ValueError(f'taskSelectionMode={mode} does not accept {sorted(given-allowed)}')
+        return self
+
+
+class AutoDatasetAnalysisRequest(TaskSelectionFields):
+    """Start the frozen auto workflow from an already-registered dataset."""
     datasetId:str=Field(min_length=1,max_length=200)
+    analysisDepth:Literal['standard','deep']='standard'  # additive: absent means the standard profile
 
 
 AUTO_RUNS_DIR=ROOT/'outputs/analysis_runs'
+
+
+def _scenarios_fingerprint(items):
+    return hashlib.sha256(json.dumps([[i['id'],i['version']] for i in items],sort_keys=True).encode()).hexdigest()[:16]
+
+
+def data_quality_report_for(dataset_id):
+    """The data-quality report of a registered dataset: the stored one when it is still valid for the current parser,
+    source and scenarios, otherwise built now (no exact search) and stored atomically beside reports of other parsers."""
+    config,_,manifest,graph,actions=model(dataset_id)
+    imported=upload_record(config) or {}
+    found=task_scope.registered_scenarios(dataset_id,graph,actions,SCENARIOS_DIR)['items']
+    scenarios=_scenarios_fingerprint(found)
+    source_sha=imported.get('sha256') or (manifest.get('integrity') or {}).get('source_zip_sha256')
+    path=data_quality_report.report_path(DATA_QUALITY_DIR,dataset_id,PARSER_VERSION)
+    expected=data_quality_report.inputs_fingerprint(source_sha,PARSER_VERSION,GRAPH_SCHEMA_VERSION,config['action_model_version'],scenarios)
+    stored,_=data_quality_report.read_report(path)
+    if stored is not None and stored.get('inputs_fingerprint')==expected:return stored
+    try:
+        loaded=load_dataset(config['dataset_dir'],config['manifest'])
+    except (ValueError,OSError) as exc:
+        body=data_quality_report.blocked_report(dataset_id,'source_invalid',exc)
+    else:
+        directory=Path(config['dataset_dir'])
+        collector=collector_metadata({p.name:p.read_bytes() for p in directory.glob('*.json') if p.name!='manifest.json'})
+        body=data_quality_report.build_report(
+            loaded,graph,actions,dataset_id=dataset_id,members={k:Path(v).name for k,v in loaded.sources.items()},
+            optional_present=[t for t in OPTIONAL_TYPES if any(directory.glob(f'*_{t}.json'))],
+            source_zip_sha256=source_sha,source_zip_name=imported.get('sourceZipName') or (manifest.get('integrity') or {}).get('source_zip_name'),
+            collector_version=collector.get('version'),schema_versions={r['file']:r['schema_version'] for r in collector['sources']},
+            parser_version=PARSER_VERSION,graph_schema_version=GRAPH_SCHEMA_VERSION,action_model_version=config['action_model_version'],
+            registered_scenarios=len(found),scenarios_fingerprint=scenarios)
+    data_quality_report.write_report(path,body)
+    return body
+
+
+def _parser_versions(dataset_id):
+    """What the upload recorded vs what the graph is built with now. The record of an old upload is never rewritten."""
+    config,*_=model(dataset_id)
+    recorded=(upload_record(config) or {}).get('parserVersion')
+    return {'recordedParserVersion':recorded,'effectiveParserVersion':PARSER_VERSION,
+            'parserVersionMismatch':bool(recorded and recorded!=PARSER_VERSION)}
+
+
+def data_quality_block(dataset_id):
+    """Additive fields for the dataset summary; a report that cannot be built never breaks the summary."""
+    try:body=data_quality_report_for(dataset_id);quality=data_quality_report.summary_of(body)
+    except Exception as exc:quality={'status':'unavailable','reason':type(exc).__name__}  # noqa: BLE001 - the summary must still load
+    return {'dataQuality':quality,'dataQualityUrl':f'/api/datasets/{dataset_id}/data-quality',**_parser_versions(dataset_id)}
+
+
+def _validated_task(dataset_id,req):
+    """The task_scope validation record for an explicit request (graph from the registered dataset; nothing runs)."""
+    _,_,_,graph,actions=model(dataset_id)
+    if req.taskSelectionMode=='registered_scenario':
+        return task_scope.resolve_scenario(dataset_id,graph,actions,SCENARIOS_DIR,req.scenarioId)
+    return task_scope.validate_task(graph,actions,dataset_id,
+                                    {'entry':req.entry,'target':req.target,'goal_mode':req.goalMode,'horizon':req.horizon},
+                                    mode=req.taskSelectionMode)
+
+
+def _task_manifest_fields(validation):
+    """What a run records about its explicit task, from the validation record only."""
+    entry,target=validation['entry'] or {},validation['target'] or {}
+    return {'task_selection_mode':validation['mode'],'task':validation['task'],
+            'scenario':validation.get('scenario'),'entry_assurance':entry.get('assurance'),
+            'entry_evidence':entry.get('evidence'),'target_scope':target.get('target_scope'),
+            'target_provenance':target.get('provenance'),
+            'validation':{'valid':validation['valid'],'rejections':validation['rejections'],
+                          'warnings':validation['warnings'],'claims':validation['claims']},
+            'prescreen':validation['prescreen'],
+            'selector_bypass_reason':f"explicit_task:{validation['mode']}"}
 AUTO_PROCS={}
-AUTO_TIMEOUT_SECONDS=900
+HEARTBEAT_DEFAULT_ALLOWANCE=120.0
+# A stop that leaves a valid checkpoint and concludes nothing: the run is resumable, never failed and never completed.
+RESUMABLE_ERROR_CODES=('paused','insufficient_disk','memory_pressure','checkpoint_write_failed','search_replay_failed')
+AUTO_TIMEOUT_SECONDS=analysis_profiles.watchdog_seconds(analysis_profiles.resolve('standard'))
+CANCEL_GRACE_SECONDS=60.0  # after a cancel request the worker may finish its current candidate, then it is killed
+RECOVER_ON_STARTUP_ENV='RLADPATH_RECOVER_ON_STARTUP'
+
+
+def _depth_fields(depth):
+    """What a run records about its profile, so its deadline and watchdog never depend on later code or settings."""
+    profile=analysis_profiles.resolve(depth)
+    return {'analysis_depth':profile['depth'],'workflow_deadline_seconds':profile['workflow_deadline_seconds'],
+            'commit_margin_seconds':profile['commit_margin_seconds'],
+            'watchdog_seconds':analysis_profiles.watchdog_seconds(profile)}
+
+
+def _strategy_fields(depth):
+    """What an auto run records about its selection strategy. An exhaustive run has no absolute workflow deadline: the worker
+    announces every attempt (heartbeat.json) and the watchdog supervises that attempt plus the commit margin."""
+    profile=analysis_profiles.resolve(depth)
+    return {'selection_strategy':candidate_universe.STRATEGY,'selector_version':candidate_universe.STRATEGY_VERSION,
+            'candidate_universe_version':candidate_universe.UNIVERSE_VERSION,'no_absolute_deadline':True,
+            'search_engine_version':resumable_search.ENGINE_VERSION,'checkpoint_schema':resumable_search.SCHEMA,'continuous_search':True,
+            'slice_limits':profile['ladder'],'full_candidate_analysis':True,
+            'analysis_stages':['reachability','routes','adaptive_gate','choke_points'],
+            'commit_margin_seconds':profile['commit_margin_seconds'],'startup_grace_seconds':AUTO_TIMEOUT_SECONDS}
+
+
+def _no_absolute_deadline(directory):
+    return bool((_v2_read(Path(directory)/'manifest.json') or {}).get('no_absolute_deadline'))
+
+
+def _watchdog_seconds_of(run_id):
+    """The run's persisted watchdog (deadline + commit margin); a run that recorded none is a standard run."""
+    manifest=_v2_read(AUTO_RUNS_DIR/run_id/'manifest.json') or {}
+    value=manifest.get('watchdog_seconds')
+    return float(value) if isinstance(value,(int,float)) and value>0 else AUTO_TIMEOUT_SECONDS
 
 
 def _unified_directory(run_id):
@@ -1288,31 +1449,350 @@ _AUTO_WATCHDOG={'thread':None}
 _AUTO_WATCHDOG_LOCK=Lock()
 
 
-def _enforce_auto_timeout(run_id,*,now=None):
-    """Kill an auto worker that outlived AUTO_TIMEOUT_SECONDS and persist the verdict atomically.
+def _iso_epoch(value):
+    try:return datetime.fromisoformat(str(value)).timestamp()
+    except (TypeError,ValueError):return None
 
+
+def _absolute_deadline(directory):
+    """(workflow_deadline_epoch, commit_margin_seconds) from what the run itself persisted, else None.
+
+    The checkpoint's deadline_at wins; a run that has not written a checkpoint yet uses its manifest
+    (started_at + workflow_deadline_seconds). A run with neither (an older artifact) has no absolute clock."""
+    directory=Path(directory)
+    manifest=_v2_read(directory/'manifest.json') or {}
+    if manifest.get('no_absolute_deadline'):return None
+    margin=manifest.get('commit_margin_seconds')
+    if not isinstance(margin,(int,float)):margin=analysis_profiles.resolve('deep')['commit_margin_seconds'] if manifest.get('analysis_depth')=='deep' else None
+    state,_=retry_checkpoint.read(directory/'checkpoint.json')
+    if state is not None and margin is not None:return float(state['deadline_at']),float(margin)
+    started,span=_iso_epoch(manifest.get('started_at')),manifest.get('workflow_deadline_seconds')
+    if started is not None and isinstance(span,(int,float)) and margin is not None:return started+float(span),float(margin)
+    return None
+
+
+def _heartbeat_expired(directory,*,now_epoch=None):
+    """(expired, explanation) for a run with no absolute deadline: the attempt the worker announced last must end within its own
+    finite budget plus the commit margin. A heartbeat older than this worker's spawn is ignored; until the worker's first one, a startup
+    grace measured from the spawn applies. Nothing here can lengthen a run: only a worker that keeps announcing new attempts survives."""
+    directory=Path(directory)
+    epoch=time() if now_epoch is None else now_epoch
+    manifest=_v2_read(directory/'manifest.json') or {}
+    margin=manifest.get('commit_margin_seconds') if isinstance(manifest.get('commit_margin_seconds'),(int,float)) else 60.0
+    spawned=(_v2_read(directory/'worker.json') or {}).get('recorded_at_epoch')
+    beat=_v2_read(directory/'heartbeat.json')
+    due=beat.get('attempt_deadline_epoch') if isinstance(beat,dict) else None
+    if isinstance(beat,dict) and not isinstance(due,(int,float)) and isinstance(beat.get('at'),(int,float)):
+        due=float(beat['at'])+HEARTBEAT_DEFAULT_ALLOWANCE  # a beat from an older worker with no deadline: alive for a bounded time after ITS OWN timestamp
+    fresh=isinstance(due,(int,float)) and (not isinstance(spawned,(int,float)) or float(beat.get('at') or 0)>=float(spawned))
+    if fresh:
+        allowance=float(beat.get('commit_margin_seconds',margin))
+        return epoch>float(due)+allowance,(f'Một lượt kiểm tra vượt ngân sách đã công bố cộng {allowance:g} giây commit margin và đã bị dừng.')
+    grace=float(manifest.get('startup_grace_seconds') or AUTO_TIMEOUT_SECONDS)
+    base=float(spawned) if isinstance(spawned,(int,float)) else (_iso_epoch(manifest.get('started_at')) or epoch)
+    return epoch>base+grace,f'Worker không công bố lượt kiểm tra nào trong {grace:g} giây khởi động và đã bị dừng.'
+
+
+def _watchdog_expired(directory,began,*,now=None,now_epoch=None):
+    """(expired, explanation). Absolute persisted deadline + commit margin when the run has one, so a resumed or
+    adopted worker is never given a fresh window; the Popen start time only for artifacts without an absolute clock."""
+    if _no_absolute_deadline(directory):return _heartbeat_expired(directory,now_epoch=now_epoch)
+    absolute=_absolute_deadline(directory)
+    if absolute is not None:
+        deadline,margin=absolute
+        return (time() if now_epoch is None else now_epoch)>deadline+margin,(
+            f'Phân tích vượt thời hạn đã lưu cộng {margin:g} giây commit margin và đã bị dừng.')
+    limit=_watchdog_seconds_of(directory.name)
+    return (perf_counter() if now is None else now)-began>limit,f'Phân tích vượt giới hạn {limit:g} giây và đã bị dừng.'
+
+
+def _enforce_auto_timeout(run_id,*,now=None,now_epoch=None):
+    """Kill an auto worker that outlived its watchdog and persist the verdict atomically.
+
+    The watchdog is the run's persisted workflow deadline plus its commit margin (see _watchdog_expired).
     Independent of polling: the watchdog thread calls this too. The kill happens first and the verdict is written
     only afterwards, so a worker that managed to commit result.json keeps it (no error.json over a result).
     Returns 'killed' or None."""
     with V2_LOCK:entry=AUTO_PROCS.get(run_id)
     if entry is None:return None
     process,began=entry
-    if process.poll() is not None or (perf_counter() if now is None else now)-began<=AUTO_TIMEOUT_SECONDS:return None
+    if process.poll() is not None:return None
+    expired,message=_watchdog_expired(AUTO_RUNS_DIR/run_id,began,now=now,now_epoch=now_epoch)
+    if not expired:return None
     process.kill()
     try:process.wait(timeout=10)
     except subprocess.TimeoutExpired:pass
-    _persist_terminal_error(AUTO_RUNS_DIR/run_id,{'code':'timeout','http':504,
-        'message':f'Phân tích vượt giới hạn {AUTO_TIMEOUT_SECONDS} giây và đã bị dừng.'})
+    _persist_terminal_error(AUTO_RUNS_DIR/run_id,{'code':'timeout','http':504,'message':message})
     return 'killed'
+
+
+def _write_worker_record(directory,process):
+    """Remember which OS process serves this run (pid + start token) so a later API process can recognise it, and
+    never act on a pid that has since been recycled by something else."""
+    pid=getattr(process,'pid',None)
+    if not isinstance(pid,int):return
+    try:_write_json_atomic(directory/'worker.json',{'pid':pid,'start_token':process_start_token(pid),
+                                                    'recorded_at_epoch':time()})
+    except OSError:pass
+
+
+def _owned_worker_pid(directory):
+    """The recorded pid when it is alive AND still the same process; otherwise None. Never raises."""
+    record=_v2_read(directory/'worker.json') or {}
+    pid,token=record.get('pid'),record.get('start_token')
+    if not isinstance(pid,int) or token is None:return None
+    return pid if process_start_token(pid)==token else None
+
+
+def _kill_owned_worker(directory):
+    """Terminate the run's own worker, only if the recorded identity still matches. True when something was killed."""
+    pid=_owned_worker_pid(directory)
+    if pid is None:return False
+    token=process_start_token(pid)
+    try:os.kill(pid,signal.SIGTERM)
+    except OSError:return False
+    deadline=perf_counter()+10
+    while perf_counter()<deadline:  # confirm it is really gone before anyone records a verdict
+        if process_start_token(pid)!=token:return True
+        sleep(0.05)
+    return False
+
+
+def _worker_alive(run_id):
+    """A live Popen this API started, else a verified orphan from an earlier API process. (alive, popen_or_None)"""
+    entry=AUTO_PROCS.get(run_id)  # lock-free read: supervision must never wait on V2_LOCK
+    if entry is not None and entry[0].poll() is None:return True,entry[0]
+    return (_owned_worker_pid(AUTO_RUNS_DIR/run_id) is not None),None
+
+
+def _request_cancel(run_id):
+    """Ask a live auto worker to stop. Cooperative, durable and idempotent: the marker carries its own timestamp
+    and the first request's timestamp is never replaced."""
+    directory=AUTO_RUNS_DIR/run_id
+    alive,_=_worker_alive(run_id)
+    marker=directory/'cancel.requested'
+    if (directory/'result.json').is_file() or (not alive and not marker.is_file()):raise HTTPException(409,'Phân tích không còn chạy để hủy.')
+    if not marker.is_file():
+        now=time()
+        _write_json_atomic(marker,{'requested_at_epoch':now,'requested_at':datetime.fromtimestamp(now,timezone.utc).isoformat()})
+
+
+def _cancel_epoch(marker):
+    """When cancel was requested, from the marker itself (file time for a marker written without one)."""
+    record=_v2_read(marker) or {}
+    value=record.get('requested_at_epoch')
+    if isinstance(value,(int,float)):return float(value)
+    try:return marker.stat().st_mtime
+    except OSError:return time()
+
+
+def _enforce_auto_cancel(run_id,*,now=None):
+    """Kill a worker that ignored a cancel request for CANCEL_GRACE_SECONDS, measured from the persisted request time
+    (so an API restart neither forgets nor restarts the grace period). `now` is wall-clock epoch seconds.
+    A committed result.json always wins and is never overwritten."""
+    directory=AUTO_RUNS_DIR/run_id
+    marker=directory/'cancel.requested'
+    if not marker.is_file() or (directory/'result.json').is_file():return None
+    alive,process=_worker_alive(run_id)
+    if not alive:return None
+    if (time() if now is None else now)-_cancel_epoch(marker)<=CANCEL_GRACE_SECONDS:return None
+    if process is not None:
+        process.kill()
+        try:process.wait(timeout=10)
+        except subprocess.TimeoutExpired:pass
+    elif not _kill_owned_worker(directory):return None
+    _persist_terminal_error(directory,{'code':'cancelled','http':409,'message':'Phân tích đã bị hủy theo yêu cầu.'})
+    return 'killed'
+
+
+_ORPHANS=set()
+_ORPHAN_LOCK=Lock()  # guards only the id set; never held while reading artifacts or killing anything
+
+
+def _register_orphan(run_id):
+    with _ORPHAN_LOCK:_ORPHANS.add(run_id)
+
+
+def _drop_orphan(run_id):
+    with _ORPHAN_LOCK:_ORPHANS.discard(run_id)
+
+
+def _orphan_ids():
+    with _ORPHAN_LOCK:return sorted(_ORPHANS)
+
+
+def _supervise_orphan(run_id,*,now_epoch=None):
+    """One bounded, idempotent supervision step for a worker an earlier API process started.
+
+    Acts only when worker.json still names a live process with the recorded start token; anything else is dropped
+    without touching any process. Order: committed result/error -> identity -> cancel grace (persisted timestamp) ->
+    persisted deadline + margin. The kill is confirmed before a verdict is written, and a result always wins.
+    Returns 'done' | 'gone' | 'killed' | None (still supervised)."""
+    directory=AUTO_RUNS_DIR/run_id
+    if (directory/'result.json').is_file() or (directory/'error.json').is_file():
+        _drop_orphan(run_id);return 'done'
+    if _owned_worker_pid(directory) is None:
+        _drop_orphan(run_id);return 'gone'
+    marker=directory/'cancel.requested'
+    now=time() if now_epoch is None else now_epoch
+    cancelling=marker.is_file() and now-_cancel_epoch(marker)>CANCEL_GRACE_SECONDS
+    expired=False
+    if not cancelling:
+        expired,message=_watchdog_expired(directory,perf_counter(),now_epoch=now)
+        absolute=_absolute_deadline(directory)
+        if absolute is None and not _no_absolute_deadline(directory):  # older artifact: the manifest start time is the only clock there is
+            expired=(_seconds_since((_v2_read(directory/'manifest.json') or {}).get('started_at')) or 0)>_watchdog_seconds_of(run_id)
+            message=f'Phân tích vượt giới hạn {_watchdog_seconds_of(run_id):g} giây và đã bị dừng.'
+    if not (cancelling or expired):return None
+    if (directory/'result.json').is_file():
+        _drop_orphan(run_id);return 'done'
+    if not _kill_owned_worker(directory):
+        if _owned_worker_pid(directory) is None:_drop_orphan(run_id)
+        return None
+    if cancelling:_persist_terminal_error(directory,{'code':'cancelled','http':409,'message':'Phân tích đã bị hủy theo yêu cầu.'})
+    else:_persist_terminal_error(directory,{'code':'timeout','http':504,'message':message})
+    _drop_orphan(run_id)
+    return 'killed'
+
+
+def _supervise_orphans():
+    """Every registered orphan, one step each. No V2_LOCK: ids come from the small registry lock only."""
+    for run_id in _orphan_ids():
+        try:_supervise_orphan(run_id)
+        except Exception:pass  # noqa: BLE001 - one bad run must not stop the others
+
+
+def classify_run(directory):
+    """What happened to an auto run, from its artifacts only: completed | cancelled | running | running_orphan |
+    resumable | fingerprint_mismatch | deadline_exhausted | crashed_unrecoverable. Never starts or kills anything."""
+    directory=Path(directory)
+    if (directory/'result.json').is_file():return {'classification':'completed'}
+    error=_v2_read(directory/'error.json') or {}
+    code=error.get('code')
+    marker=(directory/'cancel.requested').is_file()
+    if code=='cancelled':return {'classification':'cancelled','reason':'cancel_requested'}
+    if code=='fingerprint_mismatch':return {'classification':'fingerprint_mismatch','fields':error.get('fields')}
+    if code=='deadline_exhausted':return {'classification':'deadline_exhausted','reason':'deadline'}
+    # A cancel marker is terminal only once the worker is gone: until then the run is still consuming resources.
+    entry=AUTO_PROCS.get(directory.name)  # no V2_LOCK: resume_auto_run calls this while already holding it
+    if entry is not None and entry[0].poll() is None:return {'classification':'cancelling' if marker else 'running'}
+    if _owned_worker_pid(directory) is not None:return {'classification':'cancelling_orphan' if marker else 'running_orphan'}
+    if marker:return {'classification':'cancelled','reason':'cancel_requested'}
+    state,problem=retry_checkpoint.read(directory/'checkpoint.json')
+    if problem=='missing':return {'classification':'crashed_unrecoverable','reason':'no_checkpoint'}
+    if problem:return {'classification':'crashed_unrecoverable','reason':f'checkpoint_{problem}'}
+    extra=state.get('extra') or {}
+    open_ended=state.get('deadline_at') is None
+    remaining=float('inf') if open_ended else state['deadline_at']-time()
+    base={'checkpoint_at':state.get('saved_at'),'deadline_at':state.get('deadline_at'),'resume_count':state.get('resume_count',0),
+          'attempts_committed':extra.get('attempts_committed',len(state.get('attempts') or [])),
+          'remaining_seconds':None if open_ended else round(max(0.0,remaining),1),'no_absolute_deadline':open_ended,
+          **({'selection_strategy':extra.get('strategy'),'stop_reason':extra.get('stop_reason')} if open_ended else {})}
+    if remaining<=0:return {'classification':'deadline_exhausted','reason':'deadline',**base}
+    if code not in (None,'worker_crashed','interrupted',*RESUMABLE_ERROR_CODES):return {'classification':'crashed_unrecoverable','reason':f'error_{code}',**base}
+    return {'classification':'resumable',**base}
+
+
+def recover_runs_one(directory):
+    """Persist the certain terminal verdict of one run (cancelled / deadline) without touching any process."""
+    found=classify_run(directory)
+    if found['classification']=='cancelled':
+        _persist_terminal_error(directory,{'code':'cancelled','http':409,'message':'Phân tích đã bị hủy theo yêu cầu.'})
+    elif found['classification']=='deadline_exhausted':
+        _persist_terminal_error(directory,{'code':'deadline_exhausted','http':504,'stop_reason':'deadline',
+            'message':'Hết thời hạn của phân tích; kết quả tới đây là chưa kết luận (stop_reason=deadline).'})
+    return found
+
+
+def recover_runs():
+    """After an API restart: classify every unfinished run and persist what is certain. A resumable run is left
+    resumable and nothing is started, killed or retried here."""
+    done={}
+    if not AUTO_RUNS_DIR.is_dir():return done
+    for directory in sorted(AUTO_RUNS_DIR.iterdir()):
+        if not directory.is_dir() or not (directory/'manifest.json').is_file():continue
+        found=classify_run(directory)
+        kind=found['classification']
+        if kind in ('completed','running','cancelling'):continue
+        if kind in ('running_orphan','cancelling_orphan'):
+            _register_orphan(directory.name)  # supervised by the watchdog; nothing is persisted while it still runs
+            try:_write_json_atomic(directory/'recovery.json',{**found,'classified_at_epoch':time()})
+            except OSError:pass
+            done[directory.name]=found
+            continue
+        if kind=='cancelled':_persist_terminal_error(directory,{'code':'cancelled','http':409,'message':'Phân tích đã bị hủy theo yêu cầu.'})
+        elif kind=='deadline_exhausted':_persist_terminal_error(directory,{'code':'deadline_exhausted','http':504,'stop_reason':'deadline',
+            'message':'Hết thời hạn của phân tích; kết quả tới đây là chưa kết luận (stop_reason=deadline).'})
+        elif kind=='crashed_unrecoverable':_persist_terminal_error(directory,{'code':'interrupted','http':500,
+            'message':'Worker không còn chạy và không để lại kết quả (API đã khởi động lại?).','recovery_reason':found.get('reason')})
+        try:_write_json_atomic(directory/'recovery.json',{**found,'classified_at_epoch':time()})
+        except OSError:pass
+        done[directory.name]=found
+    return done
+
+
+def resume_auto_run(run_id):
+    """Explicitly resume one run from its checkpoint. Only a `resumable` run qualifies; a cancelled, completed,
+    expired or unrecoverable run is refused. The persisted deadline is kept (a resume never buys more time)."""
+    directory=_auto_directory(run_id)
+    if not (directory/'manifest.json').is_file():raise HTTPException(404,'Analysis not found')
+    with V2_LOCK:
+        _assert_idle_locked()
+        found=classify_run(directory)
+        if found['classification']!='resumable':
+            raise HTTPException(409,{'message':'Run này không thể tiếp tục.','classification':found['classification'],'reason':found.get('reason')})
+        request=_v2_read(directory/'request.json')
+        if request is None:raise HTTPException(409,'Không còn request.json của run này.')
+        error=directory/'error.json'
+        if error.is_file():error.replace(directory/'error.previous.json')  # a crash record is history, not a verdict
+        return_payload={**request,'resume':True}
+        _spawn_auto_worker_locked(run_id,directory,return_payload)
+    return _auto_row(directory)
 
 
 def _auto_watchdog_loop():
     while True:
         sleep(AUTO_WATCHDOG_INTERVAL)
-        with V2_LOCK:run_ids=list(AUTO_PROCS)
-        for run_id in run_ids:
-            try:_enforce_auto_timeout(run_id)
-            except Exception:pass  # noqa: BLE001 - one bad entry must not stop supervising the others
+        _watchdog_tick()
+
+
+def _watchdog_tick():
+    _supervise_orphans()  # first, and without V2_LOCK: an adopted worker must be supervised even if the lock is busy
+    with V2_LOCK:
+        auto_ids=list(AUTO_PROCS)
+        manual_ids=list(UNIFIED_PROCS)
+    for ids,supervise in ((auto_ids,_enforce_auto_timeout),(auto_ids,_enforce_auto_cancel),(manual_ids,_supervise_manual)):
+        for run_id in ids:
+            try:supervise(run_id)
+            except Exception:pass  # noqa: BLE001 - keep supervising other owned workers
+
+
+def _supervise_manual_locked(run_id,*,now=None):
+    """Caller owns V2_LOCK. Persist before reaping; only kill the registered Popen.
+
+    Wait for exit before persisting timeout: an atomically committed result wins the kill race.
+    If kill/wait fails, retain the registration for the next supervising tick.
+    """
+    entry=UNIFIED_PROCS.get(run_id)
+    if entry is None:return
+    process,began=entry
+    directory=UNIFIED_JOBS_DIR/run_id
+    code=process.poll()
+    expired=(perf_counter() if now is None else now)-began>UNIFIED_TIMEOUT_SECONDS
+    if code is None and not expired:return
+    if code is None:
+        process.kill()
+        try:process.wait(timeout=10)
+        except subprocess.TimeoutExpired:return
+        error={'code':'timeout','http':504,'message':f'Phân tích vượt giới hạn {UNIFIED_TIMEOUT_SECONDS} giây và đã bị dừng.'}
+    else:
+        error={'code':'worker_crashed','http':500,'message':f'Worker kết thúc với mã {code} mà không để lại kết quả.'}
+    _persist_terminal_error(directory,error)
+    UNIFIED_PROCS.pop(run_id,None)
+
+
+def _supervise_manual(run_id,*,now=None):
+    with V2_LOCK:_supervise_manual_locked(run_id,now=now)
 
 
 def _ensure_auto_watchdog():
@@ -1347,7 +1827,7 @@ def _auto_row(directory,*,include_result=False):
     result=_v2_read(directory/'result.json');error=_v2_read(directory/'error.json')
     with V2_LOCK:entry=AUTO_PROCS.get(run_id)
     if result is not None:status='completed'
-    elif error is not None:status='failed'
+    elif error is not None:status='resumable' if error.get('code') in RESUMABLE_ERROR_CODES else 'failed'
     elif entry is not None and entry[0].poll() is None:
         status='running'
         if _enforce_auto_timeout(run_id)=='killed':
@@ -1362,8 +1842,19 @@ def _auto_row(directory,*,include_result=False):
             error={'code':'worker_crashed','http':500,
                    'message':f'Worker kết thúc mà không để lại kết quả. {tail}'}
             _persist_terminal_error(directory,error)  # the verdict must survive an API restart
+    elif classify_run(directory)['classification'] in ('running_orphan','cancelling_orphan','resumable','cancelled','deadline_exhausted'):
+        kind=classify_run(directory)['classification']
+        if kind in ('running_orphan','cancelling_orphan'):
+            status='running'
+            _register_orphan(run_id)
+            if _supervise_orphan(run_id)=='killed':status='failed'
+        elif kind=='resumable':status='resumable'
+        else:
+            recover_runs_one(directory)
+            status='failed'
+        error=_v2_read(directory/'error.json') or error
     else:
-        stale=datetime.now().timestamp()-directory.stat().st_mtime>AUTO_TIMEOUT_SECONDS+15
+        stale=datetime.now().timestamp()-directory.stat().st_mtime>_watchdog_seconds_of(run_id)+15
         status='interrupted' if stale else 'running'
         if stale and error is None:
             error={'code':'interrupted','http':500,
@@ -1379,7 +1870,9 @@ def _auto_row(directory,*,include_result=False):
     # Only a receipt (or an explicit marker) can say "no task was selected"; the level alone never does. A legacy
     # result without that evidence keeps what it stored and is flagged `legacy_unknown` (artifact is never rewritten).
     no_task=task_status=='not_selected'
-    chosen={} if no_task else (result or {}).get('dataset') or (selection.get('selected') or {})
+    chosen={} if no_task else (result or {}).get('dataset') or (selection.get('selected') or {}) or {
+        'entry':(manifest.get('task') or {}).get('entry'),'target':(manifest.get('task') or {}).get('target'),
+        'goal_mode':(manifest.get('task') or {}).get('goal_mode'),'horizon':(manifest.get('task') or {}).get('horizon')}
     diagnostic=((result or {}).get('diagnostic_candidate') or (result or {}).get('dataset')) if no_task else None
     stored_chokes=len((result or {}).get('choke_points') or []) if result else None
     unverified=no_task or (task_status=='legacy_unknown' and (result or {}).get('analysis_level')=='inconclusive')         or ((result or {}).get('analysis_level')=='inconclusive' and not stored_chokes)
@@ -1397,15 +1890,32 @@ def _auto_row(directory,*,include_result=False):
          'progress':progress or None,'startedAt':manifest.get('started_at'),'finishedAt':finished,
          'elapsedSeconds':(result or {}).get('workflow',{}).get('elapsed_seconds')
                           if result is not None else _seconds_since(manifest.get('started_at')) if status=='running' else None,
-         'timeoutSeconds':AUTO_TIMEOUT_SECONDS,
+         'timeoutSeconds':_watchdog_seconds_of(run_id),
+         'analysisDepth':manifest.get('analysis_depth') or 'standard',
+         'taskSelectionMode':manifest.get('task_selection_mode') or 'auto',
+         'cancelRequested':(directory/'cancel.requested').is_file(),
+         'selectionStrategy':manifest.get('selection_strategy'),'selectorVersion':manifest.get('selector_version'),
+         'noAbsoluteDeadline':bool(manifest.get('no_absolute_deadline')),
+         'surveyCoverage':((selection.get('coverage') or {}).get('exhaustive')
+                           or (_v2_read(directory/'exhaustive_progress.json') or {}).get('coverage')) if manifest.get('selection_strategy') else None,
+         'surveyProgress':_v2_read(directory/'exhaustive_progress.json') if manifest.get('selection_strategy') else None,
+         'recovery':classify_run(directory),
+         'retryProgress':_v2_read(directory/'retry_progress.json'),
          'analysisLevel':(result or {}).get('analysis_level'),
          'comparisonStatus':(result or {}).get('comparison_status'),
          'taskStatus':task_status if result else None,
+         'evidenceLevel':(result or {}).get('evidence_level'),
+         'selectionScope':selection.get('selection_scope') if selection else None,
+         'selectionStopReason':selection.get('stop_reason') if selection else None,
+         'selectionInconclusivePairs':selection.get('inconclusive_pairs') if selection else None,
+         'selectionNotEvaluatedPairs':selection.get('not_evaluated_pairs') if selection else None,
+         'selectionUnvisitedPairs':selection.get('unvisited_pairs') if selection else None,
          'chokePointCount':None if unverified else stored_chokes,
          'diagnosticCandidate':{k:diagnostic.get(k) for k in ('entry','entry_name','target','target_name')} if diagnostic else None,
          'qOverDp':(methods.get('q_learning') or {}).get('qOverDp'),
          'winTieLoss':(result or {}).get('win_tie_loss')}
-    if error is not None:row['error']={k:error.get(k) for k in ('code','message')}
+    if error is not None and error.get('code') in RESUMABLE_ERROR_CODES:row['pauseReason']={k:error.get(k) for k in ('code','message')}
+    elif error is not None:row['error']={k:error.get(k) for k in ('code','message')}
     if include_result and result is not None:row['result']=result
     return row
 
@@ -1420,36 +1930,38 @@ def unified_status(run_id):
     base={'runId':run_id,'contractVersion':UNIFIED_CONTRACT,'mode':'manual','datasetId':request['datasetId'],
           'entry':request.get('entry'),'target':request.get('target'),'timeoutSeconds':UNIFIED_TIMEOUT_SECONDS}
 
-    def reap():
-        with V2_LOCK:entry=UNIFIED_PROCS.pop(run_id,None)
-        if entry is not None:
-            try:entry[0].wait(timeout=15)
-            except subprocess.TimeoutExpired:entry[0].kill();entry[0].wait(timeout=10)
+    _supervise_manual(run_id)
     result=_v2_read(directory/'result.json')
     if result is not None:
-        reap();return {**base,'status':'completed','progress':{'phase':'Hoàn tất','fraction':1.0},'result':result}
+        return {**base,'status':'completed','progress':{'stage':'completed','phase':'Hoàn tất','label':'Hoàn tất','fraction':1.0},'result':result}
     error=_v2_read(directory/'error.json')
     if error is not None:
-        reap();return {**base,'status':'failed','error':{k:error[k] for k in ('code','message')}}
+        return {**base,'status':'interrupted' if error.get('code')=='interrupted' else 'failed',
+                'error':{k:error[k] for k in ('code','message')}}
     with V2_LOCK:entry=UNIFIED_PROCS.get(run_id)
     progress=_v2_read(directory/'progress.json') or {'phase':'Đang khởi động','fraction':0.0}
     if entry is None:
-        if datetime.now().timestamp()-directory.stat().st_mtime>UNIFIED_TIMEOUT_SECONDS+15:
-            return {**base,'status':'interrupted','error':{'code':'interrupted','message':'Worker không còn chạy và không để lại kết quả (API đã khởi động lại?).'}}
+        age=_seconds_since(request.get('startedAt'))
+        if age is None:age=datetime.now().timestamp()-directory.stat().st_mtime
+        if age>UNIFIED_TIMEOUT_SECONDS+15:
+            error={'code':'interrupted','message':'Không còn worker được API theo dõi và không có kết quả sau thời hạn.'}
+            _persist_terminal_error(directory,error)
+            result=_v2_read(directory/'result.json')
+            if result is not None:return {**base,'status':'completed','result':result}
+            return {**base,'status':'interrupted','error':error}
         return {**base,'status':'running','progress':progress}
     process,began=entry
     code=process.poll();elapsed=perf_counter()-began
-    if code is None and elapsed>UNIFIED_TIMEOUT_SECONDS:
-        process.kill();process.wait(timeout=10);code=-9
-        (directory/'error.json').write_text(json.dumps({'code':'timeout','message':f'Phân tích vượt giới hạn {UNIFIED_TIMEOUT_SECONDS} giây và đã bị dừng.'}),encoding='utf-8')
     if code is None:return {**base,'status':'running','progress':progress,'elapsedSeconds':round(elapsed,1)}
-    with V2_LOCK:UNIFIED_PROCS.pop(run_id,None)
+    _supervise_manual(run_id)
     result=_v2_read(directory/'result.json');error=_v2_read(directory/'error.json')
     if result is not None:return {**base,'status':'completed','progress':{'phase':'Hoàn tất','fraction':1.0},'result':result}
     if error is not None:return {**base,'status':'failed','error':{k:error[k] for k in ('code','message')}}
     log=directory/'worker.log'
     tail=log.read_text(encoding='utf-8',errors='replace')[-400:] if log.is_file() else ''
-    return {**base,'status':'failed','error':{'code':'worker_crashed','message':f'Worker kết thúc với mã {code} và không để lại kết quả. {tail}'}}
+    error={'code':'worker_crashed','message':f'Worker kết thúc với mã {code} và không để lại kết quả. {tail}'}
+    _persist_terminal_error(directory,error)
+    return {**base,'status':'failed','error':error}
 
 
 @app.post('/api/analysis',status_code=202)
@@ -1461,22 +1973,23 @@ def unified_analyze(req:UnifiedAnalyzeRequest):
     if req.entry not in graph or req.target not in graph:raise HTTPException(422,'Entry hoặc target không thuộc graph của dataset này')
     if req.entry==req.target:raise HTTPException(422,'Entry và target phải khác nhau')
     with V2_LOCK:
-        for procs in (V2_PROCS,V22_PROCS,UNIFIED_PROCS):
-            for job_id,(process,_) in list(procs.items()):
-                if process.poll() is None:raise HTTPException(429,{'message':'Đang có một phân tích RL khác chạy; chờ nó xong rồi thử lại','jobId':job_id})
-                procs.pop(job_id,None)
+        _assert_idle_locked()
         run_id=uuid.uuid4().hex
         directory=_unified_directory(run_id);directory.mkdir(parents=True)
         payload={'datasetId':req.datasetId,'entry':req.entry,'target':req.target,'goalMode':req.goalMode,
-                 'horizon':req.horizon,'configPath':str(path),'root':str(ROOT)}
+                 'horizon':req.horizon,'configPath':str(path),'root':str(ROOT),
+                 'startedAt':datetime.now(timezone.utc).isoformat()}
         (directory/'request.json').write_text(json.dumps(payload),encoding='utf-8')
         env={**os.environ,'PYTHONPATH':str(CODE_ROOT/'src')+os.pathsep+os.environ.get('PYTHONPATH','')}
-        log=(directory/'worker.log').open('wb')
         try:
-            process=subprocess.Popen([sys.executable,'-m','rladpath.experiment_v2.unified_v22',str(directory/'request.json'),str(directory)],
-                                     cwd=str(CODE_ROOT),env=env,stdout=log,stderr=subprocess.STDOUT)
-        finally:log.close()
+            with (directory/'worker.log').open('wb') as log:
+                process=subprocess.Popen([sys.executable,'-m','rladpath.experiment_v2.unified_v22',str(directory/'request.json'),str(directory)],
+                                         cwd=str(CODE_ROOT),env=env,stdout=log,stderr=subprocess.STDOUT)
+        except (OSError,ValueError,subprocess.SubprocessError) as error:
+            _persist_admission_failure(directory,'worker_spawn_failed',500,f'{type(error).__name__}: {error}')
+            raise HTTPException(500,'Không khởi chạy được worker phân tích; xem lịch sử để kiểm tra.') from error
         UNIFIED_PROCS[run_id]=(process,perf_counter())
+        _ensure_auto_watchdog()
     deadline=perf_counter()+req.waitSeconds
     while req.waitSeconds and perf_counter()<deadline and process.poll() is None:sleep(.05)
     return unified_status(run_id)
@@ -1500,6 +2013,7 @@ def unified_history(limit:int=20):
             if (directory/'history_tombstone.json').is_file():continue
             request=_v2_read(directory/'request.json')
             if request is None or 'taskId' in request:continue  # a V2.2_CONTROLLED/APPLIED job, not unified
+            lifecycle=unified_status(directory.name)
             result=_v2_read(directory/'result.json');error=_v2_read(directory/'error.json')
             dataset_view=(result or {}).get('dataset') or {}  # names are already resolved once in result.json; never reloaded/recomputed here
             progress=_v2_read(directory/'progress.json') or {}
@@ -1509,15 +2023,17 @@ def unified_history(limit:int=20):
                          'entry':request.get('entry'),'target':request.get('target'),
                          'entryName':dataset_view.get('entry_name'),'targetName':dataset_view.get('target_name'),
                          'goalMode':request.get('goalMode'),'horizon':request.get('horizon'),
-                         'status':'completed' if result else 'failed' if error else 'running',
-                         'phase':progress.get('phase') or 'running','label':progress.get('phase'),
+                         'status':lifecycle['status'],
+                         'phase':progress.get('stage') or progress.get('phase') or 'running','label':progress.get('label') or progress.get('phase'),
                          'fraction':progress.get('fraction',0.0),
-                         'startedAt':None,
+                         'startedAt':request.get('startedAt'),
                          'finishedAt':datetime.fromtimestamp(directory.stat().st_mtime,timezone.utc).isoformat(),
                          'elapsedSeconds':None,
                          'analysisLevel':(result or {}).get('analysis_level'),
                          'comparisonStatus':(result or {}).get('comparison_status'),
-                         'chokePointCount':len((result or {}).get('choke_points') or []) if result else None,
+                         'taskStatus':'selected',
+                         'chokePointCount':(len(result.get('choke_points') or [])
+                                            if result and result.get('ground_truth_status')=='complete' else None),
                          'qOverDp':(((result or {}).get('methods') or {}).get('q_learning') or {}).get('qOverDp'),
                          'winTieLoss':(result or {}).get('win_tie_loss'),
                          **({'error':{k:error.get(k) for k in ('code','message')}} if error else {})})
@@ -1531,6 +2047,8 @@ def _spawn_auto_worker_locked(run_id,directory,payload):
     Keeping the Popen inside the caller's critical section is what makes admission atomic: there is no window
     between the busy check and the process becoming visible in AUTO_PROCS."""
     (directory/'request.json').write_text(json.dumps(payload,ensure_ascii=False),encoding='utf-8')
+    try:(directory/'heartbeat.json').unlink()
+    except OSError:pass
     env={**os.environ,'PYTHONPATH':str(CODE_ROOT/'src')+os.pathsep+os.environ.get('PYTHONPATH','')}
     log=(directory/'worker.log').open('wb')
     try:
@@ -1539,6 +2057,7 @@ def _spawn_auto_worker_locked(run_id,directory,payload):
                                  cwd=str(CODE_ROOT),env=env,stdout=log,stderr=subprocess.STDOUT)
     finally:log.close()
     AUTO_PROCS[run_id]=(process,perf_counter())
+    _write_worker_record(directory,process)
     _ensure_auto_watchdog()  # the timeout must hold even if no browser ever polls this run
     return process
 
@@ -1589,6 +2108,9 @@ def _assert_idle_locked():
     """One RL analysis at a time across every API family. THE CALLER MUST ALREADY HOLD V2_LOCK.
 
     Raises 429 while any family still has a live worker, and reaps the finished ones it walks past."""
+    for run_id in list(UNIFIED_PROCS):
+        if UNIFIED_PROCS[run_id][0].poll() is not None:
+            _supervise_manual_locked(run_id)
     for procs in (V2_PROCS,V22_PROCS,UNIFIED_PROCS,AUTO_PROCS):
         for job_id,(process,_) in list(procs.items()):
             if process.poll() is None:
@@ -1602,6 +2124,14 @@ def auto_analysis_dataset(req:AutoDatasetAnalysisRequest):
     registered,path=get_dataset_config(req.datasetId)
     loaded,_,manifest,_,_=model(req.datasetId)  # load graph/backing now; fail before a run directory is created
     registered={**registered,**loaded}
+    explicit=req.taskSelectionMode!='auto'
+    validation=None
+    if explicit:  # refused before any run directory exists; the old auto path below is untouched
+        validation=_validated_task(req.datasetId,req)
+        if not validation['valid']:
+            raise HTTPException(422,{'message':'Task không hợp lệ: '+', '.join(validation['rejections']),
+                                     'code':'task_validation_failed','rejections':validation['rejections'],
+                                     'validation':validation})
     imported=upload_record(registered) or {}
     integrity=manifest.get('integrity') or {}
     source_filename=imported.get('sourceZipName') or integrity.get('source_zip_name')
@@ -1615,6 +2145,9 @@ def auto_analysis_dataset(req:AutoDatasetAnalysisRequest):
                                    'workflow_version':'auto-analysis-workflow-v1','mode':'auto',
                                    'source_filename':source_filename,'source_zip_sha256':source_sha256,
                                    'dataset_id':req.datasetId,'dataset_reused':True,'parent_run_id':None,
+                                   **(_depth_fields(req.analysisDepth) if req.analysisDepth!='standard' else {}),
+                                   **({} if explicit else _strategy_fields(req.analysisDepth)),
+                                   **(_task_manifest_fields(validation) if explicit else {}),
                                    'stage':REGISTERED_FIRST_STAGE,'workflow':REGISTERED_WORKFLOW,
                                    'started_at':datetime.now(timezone.utc).isoformat()})
         _write_json_atomic(directory/'progress.json',
@@ -1624,8 +2157,87 @@ def auto_analysis_dataset(req:AutoDatasetAnalysisRequest):
 
     start_auto_run(run_id,directory,{'datasetId':req.datasetId,'configPath':str(path),'root':str(ROOT),
                                      'sourceFilename':source_filename,'sourceZipSha256':source_sha256,
-                                     'datasetReused':True,'parentRunId':None,'workflow':'registered_dataset'},
+                                     'datasetReused':True,'parentRunId':None,'workflow':'registered_dataset',
+                                     **({'analysisDepth':req.analysisDepth} if req.analysisDepth!='standard' else {}),
+                                     **({} if explicit else {'selectionStrategy':candidate_universe.STRATEGY}),
+                                     **({'taskSelectionMode':req.taskSelectionMode,
+                                         'task':{'entry':validation['task']['entry'],'target':validation['task']['target'],
+                                                 'goalMode':validation['task']['goal_mode'],'horizon':validation['task']['horizon']},
+                                         **({'scenarioId':req.scenarioId} if req.scenarioId else {}),
+                                         'taskValidation':{'valid':True,'warnings':validation['warnings'],
+                                                           'claims':validation['claims'],'prescreen':validation['prescreen']}}
+                                        if explicit else {})},
                    prepare=prepare)
+    return _auto_row(directory)
+
+
+def _recover_runs_on_startup():
+    """Classify runs a previous API process left behind. Opt-out only for tests that must not touch real runs."""
+    if os.environ.get(RECOVER_ON_STARTUP_ENV,'1')=='0':return
+    try:recover_runs()
+    except Exception:pass  # noqa: BLE001 - recovery is best-effort; every run is still classified lazily on read
+
+
+@app.get('/api/datasets/{dataset_id}/data-quality')
+def data_quality(dataset_id:str):
+    """The data-quality report (built on first read, then stored). A bad source is a `blocked_invalid_source` report, not an error."""
+    get_dataset_config(dataset_id)
+    body=data_quality_report_for(dataset_id)
+    return {'report':body,'summary':data_quality_report.summary_of(body),**_parser_versions(dataset_id)}
+
+
+@app.get('/api/datasets/{dataset_id}/task-candidates')
+def task_candidates(dataset_id:str,kind:Literal['entries','targets','scenarios'],q:str|None=None,limit:int=Query(50,ge=1),
+                    offset:int=Query(0,ge=0),selectable:bool=False,scope:str|None=None,assurance:str|None=None,
+                    target:str|None=None):
+    """Read-only candidates for choosing a task. Identifiers, types, assurance and provenance only: no exact analysis
+    runs and no name is used to decide eligibility."""
+    get_dataset_config(dataset_id)  # 404 for an unregistered dataset before anything is loaded
+    _,_,_,graph,actions=model(dataset_id)
+    if kind=='targets':
+        if scope is not None and scope not in task_scope.SCOPE_ORDER:raise HTTPException(422,'Unknown target scope')
+        return task_scope.list_targets(graph,q=q,limit=limit,offset=offset,scope=scope,selectable=selectable)
+    if kind=='entries':
+        if assurance is not None and assurance not in task_scope.ENTRY_ASSURANCES:raise HTTPException(422,'Unknown assurance')
+        return task_scope.list_entries(graph,actions,q=q,limit=limit,offset=offset,assurance=assurance,target=target)
+    found=task_scope.registered_scenarios(dataset_id,graph,actions,SCENARIOS_DIR)
+    items=[item for item in found['items'] if not q or q.casefold() in f"{item['id']} {item['entry_name']} {item['target_name']}".casefold()]
+    page=items[max(0,offset):max(0,offset)+max(1,min(limit,200))]
+    return {'items':page,'total':len(items),'limit':max(1,min(limit,200)),'offset':max(0,offset),'rejected':found['rejected']}
+
+
+@app.get('/api/datasets/{dataset_id}/task-recommendations')
+def task_recommendations(dataset_id:str,level:str|None=None,limit:int=Query(task_recommendations_module.DEFAULT_LIMIT,ge=1),
+                         offset:int=Query(0,ge=0)):
+    """Read-only, lazily paged suggestions for the manual task mode, best first. Structural hints from the graph, identities, target
+    provenance, entry assurance and a tightly bounded prescreen of the top few pairs only: never an exact analysis, never a learned
+    quantity, never a name. Choosing a suggestion still goes through task-validation."""
+    get_dataset_config(dataset_id)  # 404 for an unregistered dataset before anything is loaded
+    _,_,_,graph,actions=model(dataset_id)
+    try:return task_recommendations_module.page(graph,actions,level=level,limit=limit,offset=offset)
+    except ValueError as error:raise HTTPException(422,str(error)) from error
+
+
+@app.post('/api/datasets/{dataset_id}/task-validation')
+def task_validation(dataset_id:str,req:TaskSelectionFields):
+    """Validate an explicit task without creating a run. A task that fails validation is a 200 with valid=false."""
+    if req.taskSelectionMode=='auto':raise HTTPException(422,'taskSelectionMode must be registered_scenario or user_selected_validated')
+    get_dataset_config(dataset_id)
+    return _validated_task(dataset_id,req)
+
+
+@app.post('/api/analysis/{run_id}/resume',status_code=202)
+def auto_analysis_resume(run_id:str):
+    """Explicit user action: continue a resumable run from its checkpoint (never automatic)."""
+    return resume_auto_run(run_id)
+
+
+@app.post('/api/analysis/{run_id}/cancel',status_code=202)
+def auto_analysis_cancel(run_id:str):
+    """Cooperative cancel of a running auto analysis; the worker stops between candidates, or is killed after a grace period."""
+    directory=_auto_directory(run_id)
+    if not (directory/'manifest.json').is_file():raise HTTPException(404,'Analysis not found')
+    _request_cancel(run_id)
     return _auto_row(directory)
 
 
@@ -1657,7 +2269,7 @@ async def auto_analysis_upload(request:Request):
     manifest={'run_id':run_id,'contract_version':UNIFIED_CONTRACT,'workflow_version':'auto-analysis-workflow-v1',
               'mode':'auto','source_filename':name,'source_zip_sha256':None,'dataset_id':None,
               'dataset_reused':False,'parent_run_id':None,'stage':UPLOAD_FIRST_STAGE,'workflow':UPLOAD_WORKFLOW,
-              'started_at':datetime.now(timezone.utc).isoformat()}
+              **_strategy_fields('standard'),'started_at':datetime.now(timezone.utc).isoformat()}
     _write_manifest(directory,manifest)
     _write_json_atomic(directory/'progress.json',
                        {'stage':UPLOAD_FIRST_STAGE,'label':STAGE_LABELS[UPLOAD_FIRST_STAGE],
@@ -1693,7 +2305,8 @@ async def auto_analysis_upload(request:Request):
         _write_manifest(directory,manifest)
         start_auto_run(run_id,directory,{'datasetId':dataset_id,'configPath':str(path),'root':str(ROOT),
                                          'sourceFilename':name,'sourceZipSha256':digest,
-                                         'datasetReused':reused,'parentRunId':None,'workflow':UPLOAD_WORKFLOW})
+                                         'datasetReused':reused,'parentRunId':None,'workflow':UPLOAD_WORKFLOW,
+                                         'selectionStrategy':candidate_universe.STRATEGY})
         return _auto_row(directory)
     except HTTPException as exc:
         (directory/'error.json').write_text(json.dumps({'code':'upload_refused','http':exc.status_code,
@@ -1730,6 +2343,8 @@ def auto_analysis_retry(run_id:str):
         # its own progress record rather than inheriting the parent's.
         directory.mkdir(parents=True)
         _write_manifest(directory,{**manifest,'run_id':child_id,'parent_run_id':run_id,'dataset_reused':True,
+                                   **(_strategy_fields(manifest.get('analysis_depth') or 'standard')
+                                      if manifest.get('task_selection_mode') in (None,'auto') else {}),
                                    'stage':REGISTERED_FIRST_STAGE,'workflow':REGISTERED_WORKFLOW,
                                    'started_at':datetime.now(timezone.utc).isoformat()})
         _write_json_atomic(directory/'progress.json',
@@ -1744,7 +2359,9 @@ def auto_analysis_retry(run_id:str):
     start_auto_run(child_id,directory,{'datasetId':manifest['dataset_id'],'configPath':str(path),
                                        'root':str(ROOT),'sourceFilename':manifest.get('source_filename'),
                                        'sourceZipSha256':manifest.get('source_zip_sha256'),
-                                       'datasetReused':True,'parentRunId':run_id,'workflow':REGISTERED_WORKFLOW},
+                                       'datasetReused':True,'parentRunId':run_id,'workflow':REGISTERED_WORKFLOW,
+                                       **({'selectionStrategy':candidate_universe.STRATEGY}
+                                          if manifest.get('task_selection_mode') in (None,'auto') else {})},
                    prepare=prepare)
     return _auto_row(directory)
 
@@ -2109,3 +2726,8 @@ def get_paper_evidence_artifact(path: str):
     return FileResponse(target)
 
 
+
+
+# rl_final_integration_v1: versioned grounded-v2 endpoints live in their own module; nothing above is changed.
+from rladpath.api import grounded_v2_api as _grounded_v2_api  # noqa: E402
+app.include_router(_grounded_v2_api.router)

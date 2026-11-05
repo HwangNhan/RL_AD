@@ -88,10 +88,8 @@ Mỗi giai đoạn: **mục đích → đầu vào → cấu hình → thực hi
 
 ### 3.0 Dữ liệu ban đầu và baseline lịch sử [LỊCH SỬ — đa số đã bị xóa]
 
-- **Mục đích:** chạy pipeline R1/A3 (BFS + Q-learning ngắn) trên dữ liệu AD Lab thật và ADSynth để kiểm pipeline.
 - **Đầu vào:** bốn snapshot A3 (baseline, acl_abuse, kerberoast, restored) và hai JSON ADSynth; bộ giữ lại: `A3/A3_REAL_V2_COMPLETE_20261023/` (130 mục có index), `datasets/*.json`, `datasets/retained_sources/`.
 - **Cấu hình:** mặc định A3 seed 42/43/44, 30 episode, horizon 10 (`README.md`); ADSynth choke-point test: Q-learning **300 episode, Q-table mới cho từng task và seed** (không chuyển Q-table).
-- **Kết quả [LỊCH SỬ]:** thử nghiệm choke-point ADSynth `20261024T021427Z` kết luận **`baseline_advantage`** (Q-learning ngang BFS/Dijkstra về Hit@3 và Recall@3, thấp hơn nhẹ Precision@1); không có tuyên bố thống kê. **Các artifact chi tiết đã bị xóa theo `RESET_NOTE.md` (2026-10-24) nên số liệu không thể kiểm chứng lại**; các graph/seed đó "không còn là holdout chưa mở".
 - **Giới hạn:** README nói cả hai task A3 đều có lời giải một hành động; coverage đường **không** đồng nghĩa nút thắt toàn cục. Công thức reward R1/R3 trong tài liệu cũ **không** được dùng để mô tả V2.2 (mục 5.5).
 - **Nguồn:** `RESET_NOTE.md`, `README.md`, `datasets/retained_sources/manifest.json`.
 
@@ -120,7 +118,6 @@ Mỗi giai đoạn: **mục đích → đầu vào → cấu hình → thực hi
 ### 3.4 Pilot [LỊCH SỬ]
 - **Cấu hình (`configs/v2_2_pilot.yaml`):** status `development`; 3 task canonical (t1–t3 của graph 2026102601); **seed huấn luyện 11–15**; **3000 episode**; α=0,5 (visit), γ=1, ε 1→0,05 ×0,999, `epsilon_greedy`, reverse replay 1 lượt; hyperparameter là điểm xuất phát từ V2, "NOT frozen".
 - **Gate gốc:** replay hợp lệ 100%; ≥4/5 seed đạt đích; Q/DP ≥0,95; Q−static > 0; switch accuracy ≥0,90 (**không trọng số**); invalid = 0; **fallback_states = 0**.
-- **Kết quả (`PILOT_VERDICT.json`, 2 lần chạy `20261024T091523Z`, `…091555Z`):** `failed_under_original_gate`; Q thắng BFS/static/replan **15/15** so sánh seed-cụm; Q/DP trong [0,9427; 0,9994]; invalid_actions = 0; replay hợp lệ tất cả; **điều kiện trượt:** `fallback_zero`, `q_over_dp_gate`, `switch_accuracy_gate`.
 - **Điều chưa đạt (nói thẳng):** Q thắng mọi baseline nhưng **không** qua gate chẩn đoán gốc; `pass: false` trong artifact.
 
 ### 3.5 Gate amendment (`v2_2_pilot_gate_amendment_v1`) [HIỆN HÀNH]
@@ -132,7 +129,6 @@ Mỗi giai đoạn: **mục đích → đầu vào → cấu hình → thực hi
 ### 3.6 Tuning ứng viên A–D [LỊCH SỬ]
 - **Kế hoạch khóa trước tuning** (`v2_2_tuning_plan_v1.yaml`, status `locked_before_tuning`): graph 2026102601, module 0–2, **seed tuning 11–15**, `holdout_used: false`; cố định: risk, reward, route, overlay, environment, gate, α, γ.
 - **Ngân sách (episodes):** A=3000 (đối chứng), B=6000, **C=10000**, D=6000 với `count_based` exploration.
-- **Quy tắc chọn (thứ tự cam kết):** (1) **max của min-cụm mean Q/DP**; (2) max mean switch accuracy có trọng số occupancy; (3) min fallback mass; (4) min số episode. **Cấm dùng** q_minus_static/bfs/replan và số thắng. Dung sai: không.
 - **Kết quả (`tuning_result.json`):**
 
 | Ứng viên | Episode | Điểm (min-cụm mean Q/DP, …) | Qua gate đã sửa trong tuning |
@@ -366,7 +362,6 @@ flowchart LR
   F --> FB["fallback: state chưa có trong Q<br/>→ hành động hợp lệ đầu tiên theo id"]
   DP["Exact DP (oracle)"] --> Q["Q/DP, DP regret"]
   E --> Q
-  BL["BFS / Dijkstra tĩnh / Dijkstra lập lại"] --> E2["cùng bộ đánh giá chính xác"]
   Q --> W["W/T/L theo seed (tol 1e-9)"]
   E2 --> W
   W --> RES["result.json → UI So sánh / Quá trình học / Bằng chứng"]
@@ -377,7 +372,6 @@ flowchart LR
 - **Đóng băng Q-policy:** sau train, chính sách = `q_chooser(env, q_table)`: với state hiện tại lấy hàng `q_table[decision_key]`, hành động hợp lệ có Q lớn nhất, hòa → **id nhỏ nhất**; hành động không hợp lệ không bao giờ được chọn; `invalid_actions` được đếm (run: 0).
 - **Greedy evaluation + fallback:** như trên; `fallback_state_count`, `fallback_occupancy_mass` được báo; `fallback_value_impact` là chẩn đoán (giá trị tăng nếu dùng hành động DP tại state chưa phủ) và **không** thuộc chính sách.
 - **Exact vs Monte Carlo:** `pilot.exact_policy_value` lan truyền **phân phối** bốn kết quả (mỗi bước: S/D, S/¬D, ¬S/D, ¬S/¬D) qua các state theo lớp `remaining_steps`, nên cho kỳ vọng **chính xác** trong cùng mô hình; không có phương sai lấy mẫu.
-- **BFS, Dijkstra tĩnh, Dijkstra lập lại** ([`policies.py`](../../src/rladpath/experiment_v2/policies.py), [`online_v22.py`](../../src/rladpath/experiment_v2/online_v22.py)): BFS = đường ít hop nhất; **Dijkstra tĩnh** = đường chi phí thấp nhất tính **ở alert 0** (`static_dijkstra_uses_alert: 0`), đi một lèo (thất bại thì tiếp theo luật tĩnh); **Dijkstra lập lại** quan sát alert và tính lại **mỗi quyết định** (`replan_observes_alert: true`).
 - **Exact DP** (`adaptive_gate.solve_with_action_values`): oracle/cận trên, **không** là baseline Q phải thắng (`exact_dp.role: oracle`; giới hạn `max_states: 300000`).
 - **Cùng contract:** tất cả năm phương pháp được đánh giá bằng `online_v22.exact_profile`/`method_row` trên **cùng môi trường** (`evaluator: exact_expectation_same_environment`).
 
@@ -418,7 +412,6 @@ flowchart TD
 ```
 
 - **Sinh candidate:** `choke_point_ground_truth.candidate_identity` (key dạng `transition_dependency|permission_dependency|<src>|<dst>|ACLCapability|<cap>||`); bỏ candidate có nguồn là chính entry (`unified_v22.choke_point_entries`).
-- **Policy-based ranking:** **chỉ tồn tại ở nhánh nghiên cứu** (`experiment_v2/choke.py`: `rollout_evidence` lấy các rollout **thành công**, thu về đường tối thiểu, `pr.rank_candidates` → `coverage`, `visit_frequency`; so với betweenness, min-cut, BFS/Dijkstra, ngẫu nhiên và chấm Hit@k bằng ground truth). `extension_result.json` chứa `rankings` cho `q_learning`, `dp_policy`, `bfs`, `static_dijkstra`.
 - **Trong sản phẩm hợp nhất (unified/auto) nhãn choke KHÔNG do Q-learning:** `unified_v22` gọi ground truth trực tiếp; **không tìm thấy** lời gọi `ranking_from_evidence`/`rank_candidates` trong `unified_v22.py` (grep không thấy). Tức: **RL không tự xác nhận choke point**. Đường xếp hạng theo policy vẫn còn trong luồng legacy `online_v22.py` (dòng 191–192: `ck.rollout_evidence(env, ChooserPolicy(env, q_table), …)`, phục vụ `/api/v2-2/analyze`), không phải luồng chính hiện hành.
 - **Q-table không được lưu ở luồng hợp nhất:** trong `unified_v22.py` (dòng 196–198) `q_table` chỉ tồn tại trong vòng lặp seed để tạo `q_chooser`/`evaluate_seed`, sau đó bị bỏ; `result.json` chỉ giữ số đo (`qTableSize`, …), nên **không thể "mở Q-table" sau run**.
 - **Ground truth:** enumeration chính xác (đóng vai trò chứng minh) + counterfactual removal trên **clone**. **Hard** = coverage 1,0 **và** `complete_unreachable` sau gỡ **và** enumeration hoàn tất; counterfactual không hoàn tất ⇒ **inconclusive toàn kết quả**.

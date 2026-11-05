@@ -11,8 +11,6 @@ interface ModelRow {
   failure_rate: number
   replay_validity: number
   fallback_rate: number
-  diff_vs_bfs: number
-  win_vs_bfs: boolean
   diff_vs_dijkstra?: number
   win_vs_dijkstra?: boolean
 }
@@ -100,13 +98,6 @@ interface CheckpointCData {
         passed_80pct_gate: boolean
       }>
     }
-    hierarchical_bootstrap_vs_bfs: {
-      observed_mean_diff: number
-      ci95_lower: number
-      ci95_upper: number
-      ci95_positive: boolean
-      n_bootstrap: number
-    }
     hierarchical_bootstrap_vs_dijkstra?: {
       observed_mean_diff: number
       ci95_lower: number
@@ -186,9 +177,7 @@ export default function CheckpointCSection() {
 
   const { contract, summary, models } = data
   const stability = summary.stability
-  const hBfs = summary.hierarchical_bootstrap_vs_bfs
   const hDijkstra = summary.hierarchical_bootstrap_vs_dijkstra
-  const bfsStats = stability.vs_baselines?.bfs
   const dijkstraStats = stability.vs_baselines?.dijkstra
 
   // Strictly 3 primary comparison methods
@@ -228,7 +217,7 @@ export default function CheckpointCSection() {
             )}
           </div>
           <h2 className="text-lg font-bold mt-2">
-            So Sánh Hiệu Năng: Q-learning vs BFS vs Dijkstra
+            So Sánh Hiệu Năng: Q-learning vs Dijkstra
           </h2>
           <p className="text-xs text-neutral mt-0.5">
             Run: <code>{data.run_id}</code> · Horizon: <code>{contract.shared_setup.horizon}</code> · RNG: <code>{contract.shared_setup.rng_protocol}</code>
@@ -280,7 +269,7 @@ export default function CheckpointCSection() {
             <strong className="text-sm font-semibold text-amber-400 flex items-center gap-1.5 mt-1">
               <Info size={14} /> objectives_aligned: {String(contract.objectives_aligned)}
             </strong>
-            <span className="text-[10px] text-neutral block mt-1">BFS=hop, Dijkstra=cost, QL=R3</span>
+            <span className="text-[10px] text-neutral block mt-1">Dijkstra=cost, QL=R3</span>
           </div>
 
           <div className="p-3 rounded-lg border border-border bg-surface/60">
@@ -293,7 +282,7 @@ export default function CheckpointCSection() {
                 ? 'Đạt gate so sánh chính'
                 : 'Chưa đạt gate so sánh chính'}
             </strong>
-            <span className="text-[10px] text-neutral block mt-1">Q-learning vượt BFS và Dijkstra</span>
+            <span className="text-[10px] text-neutral block mt-1">Q-learning vượt Dijkstra</span>
           </div>
         </div>
       </div>
@@ -312,43 +301,8 @@ export default function CheckpointCSection() {
           </span>
         </div>
 
-        {/* 2 Comparison Cards (QL vs BFS, QL vs Dijkstra) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-          {/* vs BFS Card */}
-          <div className="p-3.5 rounded-lg border border-border/80 bg-surface/70 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-ink">Q-learning vs BFS</span>
-              <span className="text-xs font-mono font-bold text-emerald-400">
-                Thắng {bfsStats?.wins ?? 0}/{stability.count} ({formatWinRate(bfsStats?.win_rate)})
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <span className="text-[11px] text-neutral block">Δ Mean Return (QL − BFS):</span>
-                <span className={`text-sm font-bold font-mono ${
-                  hBfs.observed_mean_diff > 0 ? 'text-emerald-400' : hBfs.observed_mean_diff < 0 ? 'text-rose-400' : 'text-neutral'
-                }`}>
-                  {formatSignedDiff(hBfs.observed_mean_diff)}
-                </span>
-              </div>
-              <div>
-                <span className="text-[11px] text-neutral block">Hierarchical CI95:</span>
-                <span className="text-xs font-mono font-semibold text-ink">
-                  [{truncate4(hBfs.ci95_lower)}, {truncate4(hBfs.ci95_upper)}]
-                </span>
-              </div>
-            </div>
-            <div className="pt-0.5">
-              <span className={`inline-block px-2 py-0.5 text-[10px] rounded font-semibold ${
-                hBfs.ci95_lower > 0
-                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                  : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-              }`}>
-                {hBfs.ci95_lower > 0 ? '✓ CI95 cận dưới > 0 · Vượt trội có ý nghĩa thống kê' : '✗ CI95 không dương'}
-              </span>
-            </div>
-          </div>
-
+        {/* Comparison card (QL vs Dijkstra) */}
+        <div className="grid grid-cols-1 gap-3 pt-1">
           {/* vs Dijkstra Card */}
           <div className="p-3.5 rounded-lg border border-border/80 bg-surface/70 space-y-2">
             <div className="flex items-center justify-between">
@@ -402,7 +356,7 @@ export default function CheckpointCSection() {
       <div className="overflow-x-auto space-y-2">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-semibold text-neutral uppercase tracking-wider">
-            Bảng So Sánh Chính (Phạm vi đồ án: Q-learning, BFS, Dijkstra)
+            Bảng So Sánh Chính (Phạm vi đồ án: Q-learning, Dijkstra)
           </h3>
           <span className="text-[11px] text-neutral">
             Độ chính xác 4 chữ số thập phân
@@ -475,15 +429,14 @@ export default function CheckpointCSection() {
                   <th className="py-1.5 px-2 text-right">Detection</th>
                   <th className="py-1.5 px-2 text-right">Replay</th>
                   <th className="py-1.5 px-2 text-right">Fallback</th>
-                  <th className="py-1.5 px-2 text-right">Δ vs BFS</th>
                   <th className="py-1.5 px-2 text-right">Δ vs Dijkstra</th>
                   <th className="py-1.5 px-2 text-center">Kết quả</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
                 {models.map(row => {
-                  const won = row.diff_vs_bfs > 0
-                  const tied = row.diff_vs_bfs === 0
+                  const won = (row.diff_vs_dijkstra ?? 0) > 0
+                  const tied = row.diff_vs_dijkstra === 0
                   return (
                     <tr key={row.training_seed} className="hover:bg-surface-hover/20">
                       <td className="py-1 px-2 font-bold">{row.training_seed}</td>
@@ -492,11 +445,6 @@ export default function CheckpointCSection() {
                       <td className="py-1 px-2 text-right">{truncate4(row.detection_rate)}</td>
                       <td className="py-1 px-2 text-right text-emerald-400">{truncate4(row.replay_validity)}</td>
                       <td className="py-1 px-2 text-right">{truncate4(row.fallback_rate)}</td>
-                      <td className={`py-1 px-2 text-right font-semibold ${
-                        won ? 'text-emerald-400' : tied ? 'text-neutral' : 'text-rose-400'
-                      }`}>
-                        {formatSignedDiff(row.diff_vs_bfs)}
-                      </td>
                       <td className={`py-1 px-2 text-right font-semibold ${
                         (row.diff_vs_dijkstra ?? 0) > 0
                           ? 'text-emerald-400'
@@ -577,7 +525,7 @@ export default function CheckpointCSection() {
           Phạm vi so sánh và giới hạn tuyên bố khoa học:
         </div>
         <p className="text-neutral text-[11px] leading-relaxed">
-          • <strong>Kết luận chính:</strong> Trên benchmark đa đường đã khóa (<code>checkpoint_c_multi_path_v1</code>), Q-learning đạt expected return cao hơn và detection rate thấp hơn BFS và Dijkstra tĩnh; kết quả ổn định trên 20 training seed và 30 evaluation seed.
+          • <strong>Kết luận chính:</strong> Trên benchmark đa đường đã khóa (<code>checkpoint_c_multi_path_v1</code>), Q-learning đạt expected return cao hơn và detection rate thấp hơn Dijkstra tĩnh; kết quả ổn định trên 20 training seed và 30 evaluation seed.
         </p>
         <p className="text-neutral text-[11px] leading-relaxed">
           • <strong>Giới hạn:</strong> Không phát biểu &ldquo;Q-learning tốt hơn mọi thuật toán&rdquo;. Tách biệt 4 snapshot A3 riêng biệt làm empirical provenance, không suy diễn vượt ngoài đồ thị thực nghiệm đã đăng ký.

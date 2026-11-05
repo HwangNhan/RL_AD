@@ -1,4 +1,4 @@
-"""Shared choke-point candidate extraction and ranking for Q-learning, BFS and Dijkstra.
+"""Shared choke-point candidate extraction and ranking for Q-learning and Dijkstra.
 
 Every method hands this module replay-valid successful action sequences. The module reduces them to
 subsequence-minimal sequences, normalizes them with the ground-truth dependency normalizer and ranks the primary
@@ -149,7 +149,7 @@ def minimize_checked(env, path):
 
 
 def planner_prediction(env, task_id, algorithm, weights=None, max_states=5000, max_seconds=30, cost_config=None):
-    """BFS or Dijkstra on the shared task context; a single replay-valid path or an explicit non-answer."""
+    """Dijkstra on the shared task context; a single replay-valid path or an explicit non-answer."""
     present = {a['type'] for a in env.actions_dict.values()}
     base_costs = cost_config or DIJKSTRA_COSTS
     costs = {**base_costs, 'by_type': {k: v for k, v in base_costs.get('by_type', {}).items() if k in present}}

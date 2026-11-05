@@ -1,7 +1,7 @@
 import networkx as nx
 import pytest
 from rladpath.env.attack_path_env import AttackPathEnv
-from rladpath.baselines.bfs import check_reachability_bfs
+from rladpath.reachability import shortest_action_path
 from rladpath.agents.qlearning import QLearningAgent
 from rladpath.actions.action_model import build_action_candidates
 
@@ -17,13 +17,13 @@ def membership_graph():
 
 
 @pytest.mark.parametrize('target', ['G1', 'G2'])
-def test_membership_goal_at_reset_is_shared_by_bfs_training_evaluation(target):
+def test_membership_goal_at_reset_is_shared_by_planner_training_evaluation(target):
     graph = membership_graph()
     env = AttackPathEnv(graph, {}, 'U', target, goal_mode='PRIVILEGE_REACHED')
     state, info = env.reset()
     assert state == frozenset({'U'}) and env.directly_controlled_nodes == {'U'}
     assert info['reached_target'] and not info['dead_end']
-    assert check_reachability_bfs(env) == (True, [])
+    assert shortest_action_path(env) == (True, [])
     agent = QLearningAgent(env)
     assert all(row['success'] and row['episode_length'] == 0 for row in agent.train(3))
     assert agent.evaluate()['success'] and agent.evaluate()['path_length'] == 0
@@ -37,7 +37,7 @@ def test_object_control_does_not_accept_membership():
     _, info = env.reset()
     assert not info['reached_target']
     assert 'G2' in env.get_effective_privileges()
-    assert check_reachability_bfs(env) == (False, [])
+    assert shortest_action_path(env) == (False, [])
     assert not QLearningAgent(env).evaluate()['success']
 
 
@@ -49,7 +49,7 @@ def test_transition_reaches_inherited_privilege_only_in_privilege_mode(mode, suc
     next_state, _, _, _, info = env.transition(state, 'a', 0)
     assert next_state == frozenset({'ENTRY', 'U'})
     assert info['reached_target'] is success
-    assert check_reachability_bfs(env)[0] is success
+    assert shortest_action_path(env)[0] is success
     agent = QLearningAgent(env)
     agent.train(10)
     assert agent.evaluate()['success'] is success

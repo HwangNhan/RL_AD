@@ -62,9 +62,6 @@ modeled_attributes:
     calibrated: false
 
 baselines:
-  bfs:
-    objective: minimum_hop
-    dynamic_replanning: false
   dijkstra:
     objective: static_additive_effort_cost
     dynamic_replanning: false

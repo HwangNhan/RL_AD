@@ -195,7 +195,7 @@ def rank_by_rl_paths(env, rl_paths):
                   key=lambda c: (-c.get('paths_affected', 0), c['id']))
 
 
-def rank_by_planner_paths(env, algorithm='bfs', *, limits=None):
+def rank_by_planner_paths(env, algorithm='dijkstra', *, limits=None):
     """Single-path ranking, not multi-path frequency statistics. Dijkstra uses unit-action-v1."""
     result = plan(_base(env), algorithm=algorithm, **(limits or ORACLE_LIMITS))
     return rank_by_rl_paths(env, [result['path']]) if result['status'] == 'found' and result.get('path') else []
@@ -308,7 +308,7 @@ def evaluate_choke_point_methods(env, rl_paths, k=2, seed=42, *, max_states=2000
     pool_ids = {c['id'] for c in pool}
     shared_seconds = time.perf_counter()-clock
     scope = analysis_scope(base)
-    methods = ('rl_derived','bfs_single_path','dijkstra_single_path','centrality','greedy','random')
+    methods = ('rl_derived','dijkstra_single_path','centrality','greedy','random')
     results = {}
     for name in methods:
         start = time.perf_counter()

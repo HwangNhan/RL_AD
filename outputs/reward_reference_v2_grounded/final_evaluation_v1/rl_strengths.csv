@@ -1,0 +1,5 @@
+metric,opponent,RL,opponent_value,improvement_favour_RL,ci95,groups_w_t_l,scope
+Cold inference latency (s),Dijkstra -ln(ps) static-abort,0.009527,3.720,3.710863,"[2.493647, 4.928079]","[10, 0, 0]",RL: unpickle Q + 1st decision; Dijkstra: plan path; Greedy: fresh filter + 1st decision
+Peak serving RAM (bytes),Dijkstra -ln(ps) static-abort,5.915 MiB,289.952 MiB,297834432.607222,"[198694727.153745, 396974138.060699]","[10, 0, 0]",RL: unpickle Q + 1st decision; Dijkstra: cold planning; Greedy: 1st decision
+Choke top-3 delta_P_goal,Greedy,0.2339,0.2210,0.012895,"[0.001303, 0.024487]","[6, 3, 1]","counterfactual edge removal, graph clone"
+Alternative-edge coverage (share of optimal-attack occupancy removed),Greedy,0.5380,0.4279,0.110084,"[0.023386, 0.196781]","[8, 0, 2]",counterfactual

@@ -91,16 +91,15 @@ def summary(rows):
 def risk_benchmark(base,config,dataset_id,seeds=(42,43,44,45,46),episodes=1000,
                    checkpoint_every=100,max_states=2000,max_seconds=2,training_seconds=20,
                    remediation_limit=3,alpha=.1,epsilon_start=1,epsilon_min=.05,epsilon_decay=.995,
-                   max_paths=25,path_methods=('survey','bfs','dijkstra','untrained','random','trained')):
+                   max_paths=25,path_methods=('survey','dijkstra','untrained','random','trained')):
     if not seeds or len(set(seeds))!=len(seeds) or min(episodes,checkpoint_every)<1 or training_seconds<=0:
         raise ValueError('Distinct seeds and positive training/checkpoint budgets required')
-    if max_paths<1 or not 0<=remediation_limit<=20 or not path_methods or set(path_methods)-{'survey','bfs','dijkstra','untrained','random','trained'}:
+    if max_paths<1 or not 0<=remediation_limit<=20 or not path_methods or set(path_methods)-{'survey','dijkstra','untrained','random','trained'}:
         raise ValueError('Invalid path sampling or remediation budget')
     profile=RiskProfile(config,base.actions_dict,dataset_id);clock=perf_counter()
-    bfs=plan(base,'bfs',max_states=max_states,max_seconds=max_seconds)
     try:dijkstra=plan(base,'dijkstra',profile.dijkstra_costs(),max_states,max_seconds)
     except ValueError as exc:dijkstra={'status':'unsupported_infinite_log_cost','reachable':None,'path':None,'path_length':None,'reason':str(exc)}
-    for result in (bfs,dijkstra):result['score']=score_path(base,result['path'],profile) if result['reachable'] else None
+    for result in (dijkstra,):result['score']=score_path(base,result['path'],profile) if result['reachable'] else None
     reference=exact_reference(RiskEnv(base,profile),max_states,max_seconds)
     exploration=survey(base,max_states,max_seconds,max_paths);rows=[];last_agent=None
     criterion={'name':'successful_greedy_policy_stability','window_checkpoints':3,
@@ -138,7 +137,7 @@ def risk_benchmark(base,config,dataset_id,seeds=(42,43,44,45,46),episodes=1000,
             last_agent=agent
         except Exception as exc:row.update(status='error',evaluation_status='error',error={'type':type(exc).__name__,'message':str(exc)})
     paths=list(exploration['paths']) if 'survey' in path_methods else []
-    for method,result in [('bfs',bfs),('dijkstra',dijkstra)]:
+    for method,result in [('dijkstra',dijkstra)]:
         if method in path_methods and result['reachable']:paths.append(result['path'])
     for row in rows:
         for method in ('random','untrained','trained'):
@@ -159,18 +158,18 @@ def risk_benchmark(base,config,dataset_id,seeds=(42,43,44,45,46),episodes=1000,
             old_agent=QLearningAgent(RiskEnv(after_base,after_profile),gamma=1,seed=last_agent.seed)
             old_agent.q_table=last_agent.q_table.copy();old=evaluate_risk(after_base,after_profile,old_agent)
         simulations.append({'candidate':candidate,'simulation_only':True,'before_reference':reference,'after_reference':after_reference,
-                            'posture':posture_change(reference,after_reference),'after_bfs':plan(after_base,'bfs',max_states=max_states,max_seconds=max_seconds),
+                            'posture':posture_change(reference,after_reference),'after_dijkstra':plan(after_base,'dijkstra',profile.dijkstra_costs(),max_states,max_seconds),
                             'old_policy_evaluation':old,'policy_mode':'old Q-table with legal action masking; no retraining'})
     return {'analysis_schema_version':1,'reward_profile':'RISK_UTILITY_V1','action_model_version':base.G.graph.get('action_model_version','a1-capabilities-v2'),
             'source_id':base.entry_node,'target_id':base.target_node,'goal_mode':base.goal_mode,'max_steps':base.max_steps,
             'goal_interpretation':'replication capability, not Domain Admin' if base.G.nodes[base.target_node].get('type')=='Domain' else 'conditional modeled '+base.goal_mode,
             'state_model':'RiskState(controlled object IDs, executed action IDs); stationary independent action valuation',
             'risk_model':{**profile.config,'sha256':profile.fingerprint},'risk_matrix':profile.matrix(base.actions_dict),
-            'bfs':bfs,'dijkstra':dijkstra,'exact_utility_reference':reference,'trainability':exploration,'runs':rows,'summary':summary(rows),
+            'dijkstra':dijkstra,'exact_utility_reference':reference,'trainability':exploration,'runs':rows,'summary':summary(rows),
             'security_choke_points':ranking,'remediation':simulations,'analysis_seconds':perf_counter()-clock,
             'stability_criterion':criterion,'episodes_to_convergence':None,
             'hyperparameters':{'alpha':alpha,'gamma':1,'epsilon_start':epsilon_start,'epsilon_min':epsilon_min,'epsilon_decay':epsilon_decay,'episodes':episodes},
-            'objective_note':'Q-learning maximizes nonlinear expected goal value minus effort/detection penalties at gamma=1. BFS minimizes action count. Dijkstra minimizes additive log cost. Exact bounded reference matches RL objective.',
+            'objective_note':'Q-learning maximizes nonlinear expected goal value minus effort/detection penalties at gamma=1. Dijkstra minimizes additive log cost. Exact bounded reference matches RL objective.',
             'limits':{'max_states':max_states,'max_paths':max_paths,'remediation_limit':remediation_limit,'planner_seconds':max_seconds,'training_seconds_per_seed':training_seconds},
             'limitations':['Risk inputs are '+profile.config['status']+'; no measured enterprise detection probability',
                            'Independent stationary action outcomes; correlated detection unsupported',

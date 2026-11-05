@@ -53,7 +53,7 @@ def test_single_route_task_is_path_and_choke_point_with_no_winner_and_a_verified
     assert result['methods'] == {}
     assert 'win_tie_loss' not in result
     assert result['training_summary'] == {'trained': False, 'not_trained_reason': 'adaptive_gate_not_passed'}
-    assert result['routes'] and {route['method'] for route in result['routes']} == {'bfs'}
+    assert result['routes'] and {route['method'] for route in result['routes']} == {'shortest_hops'}
     assert result['risk_matrix'] and result['remediation_analysis']['top_candidates']
     assert result['ground_truth_status'] == 'complete'
     choke = result['choke_points']
@@ -99,13 +99,12 @@ def test_two_routes_with_a_policy_switch_is_adaptive_comparison_with_all_three_m
     assert result['comparison_status'] == 'eligible'
     assert result['adaptive_gate']['pass'] is True
     assert result['adaptive_gate']['uses_q_table_or_outcomes'] is False
-    assert set(result['methods']) >= {'q_learning', 'bfs', 'dijkstra'}
+    assert set(result['methods']) >= {'q_learning', 'dijkstra'}
     assert result['methods']['exact_dp']['role'] == 'oracle'
     assert result['methods']['q_learning']['role'] == 'learner'
-    assert result['methods']['bfs']['objective'] == 'minimize_hop_count'
     assert result['methods']['dijkstra']['objective'] == 'minimize_static_additive_cost'
     assert result['methods']['exact_dp']['objective'] == 'upper_bound_not_a_baseline'
-    for method in ('bfs', 'dijkstra', 'q_learning', 'exact_dp'):
+    for method in ('dijkstra', 'q_learning', 'exact_dp'):
         assert result['methods'][method]['replay_valid'] is True
         assert result['methods'][method]['evaluator'] == 'exact_expectation_same_environment'
     assert all(row['win'] == row['seeds'] for row in result['win_tie_loss'].values())

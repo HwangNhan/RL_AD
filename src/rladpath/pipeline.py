@@ -28,7 +28,7 @@ from rladpath.rewards import reward_contract
 from rladpath.paths import stored_path, source_fingerprint
 from rladpath.model_context import environment_context, validate_context, validate_model_context
 from rladpath.agents.qlearning import QLearningAgent
-from rladpath.baselines.bfs import check_reachability_bfs
+from rladpath.reachability import shortest_action_path
 from rladpath.scenarios import validate_scenario, resolve_and_validate_goal_spec, expected_actions, validate_returned_path
 
 ARTIFACT_SCHEMA_VERSION = 2
@@ -369,7 +369,7 @@ def run(args, root):
                     'cost_profile_version':(read_yaml(root/args.cost_config).get('version') if args.cost_config else 'unit-action-v1'),
                     'dataset_checksums': checksums, 'quality': quality, 'warnings': warnings,
                     'status': 'running', 'environment': 'Custom RL Environment',
-                    'bfs_respects_max_steps': True,
+                    'shortest_path_respects_max_steps': True,
                     'provenance': {'collection': manifest.get('collection'),
                                    'availability': manifest.get('availability'), 'role': manifest.get('role'),
                                    'source_declaration': manifest.get('provenance'),
@@ -565,19 +565,19 @@ def run(args, root):
                 write_research_tables(out,report)
             complete()
             return
-        reachable, bfs_path = check_reachability_bfs(env)
-        bfs_result = {'reachable': reachable, 'path_length': len(bfs_path) if reachable else None,
-                      'actions': [describe_action(actions[k], graph) for k in bfs_path],
+        reachable, shortest_path = shortest_action_path(env)
+        shortest_path_result = {'reachable': reachable, 'path_length': len(shortest_path) if reachable else None,
+                      'actions': [describe_action(actions[k], graph) for k in shortest_path],
                       'max_steps': env.max_steps, 'respects_max_steps': True}
         scenario_valid = reachable == scenario['expected_reachable']
         if scenario_valid:
-            validate_returned_path(scenario, env, bfs_path)
+            validate_returned_path(scenario, env, shortest_path)
         save_json(out, 'scenario_validation.json', {**scenario, 'entry_sid': entry, 'target_sid': target,
-                                                   'bfs_reachable': reachable, 'passed': scenario_valid,
+                                                   'shortest_path_reachable': reachable, 'passed': scenario_valid,
                                                    'goal_mode': env.goal_mode,
                                                    'expected_action_in_catalog': True})
-        save_json(out, 'bfs_result.json', bfs_result)
-        print(f'BFS reachable: {reachable}; action length: {bfs_result["path_length"]}')
+        save_json(out, 'shortest_path_result.json', shortest_path_result)
+        print(f'Shortest-path reachable: {reachable}; action length: {shortest_path_result["path_length"]}')
         if not scenario_valid:
             complete('failed')
             raise ValueError(f'Scenario reachability mismatch: expected {scenario["expected_reachable"]}, observed {reachable}')
@@ -612,7 +612,7 @@ def run(args, root):
         for step in result['actions']:
             action = actions[step['action_id']]
             step.update(describe_action(action, graph))
-        optimal = (result['path_length'] == len(bfs_path)) if result['success'] and reachable else None
+        optimal = (result['path_length'] == len(shortest_path)) if result['success'] and reachable else None
         if result['success'] == scenario['expected_reachable']:
             expected_seen = validate_returned_path(scenario, env, [a['action_id'] for a in result['actions']])
         else:
@@ -629,8 +629,8 @@ def run(args, root):
         learned = {**result, 'goal_mode': env.goal_mode, 'dataset_id': config['dataset_id'], 'scenario_id': scenario_id,
                    'entry_node': entry, 'target_node': target, 'entry_name': graph.nodes[entry]['name'],
                    'target_name': graph.nodes[target]['name'], 'seed': args.seed,
-                   'reward_profile': args.reward_profile, 'bfs_length': bfs_result['path_length'],
-                   'optimal_against_bfs': optimal, 'expected_action_seen': expected_seen,
+                   'reward_profile': args.reward_profile, 'shortest_path_length': shortest_path_result['path_length'],
+                   'optimal_against_shortest_path': optimal, 'expected_action_seen': expected_seen,
                    'expected_action_explanation': explanation}
         save_json(out, 'learned_path.json', learned)
         base_manifest = manifest
@@ -646,7 +646,7 @@ def run(args, root):
                                  base_manifest, manifest)
         save_json(out, 'semantic_diff.json', diff)
         save_json(config['output_dir'], 'latest_semantic_diff.json', diff)
-        print(f'Learned path: success={result["success"]}, length={result["path_length"]}, optimal_against_bfs={optimal}')
+        print(f'Learned path: success={result["success"]}, length={result["path_length"]}, optimal_against_shortest_path={optimal}')
         if result['success'] != scenario['expected_reachable']:
             complete('failed')
             raise ValueError('Greedy rollout did not match scenario expectation')

@@ -61,7 +61,8 @@ def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(api, 'UPLOADS_DIR', tmp_path / 'uploads')
     monkeypatch.setattr(api, 'CONFIG_DATASETS_DIR', tmp_path / 'registry')
     monkeypatch.setattr(api, 'INTAKE_DIAGNOSTICS', tmp_path / 'diagnostics' / 'intake_attempts.jsonl')
-    monkeypatch.setattr(api, 'INTAKE_RETRY_BACKOFF', (0.01, 0.02))
+    monkeypatch.setattr(api, 'INTAKE_RETRY_BACKOFF', (0.001, 0.002, 0.004, 0.008))
+    monkeypatch.setattr(api, 'INTAKE_MAX_ATTEMPTS', 5)
     (tmp_path / 'registry').mkdir()
     api.clear_dataset_cache()
     return tmp_path
@@ -96,6 +97,26 @@ def test_a_transient_access_error_is_retried_and_then_succeeds(isolated, monkeyp
     rows = log_rows(isolated)
     assert [r['ok'] for r in rows] == [False, True]
     assert rows[0]['winerror'] == 5 and rows[0]['retryable'] is True
+
+
+@pytest.mark.parametrize('failures', [2, 3])
+def test_multiple_transient_commit_errors_still_reach_a_later_success(isolated, monkeypatch, failures):
+    calls = scripted_admit(monkeypatch, [windows_error(5)] * failures + ['UP_ok'])
+    with live_client() as port:
+        status, text = post_zip(port)
+    assert status == 201 and json.loads(text)['id'] == 'UP_ok'
+    assert len(calls) == failures + 1
+
+
+def test_a_slow_first_attempt_does_not_consume_the_retry_backoff_budget(isolated, monkeypatch):
+    """The inner atomic commit has its own bounded retries; that elapsed time must not suppress attempt two."""
+    ticks = iter((0.0, 0.0, 2.9, 2.9, 2.9, 3.0, 3.0, 3.0))
+    monkeypatch.setattr(api, 'perf_counter', lambda: next(ticks, 3.0))
+    calls = scripted_admit(monkeypatch, [windows_error(5), 'UP_ok'])
+    with live_client() as port:
+        status, text = post_zip(port)
+    assert status == 201 and json.loads(text)['id'] == 'UP_ok'
+    assert len(calls) == 2
 
 
 def test_a_persistent_access_error_stops_within_budget_and_is_reported_as_filesystem(isolated, monkeypatch):
@@ -174,8 +195,8 @@ def test_the_diagnostic_log_never_contains_zip_bytes(isolated, monkeypatch):
                 'leftover_staging'} <= set(row)
 
 
-def test_retry_waits_stay_within_the_budget(isolated, monkeypatch):
-    monkeypatch.setattr(api, 'INTAKE_RETRY_BACKOFF', (0.5, 1.5))
+def test_retry_waits_stay_within_the_budget():
+    assert api.INTAKE_MAX_ATTEMPTS == 5
     assert sum(api.INTAKE_RETRY_BACKOFF) <= 2.0
     assert api.INTAKE_MAX_ATTEMPTS == len(api.INTAKE_RETRY_BACKOFF) + 1
 

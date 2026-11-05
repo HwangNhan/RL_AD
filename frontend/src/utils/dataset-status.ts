@@ -43,18 +43,8 @@ export function evaluateDatasetIntegrity(dataset: {
     }
   }
 
-  // Pre-verified research datasets (ADSynth 1k official datasets)
-  if ((dataset.id === 'UP_9ae74dfe117f4ef2' || dataset.id === 'UP_43e41dd21ecb4860') && hasGraph) {
-    return {
-      status: 'verified',
-      integrityBadge: 'Đã xác minh',
-      canAnalyze: true,
-      isPending: false,
-      isFailed: false,
-      isVerified: true,
-      warningText: null,
-    }
-  }
+  // GD10: no dataset is "verified" because of its id. A dataset is verified only by what the backend says about it (validationStatus 'verified', or
+  // 'validated' with a passed integrity check, below); two datasets with the same facts always get the same status.
 
   // 2. Technically valid dataset that can continue to analysis.
   if (raw === 'validated_pending_review' || raw === 'pending_review' || raw.includes('pending')) {

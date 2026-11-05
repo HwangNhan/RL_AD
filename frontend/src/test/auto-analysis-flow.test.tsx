@@ -48,7 +48,7 @@ const chokePoint = {identity:{kind:'transition_dependency',subtype:'permission_d
 
 function pathResult() {
   return {...base('path_and_choke_point'),
-    routes:[{method:'bfs',hops:2,steps:[step('a1','LOW.USER@LAB','MID'),step('a2','MID','DOMAIN ADMINS@LAB')]}],
+    routes:[{method:'shortest_hops',hops:2,steps:[step('a1','LOW.USER@LAB','MID'),step('a2','MID','DOMAIN ADMINS@LAB')]}],
     choke_points:[chokePoint]}
 }
 function adaptiveResult() {
@@ -56,12 +56,11 @@ function adaptiveResult() {
     adaptive_gate:{pass:true,reasons:[],adaptive_value_gap:9.6,policy_switch_states:179,uses_q_table_or_outcomes:false},
     routes:[{method:'q_learning',hops:2,steps:[step('a1','LOW.USER@LAB','MID'),step('a2','MID','DOMAIN ADMINS@LAB')]}],
     methods:{
-      bfs:{role:'baseline',objective:'minimize_hop_count',expected_return:23.02,goal_probability:.657,replay_valid:true},
       dijkstra:{role:'baseline',objective:'minimize_static_additive_cost',expected_return:23.02,goal_probability:.657,replay_valid:true},
       q_learning:{role:'learner',objective:'maximize_discounted_state_dependent_return',expected_return:32.51,
         goal_probability:.742,replay_valid:true,qOverDp:0.996017},
       exact_dp:{role:'oracle',objective:'upper_bound_not_a_baseline',expected_return:32.64,goal_probability:.742,replay_valid:true}},
-    win_tie_loss:{bfs:{win:5,tie:0,loss:0,seeds:5},dijkstra:{win:5,tie:0,loss:0,seeds:5}},
+    win_tie_loss:{dijkstra:{win:5,tie:0,loss:0,seeds:5}},
     choke_points:[chokePoint],
     training_summary:{trained:true,candidate:'C',episodes_per_seed:10000,seeds:[21,22,23,24,25],seed_count:5,
       completed_seeds:5,config_frozen:true,expected_return:32.51,
@@ -99,6 +98,16 @@ function renderResult(result:Record<string,unknown>,research = false) {
 }
 
 beforeEach(() => { localStorage.clear();vi.restoreAllMocks() })
+
+it('separates a completed task from partial selector coverage',() => {
+  const result = base('path_and_choke_point')
+  Object.assign(result.task_selection,{selection_scope:'partial',inconclusive_pairs:2,
+    not_evaluated_pairs:7,timeout_pairs:2,state_limit_pairs:0})
+  renderResult(result)
+  expect(screen.getByTestId('selection-coverage')).toHaveTextContent('Khảo sát còn 7 ứng viên chưa xử lý.')
+  expect(screen.getByTestId('selection-coverage')).not.toHaveTextContent('Task đã hoàn tất; phạm vi khảo sát ứng viên chưa đầy đủ.')
+  expect(screen.getByText('Chưa đánh giá trong pool')).toBeInTheDocument()
+})
 
 // ------------------------------------------------------------------------------------------------ one action
 

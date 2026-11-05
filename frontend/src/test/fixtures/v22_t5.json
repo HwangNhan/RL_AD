@@ -54,111 +54,6 @@
   "configFrozen": true
  },
  "methods": {
-  "bfs": {
-   "label": "BFS (ít hop nhất)",
-   "role": "baseline",
-   "expectedReturn": 23.020593,
-   "goalProbability": 0.657809,
-   "blockedProbability": 0.244034,
-   "modeledDetections": 1.49348,
-   "expectedSteps": 6.812087,
-   "routeHops": 7,
-   "route": [
-    {
-     "actionId": "d721ecd2aec01749882a8c9d3607cab521c3052a",
-     "type": "SESSION_CREDENTIAL_ACCESS",
-     "capability": "HasSession",
-     "source": "S-1-5-21-883232822-274137685-4173207997-980110",
-     "sourceName": "EX01C0@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-980111",
-     "targetName": "EX01U1@TESTLAB.LOCALE",
-     "pSuccess": 0.85,
-     "pDetect": 0.2,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "a7ac7635948191432df5bfd0a4e621e1d276d020",
-     "type": "CONTROL_OBJECT",
-     "capability": "GenericAll",
-     "source": "S-1-5-21-883232822-274137685-4173207997-980111",
-     "sourceName": "EX01U1@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-980112",
-     "targetName": "EX01U2@TESTLAB.LOCALE",
-     "pSuccess": 0.92,
-     "pDetect": 0.15,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "6160bdb96f48ec6d7cc4954a341f72aa9a6df06c",
-     "type": "CONTROL_OBJECT",
-     "capability": "WriteOwner",
-     "source": "S-1-5-21-883232822-274137685-4173207997-980112",
-     "sourceName": "EX01U2@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-980113",
-     "targetName": "EX01G1@TESTLAB.LOCALE",
-     "pSuccess": 0.9,
-     "pDetect": 0.15,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "29ebd19229c1501828e8e1550a1cf34a728bd956",
-     "type": "ADMIN_ACCESS",
-     "capability": "AdminTo",
-     "source": "S-1-5-21-883232822-274137685-4173207997-980113",
-     "sourceName": "EX01G1@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-980114",
-     "targetName": "EX01C1@TESTLAB.LOCALE",
-     "pSuccess": 0.92,
-     "pDetect": 0.15,
-     "effort": 1.5,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "a582dd7526bab19c65930a5f31ebf513179a4a07",
-     "type": "SESSION_CREDENTIAL_ACCESS",
-     "capability": "HasSession",
-     "source": "S-1-5-21-883232822-274137685-4173207997-980114",
-     "sourceName": "EX01C1@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-980115",
-     "targetName": "EX01M@TESTLAB.LOCALE",
-     "pSuccess": 0.85,
-     "pDetect": 0.2,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "ff98d5d0c975410783d6deecbe6db756cafdd17f",
-     "type": "CONTROL_OBJECT",
-     "capability": "WriteOwner",
-     "source": "S-1-5-21-883232822-274137685-4173207997-980115",
-     "sourceName": "EX01M@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-980118",
-     "targetName": "EX01M2@TESTLAB.LOCALE",
-     "pSuccess": 0.9,
-     "pDetect": 0.15,
-     "effort": 2.0,
-     "alertIncrement": 1
-    },
-    {
-     "actionId": "eb9b65acf390bb1b15b8f592ad9552d85050d433",
-     "type": "CONTROL_OBJECT",
-     "capability": "GenericAll",
-     "source": "S-1-5-21-883232822-274137685-4173207997-980118",
-     "sourceName": "EX01M2@TESTLAB.LOCALE",
-     "target": "S-1-5-21-883232822-274137685-4173207997-980119",
-     "targetName": "EX01HVCOMPUTER.TESTLAB.LOCALE",
-     "pSuccess": 0.92,
-     "pDetect": 0.15,
-     "effort": 2.0,
-     "alertIncrement": 1
-    }
-   ],
-   "replayValid": true,
-   "evaluationSeconds": 0.005422
-  },
   "static_dijkstra": {
    "label": "Dijkstra tĩnh",
    "role": "baseline",
@@ -646,13 +541,6 @@
   "evaluator": "exact_expectation_same_environment",
   "oracle": "exact_dp",
   "winTieLoss": {
-   "bfs": {
-    "win": 5,
-    "tie": 0,
-    "loss": 0,
-    "seeds": 5,
-    "meanDifference": 9.38109
-   },
    "static_dijkstra": {
     "win": 5,
     "tie": 0,
@@ -673,7 +561,6 @@
   "exactValues": {
    "dp": 32.647462,
    "staticDijkstra": 23.020593,
-   "bfs": 23.020593,
    "replanningDijkstra": 28.661976
   }
  },
@@ -858,85 +745,6 @@
     ],
     "candidateCount": 8
    },
-   "bfs": {
-    "metrics": {
-     "returned": 5,
-     "positives": 3,
-     "first_positive_rank": 2,
-     "hit_at_1": 0.0,
-     "hit_at_3": 1.0,
-     "recall_at_3": 0.3333333333333333,
-     "precision_at_3": 0.3333333333333333
-    },
-    "top": [
-     {
-      "rank": 1,
-      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980113|S-1-5-21-883232822-274137685-4173207997-980114|AdminTo|AdminTo||",
-      "relation": "AdminTo",
-      "capability": "AdminTo",
-      "source": "S-1-5-21-883232822-274137685-4173207997-980113",
-      "sourceName": "EX01G1@TESTLAB.LOCALE",
-      "target": "S-1-5-21-883232822-274137685-4173207997-980114",
-      "targetName": "EX01C1@TESTLAB.LOCALE",
-      "score": 0.678571,
-      "coverage": 1.0,
-      "groundTruthPositive": false
-     },
-     {
-      "rank": 2,
-      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980112|S-1-5-21-883232822-274137685-4173207997-980113|ACLCapability|WriteOwner||",
-      "relation": "ACLCapability",
-      "capability": "WriteOwner",
-      "source": "S-1-5-21-883232822-274137685-4173207997-980112",
-      "sourceName": "EX01U2@TESTLAB.LOCALE",
-      "target": "S-1-5-21-883232822-274137685-4173207997-980113",
-      "targetName": "EX01G1@TESTLAB.LOCALE",
-      "score": 0.675893,
-      "coverage": 1.0,
-      "groundTruthPositive": true
-     },
-     {
-      "rank": 3,
-      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980114|S-1-5-21-883232822-274137685-4173207997-980115|HasSession|HasSession||",
-      "relation": "HasSession",
-      "capability": "HasSession",
-      "source": "S-1-5-21-883232822-274137685-4173207997-980114",
-      "sourceName": "EX01C1@TESTLAB.LOCALE",
-      "target": "S-1-5-21-883232822-274137685-4173207997-980115",
-      "targetName": "EX01M@TESTLAB.LOCALE",
-      "score": 0.675893,
-      "coverage": 1.0,
-      "groundTruthPositive": false
-     },
-     {
-      "rank": 4,
-      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980111|S-1-5-21-883232822-274137685-4173207997-980112|ACLCapability|GenericAll||",
-      "relation": "ACLCapability",
-      "capability": "GenericAll",
-      "source": "S-1-5-21-883232822-274137685-4173207997-980111",
-      "sourceName": "EX01U1@TESTLAB.LOCALE",
-      "target": "S-1-5-21-883232822-274137685-4173207997-980112",
-      "targetName": "EX01U2@TESTLAB.LOCALE",
-      "score": 0.667857,
-      "coverage": 1.0,
-      "groundTruthPositive": true
-     },
-     {
-      "rank": 5,
-      "key": "transition_dependency|permission_dependency|S-1-5-21-883232822-274137685-4173207997-980115|S-1-5-21-883232822-274137685-4173207997-980118|ACLCapability|WriteOwner||",
-      "relation": "ACLCapability",
-      "capability": "WriteOwner",
-      "source": "S-1-5-21-883232822-274137685-4173207997-980115",
-      "sourceName": "EX01M@TESTLAB.LOCALE",
-      "target": "S-1-5-21-883232822-274137685-4173207997-980118",
-      "targetName": "EX01M2@TESTLAB.LOCALE",
-      "score": 0.667857,
-      "coverage": 1.0,
-      "groundTruthPositive": true
-     }
-    ],
-    "candidateCount": 5
-   },
    "static_dijkstra": {
     "metrics": {
      "returned": 5,
@@ -1083,7 +891,6 @@
    "means": {
     "q_over_dp": 0.992472,
     "q_minus_static": 9.38109,
-    "q_minus_bfs": 9.38109,
     "q_minus_replan": 3.739707,
     "dp_regret": 0.245779,
     "switch_accuracy_weighted": 0.999812,

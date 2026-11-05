@@ -217,11 +217,11 @@ def plan(source):
         claims.append('Local administrator relationships are observed')
     # Reachability is checked by the real solver, not inferred from the scenario name.
     from rladpath.env.attack_path_env import AttackPathEnv
-    from rladpath.baselines.bfs import check_reachability_bfs
+    from rladpath.reachability import shortest_action_path
     try:
         env = AttackPathEnv(graph, actions, resolve_node(graph, 'AUTHENTICATED_ATTACKER'),
                             resolve_node(graph, 'RLAD-WIN02.AD.RLADPATH.COM'))
-        if check_reachability_bfs(env)[0]:
+        if shortest_action_path(env)[0]:
             claims.append('A modeled path to control RLAD-WIN02 can be evaluated')
     except ValueError:
         pass

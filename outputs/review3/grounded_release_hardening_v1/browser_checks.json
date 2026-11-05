@@ -1,0 +1,145 @@
+{
+ "passed": 32,
+ "total": 32,
+ "viewports": {
+  "desktop": [
+   1440,
+   900
+  ],
+  "narrow": [
+   390,
+   844
+  ]
+ },
+ "fixtureOnly": true,
+ "checks": [
+  {
+   "name": "/ redirects to /grounded",
+   "pass": true
+  },
+  {
+   "name": "Demo Mode is the default",
+   "pass": true
+  },
+  {
+   "name": "Demo navigation has only the two final pages",
+   "pass": true
+  },
+  {
+   "name": "brand link goes to /grounded",
+   "pass": true
+  },
+  {
+   "name": "desktop: /grounded has no horizontal overflow",
+   "pass": true
+  },
+  {
+   "name": "desktop: /grounded mentions no A3",
+   "pass": true
+  },
+  {
+   "name": "desktop: result view has no horizontal overflow (test fixture)",
+   "pass": true
+  },
+  {
+   "name": "desktop: result view mentions no A3",
+   "pass": true
+  },
+  {
+   "name": "desktop: /rl-final-results has no horizontal overflow",
+   "pass": true
+  },
+  {
+   "name": "desktop: /rl-final-results mentions no A3",
+   "pass": true
+  },
+  {
+   "name": "desktop: /rl-final-results shows the locked return 50,56",
+   "pass": true
+  },
+  {
+   "name": "desktop: /rl-final-results has no broken figure",
+   "pass": true
+  },
+  {
+   "name": "desktop: archive notice fits",
+   "pass": true
+  },
+  {
+   "name": "narrow: /grounded has no horizontal overflow",
+   "pass": true
+  },
+  {
+   "name": "narrow: /grounded mentions no A3",
+   "pass": true
+  },
+  {
+   "name": "narrow: result view has no horizontal overflow (test fixture)",
+   "pass": true
+  },
+  {
+   "name": "narrow: result view mentions no A3",
+   "pass": true
+  },
+  {
+   "name": "narrow: /rl-final-results has no horizontal overflow",
+   "pass": true
+  },
+  {
+   "name": "narrow: /rl-final-results mentions no A3",
+   "pass": true
+  },
+  {
+   "name": "narrow: /rl-final-results shows the locked return 50,56",
+   "pass": true
+  },
+  {
+   "name": "narrow: /rl-final-results has no broken figure",
+   "pass": true
+  },
+  {
+   "name": "narrow: archive notice fits",
+   "pass": true
+  },
+  {
+   "name": "legacy route opened in Demo Mode shows the archive notice",
+   "pass": true
+  },
+  {
+   "name": "Research / Archive Mode shows Tổng quan",
+   "pass": true
+  },
+  {
+   "name": "Research / Archive Mode shows Kết quả Review 2",
+   "pass": true
+  },
+  {
+   "name": "Research / Archive Mode shows Quá trình phát triển RL",
+   "pass": true
+  },
+  {
+   "name": "Research / Archive Mode shows Báo cáo",
+   "pass": true
+  },
+  {
+   "name": "Research / Archive Mode shows Phân tích grounded-v2",
+   "pass": true
+  },
+  {
+   "name": "Research / Archive Mode shows Kết quả RL cuối",
+   "pass": true
+  },
+  {
+   "name": "legacy route stays open after switching",
+   "pass": true
+  },
+  {
+   "name": "no uncaught exception from app code",
+   "pass": true
+  },
+  {
+   "name": "no HTTP 5xx",
+   "pass": true
+  }
+ ]
+}

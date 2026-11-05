@@ -12,7 +12,7 @@ beforeEach(()=>{
   for(const method of ['getDatasets','getAvailableSources','getAvailableTargets','getPrecomputedPaths','getGraph','getTrainingHistory','getResearchReport','getRiskResearchReport'] as const)vi.spyOn(dataProvider,method).mockImplementation(provider[method].bind(provider) as never)
 })
 
-const liveReport={analysis_schema_version:1,source_id:'virtual',target_id:'target',goal_mode:'OBJECT_CONTROL',goal_interpretation:'control',max_steps:3,action_model_version:'v2',objective_note:'test evidence',bfs:{reachable:true},dijkstra:{reachable:true},trainability:{},summary:{},runs:[{seed:87,status:'completed',evaluation_status:'evaluated_unsuccessful',trained:{success:false,path_length:3,total_reward:-17,termination_reason:'max_steps'}}],security_choke_points:{unique_paths:6},remediation:[],limitations:[]}
+const liveReport={analysis_schema_version:1,source_id:'virtual',target_id:'target',goal_mode:'OBJECT_CONTROL',goal_interpretation:'control',max_steps:3,action_model_version:'v2',objective_note:'test evidence',dijkstra:{reachable:true},trainability:{},summary:{},runs:[{seed:87,status:'completed',evaluation_status:'evaluated_unsuccessful',trained:{success:false,path_length:3,total_reward:-17,termination_reason:'max_steps'}}],security_choke_points:{unique_paths:6},remediation:[],limitations:[]}
 it('retains exported fixtures and new snapshots alongside E1, choosing primary by metadata',async()=>{
   vi.spyOn(dataProvider,'getDatasets').mockResolvedValue([
     {id:'E1_ENTERPRISE_MAIN',name:'E1'},
@@ -78,6 +78,7 @@ it('uses training defaults supplied by the registered dataset instead of a histo
 })
 
 it('uses the complete project navigation and persists appearance across routes and remount',async()=>{
+  localStorage.setItem('rladpath-display-mode','research')   // legacy page: its navigation entry exists in Research / Archive Mode
   const view=render(<MemoryRouter initialEntries={['/settings']}><App/></MemoryRouter>)
   const appearance=await screen.findByLabelText('Phong cách giao diện')
   expect(screen.getAllByRole('link').filter(l=>l.getAttribute('aria-current')==='page')).toHaveLength(1)

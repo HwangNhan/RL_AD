@@ -3,6 +3,7 @@
 The ZIP fixture is built in-memory with real SIDs so the locked entry/target semantics apply; nothing under
 datasets/ is touched. Only the smoke-style tests drive a full worker run.
 """
+import subprocess
 import json
 import time
 import zipfile
@@ -45,6 +46,22 @@ def auto_zip(path, *, salt='a'):
     return Path(path)
 
 
+def stop_workers():
+    """Stop and wait for every worker this module started, before its process tables are dropped. A Popen dropped unwaited raises
+    ResourceWarning whenever it is collected, which then fails whichever test happens to be running."""
+    for table in (api.V2_PROCS, api.V22_PROCS, api.UNIFIED_PROCS, api.AUTO_PROCS):
+        for entry in list(table.values()):
+            process = entry[0]
+            if process.poll() is None:
+                process.terminate()
+            try:
+                process.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=30)
+        table.clear()
+
+
 @pytest.fixture(scope='module')
 def client(tmp_path_factory):
     tmp = tmp_path_factory.mktemp('auto')
@@ -56,9 +73,12 @@ def client(tmp_path_factory):
                         ('V2_PROCS', {}), ('V22_PROCS', {}), ('UNIFIED_PROCS', {}), ('AUTO_PROCS', {})):
         patch.setattr(api, name, value)
     api.clear_dataset_cache()
-    with live_client() as http:
-        yield http
-    patch.undo()
+    try:
+        with live_client() as http:
+            yield http
+    finally:
+        stop_workers()
+        patch.undo()
 
 
 @pytest.fixture(scope='module')

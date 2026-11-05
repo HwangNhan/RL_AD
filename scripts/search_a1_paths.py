@@ -47,7 +47,7 @@ for u in users:
         if env.is_goal(s0):
             continue
         
-        # Simple BFS
+        # Simple layer-by-layer search
         queue = deque([(s0, [])])
         visited = {s0}
         found_path = None

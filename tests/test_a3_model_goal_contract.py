@@ -187,7 +187,7 @@ def test_analysis_clones_keep_custom_effective_goal(monkeypatch):
         return result
     monkeypatch.setattr(AttackPathEnv,'clone',observe)
     report=analyze(env,seeds=[42],episodes=10,remediation_limit=1)
-    assert report['bfs']['reachable'] is True
+    assert report['dijkstra']['reachable'] is True
     assert report['goal_spec'] == env.goal_spec
     assert report['remediation']
     assert len(seen)>=2
@@ -261,12 +261,12 @@ def test_http_registered_goal_matches_environment(tmp_path,monkeypatch,mode,reac
     reference = AttackPathEnv(graph,actions,'S','G2',5,'MEMBERSHIP_REACHED',goal_spec=scenario['goal_spec'])
     readiness=preflight(config_path,[registry/'nested.yaml'],root,max_steps=5)
     assert readiness['scenarios'][0]['goal_spec']==reference.goal_spec
-    assert readiness['scenarios'][0]['bfs']['reachable']==reachable
+    assert readiness['scenarios'][0]['dijkstra']['reachable']==reachable
     cli=subprocess.run([sys.executable,str(Path(__file__).resolve().parents[1]/'run_pipeline.py'),'baseline',
         '--dataset-config',str(config_path),'--scenario-file',str(registry/'nested.yaml'),
         '--max-steps','5','--output-dir',str(root/'cli')],capture_output=True,text=True)
     assert cli.returncode==0,cli.stderr
-    assert json.loads(next((root/'cli').rglob('bfs_result.json')).read_text())['reachable']==reachable
+    assert json.loads(next((root/'cli').rglob('shortest_path_result.json')).read_text())['reachable']==reachable
     assert json.loads(next((root/'cli').rglob('run_metadata.json')).read_text())['goal_spec']==reference.goal_spec
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0))
@@ -284,7 +284,7 @@ def test_http_registered_goal_matches_environment(tmp_path,monkeypatch,mode,reac
         with urllib.request.urlopen(base+'/api/datasets/synthetic/scenarios') as response:
             rows = json.load(response)
         assert rows[0]['goalSpec']['membership_mode'] == mode
-        for algorithm in ('bfs','dijkstra'):
+        for algorithm in ('dijkstra',):
             request = urllib.request.Request(base+'/api/path-analysis',
                 data=json.dumps(dict(datasetId='synthetic',scenarioId='nested',maxSteps=5,algorithm=algorithm)).encode(),
                 headers={'Content-Type':'application/json'})

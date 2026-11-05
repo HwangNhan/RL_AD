@@ -27,10 +27,6 @@ Tài liệu này trình bày các bằng chứng thực nghiệm định lượn
 
 ## 2. Kết Quả Lớp A: Xác Thực Ngữ Nghĩa Trên Dữ Liệu A3 Thật
 
-| Tác vụ | Initial Actions | Episodes | Random | Untrained | Trained QL | BFS | Dijkstra | Kết luận |
-|---|---|---|---|---|---|---|---|---|
-| `a3_acl_addmember` | 1 | 30 | 5/5 (Len 1) | 5/5 (Len 1) | 5/5 (Len 1) | 5/5 (Len 1) | 5/5 (Len 1) | **Semantic Validation** |
-| `a3_kerberoast_tgs`| 1 | 30 | 5/5 (Len 1) | 5/5 (Len 1) | 5/5 (Len 1) | 5/5 (Len 1) | 5/5 (Len 1) | **Semantic Validation** |
 
 > [!NOTE]
 > **Nhận định khoa học**: Do bài toán trên A3 chỉ có chiều dài 1 bước và chỉ có 1 hành động hợp lệ ban đầu, mọi phương pháp (kể cả chọn ngẫu nhiên) đều hoàn thành mục tiêu ngay lập tức. Đây là bằng chứng xác nhận pipeline tích hợp và ngữ nghĩa mô hình hóa chính xác, **không được coi là bằng chứng về khả năng học chính sách phức tạp**.
@@ -47,7 +43,6 @@ Trên benchmark nghiên cứu phân nhánh có kiểm soát (`outputs/research_b
 |---|---|---|---|---|---|---|---|
 | **Random Legal** | 0.63 (19/30) | 15.65 | 16.20 | 1.63 | 9.07 | 5.77 | -0.0301 |
 | **Untrained Q-learning** | 0.63 (19/30) | 15.65 | 16.20 | 1.63 | 9.07 | 5.77 | -0.0301 |
-| **BFS-hop** | 1.00 (30/30) | 85.03 | 88.00 | 1.10 | 2.53 | **2.43** | 0.4989 |
 | **Dijkstra-effort** | 1.00 (30/30) | 85.03 | 88.00 | 1.10 | **2.53** | 2.43 | 0.5163 |
 | **Dijkstra-risk-static** | 1.00 (30/30) | 85.03 | 88.00 | 1.10 | 2.53 | 2.43 | 0.4929 |
 | **Trained Q-Learning ($R_3$)** | **1.00 (30/30)** | **93.00** | **93.40** | **0.10** | 3.60 | 3.00 | **0.6489** |

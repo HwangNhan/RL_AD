@@ -23,7 +23,7 @@ def client(tmp_path_factory):
                         ('TASKS_DIR', tmp / 'tasks'), ('JOBS_DIR', tmp / 'jobs'), ('V2_JOBS_DIR', tmp / 'v2jobs'),
                         ('V22_JOBS_DIR', tmp / 'v22jobs'), ('UNIFIED_JOBS_DIR', tmp / 'unifiedjobs'),
                         ('GRAPH_CACHE_DIR', tmp / 'graph-cache'), ('V2_PROCS', {}), ('V22_PROCS', {}),
-                        ('UNIFIED_PROCS', {})):
+                        ('UNIFIED_PROCS', {}), ('AUTO_PROCS', {})):  # a live worker left by another module -> 429
         patch.setattr(api, name, value)
     api.clear_dataset_cache()
     with live_client() as http:
@@ -69,7 +69,7 @@ def test_create_analysis_poll_status_and_fetch_result(client, dataset_id):
     # and ground-truth completeness are still verified end to end.
     assert body['choke_points'] == []
     assert body['ground_truth_status'] == 'complete'
-    assert body['routes'] and body['routes'][0]['method'] == 'bfs'
+    assert body['routes'] and body['routes'][0]['method'] == 'shortest_hops'
 
 
 def test_result_before_completion_is_409_not_a_guess(client, dataset_id):

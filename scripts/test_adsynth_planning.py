@@ -43,7 +43,7 @@ def main():
         found = 0
         for u in all_users[:100]:
             env = AttackPathEnv(G, actions, u, t_sid, goal_mode=goal, max_steps=8)
-            res = plan(env, algorithm='bfs', max_states=1000, max_seconds=0.3)
+            res = plan(env, algorithm='dijkstra', max_states=1000, max_seconds=0.3)
             if res.get('status') == 'found':
                 found += 1
                 path = res['path']

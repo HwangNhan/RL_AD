@@ -24,7 +24,7 @@ export class ArtifactDataProvider implements DataProvider {
     const graph=adaptRunToGraph(run),catalog=Array.isArray(run.actions)?run.actions:[]
     const label=(id:string)=>graph?.nodes.find(n=>n.id===id)?.name??id
     const first=report.runs[0],record=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'?v as Record<string,unknown>:{}
-    const plan=query.algorithm==='bfs'?report.bfs:query.algorithm==='dijkstra'?report.dijkstra:record(first?.trained)
+    const plan=query.algorithm==='dijkstra'?report.dijkstra:record(first?.trained)
     const score=query.algorithm==='qlearning'?plan:record(plan.score)
     if(!Array.isArray(plan.path)||plan.path.some(id=>typeof id!=='string'))return []
     const ids=plan.path as string[],found=ids.map(id=>catalog.find(a=>(a.action_id??a.id)===id))

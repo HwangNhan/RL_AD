@@ -105,10 +105,10 @@ def test_controls_create_no_candidate_and_inconclusive_is_not_unreachable(snapsh
     entry, domain = scenario['entry_sid'], scenario['target_domain_sid']
     for dataset in (val.ACL[0], val.ACL[2]):
         env = pr.task_env(val.build_env(snapshots[dataset], entry, domain))
-        prediction = pr.planner_prediction(env, 't', 'bfs')
+        prediction = pr.planner_prediction(env, 't', 'dijkstra')
         assert prediction['outcome'] == 'unreachable' and prediction['candidates'] == []
     abuse = pr.task_env(val.build_env(snapshots[val.ACL[1]], entry, domain))
-    limited = pr.planner_prediction(abuse, 't', 'bfs', max_states=1)
+    limited = pr.planner_prediction(abuse, 't', 'dijkstra', max_states=1)
     assert limited['outcome'] == 'inconclusive' and limited['candidate_shortfall_reason'] == 'planner_inconclusive'
 
 
@@ -116,7 +116,7 @@ def test_acl_abuse_path_replays_and_contains_the_expected_actions(snapshots):
     manifest = json.loads((val.BUNDLE / 'manifests/dataset-manifest.json').read_text(encoding='utf-8-sig'))
     scenario = next(s for s in manifest['scenarios'] if s['scenario_type'] == 'ACL_ABUSE')
     env = pr.task_env(val.build_env(snapshots[val.ACL[1]], scenario['entry_sid'], scenario['target_domain_sid']))
-    result = plan(env, 'bfs')
+    result = plan(env, 'dijkstra')
     assert result['status'] == 'found' and replay(env, result['path'])['success']
     assert [env.actions_dict[a]['type'] for a in result['path']] == ['ADD_MEMBER', 'DIRECTORY_REPLICATION_ACCESS']
 
@@ -135,7 +135,7 @@ def test_run_artifacts_pass_the_acceptance_gate_without_statistical_claims():
 def test_acl_predictions_are_greedy_replay_valid_and_unpadded():
     rows = [json.loads(line) for line in (RUNS[-1].parent / 'acl_predictions.jsonl').read_text(encoding='utf-8').splitlines()]
     abuse = [r for r in rows if r['snapshot_role'] == 'acl_abuse']
-    assert {r['method'] for r in abuse} == {'q_learning', 'bfs', 'dijkstra'}
+    assert {r['method'] for r in abuse} == {'q_learning', 'dijkstra'}
     assert all(r['replay_validity'] == 1.0 and r['reference_rank'] is not None for r in abuse)
     assert all(r['returned_candidate_count'] <= 3 and r['no_evidence_padding'] is True for r in abuse)
     q = [r for r in abuse if r['method'] == 'q_learning']

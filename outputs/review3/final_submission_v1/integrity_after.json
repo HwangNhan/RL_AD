@@ -1,0 +1,54 @@
+{
+ "taken": "2026-11-05 11:10:23 +0700",
+ "before_taken": "2026-11-05 11:01:27 +0700",
+ "groups": {
+  "evidence": {
+   "files": 26,
+   "unchanged": true,
+   "changed": []
+  },
+  "old_locked": {
+   "files": 32,
+   "unchanged": true,
+   "changed": []
+  },
+  "c5_baseline_core": {
+   "files": 10,
+   "unchanged": true,
+   "changed": []
+  },
+  "final_data": {
+   "files": 19,
+   "unchanged": true,
+   "changed": []
+  },
+  "tables_figures": {
+   "files": 35,
+   "unchanged": true,
+   "changed": []
+  },
+  "reports": {
+   "files": 13,
+   "unchanged": true,
+   "changed": []
+  },
+  "uat_docs": {
+   "files": 22,
+   "unchanged": true,
+   "changed": []
+  },
+  "a3_raw_zips": {
+   "files": 6,
+   "unchanged": true,
+   "changed": []
+  },
+  "grounded_source_frontend": {
+   "files": 11,
+   "unchanged": true,
+   "changed": []
+  }
+ },
+ "evidence_match_manifest": true,
+ "old_locked_match_records": true,
+ "all_unchanged": true
+}

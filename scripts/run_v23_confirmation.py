@@ -29,7 +29,7 @@ def verdict(clusters):
     others_pass = all(v for k, v in passed.items() if k != 't6_nested_switch')
     seeds = t6['seeds']
     partial = (others_pass and t6['gate']['means']['q_over_dp'] >= 0.90
-               and sum(s['q_minus_bfs'] > 0 for s in seeds) >= 4 and sum(s['q_minus_static'] > 0 for s in seeds) >= 4
+               and sum(s['q_minus_static'] > 0 for s in seeds) >= 4
                and sum(s['q_minus_replan'] > 0 for s in seeds) >= 4)
     return 'capacity_improved_partial_gate' if partial else 'v2_3_confirmation_failed'
 
@@ -64,7 +64,7 @@ def main():
             rows.append(row)
         gate = tu.cluster_gate(rows, amendment)
         clusters.append({'cluster': task['cluster'], 'episodes': episodes,
-                         'exact_values': {'dp': ref.v_dp, 'bfs': ref.v_bfs, 'static_dijkstra': ref.v_static,
+                         'exact_values': {'dp': ref.v_dp, 'static_dijkstra': ref.v_static,
                                           'replanning_dijkstra': ref.v_replan},
                          'seeds': rows, 'gate': gate})
         print(task['cluster'], gate['pass'], [k for k, v in gate['checks'].items() if not v],

@@ -93,23 +93,20 @@ def pathfinding(cfg, table, graph, actions, task, seeds, q):
     bl = cfg['baselines']
     rows = {}
     started = perf_counter()
-    bfs = pol.static_bfs_path(env, bl['planner_max_states'], bl['planner_max_seconds'])
     dj = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'], bl['planner_max_states'],
                                   bl['planner_max_seconds'])
     full_env = AttackPathEnv(graph, actions, ENTRY, task['target'], HORIZON, task['goal_mode'],
                              action_model_version='a3-capabilities-v2')
     from rladpath.planning import plan
-    full_bfs = plan(full_env, 'bfs', max_states=bl['planner_max_states'], max_seconds=bl['planner_max_seconds'])
+    full_search = plan(full_env, 'dijkstra', max_states=bl['planner_max_states'], max_seconds=bl['planner_max_seconds'])
     enumeration = gt.enumerate_minimal_paths(full_env, cfg['choke']['ground_truth_limits'])
     describe = lambda path: [(actions[a]['type'], actions[a].get('capability')) for a in (path or [])]  # noqa: E731
-    rows['planners'] = {'bfs_status': bfs['status'], 'bfs_path': describe(bfs.get('path')),
-                        'dijkstra_status': dj['status'], 'dijkstra_path': describe(dj.get('path')),
-                        'bfs_status_full_catalog': full_bfs['status'], 'slice_actions': len(env.actions_dict),
+    rows['planners'] = {'dijkstra_status': dj['status'], 'dijkstra_path': describe(dj.get('path')),
+                        'search_status_full_catalog': full_search['status'], 'slice_actions': len(env.actions_dict),
                         'catalog_actions': len(actions)}
     rows['exact_enumeration'] = {'status': enumeration['status'], 'minimal_paths': len(enumeration['paths']),
                                  'routes': [describe(p['actions']) for p in enumeration['paths']]}
     results = {}
-    results['bfs'] = pol.evaluate(env, pol.StaticPath(env, bfs.get('path'), 'bfs'), seeds)
     results['dijkstra'] = pol.evaluate(env, pol.StaticPath(env, dj.get('path'), 'dijkstra'), seeds)
     dp = pol.exact_dp(env, cfg['exact_dp']['max_states'])
     results['exact_dp'] = pol.evaluate(env, pol.TablePolicy(env, dp['table']), seeds)
@@ -140,13 +137,11 @@ def choke_ranking(cfg, graph, env, full_env, dp, task, seeds, q):
         table_q, _ = pol.train_q(env, seed, q)
         parts.append(ck.rollout_evidence(env, pol.QPolicy(env, table_q), seeds))
     bl = cfg['baselines']
-    bfs = pol.static_bfs_path(env, bl['planner_max_states'], bl['planner_max_seconds']).get('path')
     dj = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'], bl['planner_max_states'],
                                   bl['planner_max_seconds']).get('path')
     rankings = {'q_learning': ck.ranking_from_evidence(env.base_env, choke_run.merge_evidence(parts)),
                 'dp_policy': ck.ranking_from_evidence(env.base_env, ck.rollout_evidence(env, pol.TablePolicy(env, dp['table']),
                                                                                        seeds)),
-                'bfs': ck.ranking_from_evidence(env.base_env, [{'actions': bfs, 'weight': 1}] if bfs else []),
                 'dijkstra': ck.ranking_from_evidence(env.base_env, [{'actions': dj, 'weight': 1}] if dj else [])}
     dg = ck.dependency_graph(graph, env.actions_dict)
     identities = ck.identities_of(dg)
@@ -222,13 +217,13 @@ def main():
             graph, actions = data[role]
             env, full_env, rows, dp = pathfinding(cfg, table, graph, actions, task, seeds, q)
             results[goal][role] = rows
-            print(goal, role, rows['planners']['bfs_status'], rows['exact_enumeration'], flush=True)
+            print(goal, role, rows['planners']['search_status'], rows['exact_enumeration'], flush=True)
             if role == 'acl_abuse' and goal == 'replication':
                 choke = choke_ranking(cfg, graph, env, full_env, dp, task, seeds[:cfg['choke']['rollout_episodes']], q)
     reachable_abuse = results['replication']['acl_abuse']['exact_enumeration']['status'] == 'complete_reachable'
     unreachable_after = all(results[g][r]['exact_enumeration']['status'] == 'complete_unreachable'
-                            and results[g][r]['planners']['bfs_status'] == 'unreachable'
-                            and results[g][r]['planners']['bfs_status_full_catalog'] == 'unreachable'
+                            and results[g][r]['planners']['search_status'] == 'unreachable'
+                            and results[g][r]['planners']['search_status_full_catalog'] == 'unreachable'
                             and results[g][r]['simulation']['q_learning']['goal_rate'] == 0.0
                             for g in GOALS for r in ('restored', 'baseline'))
     verdict = {'ace_delta_0_1_0': checks['pass'], 'abuse_reachable_in_horizon': reachable_abuse,

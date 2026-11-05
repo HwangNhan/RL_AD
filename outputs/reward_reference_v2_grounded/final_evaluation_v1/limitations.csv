@@ -1,0 +1,22 @@
+metric,opponent,RL,opponent_value,improvement_favour_RL,ci95,groups_w_t_l,scope
+Expected return,Dijkstra -ln(ps) static-abort,50.5648,54.0655,-3.500624,"[-6.732172, -0.269076]","[1, 0, 9]",nominal attack quality
+Expected return,Greedy,50.5648,48.1493,2.415533,"[-0.916574, 5.74764]","[7, 0, 3]",nominal attack quality
+P(goal),Dijkstra -ln(ps) static-abort,0.6430,0.6527,-0.009646,"[-0.032615, 0.013324]","[2, 0, 8]",nominal attack quality
+P(goal),Greedy,0.6430,0.6164,0.026605,"[-0.001014, 0.054224]","[7, 0, 3]",nominal attack quality
+P(detected),Dijkstra -ln(ps) static-abort,0.2041,0.1681,-0.036006,"[-0.059597, -0.012415]","[1, 0, 9]",stealth
+P(detected),Greedy,0.2041,0.1978,-0.006265,"[-0.025425, 0.012896]","[4, 0, 6]",stealth
+Expected actions,Dijkstra -ln(ps) static-abort,3.5331,2.7973,-0.735763,"[-0.965748, -0.505778]","[0, 0, 10]",effort
+Expected actions,Greedy,3.5331,3.6013,0.068253,"[-0.011477, 0.147983]","[6, 0, 4]",effort
+Cold inference latency (s),Greedy,0.009527,0.953,0.943681,"[-0.644107, 2.531468]","[8, 0, 2]",RL: unpickle Q + 1st decision; Dijkstra: plan path; Greedy: fresh filter + 1st decision
+Warm / cached latency per decision (s),Dijkstra -ln(ps) static-abort,0.000065,0.000000,-6.4e-05,"[-0.000104, -2.5e-05]","[0, 0, 10]",RL: table in memory; Dijkstra: stored path; Greedy: per decision
+Warm / cached latency per decision (s),Greedy,0.000065,0.080,0.080241,"[-0.034078, 0.194559]","[10, 0, 0]",RL: table in memory; Dijkstra: stored path; Greedy: per decision
+Peak serving RAM (bytes),Greedy,5.915 MiB,1.925 MiB,-4183282.706111,"[-7874755.765768, -491809.646454]","[1, 0, 9]",RL: unpickle Q + 1st decision; Dijkstra: cold planning; Greedy: 1st decision
+Cached serving RAM (bytes),Dijkstra -ln(ps) static-abort,5.915 MiB,0.000 MiB,-6201783.117222,"[-10586427.678466, -1817138.555978]","[0, 0, 10]",RL: same as serving; Dijkstra: stored path only
+Training time (s),Dijkstra -ln(ps) static-abort,39.990,0.000000,-39.990366,"[-54.795321, -25.185412]","[0, 0, 10]",RL trains per task; baselines need none
+Training time (s),Greedy,39.990,0.000000,-39.990366,"[-54.795321, -25.185412]","[0, 0, 10]",RL trains per task; baselines need none
+Choke top-3 delta_V,Dijkstra -ln(ps) static-abort,22.7920,25.3803,-2.588219,"[-4.513554, -0.662884]","[2, 2, 6]","counterfactual edge removal, graph clone"
+Choke top-3 delta_V,Greedy,22.7920,20.8213,1.970769,"[-0.15215, 4.093688]","[6, 2, 2]","counterfactual edge removal, graph clone"
+Choke top-3 delta_P_goal,Dijkstra -ln(ps) static-abort,0.2339,0.2544,-0.020542,"[-0.033472, -0.007612]","[0, 3, 7]","counterfactual edge removal, graph clone"
+Alternative-edge coverage (share of optimal-attack occupancy removed),Dijkstra -ln(ps) static-abort,0.5380,0.7424,-0.204366,"[-0.300492, -0.108239]","[1, 0, 9]",counterfactual
+Share of entries with no path to goal after top-3 removal,Dijkstra -ln(ps) static-abort,0.3008,0.3000,0.000833,"[-0.001052, 0.002718]","[1, 9, 0]",counterfactual
+Share of entries with no path to goal after top-3 removal,Greedy,0.3008,0.3000,0.000833,"[-0.001052, 0.002718]","[1, 9, 0]",counterfactual

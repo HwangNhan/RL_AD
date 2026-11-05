@@ -1,0 +1,76 @@
+# R3 per-action security parameters = configs/v2_2_action_risk.yaml (unchanged rows, copied verbatim below) + 3 rows for the
+# capabilities the R3 catalogue adds (scaled_catalog.EXTENDED_ACTIONS). The V2.2 file is frozen and is not edited.
+# Rule for the new rows (no new number is invented): each is an ACL-derived CONTROL_OBJECT, so every numeric field is copied from
+# the existing CONTROL_OBJECT/GenericAll row. Only the reference labels differ, and they come from public sources:
+#   ForceChangePassword (User), AllExtendedRights (User): password reset -> MITRE T1098 Account Manipulation, Windows event 4724
+#     (Elastic prebuilt rule "Account Password Reset Remotely": https://www.elastic.co/guide/en/security/8.19/account-password-reset-remotely.html)
+#   ReadLAPSPassword (Computer): read of ms-Mcs-AdmPwd -> MITRE T1552 Unsecured Credentials, Windows event 4662
+#     (Splunk research detection: https://research.splunk.com/endpoint/02b712b6-5996-4537-b72a-cad3cb1bb3b4/ ;
+#      BloodHound edge: https://bloodhound.specterops.io/resources/edges/read-laps-password)
+# As in V2.2, labels never calibrate a number; every value stays a designed assumption (calibrated: false).
+# V2.2 per-action security parameters. EVERY value is a designed assumption (calibrated: false); nothing is measured.
+# New in V2.2: alert_sensitivity s(a). Detection at alert level l is p(a,l) = clip(base_detection * (1 + s(a) * l), 0, p_max).
+# With one shared factor for all actions the order of routes rarely changes with the alert level (V2/V2.1 finding: DP = static
+# Dijkstra). A per-action s(a) lets the cost of a route depend on the alert level.
+# Design rationale (assumption-level, not evidence about any SOC):
+#   AdminTo           low base detection but high sensitivity: remote administration blends in until an investigation is
+#                     open, then it is the first thing correlated.
+#   HasSession        medium sensitivity: credential access on a host depends partly on host telemetry, partly on the SOC.
+#   directory ACL edits (CONTROL_OBJECT, ADD_MEMBER)
+#                     low base detection and low sensitivity: each edit is an audit event, but routine administration
+#                     produces the same events, so they rarely open or escalate an investigation by themselves.
+# Revision note: the first fixture probe (alert_switch gap 0.89 < 1.0) showed that ACL base detection of 0.30-0.40 made the
+# ACL route worse than the remote-admin route at every alert level. The ACL rows were lowered once (0.10-0.18, s=0.2) to match
+# the stated design (long route, low detection). This single revision is recorded here; the fixtures are not tuned further.
+#   roasting / replication  noisy; replication is non-retryable and most visible.
+# Non-retryable (a failed attempt is not repeated; it is what makes failure-driven policy switches possible):
+#   AdminTo (a failed remote logon is logged and the account may lock), WriteDacl (a failed ACL rewrite is logged and
+#   often reverted), roasting and replication.
+# mitre_technique / windows_event_id are reference labels only; they do not calibrate any number.
+version: r3-action-risk-1
+calibrated: false
+parameter_status: designed_ordinal_assumption
+p_max: 0.95
+actions:
+  - {type: SESSION_CREDENTIAL_ACCESS, capability: HasSession, success_probability: 0.85, detection_probability: 0.20,
+     alert_sensitivity: 0.5, effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1003.001,
+     windows_event_id: "4624", provenance: v2_2_designed_assumption}
+  - {type: ADMIN_ACCESS, capability: AdminTo, success_probability: 0.92, detection_probability: 0.15,
+     alert_sensitivity: 3.0, effort_cost: 1.5, alert_increment: 1, retryable: false, mitre_technique: T1021.002,
+     windows_event_id: "4624", provenance: v2_2_designed_assumption}
+  - {type: CONTROL_OBJECT, capability: GenericAll, success_probability: 0.92, detection_probability: 0.15,
+     alert_sensitivity: 0.2, effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1222.001,
+     windows_event_id: "5136", provenance: v2_2_designed_assumption}
+  - {type: CONTROL_OBJECT, capability: WriteDacl, success_probability: 0.90, detection_probability: 0.18,
+     alert_sensitivity: 0.2, effort_cost: 2.5, alert_increment: 1, retryable: false, mitre_technique: T1222.001,
+     windows_event_id: "5136", provenance: v2_2_designed_assumption}
+  - {type: CONTROL_OBJECT, capability: WriteOwner, success_probability: 0.90, detection_probability: 0.15,
+     alert_sensitivity: 0.2, effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1222.001,
+     windows_event_id: "5136", provenance: v2_2_designed_assumption}
+  - {type: CONTROL_OBJECT, capability: GenericWrite, success_probability: 0.90, detection_probability: 0.12,
+     alert_sensitivity: 0.2, effort_cost: 1.5, alert_increment: 1, retryable: true, mitre_technique: T1098,
+     windows_event_id: "5136", provenance: v2_2_designed_assumption}
+  - {type: CONTROL_OBJECT, capability: Owns, success_probability: 0.95, detection_probability: 0.10,
+     alert_sensitivity: 0.2, effort_cost: 1.0, alert_increment: 1, retryable: true, mitre_technique: T1222.001,
+     windows_event_id: "4662", provenance: v2_2_designed_assumption}
+  - {type: ADD_MEMBER, capability: AddMember, success_probability: 0.95, detection_probability: 0.15,
+     alert_sensitivity: 0.2, effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1098,
+     windows_event_id: "4728", provenance: v2_2_designed_assumption}
+  - {type: KEY_CREDENTIAL_ACCESS, capability: AddKeyCredentialLink, success_probability: 0.88, detection_probability: 0.40,
+     alert_sensitivity: 0.4, effort_cost: 2.5, alert_increment: 1, retryable: true, mitre_technique: T1098,
+     windows_event_id: "5136", provenance: v2_2_designed_assumption}
+  - {type: ASREP_ROAST, capability: dontreqpreauth, success_probability: 0.85, detection_probability: 0.50,
+     alert_sensitivity: 0.8, effort_cost: 3.5, alert_increment: 2, retryable: false, mitre_technique: T1558.004,
+     windows_event_id: "4768", provenance: v2_2_designed_assumption}
+  - {type: KERBEROAST, capability: hasspn, success_probability: 0.85, detection_probability: 0.50,
+     alert_sensitivity: 0.8, effort_cost: 3.5, alert_increment: 2, retryable: false, mitre_technique: T1558.003,
+     windows_event_id: "4769", provenance: v2_2_designed_assumption}
+  - {type: DIRECTORY_REPLICATION_ACCESS, capability: GetChanges+GetChangesAll, success_probability: 0.80,
+     detection_probability: 0.60, alert_sensitivity: 0.5, effort_cost: 5.0, alert_increment: 3, retryable: false,
+     mitre_technique: T1003.006, windows_event_id: "4662", provenance: v2_2_designed_assumption}
+  - {type: CONTROL_OBJECT, capability: AllExtendedRights, success_probability: 0.92, detection_probability: 0.15, alert_sensitivity: 0.2, effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1098,
+     windows_event_id: "4724", provenance: r3_copied_from_control_object_genericall}
+  - {type: CONTROL_OBJECT, capability: ForceChangePassword, success_probability: 0.92, detection_probability: 0.15, alert_sensitivity: 0.2, effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1098,
+     windows_event_id: "4724", provenance: r3_copied_from_control_object_genericall}
+  - {type: CONTROL_OBJECT, capability: ReadLAPSPassword, success_probability: 0.92, detection_probability: 0.15, alert_sensitivity: 0.2, effort_cost: 2.0, alert_increment: 1, retryable: true, mitre_technique: T1552,
+     windows_event_id: "4662", provenance: r3_copied_from_control_object_genericall}

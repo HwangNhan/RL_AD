@@ -20,8 +20,7 @@ it('adapts R3 aggregates, planner scores, and structured replay path without inf
     action_model_version: 'a3-capabilities-v2', environment_semantics_version: 'security-mdp-v3',
     reward_profile: 'R3_SECURITY_AWARE_V1',
     hyperparameters: {exploration_strategy: 'type_balanced', reverse_episode_replay: true},
-    comparison: {valid: true, shared_contract: {dataset_id: 'DS'}, objective_alignment: {aligned: false}, methods: {bfs: {status: 'found'}}},
-    bfs: {status: 'found', path: ['A'], path_length: 1, replay: {success: true}, score: {total_reward: 93, discounted_return: 93, total_cost: 1.5, detection_exposure: .2, termination_reason: 'goal'}},
+    comparison: {valid: true, shared_contract: {dataset_id: 'DS'}, objective_alignment: {aligned: false}, methods: {}},
     dijkstra: {status: 'inconclusive', reachable: null, limit_reason: 'max_states'},
     representative_policy_selection: {selected_seed: 42, trace_replay_verified: true, representative_successful_path: {success: true, action_ids: ['A'], length: 1}},
     runs: [{seed: 42, evaluation_seed_count: 20, successful_evaluations: 3, success_rate: .15, mean_return: 7, trace_replay_verified: true, replay_passed_count: 3, failed_trace_count: 17, representative_successful_path: {success: true, action_ids: ['A']}}],
@@ -30,9 +29,6 @@ it('adapts R3 aggregates, planner scores, and structured replay path without inf
   const view = adaptAnalysisReport(report)
   expect(view.qLearning.evaluationSamples).toBe(20)
   expect(view.qLearning.representativePath).toEqual(['A'])
-  expect(view.bfs.replayPassed).toBe(true)
-  expect(view.bfs.scoreReturn).toBe(93)
-  expect(view.bfs.totalCost).toBe(1.5)
   expect(view.dijkstra.status).toBe('inconclusive')
   expect(view.comparison.sharedContract).toEqual({dataset_id: 'DS'})
 })
@@ -41,7 +37,7 @@ it('does not infer Candidate B metadata or draw an unverified R3 path', () => {
   const report = {
     analysis_schema_version: 3, source_id: 'U', target_id: 'T', goal_mode: 'OBJECT_CONTROL', max_steps: 6,
     action_model_version: 'a3-capabilities-v2', reward_profile: 'R3_SECURITY_AWARE_V1',
-    bfs: {}, dijkstra: {}, comparison: {}, summary: {},
+    dijkstra: {}, comparison: {}, summary: {},
     representative_policy_selection: {representative_successful_path: {success: true, action_ids: ['A']}, trace_replay_verified: false},
     runs: [{seed: 42, evaluation_status: 'inconclusive', representative_successful_path: {success: true, action_ids: ['A']}, trace_replay_verified: false, replay_passed_count: 0}],
   }

@@ -1,0 +1,61 @@
+# reward_profile_rigaki_goel_v1 - new, separate profile (owner approval 2026-11-04). reward_reference_v1 and every earlier
+# result stay as they are; nothing here edits a locked file. Status: smoke only - no 15x5, no 41 report entries, no freeze.
+profile: reward_profile_rigaki_goel_v1
+version: 1
+status: SMOKE_ONLY
+
+reward:
+  formula: "R(s,a,s') = -1 + 100*I(goal) - 50*I(detected)"
+  step: -1.0
+  goal: 100.0
+  detection: -50.0
+  net:
+    normal_success: -1
+    failure: -1
+    goal: 99
+    detected: -51
+    masked_action_not_taken: 0
+    dead_end_extra: 0
+    horizon_exhausted_extra: 0
+  goal_and_detection_same_step: detection has priority (-51); the standard transition makes them exclusive
+  solver_deadline: inconclusive, no reward, not an MDP terminal
+  source: >
+    Rigaki, Lukas, Catania & Garcia, ICAART 2024, DOI 10.5220/0012391800003636: -1 per step, +100 goal, -50 detected.
+    Simulation weights with a published precedent, not measured costs.
+
+transition:
+  pf: Uniform(0.0, 0.2)
+  pd: Uniform(0.0, 0.2)
+  ps: 1 - pf - pd
+  checks: {pf: [0.0, 0.2], pd: [0.0, 0.2], ps: [0.6, 1.0], sum_tolerance: 1.0e-12}
+  sampling: once per stable edge per experiment instance; never per episode, never per transition
+  rng: sha256-uniform53-v1   # U = (first 64 bits of SHA-256(namespace|seed|component|edge_key)) >> 11, times 2^-53
+  namespace: reward_profile_rigaki_goel_v1/edge-probabilities
+  python_hash_used: false
+  edge_identity_fields: [id, type, capability, source, target, actor, member, permission_holder, permission_mode]
+  manifest_seed: 20261104
+  outcomes_per_execution: exactly one of success (ps), failure (pf), detection (pd); one uniform draw when sampling
+  failure: reward -1, non-terminal, the edge becomes Failed and is masked for the rest of the episode (no retry, any edge)
+  detection: reward -51, terminal at once
+  success: reward -1, or +99 when the goal is reached (terminal)
+  not_crn: >
+    Only pf/pd/ps are shared. No fixed outcome per edge, no shared RNG stream between policies. Q-learning samples outcomes,
+    DP and the exact evaluator use exact expectations, Dijkstra uses ps.
+  source: >
+    Uniform(0, 0.2) for failure and detection is the generic published simulation assumption the owner selected (named
+    'Goel' in the profile name). Its bibliographic details are NOT recorded or verified in this repository. It is NOT an
+    empirical probability of any specific Active Directory technique.
+
+protocol:
+  horizon: H = d* + 1 (experiment protocol, not part of the reward profile)
+  horizon_exhausted: ends the episode, no extra action, no extra reward
+
+implementation:
+  reward: src/rladpath/env/reward_grounded_v2.py
+  transition_and_manifest: src/rladpath/env/grounded_transition_v2.py
+  exact_dp_and_evaluation: src/rladpath/env/grounded_exact_eval_v2.py
+  baselines: src/rladpath/experiment_v2/grounded_static_baselines.py
+  q_trainer: src/rladpath/training/grounded_q_trainer_v2.py
+  fixture: src/rladpath/env/grounded_fixture_v2.py
+  runner: scripts/reward_grounded_v2_smoke.py
+  results_dir: outputs/reward_reference_v2_grounded/

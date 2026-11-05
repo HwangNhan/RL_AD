@@ -17,12 +17,11 @@ function result(methods:Record<string,unknown>):UnifiedResult {
     dataset:{dataset_id:'DS',entry:'U',entry_name:'EntryUser',target:'G',target_name:'TargetGroup',goal_mode:'OBJECT_CONTROL',horizon:8},
     integrity:{risk_frozen:true,q_frozen:true},graph_summary:{nodes:2,edges:1},routes:[],
     adaptive_gate:{pass:true,reasons:[],uses_q_table_or_outcomes:false},methods,
-    win_tie_loss:{bfs:{win:5,tie:0,loss:0,seeds:5}},choke_points:[],limitations:[],
+    win_tie_loss:{},choke_points:[],limitations:[],
     artifact_manifest:{result_path:'x'}} as unknown as UnifiedResult
 }
 const real = () => ({
   q_learning:method('learner','maximize_discounted_state_dependent_return',66.225926,0.927279,0.05739,0.98266,5.709037,{qOverDp:0.989531}),
-  bfs:method('baseline','minimize_hop_count',58.44069,0.842154,0.075561,0.967124,5.065408),
   dijkstra:method('baseline','minimize_static_additive_cost',58.44069,0.842154,0.075561,0.967124,5.065408),
   replanning_dijkstra:method('baseline','minimize_expected_cost_replanning_on_every_decision',63.426682,0.904822,0.083439,1.030332,5.454419),
   exact_dp:method('oracle','upper_bound_not_a_baseline',66.92657,0.931807,0.054992,0.975742,5.684521),
@@ -50,14 +49,12 @@ it('marks Q-learning best where it leads: return, success, gap to DP, blocked pr
   for (const header of [/Expected return/,/Thành công/,/Khoảng cách tới DP/,/Bị chặn/])
     expect(cellOf(table,'q_learning',header)).toHaveAttribute('data-best','true')
   expect(cellOf(table,'q_learning',/Khoảng cách tới DP/)).toHaveTextContent('0,701')
-  expect(cellOf(table,'bfs',/Khoảng cách tới DP/)).toHaveTextContent('8,486')
 })
 
-it('does not hide the metrics where a baseline leads: detections and expected steps go to BFS/Dijkstra',()=>{
+it('does not hide the metrics where a baseline leads: detections and expected steps go to Dijkstra',()=>{
   const table = open(real())
   for (const header of [/Phát hiện/,/Số bước kỳ vọng/]) {
     expect(cellOf(table,'q_learning',header)).not.toHaveAttribute('data-best')
-    expect(cellOf(table,'bfs',header)).toHaveAttribute('data-best','true')
     expect(cellOf(table,'dijkstra',header)).toHaveAttribute('data-best','true')
   }
 })

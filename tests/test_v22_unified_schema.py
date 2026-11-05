@@ -29,9 +29,9 @@ def test_each_required_top_level_field_is_enforced(field):
         validate(doc)
 
 
-def test_adaptive_comparison_requires_q_learning_bfs_dijkstra_and_a_win_tie_loss_table():
+def test_adaptive_comparison_requires_q_learning_dijkstra_and_a_win_tie_loss_table():
     doc = deepcopy(EXAMPLE)
-    del doc['methods']['bfs']
+    del doc['methods']['dijkstra']
     with pytest.raises(jsonschema.ValidationError):
         validate(doc)
     doc = deepcopy(EXAMPLE)

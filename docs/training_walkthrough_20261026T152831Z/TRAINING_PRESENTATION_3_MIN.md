@@ -3,7 +3,6 @@
 > Nói chậm, khoảng 400–450 từ. Số liệu từ run `bb3f3f65d03c43a3947ea15e2fe12bfe`. Chi tiết: [FULL_TRAINING_WALKTHROUGH.md](FULL_TRAINING_WALKTHROUGH.md).
 
 **(0:00–0:30) Bài toán.**
-"Nhóm em làm việc **offline** trên dữ liệu SharpHound của một AD Lab và trên dữ liệu ADSynth. Hệ thống không kết nối AD thật và không thực thi hành động nào. Câu hỏi: trong mô hình mà mỗi hành động có thể thất bại và có thể bị phát hiện, một tác tử **học tăng cường (Q-learning)** chọn đường tốt đến mức nào so với BFS, Dijkstra và lời giải tối ưu chính xác (DP)?"
 
 **(0:30–1:15) Dữ liệu và task.**
 "ZIP được kiểm tra an toàn, nhập thành dataset, dựng đồ thị khả năng rồi sinh các hành động như AdminTo, HasSession, WriteOwner, GenericAll. Hệ thống **tự chọn task** chỉ bằng cấu trúc và liệt kê chính xác, không đọc kết quả huấn luyện, nên không chọn task cho RL trông tốt. Trước khi train có một **cổng cơ hội thích nghi**: nếu chính sách tối ưu không khác kế hoạch tĩnh thì không train. Dữ liệu AD Lab thật của em có một đường duy nhất nên cổng không đạt; hệ thống vẫn trả đường và hai nút thắt, **không phải RL thất bại**."
@@ -12,7 +11,6 @@
 "Môi trường có trạng thái gồm các đối tượng đã kiểm soát, mức cảnh báo và hành động không-retry đã hỏng. Phần thưởng: +100 khi tới đích, trừ 1 mỗi bước, trừ chi phí công sức, trừ 4 lần mức tăng cảnh báo khi bị phát hiện, −5 khi thất bại, −50 khi bị chặn. Q-learning dạng bảng: alpha 0,5 giảm theo căn số lần thăm, gamma 1, epsilon từ 1 xuống 0,05 theo mỗi episode, **10.000 episode, 5 seed, mỗi seed một Q-table mới**, có replay ngược episode. Cấu hình **Candidate C** được chọn bằng quy tắc cam kết trước rồi đóng băng."
 
 **(2:00–2:40) Đánh giá.**
-"Sau train, chính sách tham lam được đóng băng và đánh giá **chính xác**, không lấy mẫu, cùng môi trường với các baseline. Trên task mẫu: BFS và Dijkstra tĩnh 58,4; Dijkstra lập lại 63,4; **Q-learning 66,2**; DP tối ưu 66,9. **Q/DP = 0,9895** — là tỉ lệ giá trị so với oracle, không phải độ chính xác. Q thắng cả ba baseline ở 5/5 seed, nhưng DP là cận trên nên Q không vượt DP."
 
 **(2:40–3:00) Giới hạn trung thực.**
 "Xác suất là **giả định thiết kế**, chưa hiệu chỉnh từ SOC. Độ ổn định reward chỉ là chẩn đoán, **chưa chứng minh hội tụ**. Trên hai cấu trúc phức tạp hơn, t4 và t6, Q-learning chưa đạt cổng (Q/DP 0,91 và 0,62); thử V2.3 cải thiện nhưng vẫn chưa đạt nên không được thăng cấp. Nút thắt do **kiểm chứng gỡ thử trên bản sao đồ thị** xác nhận, không phải do RL. Bước tiếp theo là cấu hình AD thật có nhiều tuyến, thu thập lại và hiệu chỉnh rủi ro từ log."

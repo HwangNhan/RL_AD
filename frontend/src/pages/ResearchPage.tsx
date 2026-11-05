@@ -49,7 +49,7 @@ function exportCsv(report:ResearchReport) {
 
 const descriptions: Record<string, string> = {
   'Huấn luyện RL': 'Chọn điểm bắt đầu, mục tiêu và số lượt học. Python sẽ tính toán và hiển thị kết quả bên dưới.',
-  'So sánh thuật toán': 'Đối chiếu BFS, Dijkstra và Q-learning trên cùng bài toán; đọc đúng mục tiêu tối ưu của từng phương pháp.',
+  'So sánh thuật toán': 'Đối chiếu Dijkstra và Q-learning trên cùng bài toán; đọc đúng mục tiêu tối ưu của từng phương pháp.',
   'Ứng viên nút thắt': 'Tìm đối tượng và hành động ảnh hưởng đến nhiều đường đã lấy mẫu.',
   'Mô phỏng khắc phục': 'So sánh trước–sau trên bản sao đồ thị, không áp dụng thay đổi lên AD Lab.',
   'Báo cáo thực nghiệm': 'Xem nguồn gốc, mọi seed đã ghi nhận và tải bằng chứng của kết quả đang xem.',
@@ -410,7 +410,7 @@ function ResearchContent({
                       ))}
                     </select>
                   </label>
-                  <RemediationEvidence remediation={remed} before={object(remed.before_bfs ?? report.bfs)} risk={!!report.risk_model}/>
+                  <RemediationEvidence remediation={remed} before={object(remed.before_dijkstra ?? report.dijkstra)} risk={!!report.risk_model}/>
                   {report.risk_model && <RiskEvidence report={report}/>}
                 </>
               ) : (
@@ -432,8 +432,8 @@ function ResearchContent({
                       {report.remediation.map((r,i) => (
                         <tr key={i}>
                           <td>{candidateLabel(r.candidate)}</td>
-                          <td>{reachability(object(r.after_bfs))}</td>
-                          <td>{display(object(r.after_bfs).path_length)}</td>
+                          <td>{reachability(object(r.after_dijkstra))}</td>
+                          <td>{display(object(r.after_dijkstra).path_length)}</td>
                           <td>{display(object(r.old_policy_evaluation).success)}</td>
                         </tr>
                       ))}
@@ -450,7 +450,7 @@ function ResearchContent({
             <p className="text-sm text-neutral mt-2">{report.objective_note}</p>
             <p className="text-sm text-neutral mt-2">{report.limitations.join(' · ')}</p>
             <Evidence title="So sánh ngẫu nhiên / chưa học / đã học" value={report.summary}/>
-            <Evidence title="Mốc BFS và Dijkstra" value={{bfs:report.bfs, dijkstra:report.dijkstra}}/>
+            <Evidence title="Mốc Dijkstra" value={{dijkstra:report.dijkstra}}/>
             <Evidence title="Khả năng huấn luyện" value={report.trainability}/>
             <Evidence title="Điểm nghẽn và khắc phục" value={{chokes:report.security_choke_points, remediation:report.remediation}}/>
             <Evidence title="Tất cả seed, giá trị Q và hành động" value={report.runs}/>

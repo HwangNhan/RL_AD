@@ -51,7 +51,7 @@ def main():
                 break
             except OSError:time.sleep(.25)
         else:raise RuntimeError(f'Startup timed out. See logs: {folder}')
-        url=f'http://127.0.0.1:{args.port}/overview'
+        url=f'http://127.0.0.1:{args.port}/grounded'
         print(f'RL-ADPath: {url}\nPython processor is ready. Press Ctrl+C to stop both services.\nLogs: {folder}',flush=True)
         if args.open:webbrowser.open(url)
         while all(child.poll() is None for child in children):time.sleep(.5)

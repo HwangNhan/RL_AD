@@ -11,6 +11,7 @@ from threading import Thread
 import uvicorn
 from snapshot_test_support import payloads, make_zip
 from rladpath.api import service as api
+from rladpath.graph_cache import PARSER_VERSION
 
 
 class HttpClient:
@@ -106,7 +107,7 @@ def test_upload_task_job_roundtrip_and_restart(client, tmp_path):
     assert dataset['role'] == 'standalone' and dataset['objectCount'] == 3
     assert dataset['sourceZipName'] == path.name and len(dataset['sha256']) == 64
     assert dataset['originalFilename'] == path.name and dataset['fileSize'] == path.stat().st_size
-    assert dataset['datasetType'] == 'sharphound_zip' and dataset['parserVersion'] == 'sharphound-loader-v1'
+    assert dataset['datasetType'] == 'sharphound_zip' and dataset['parserVersion'] == PARSER_VERSION
     assert dataset['graphSchemaVersion'] == 'capability-multidigraph-v1' and dataset['storageReference'] == 'server_managed_upload'
     assert dataset['collectorVersion'] is None
     assert dataset['quality']['quality_status']=='pending_review'
@@ -128,7 +129,7 @@ def test_upload_task_job_roundtrip_and_restart(client, tmp_path):
     result = client.get(f'/api/jobs/{run_id}/result').json()
     report = result['artifacts']['analysis_report.json']
     assert report['dataset_id'] == identity and report['task_id'] == spec['id']
-    assert report['bfs']['reachable'] is True and report['runs'][0]['trained']['success']
+    assert report['dijkstra']['reachable'] is True and report['runs'][0]['trained']['success']
     assert report['remediation'][0]['conclusion'] == 'blocked_within_horizon'
     assert client.get(f'/api/jobs/{run_id}/artifacts/q_table_seed_42.json').status_code == 200
     history = client.get(f'/api/analyses?dataset_id={identity}&status=completed').json()
@@ -181,9 +182,9 @@ def test_task_validation_unreachable_and_budget_exhaustion(client, tmp_path):
     run_id = client.post('/api/training', json=request).json()['run_id']
     assert wait_job(client, run_id)['status'] == 'completed'
     report = client.get(f'/api/jobs/{run_id}/result').json()['artifacts']['analysis_report.json']
-    assert report['bfs']['status'] == 'unreachable' and report['bfs']['reachable'] is False
+    assert report['dijkstra']['status'] == 'unreachable' and report['dijkstra']['reachable'] is False
     positive = task(client, identity).json()
-    limited = client.post('/api/path-analysis', json={**request, 'taskId': positive['id'], 'algorithm': 'bfs', 'maxStates': 1})
+    limited = client.post('/api/path-analysis', json={**request, 'taskId': positive['id'], 'algorithm': 'dijkstra', 'maxStates': 1})
     assert limited.json()['status'] == 'inconclusive' and limited.json()['reachable'] is None
 
 

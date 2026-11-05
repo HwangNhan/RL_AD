@@ -1,6 +1,6 @@
 import {num,type V22Result} from '@/services/v22-controlled'
 
-const order:[keyof V22Result['methods'],string][] = [['q_learning','Q-learning'],['exact_dp','DP oracle (cận trên)'],['bfs','BFS'],
+const order:[keyof V22Result['methods'],string][] = [['q_learning','Q-learning'],['exact_dp','DP oracle (cận trên)'],
   ['static_dijkstra','Dijkstra tĩnh'],['replanning_dijkstra','Dijkstra lập lại kế hoạch']]
 
 /** Route tab: the nominal route (every action succeeds, nothing detected) each method intends to follow. */

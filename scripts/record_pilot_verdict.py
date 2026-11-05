@@ -14,14 +14,13 @@ def sha(path):
 
 def main():
     runs = sorted(PILOT.glob('*/pilot_result.json'))
-    comparisons = {'q_beats_bfs': 0, 'q_beats_static_dijkstra': 0, 'q_beats_replanning_dijkstra': 0, 'total': 0}
+    comparisons = {'q_beats_static_dijkstra': 0, 'q_beats_replanning_dijkstra': 0, 'total': 0}
     q_over_dp, invalid, replay = [], 0, True
     result = json.loads(runs[-1].read_text(encoding='utf-8'))
     for cluster in result['clusters']:
         values = cluster['exact_values']
         for seed in cluster['seeds']:
             comparisons['total'] += 1
-            comparisons['q_beats_bfs'] += seed['exact_q_value'] > values['bfs']
             comparisons['q_beats_static_dijkstra'] += seed['exact_q_value'] > values['static_dijkstra']
             comparisons['q_beats_replanning_dijkstra'] += seed['exact_q_value'] > values['replanning_dijkstra']
             q_over_dp.append(seed['q_over_dp'])

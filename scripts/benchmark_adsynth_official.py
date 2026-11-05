@@ -1,6 +1,6 @@
 """Official ADSynth Benchmark Runner.
 
-Orchestrates classical planners (BFS, Dijkstra) and Tabular Q-learning on ADSynth datasets
+Orchestrates classical planners (Dijkstra) and Tabular Q-learning on ADSynth datasets
 using the official rladpath system pipeline. Performs truthful choke-point analysis and
 semantic remediation validation on graph clones.
 """
@@ -167,15 +167,8 @@ def run_benchmark(args, *, include_choke=True):
         action_model_version=action_model_version
     )
 
-    # 6. Evaluate Classical Planners (BFS & Dijkstra)
-    print("--- 1. Evaluating Classical Planners (BFS & Dijkstra) ---")
-    t0 = perf_counter()
-    bfs_res = plan(env, algorithm='bfs', max_states=args.max_states, max_seconds=args.planner_seconds)
-    bfs_time = perf_counter() - t0
-    print(f"  BFS Status     : {bfs_res.get('status')} ({bfs_res.get('limit_reason', 'ok')}) in {bfs_time:.4f}s")
-    print(f"  BFS Expanded   : {bfs_res.get('expanded_states')} states, transitions: {bfs_res.get('transitions')}")
-    if bfs_res.get('status') == 'found':
-        print(f"  BFS Path Length: {bfs_res.get('path_length')} steps")
+    # 6. Evaluate the classical planner (Dijkstra)
+    print("--- 1. Evaluating the Classical Planner (Dijkstra) ---")
 
     t0 = perf_counter()
     dijk_res = plan(env, algorithm='dijkstra', max_states=args.max_states, max_seconds=args.planner_seconds)
@@ -286,7 +279,6 @@ def run_benchmark(args, *, include_choke=True):
             'load_seconds': load_time,
             'graph_build_seconds': graph_time, 'catalog_seconds':catalog_time,
             'model_load_seconds':model_load_time,'q_inference_seconds':inference_time,
-            'bfs_seconds': bfs_time,
             'dijkstra_seconds': dijk_time,
             'training_seconds': train_time,
             'total_benchmark_seconds': total_time
@@ -296,7 +288,6 @@ def run_benchmark(args, *, include_choke=True):
     benchmark_report = {
         'metadata': metadata,
         'algorithms': {
-            'bfs': bfs_res,
             'dijkstra': dijk_res,
             'q_learning': {
                 'success': q_success,

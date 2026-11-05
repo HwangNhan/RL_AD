@@ -86,13 +86,6 @@ describe('selection and honest UI states',()=>{
     expect(screen.getByText(/Chưa chọn đường đi/)).toBeInTheDocument()
     expect(screen.getByRole('button',{name:'Tải kết quả đã lưu'})).toBeDisabled()
   })
-  it('choosing a pair with no result gives the exact empty-result message',async()=>{
-    render(<MemoryRouter><AnalysisProvider><PathAnalysisPage/></AnalysisProvider></MemoryRouter>)
-    await waitFor(()=>expect(screen.getByLabelText('Điểm bắt đầu')).toHaveValue('virtual'))
-    fireEvent.change(screen.getByLabelText('Thuật toán'),{target:{value:'bfs'}})
-    fireEvent.click(screen.getByRole('button',{name:'Tải kết quả đã lưu'}))
-    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa có đường đi cho lựa chọn này. Chọn thuật toán khác hoặc mở trang Huấn luyện RL để chạy phân tích.')
-  })
   it('restores dataset and exact selected path after remount',async()=>{
     localStorage.setItem('rl-adpath-selection-v2',JSON.stringify({datasetId:'TEST',sourceId:'virtual',targetId:'target',algorithm:'qlearning',pathId:'TEST:qlearning:virtual:target'}))
     render(<AnalysisProvider><GraphSelectionProbe/></AnalysisProvider>)

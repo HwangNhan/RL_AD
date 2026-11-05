@@ -134,7 +134,7 @@ def main():
     checks['adsynth_adaptive'] = result['analysis_level'] == 'adaptive_comparison'
     if checks['adsynth_adaptive']:
         methods = result.get('methods') or {}
-        checks['all_five_methods'] = {'q_learning', 'bfs', 'dijkstra', 'replanning_dijkstra',
+        checks['all_four_methods'] = {'q_learning', 'dijkstra', 'replanning_dijkstra',
                                       'exact_dp'} <= set(methods)
         checks['dp_is_oracle'] = (methods.get('exact_dp') or {}).get('role') == 'oracle'
         checks['replay_valid'] = all(m.get('replay_valid') for m in methods.values())

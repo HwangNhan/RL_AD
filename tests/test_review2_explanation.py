@@ -17,5 +17,5 @@ def test_survey_is_bounded_and_does_not_train_or_mutate():
     env=security_fixture('shared_permission');before=env.initial_state()
     row=survey_task(env,max_states=1,max_seconds=1,max_paths=3)
     assert row['classification']=='inconclusive'
-    assert row['bfs']['status']=='inconclusive'
+    assert row['dijkstra']['status']=='inconclusive'
     assert env.initial_state()==before and not env.history

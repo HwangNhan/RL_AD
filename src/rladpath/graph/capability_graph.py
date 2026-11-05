@@ -1,6 +1,7 @@
 import networkx as nx
 from collections import defaultdict
 from rladpath.data.validator import is_builtin_placeholder
+from rladpath.data.source_booleans import read_source_boolean
 
 def is_local_administrators(group_id, computer_id):
     """True only for this computer's own RID-544 group, or the BUILTIN Administrators SID form (domain controllers).
@@ -40,13 +41,15 @@ def build_multigraph(loaded_data, action_model_version='a1-capabilities-v2'):
                 dontreqpreauth = props.get('dontreqpreauth', False)
                 hasspn = props.get('hasspn', False)
                 serviceprincipalnames = props.get('serviceprincipalnames', [])
-                admincount = props.get('admincount', False)
+                admincount = read_source_boolean(props, 'admincount')
                 pwdneverexpires = props.get('pwdneverexpires', False)
                 # Carry the source's high-value marking through. The locked target gate
                 # (choke_point_targets.target_eligibility) can only recognise a `source_highvalue_object`
                 # when the graph still says the source marked it; dropping it made every such target
                 # invisible to task selection.
-                highvalue = bool(props.get('highvalue', props.get('HighValue', False)))
+                # Canonical source boolean (source-boolean-canonicalisation-v1): true/false stay booleans, a missing value
+                # is None and an invalid one ("false", 1, [], ...) is None with its TYPE recorded. Never `bool(value)`.
+                highvalue = read_source_boolean(props, 'highvalue', 'HighValue')
 
                 id_map[obj_id] = {"name": name, "type": type_str}
                 G.add_node(
@@ -58,9 +61,11 @@ def build_multigraph(loaded_data, action_model_version='a1-capabilities-v2'):
                     dontreqpreauth=dontreqpreauth,
                     hasspn=hasspn,
                     serviceprincipalnames=serviceprincipalnames,
-                    admincount=admincount,
+                    admincount=admincount['value'], admincount_status=admincount['status'],
+                    admincount_raw_type=admincount['raw_type'],
                     pwdneverexpires=pwdneverexpires,
-                    highvalue=highvalue
+                    highvalue=highvalue['value'], highvalue_status=highvalue['status'],
+                    highvalue_raw_type=highvalue['raw_type']
                 )
                 if action_model_version in ('a3-capabilities-v2', 'a3-domain-auth-v1'):
                     G.nodes[obj_id]['domain_sid'] = props.get('domainsid')

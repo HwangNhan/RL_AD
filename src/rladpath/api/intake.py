@@ -14,6 +14,7 @@ from rladpath.data.snapshot_importer import import_snapshot, ImportLimits, _no_l
 from rladpath.data.integrity import compute_sha256
 from rladpath.paths import CODE_ROOT, stored_path, resolve_path, data_root
 from rladpath.data.collector_metadata import collector_metadata
+from rladpath.graph_cache import PARSER_VERSION
 
 
 class DuplicateUpload(ValueError):
@@ -66,7 +67,7 @@ def admit(source, *, root, uploads, registry, started):
         record = {'id': identity, 'sourceZipName': source.name, 'displayName': source.name,
                   'originalFilename': source.name, 'sha256': digest, 'fileSize': source.stat().st_size,
                   'importTimestamp': datetime.now(timezone.utc).isoformat(), 'datasetType': 'sharphound_zip',
-                  'parserVersion': 'sharphound-loader-v1', 'graphSchemaVersion': 'capability-multidigraph-v1',
+                  'parserVersion': PARSER_VERSION, 'graphSchemaVersion': 'capability-multidigraph-v1',
                   'schemaVersions': versions, 'collectorVersion': collector['version'], 'collectorMetadata':collector,
                   'validationStatus': 'validated_pending_review', 'importSeconds': perf_counter()-started,
                   'graphArtifacts': artifact_dir, 'groundTruth': None, 'role': 'standalone',

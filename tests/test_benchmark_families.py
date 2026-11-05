@@ -30,8 +30,8 @@ def test_benchmark_families_instantiation():
 
 
 def test_deceptive_honey_branch_heuristic_trap():
-    """Verifies that BFS and Dijkstra-effort fall into the honeypot trap, while Q-learning learns the safe stealth path."""
-    from rladpath.policies.baseline_policies import BFSHopPolicy, DijkstraEffortPolicy
+    """Verifies that Dijkstra-effort falls into the honeypot trap, while Q-learning learns the safe stealth path."""
+    from rladpath.policies.baseline_policies import DijkstraEffortPolicy
     graph, actions, params, meta = create_benchmark_family('deceptive_honey_branch', seed=42)
     env = SecurityAwareEnv(
         graph,
@@ -45,11 +45,9 @@ def test_deceptive_honey_branch_heuristic_trap():
     )
 
     eval_seeds = list(range(501, 521))
-    res_bfs = evaluate_policy_stochastic(env, BFSHopPolicy(), eval_seeds, rng_protocol='split-v1')
     res_dijk = evaluate_policy_stochastic(env, DijkstraEffortPolicy(), eval_seeds, rng_protocol='split-v1')
     
-    # BFS and Dijkstra both greedily choose the 1-hop honeypot trap
-    assert res_bfs['paths'][0] == ['ACT_HONEY']
+    # Dijkstra-effort greedily chooses the 1-hop honeypot trap
     assert res_dijk['paths'][0] == ['ACT_HONEY']
 
     # Train Q-learning on this environment
@@ -59,7 +57,6 @@ def test_deceptive_honey_branch_heuristic_trap():
     
     # Q-learning explores and learns to avoid the honeypot trap, choosing the stealth path
     assert res_trained['paths'][0] == ['ACT_SAFE_1', 'ACT_SAFE_2']
-    assert res_trained['mean_return'] > res_bfs['mean_return']
     assert res_trained['mean_return'] > res_dijk['mean_return']
 
 

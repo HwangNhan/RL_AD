@@ -85,7 +85,6 @@ selection_order:
 - minimum episode count
 selection_forbidden_inputs:
 - q_minus_static
-- q_minus_bfs
 - q_minus_replan
 - win counts
 selection_tolerance: 'none: exact comparison in the stated order'

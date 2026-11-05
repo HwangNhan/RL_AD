@@ -1,7 +1,7 @@
 """Build choke_point_benchmark_v2: non-degenerate ADSynth tasks qualified by structure only.
 
 train/development come from one canonical ADSynth graph, test from the other (holdout graph).
-No Q-learning, BFS or Dijkstra output is used to choose tasks. Test labels are computed in memory
+No Q-learning or Dijkstra output is used to choose tasks. Test labels are computed in memory
 only to check structural criteria; the artifact stores structural counts for test tasks, never labels.
 """
 import argparse

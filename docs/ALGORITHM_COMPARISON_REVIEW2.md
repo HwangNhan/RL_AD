@@ -1,6 +1,4 @@
-# So Sánh Công Bằng Giữa Q-Learning, BFS Và Dijkstra Trên Cùng Môi Trường Trạng Thái AD
 
-Tài liệu này cung cấp bản phân tích đối chiếu khoa học, công bằng và khách quan giữa thuật toán Học tăng cường (Q-learning) với các giải thuật tìm kiếm chuẩn mực (BFS và Dijkstra) trong khuôn khổ đồ án RL-ADPath cho Review 2.
 
 ---
 
@@ -9,19 +7,13 @@ Tài liệu này cung cấp bản phân tích đối chiếu khoa học, công b
 Để đảm bảo tính hợp lệ của phép so sánh, hệ thống đặt ra các nguyên tắc bắt buộc:
 
 1. **Chung Một Bài Toán Chuyển Trạng Thái (Shared State Transition Model)**:
-   - Cả ba phương pháp (`Q-learning`, `BFS`, `Dijkstra`) đều vận hành trên cùng một không gian trạng thái `SecurityAwareState` kế thừa từ `ADState` và sử dụng mô hình chuyển trạng thái thuần túy của `SecurityAwareEnv`.
-   - **Tuyệt đối không so sánh khập khiễng** giữa Q-learning chạy trên không gian trạng thái với BFS chỉ tìm đường đi ngắn nhất trên đồ thị quan hệ hình học thô.
 2. **Minh Bạch Về Mục Tiêu Tối Ưu (Objective Alignment)**:
-   - **`BFS-hop`**: Tối ưu hóa số lượng hành động mô hình hóa (Path Length: số bước ít nhất) trong phạm vi ngân sách hữu hạn ($H$).
    - **`Dijkstra-effort`**: Tối ưu hóa tổng chi phí nỗ lực cộng dồn tĩnh ($C_{\text{effort}} = \sum c_i \ge 0$).
    - **`Dijkstra-risk-static`**: Tối ưu hóa chi phí rủi ro tĩnh danh nghĩa ($C_{\text{risk}} = \sum (c_i + p_{\text{det}} \times \Delta_{\text{alert}})$).
    - **`Trained-QLearning-R3`**: Tối ưu hóa lợi nhuận kỳ vọng có xét rủi ro tích lũy theo hợp đồng phần thưởng `R3_SECURITY_AWARE_V1`.
 3. **Phân Định Rõ Hai Cơ Chế Chuyển Trạng Thái (Expected vs Sampled Transition)**:
-   - Các thuật toán lập kế hoạch (BFS, Dijkstra) sử dụng `expected_transition` để tìm kiếm đường đi tối ưu theo mô hình toán học đã khai báo trước.
    - Quá trình đánh giá ngẫu nhiên dùng chung `sampled_transition` với phương pháp Common Random Numbers (CRN) trên 30 hạt giống kiểm định khóa (`final-test seeds 200..229`).
 4. **Quy Tắc Regret Toán Học (Mathematical Regret Non-Negativity)**:
-   - BFS toán học luôn đạt số bước ít nhất khi tìm kiếm hoàn tất. Do đó:
-     $$\text{Regret}_{\text{hop}}(\text{QL vs BFS}) \ge 0$$
    - Dijkstra toán học luôn đạt chi phí tĩnh khai báo thấp nhất khi tìm kiếm hoàn tất. Do đó:
      $$\text{Regret}_{\text{effort}}(\text{QL vs Dijkstra}) \ge 0$$
    - **Không gọi sự chênh lệch dương này là lỗi của planner hay sự thất bại của RL**. Đây là sự đánh đổi có chủ đích để ưu tiên mức độ an toàn và khả năng sống sót trong môi trường có giám sát an ninh.
@@ -67,7 +59,6 @@ Q-learning và Dijkstra-risk đã sửa chọn kết quả có cùng mean return
 
 Artifact hiện hành là
 `outputs/amortized_benchmark_20261021T060617Z_d5581f/benchmark_report.json`.
-Policy Q-learning đạt goal và replay thành công; BFS hết giới hạn tài nguyên với
 trạng thái `inconclusive`. Vì hai phương pháp không tạo kết quả cùng mức hợp lệ,
 artifact ghi `comparison_valid=false`, `comparison_status=unavailable_incomparable_outcomes`;
 break-even và toàn bộ tỷ lệ speedup là `null`.

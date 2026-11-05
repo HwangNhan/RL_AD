@@ -161,7 +161,7 @@ class SecurityAwareEnv:
         state: SecurityAwareState,
         action_id: str,
     ) -> Tuple[SecurityAwareState, float, bool, Dict[str, Any]]:
-        """Deterministic expected transition for baseline planners (BFS, Dijkstra)."""
+        """Deterministic expected transition for baseline planners (Dijkstra)."""
         if action_id not in self.actions_dict:
             raise ValueError(f"Unknown action: {action_id}")
 

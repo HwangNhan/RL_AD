@@ -101,29 +101,7 @@ export function extractPathsFromLiveReport(report: ResearchReport, graph?: Graph
     return replay.success === true || score.success === true || score.valid === true || planner.replay_passed === true
   }
 
-  // 1. BFS Path - only if reachable/found
-  if (report.bfs && Array.isArray(report.bfs.path) && report.bfs.path.length > 0 && report.bfs.reachable === true && plannerReplayPassed(report.bfs)) {
-    const ids = report.bfs.path as string[]
-    const cost = typeof report.bfs.total_cost === 'number' ? report.bfs.total_cost : undefined
-    paths.push({
-      id: `live:${taskId}:bfs`,
-      algorithm: 'bfs',
-      success: true,
-      sourceId: report.source_id,
-      targetId: report.target_id,
-      sourceName: label(report.source_id),
-      targetName: label(report.target_id),
-      goalMode: report.goal_mode,
-      hopCount: ids.length,
-      totalCost: cost,
-      modelVersion: report.action_model_version,
-      evidenceProfile: report.reward_profile ?? 'R1',
-      evidenceRun: runId ?? taskId,
-      actions: buildPathActions(ids, 'BFS_ACTION'),
-    })
-  }
-
-  // 2. Dijkstra Path - only if reachable/found
+  // Dijkstra path - only if reachable/found
   if (report.dijkstra && Array.isArray(report.dijkstra.path) && report.dijkstra.path.length > 0 && report.dijkstra.reachable === true && plannerReplayPassed(report.dijkstra)) {
     const ids = report.dijkstra.path as string[]
     const cost = typeof report.dijkstra.total_cost === 'number' ? report.dijkstra.total_cost : undefined

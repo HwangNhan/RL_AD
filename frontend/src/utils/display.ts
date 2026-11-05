@@ -1,6 +1,6 @@
 import type {Algorithm, Dataset} from '@/types'
 
-export const algorithmName=(algorithm:Algorithm)=>({qlearning:'Q-learning · chính sách đã học',bfs:'BFS · ít hành động nhất',dijkstra:'Dijkstra · chi phí có trọng số'})[algorithm]
+export const algorithmName=(algorithm:Algorithm)=>({qlearning:'Q-learning · chính sách đã học',dijkstra:'Dijkstra · chi phí có trọng số'})[algorithm]
 export const nodeTypeName=(type:string)=>({User:'Người dùng',Group:'Nhóm',Computer:'Máy tính',Domain:'Miền',OU:'Đơn vị tổ chức',Container:'Vùng chứa',GPO:'Chính sách nhóm',Virtual:'Điểm khởi đầu mô phỏng'}[type]??type)
 export const relationName=(value:string)=>({MemberOf:'Thành viên nhóm',AdminTo:'Quản trị máy đích',GenericAll:'Toàn quyền',GenericWrite:'Ghi thuộc tính',WriteDacl:'Sửa quyền truy cập',WriteOwner:'Đổi chủ sở hữu',AddMember:'Thêm thành viên',ForceChangePassword:'Đặt lại mật khẩu',CanRDP:'Đăng nhập từ xa',CanPSRemote:'PowerShell từ xa',ExecuteDCOM:'Thực thi qua DCOM',Contains:'Chứa đối tượng',GPLink:'Liên kết chính sách nhóm',HasSession:'Có phiên đăng nhập'}[value]??value)
 export const datasetName=(dataset:Pick<Dataset,'id'|'name'>)=>dataset.name

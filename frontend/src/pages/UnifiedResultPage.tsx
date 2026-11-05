@@ -19,6 +19,9 @@ export default function UnifiedResultPage() {
     getUnifiedResult(runId,abort.signal).then(value=>{
       if(abort.signal.aborted)return
       if(!isUnifiedResult(value))throw new Error('Kết quả trả về không đúng contract RL_ADPATH_V2_2_UNIFIED.')
+      if(value.workflow?.mode==='manual') {
+        try {sessionStorage.removeItem('rladpath-manual-pending:'+value.dataset.dataset_id)} catch { /* optional storage */ }
+      }
       setState({runId,result:value,error:''})
       publish?.({runId,datasetId:value.dataset.dataset_id,artifactStatus:'ready'})
     }).catch(value=>{if(!abort.signal.aborted)setState({runId,result:null,error:String(value)})})

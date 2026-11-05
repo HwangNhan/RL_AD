@@ -14,13 +14,22 @@ it matches and is complete; anything else is recomputed within the workflow's re
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import sys
+import time
 import traceback
 from pathlib import Path
 from time import perf_counter
 
+from rladpath.evaluation import choke_point_ground_truth as gt
+from rladpath.experiment_v2 import analysis_profiles, deep_retry
+from rladpath.experiment_v2 import auto_exhaustive, candidate_universe, exhaustive_receipt, lazy_universe, resumable_search, windowed_survey
+from rladpath.experiment_v2 import retry_checkpoint, task_scope
+from rladpath.graph_cache import PARSER_VERSION
 from rladpath.experiment_v2 import auto_task_selection as selection
+from rladpath.experiment_v2 import verified_route
 from rladpath.experiment_v2 import capstone_evidence, task_evidence
 from rladpath.experiment_v2 import unified_v22, v22
 from rladpath.experiment_v2 import workflow_stages as stages
@@ -31,7 +40,7 @@ WORKFLOW_VERSION = 'auto-analysis-workflow-v1'
 # Scope: the whole worker run, measured from run_workflow's start. The API kills a worker at
 # service.AUTO_TIMEOUT_SECONDS (900 s); stopping our own work 60 s earlier leaves time to commit an honest
 # inconclusive result instead of being killed with nothing. Child steps only ever get what is left of it.
-WORKFLOW_BUDGET_SECONDS = 840.0
+WORKFLOW_BUDGET_SECONDS = analysis_profiles.resolve('standard')['workflow_deadline_seconds']
 
 # Stage tables live in workflow_stages so the API and this worker cannot drift apart.
 STAGE_LABEL = stages.STAGE_LABELS
@@ -42,7 +51,7 @@ PHASE_TO_STAGE = {
     'Liệt kê đường thành công chính xác': 'enumerating_paths',
     'Kiểm chứng choke point phản thực tế': 'validating_choke_points',
     'Cổng cơ hội thích ứng (exact, không đọc Q-table)': 'checking_adaptive_gate',
-    'So sánh phương pháp (Q-learning, BFS, Dijkstra)': 'training',
+    'So sánh phương pháp (Q-learning, Dijkstra)': 'training',
     'Huấn luyện Q-learning (cấu hình Candidate C)': 'training',
     'Hoàn tất': 'committing_evidence',
 }
@@ -101,13 +110,231 @@ def _incomplete_reason(audit):
     return 'inconclusive_gate_incomplete'
 
 
+CANCEL_MARKER = 'cancel.requested'
+
+
+def cancel_requested(out_dir):
+    """True once the API dropped the cooperative cancel marker next to this run's artifacts."""
+    return (Path(out_dir) / CANCEL_MARKER).is_file()
+
+
+class FingerprintMismatch(AnalysisError):
+    """An explicit resume found a checkpoint made for different inputs. It is refused and names the fields."""
+
+    def __init__(self, fields):
+        super().__init__('fingerprint_mismatch', 'Checkpoint không khớp dữ liệu hiện tại ('
+                         + ', '.join(fields) + '); không dùng lại bằng chứng cũ. Hãy tạo lượt phân tích mới.', 409)
+        self.fields = list(fields)
+
+
+def check_cancel(out_dir):
+    """Cooperative cancel at a safe boundary (between stages or candidates): never inside a search."""
+    if cancel_requested(out_dir):
+        raise AnalysisError('cancelled', 'Phân tích đã được hủy theo yêu cầu.', 409)
+
+
+def resume_summary(info):
+    """The part of the checkpoint open() result that belongs in a receipt or progress detail."""
+    return {'mode': info['mode'], 'resumed': info['mode'] == 'resumed',
+            'mismatch_fields': [m['field'] for m in info['mismatches']], 'resume_count': info['resume_count']}
+
+
+def explicit_task(request, graph, actions, scenarios_dir=None):
+    """(task, receipt, validation) for a run whose endpoints the caller chose. The selector is never involved; the task
+    is validated again here, against the graph this worker loaded, and a task that no longer validates fails closed."""
+    mode = request.get('taskSelectionMode')
+    dataset_id = request['datasetId']
+    directory = scenarios_dir if scenarios_dir is not None else ROOT / 'configs/scenarios'
+    if mode == 'registered_scenario':
+        validation = task_scope.resolve_scenario(dataset_id, graph, actions, directory, request.get('scenarioId'))
+    else:
+        raw = request.get('task') or {}
+        validation = task_scope.validate_task(
+            graph, actions, dataset_id,
+            {'entry': raw.get('entry'), 'target': raw.get('target'), 'goal_mode': raw.get('goalMode'),
+             'horizon': raw.get('horizon')}, mode=mode)
+    if not validation['valid']:
+        raise AnalysisError('task_invalid', 'Task tường minh không hợp lệ: ' + ', '.join(validation['rejections']), 422)
+    receipt = task_scope.explicit_task_receipt(validation, graph, mode=mode, dataset_id=dataset_id)
+    receipt['validation_at_request'] = request.get('taskValidation')
+    chosen = validation['task']
+    name = lambda n: graph.nodes[n].get('name', n)  # noqa: E731
+    task = {**chosen, 'entry_name': name(chosen['entry']), 'target_name': name(chosen['target'])}
+    return task, receipt, validation
+
+
+LEGACY_STRATEGY = 'legacy_shortlist'
+
+
+def selection_strategy(request):
+    """`auto_exhaustive` is the default of every auto run; `legacy_shortlist` is only honoured when a caller asks for it by name."""
+    if request.get('taskSelectionMode') in task_scope.EXPLICIT_MODES:
+        return None
+    value = request.get('selectionStrategy')
+    if value in (None, candidate_universe.STRATEGY):
+        return candidate_universe.STRATEGY
+    if value == LEGACY_STRATEGY:
+        return LEGACY_STRATEGY
+    raise AnalysisError('invalid_selection_strategy', f'selectionStrategy không hợp lệ: {value!r}', 422)
+
+
+def continuous_search(request, universe):
+    """Continuous (resumable) search is the default of an exhaustive run; `continuousSearch: false` only reproduces the GD8 one-shot rounds."""
+    return universe is not None and request.get('continuousSearch') is not False
+
+
+def run_identity(request, graph, actions, plan, scenario=None, task=None, universe=None):
+    """Everything a checkpoint is only valid for. Any difference means the old evidence is not reused."""
+    config_path = request.get('configPath')
+    try:
+        config_identity = hashlib.sha256(Path(config_path).read_bytes()).hexdigest() if config_path else None
+    except OSError:
+        config_identity = None
+    profile = plan['profile']
+    explicit_mode = request.get('taskSelectionMode')
+    explicit = explicit_mode in task_scope.EXPLICIT_MODES
+    return {'dataset_id': request.get('datasetId'), 'config_identity': config_identity,
+            'graph_fingerprint': gt.graph_fingerprint(graph), 'catalog_fingerprint': gt.catalog_fingerprint(actions),
+            'parser_version': PARSER_VERSION, 'action_model_version': selection.ACTION_MODEL_VERSION,
+            'selector_version': candidate_universe.STRATEGY_VERSION if universe is not None else selection.SELECTOR_VERSION,
+            'contract_version': unified_v22.CONTRACT_VERSION,
+            'analysis_profile': profile['depth'], 'ladder': profile['ladder'],
+            'limits': {'rounds': [analysis_profiles.limits_of(r) for r in profile['ladder']],
+                       'final': profile['final_analysis_limits']},
+            'source_zip_sha256': request.get('sourceZipSha256'),
+            # Absent for `auto` (None), so checkpoints written before task modes existed still match an auto run.
+            'task_selection_mode': explicit_mode if explicit else None,
+            'task': (task or {'entry': (request.get('task') or {}).get('entry'),
+                              'target': (request.get('task') or {}).get('target'),
+                              'goal_mode': (request.get('task') or {}).get('goalMode'),
+                              'horizon': (request.get('task') or {}).get('horizon')}) if explicit else None,
+            'scenario': ({'id': scenario['id'], 'version': scenario['version']} if scenario else None),
+            # Absent (None) for explicit tasks and the legacy shortlist, so their checkpoints never resume as an exhaustive run.
+            'selection_strategy': candidate_universe.STRATEGY if universe is not None else None,
+            'candidate_universe': ({'version': universe['version'], 'fingerprint': universe['fingerprint'],
+                                    'pair_count': universe['counts']['pairs']} if universe is not None else None),
+            # None unless the run searches with the resumable engine, so a GD8 checkpoint is never resumed by it.
+            'search_engine': resumable_search.ENGINE_VERSION if continuous_search(request, universe) else None}
+
+
+SINGLE_WINDOW_PAIRS = 2000   # at most this many pairs are held and surveyed as one list; a larger universe is surveyed window by window
+HEARTBEAT_FILE = 'heartbeat.json'
+EXHAUSTIVE_PROGRESS_FILE = 'exhaustive_progress.json'
+THROTTLE_SECONDS = 1.0
+
+
+def full_analysis(request, universe):
+    """Each candidate is analysed to the end (reachability, routes, gate, choke points), every subtask resumable. `fullAnalysis: false` keeps the GD9 behaviour."""
+    return continuous_search(request, universe) and request.get('fullAnalysis') is not False
+
+
+def continuous_options(request, graph, actions, universe, gate, budgets, profile, out_dir, gate_context=None):
+    if not continuous_search(request, universe):
+        return {}
+    task = {'dataset_id': request.get('datasetId'), 'parser_version': PARSER_VERSION, 'action_model_version': selection.ACTION_MODEL_VERSION}
+    analysis = full_analysis(request, universe)
+    # Fair scheduling: a candidate that has used its quantum of slices is parked and comes back in a later epoch with a larger one (never dropped).
+    park = int(request.get('parkAfterSlices') or auto_exhaustive.PARK_AFTER_SLICES)
+    return {'shared': analysis, 'shared_task': task, 'park_after_slices': park,
+            'search_factory': auto_exhaustive.default_search_factory(graph, actions, task, cancel_check=lambda: cancel_requested(out_dir), analysis=analysis,
+                                                                     gate_context=gate_context if analysis else None),
+            'classify_fn': auto_exhaustive.default_classify(graph, actions, budgets, gate, profile['ladder'])}
+
+
+def run_exhaustive(request, out_dir, graph, actions, profile, universe, store, resume_info, gate, emit, workflow, *, wall=time.time, gate_context=None):
+    """The exhaustive survey of a whole candidate universe for one run. Returns (task or None, receipt).
+
+    A cancel or a session limit raises (the checkpoint stays resumable); only a finished queue returns. The best pair is
+    only chosen once the queue is complete -- before that it is `best_so_far` in the progress file and never a task.
+    """
+    budgets = {**selection.DEFAULT_BUDGETS}
+    margin = float(profile['commit_margin_seconds'])
+    lo = stages.stage_fraction(workflow, 'discovering_task') or 0.0
+    hi = stages.stage_fraction(workflow, 'enumerating_paths') or lo
+    last = {'beat': 0.0, 'progress': 0.0}
+
+    def heartbeat(beat):
+        now = wall()
+        # A skipped write must still be covered by the one on disk: the written deadline carries the throttle window.
+        if beat.get('phase') == 'attempt' and now - last['beat'] < THROTTLE_SECONDS / 2:
+            return
+        last['beat'] = now
+        deadline_epoch = beat.get('attempt_deadline_epoch')
+        payload = {**beat, 'commit_margin_seconds': margin,
+                   'attempt_deadline_epoch': None if deadline_epoch is None else deadline_epoch + THROTTLE_SECONDS}
+        try:
+            write_atomic(out_dir / HEARTBEAT_FILE, json.dumps(payload, ensure_ascii=False, default=str))
+        except OSError:
+            pass
+
+    def on_progress(report):
+        now = wall()
+        if report['phase'] not in ('done', 'prescreen') and now - last['progress'] < THROTTLE_SECONDS:
+            return
+        last['progress'] = now
+        pair = report.get('pair') or None
+        detail = {'selection_strategy': candidate_universe.STRATEGY, 'survey_fraction': report['fraction'],
+                  'coverage': report['coverage'], 'round': report.get('round'), 'batch': report.get('batch'),
+                  'best_so_far': report.get('best_so_far'), 'best_label': 'best_so_far', 'search': report.get('search'),
+                  'pair': None if pair is None else {'entry_name': pair.get('entry_name'), 'target_name': pair.get('target_name'),
+                                                     'digest': pair.get('digest')},
+                  'window': report.get('window')}
+        try:
+            write_atomic(out_dir / EXHAUSTIVE_PROGRESS_FILE, json.dumps(detail, ensure_ascii=False, default=str))
+        except OSError:
+            pass
+        emit('discovering_task', detail=detail, fraction=lo + (hi - lo) * float(report['fraction']))
+
+    options = dict(graph=graph, actions=actions, profile=profile, gate=gate, budgets=budgets, store=store, workdir=out_dir,
+                   resume_info=resume_info, cancel_check=lambda: cancel_requested(out_dir), on_progress=on_progress, heartbeat=heartbeat,
+                   session_seconds=request.get('sessionLimitSeconds'), detail_limit=exhaustive_receipt.RECEIPT_PAIR_CAP,
+                   **continuous_options(request, graph, actions, universe, gate, budgets, profile, out_dir, gate_context))
+    if len(universe) > SINGLE_WINDOW_PAIRS:
+        if not continuous_search(request, universe):
+            raise AnalysisError('universe_too_large_for_one_shot', 'Vũ trụ ứng viên quá lớn cho tìm kiếm một lượt; cần tìm kiếm liên tục.', 422)
+        survey_runner = windowed_survey.WindowedSurvey(options.pop('graph'), options.pop('actions'), options.pop('profile'), universe=universe,
+                                                      window_size=request.get('windowSize') or windowed_survey.DEFAULT_WINDOW, **options)
+    else:
+        eager = {**universe.summary(), 'pairs': list(universe.iter_pairs())}
+        survey_runner = auto_exhaustive.ExhaustiveSurvey(options.pop('graph'), options.pop('actions'), options.pop('profile'), universe=eager, **options)
+    try:
+        result = survey_runner.run()
+    except retry_checkpoint.CheckpointError as error:
+        raise AnalysisError('checkpoint_unusable', str(error), 409) from error
+    except auto_exhaustive.QueueOrderMismatch as error:
+        raise AnalysisError('queue_order_mismatch', f'Thứ tự hàng đợi không còn khớp checkpoint: {error}', 409) from error
+    if result['status'] == 'cancelled':
+        raise AnalysisError('cancelled', 'Phân tích đã được hủy theo yêu cầu.', 409)
+    if result['status'] == 'paused':
+        raise AnalysisError('paused', 'Phiên khảo sát đã dừng tại checkpoint; có thể tiếp tục.', 409)
+    if result['status'] == 'resource_error':
+        failure = result['resource_error']
+        raise AnalysisError(failure['code'], 'Lỗi tài nguyên; chưa có kết luận khoa học nào bị ghi. ' + str(failure.get('action') or ''), 409)
+    witness, report = None, None
+    if exhaustive_receipt.outcome_of_survey(result) == 'inconclusive':
+        witness, report = exhaustive_receipt.witness_for(graph, actions, result, universe, budgets)
+    receipt = exhaustive_receipt.build_receipt(result, universe, profile, budgets, witness=witness, witness_report=report)
+    best = result['best']
+    if best is None:
+        return None, receipt
+    return {**best, 'entry_name': best.get('entry_name'), 'target_name': best.get('target_name')}, receipt
+
+
+def workflow_plan(request):
+    """Everything the run derives from its analysis depth, in one place. An unknown depth fails closed."""
+    profile = analysis_profiles.resolve(request.get('analysisDepth'), default=True)
+    return {'profile': profile, 'workflow_deadline_seconds': profile['workflow_deadline_seconds'],
+            'selection_deadline_seconds': analysis_profiles.selection_deadline_seconds(profile),
+            'retry_capable': bool(profile['deep_retry']), 'final_limits': profile['final_analysis_limits']}
+
+
 def build_gate(cfg, table, p_max, graph, actions, dataset_id):
     """The adaptive-opportunity gate as the selector's injected verdict.
 
     `v22.audit_task22` is exact (enumeration, finite-horizon DP, occupancy) under the frozen risk model and does
     not read a Q-table, so using it to rank candidates keeps the selector blind to anything learned.
     """
-    def gate(candidate, deadline=None, enumeration=None):
+    def gate(candidate, deadline=None, enumeration=None, limits=None):
         task = {'entry': candidate['entry'], 'target': candidate['target'], 'horizon': candidate['horizon'],
                 'goal_mode': candidate['goal_mode'], 'task_id': 'auto_selection_probe'}
         # `deadline` is the seconds the selector has left. It only shortens the search budget of the same exact
@@ -115,10 +342,13 @@ def build_gate(cfg, table, p_max, graph, actions, dataset_id):
         bounded = {}
         if deadline is not None:
             seconds = max(0.001, float(deadline))
-            bounded = {'limits': {'max_states': cfg['tasks']['screen_max_states'],
-                                  'max_seconds': min(SCREEN_ENUMERATION_SECONDS, seconds),
-                                  'max_raw_paths': cfg['tasks']['screen_max_states']},
-                       'deadline_seconds': min(SCREEN_DP_SECONDS, seconds),
+            if limits is None:  # standard: exactly the screening limits the gate always used
+                states, enumeration_cap, dp_cap = cfg['tasks']['screen_max_states'], SCREEN_ENUMERATION_SECONDS, SCREEN_DP_SECONDS
+            else:  # deep round: the round's explicit limits (the selector's per-candidate share still bounds both)
+                states, enumeration_cap, dp_cap = int(limits['max_states']), float(limits['max_seconds']), float(limits['max_seconds'])
+            bounded = {'limits': {'max_states': states, 'max_seconds': min(enumeration_cap, seconds),
+                                  'max_raw_paths': states},
+                       'deadline_seconds': min(dp_cap, seconds),
                        'deadline': perf_counter() + seconds}
         if enumeration is not None:
             bounded['enumeration'] = enumeration
@@ -173,14 +403,46 @@ def evidence_summary(result):
     """Integrity and replay facts a reviewer can check, pointing at canonical artifacts instead of copying them."""
     choke = result.get('choke_points') or []
     hard = [c for c in choke if c['label'] in ('hard_internal_choke_point', 'hard_terminal_transition')]
+    not_choke = [c for c in choke if c.get('label') == 'not_choke_point']
     methods = result.get('methods') or {}
+    verified = result.get('ground_truth_status') == 'complete'
     return {'integrity': result.get('integrity'),
             'artifact_manifest': result.get('artifact_manifest'),
             'ground_truth_status': result.get('ground_truth_status'),
-            'choke_point_count': len(choke), 'hard_choke_point_count': len(hard),
+            # A verified count exists only once the exact counterfactual ground truth completed; before that it is unknown.
+            'choke_point_count': len(choke) if verified else None, 'candidate_count': len(choke),
+            'hard_choke_point_count': len(hard) if verified else None,
+            'not_choke_point_count': len(not_choke) if verified else None,
+            'inconclusive_choke_point_count': len(choke) - len(hard) - len(not_choke),
             'all_methods_replay_valid': bool(methods) and all(m.get('replay_valid') for m in methods.values()),
             'replay_evidence_present': all('replay_evidence' in c for c in choke) if choke else None,
             'limitations': result.get('limitations')}
+
+
+def evidence_level_of(result):
+    """exact | verified_path_partial | scalable_summary, from what the result actually contains."""
+    level = result.get('evidence_level')
+    if level in verified_route.EVIDENCE_LEVELS:
+        return level
+    if result.get('ground_truth_status') == 'complete':
+        return verified_route.EVIDENCE_EXACT
+    if result.get('verified_route'):
+        return verified_route.EVIDENCE_VERIFIED_PARTIAL
+    return verified_route.EVIDENCE_SCALABLE_SUMMARY
+
+
+def result_coverage(result, receipt):
+    """Selected-task evidence, shortlist coverage and universe coverage, never mixed into one number."""
+    status = result.get('task_status') or ('selected' if (result.get('dataset') or {}).get('entry') else 'not_selected')
+    exact_ground_truth = result.get('ground_truth_status') == 'complete'
+    gate = (result.get('adaptive_gate') or {}).get('pass')
+    coverage = (receipt or {}).get('coverage') or {}
+    return {'selected_task': {
+                'selected': status == 'selected', 'evidence_level': evidence_level_of(result), 'gate': gate,
+                'choke_points': 'verified' if exact_ground_truth else 'unknown',
+                'route': 'exact' if exact_ground_truth and status == 'selected'
+                         else 'verified_partial' if result.get('verified_route') else 'none'},
+            'shortlist': coverage.get('shortlist', {}), 'universe': coverage.get('universe', {})}
 
 
 def commit_terminal_result(request, out_dir, graph, receipt, integrity, qf, seeds, started, clock,
@@ -227,6 +489,13 @@ def commit_terminal_result(request, out_dir, graph, receipt, integrity, qf, seed
             'risk_freeze': 'configs/v2_2_risk_freeze.yaml', 'q_freeze': 'configs/v2_2_q_config_frozen_v1.yaml',
             'environment': 'configs/v2_2.yaml'}},
     }
+    witness = receipt.get('verified_witness') if inconclusive else None
+    if witness:
+        result['verified_route'] = witness  # replayed, never minimal/exact; `routes` stays the exact per-method list
+    result['evidence_level'] = (verified_route.EVIDENCE_EXACT if not inconclusive else
+                                verified_route.EVIDENCE_VERIFIED_PARTIAL if witness else
+                                verified_route.EVIDENCE_SCALABLE_SUMMARY)
+    result['coverage'] = result_coverage(result, receipt)
     summary = training_summary(result, qf, seeds)
     evidence = {**evidence_summary(result), 'choke_point_count': None, 'hard_choke_point_count': None}  # not verified != 0
     result.update(
@@ -234,6 +503,9 @@ def commit_terminal_result(request, out_dir, graph, receipt, integrity, qf, seed
                   'source_zip_sha256': request.get('sourceZipSha256'), 'dataset_id': request['datasetId'],
                   'dataset_reused': bool(request.get('datasetReused')), 'parent_run_id': request.get('parentRunId'),
                   'workflow': stages.workflow_of(request),
+                  # A run that selected no task is always an auto-selection run (explicit tasks never reach this path).
+                  'task_selection_mode': 'auto', 'selection_strategy': receipt.get('selection_strategy', LEGACY_STRATEGY),
+                  'selector_version': receipt.get('selector_version'),
                   'stages': [stage for stage, _, _ in stages.STAGES_BY_WORKFLOW[stages.workflow_of(request)]],
                   'elapsed_seconds': round(clock() - started, 3)},
         task_selection=receipt, training_summary=summary, evidence_summary=evidence)
@@ -253,9 +525,12 @@ def run_workflow(request, out_dir, *, clock=perf_counter):
     workflow = stages.workflow_of(request)
     emit = progress_writer(out_dir, workflow)
     started = clock()
-    deadline = started + WORKFLOW_BUDGET_SECONDS  # absolute; never re-granted to a child step
+    plan = workflow_plan(request)  # fails closed on an unknown analysisDepth, before any work
+    profile = plan['profile']
+    deadline = started + plan['workflow_deadline_seconds']  # absolute; never re-granted to a child step
     dataset_id = request['datasetId']
-    timing = {'workflow_budget_seconds': WORKFLOW_BUDGET_SECONDS, 'spans': {},
+    timing = {'workflow_budget_seconds': plan['workflow_deadline_seconds'], 'analysis_depth': profile['depth'],
+              'spans': {},
               'note': 'spans are inclusive wall-clock seconds of sequential stages; they do not nest'}
 
     def span(name, began):
@@ -272,30 +547,117 @@ def run_workflow(request, out_dir, *, clock=perf_counter):
     t0 = clock()
     config, graph, actions = unified_v22.load_graph(request['configPath'], request.get('root', ROOT))
     span('load_graph', t0)
+    check_cancel(out_dir)
+    mode = request.get('taskSelectionMode') or 'auto'
+    explicit_mode = mode in task_scope.EXPLICIT_MODES
+    explicit_value = None
+    if explicit_mode:
+        emit('discovering_task', detail={'selection': 'explicit', 'task_selection_mode': mode})
+        explicit_value = explicit_task(request, graph, actions)  # fails closed; the selector is never run for this task
+    store = None
+    strategy = selection_strategy(request)
+    exhaustive = strategy == candidate_universe.STRATEGY
+    universe = lazy_universe.build_lazy_universe(graph, actions) if exhaustive else None
+    if plan['retry_capable'] or exhaustive:
+        # The persisted clock is authoritative: a resumed run keeps its original deadline and is never given more time.
+        # An exhaustive run has none: each attempt is finite and supervised through the heartbeat instead.
+        store = retry_checkpoint.CheckpointStore(
+            out_dir / 'checkpoint.json',
+            run_identity(request, graph, actions, plan,
+                         scenario=explicit_value[2].get('scenario') if explicit_value else None,
+                         task=explicit_value[0] if explicit_value else None, universe=universe))
+        if request.get('resume'):
+            stored, problem = retry_checkpoint.read(out_dir / 'checkpoint.json')
+            if problem is not None:
+                raise AnalysisError('checkpoint_unusable', f'Checkpoint không dùng được ({problem}); không tiếp tục.', 409)
+            differing = retry_checkpoint.mismatches(stored['identity'], store.identity)
+            if differing:
+                raise FingerprintMismatch([d['field'] for d in differing])
+        try:
+            resume_info = store.begin(
+                workflow_deadline_seconds=None if exhaustive else plan['workflow_deadline_seconds'],
+                selection_deadline_seconds=None if exhaustive else plan['selection_deadline_seconds'])
+        except retry_checkpoint.CheckpointError as error:
+            raise AnalysisError('checkpoint_unusable', str(error), 409) from error
+        # Exhaustive: no absolute deadline; the final analysis gets its own budget once a task is chosen.
+        deadline = clock() + (plan['workflow_deadline_seconds'] if exhaustive else store.remaining('workflow'))
+        timing['resume'] = resume_summary(resume_info)
     emit('verifying_graph_provenance')
     t0 = clock()
+    bridge_directory = out_dir / 'neo4j_bridge'
+    if request.get('resume') and bridge_directory.is_dir():
+        # A resumed run re-exports the bridge: it is derived from the graph alone, and the exporter refuses an existing directory.
+        shutil.rmtree(bridge_directory)
     graph_provenance = capstone_evidence.graph_provenance(
         graph, out_dir / 'neo4j_bridge', dataset_id)
     span('graph_provenance', t0)
 
-    emit('discovering_task')
-    cfg = v22.read_config()
-    table, p_max = v22.load_table22(ROOT / cfg['data']['action_table'])
-    gate = build_gate(cfg, table, p_max, graph, actions, dataset_id)
+    runner = None
+    if explicit_mode:
+        task, receipt, _validation = explicit_value
+    elif exhaustive:
+        emit('discovering_task', detail={'selection_strategy': candidate_universe.STRATEGY})
+        cfg = v22.read_config()
+        table, p_max = v22.load_table22(ROOT / cfg['data']['action_table'])
+        gate = build_gate(cfg, table, p_max, graph, actions, dataset_id)
+        t0 = clock()
+        task, receipt = run_exhaustive(request, out_dir, graph, actions, profile, universe, store, resume_info, gate, emit, workflow,
+                                       gate_context={'cfg': cfg, 'table': table, 'p_max': p_max, 'dataset_id': dataset_id})
+        span('task_selection', t0)
+        # The survey has no workflow deadline; the final analysis gets its own reserve, measured from now.
+        final_budget = float(profile.get('final_analysis_budget_seconds') or plan['workflow_deadline_seconds'])
+        deadline = clock() + final_budget
+        # The supervisor watches this stage through the heartbeat as well: it is finite and announced like an attempt.
+        write_atomic(out_dir / HEARTBEAT_FILE, json.dumps(
+            {'at': time.time(), 'phase': 'final_analysis', 'attempt_budget_seconds': final_budget,
+             'attempt_deadline_epoch': time.time() + final_budget + THROTTLE_SECONDS,
+             'commit_margin_seconds': float(profile['commit_margin_seconds'])}))
+    else:
+        emit('discovering_task')
+        cfg = v22.read_config()
+        table, p_max = v22.load_table22(ROOT / cfg['data']['action_table'])
+        gate = build_gate(cfg, table, p_max, graph, actions, dataset_id)
 
-    def selection_progress(index, total, candidate):
-        emit('discovering_task', detail={'pair_index': index + 1, 'pair_total': total,
-                                         'entry_name': candidate['entry_name'],
-                                         'target_name': candidate['target_name']})
+        def selection_progress(index, total, candidate):
+            check_cancel(out_dir)  # a safe boundary: between two candidates
+            emit('discovering_task', detail={'pair_index': index + 1, 'pair_total': total,
+                                             'entry_name': candidate['entry_name'],
+                                             'target_name': candidate['target_name']})
 
-    # The selector keeps its own 360 s cap but can never outlive the workflow budget.
-    budgets = {**selection.DEFAULT_BUDGETS,
-               'max_total_seconds': max(1.0, min(selection.DEFAULT_BUDGETS['max_total_seconds'], deadline - clock()))}
-    t0 = clock()
-    task, receipt = selection.select_task(graph, actions, budgets=budgets, gate=gate, progress=selection_progress)
-    span('task_selection', t0)
+        # The selector keeps its own 360 s cap but can never outlive the workflow budget.
+        budgets = {**selection.DEFAULT_BUDGETS,
+                   'max_total_seconds': max(1.0, min(selection.DEFAULT_BUDGETS['max_total_seconds'], deadline - clock()))}
+        runner = None
+        if plan['retry_capable']:
+            def retry_progress(report):
+                write_atomic(out_dir / 'retry_progress.json', json.dumps(report, indent=2, ensure_ascii=False, default=str))
+                last = (report['rounds'] or [{}])[-1]
+                emit('discovering_task', detail={'retry_round': last.get('round'),
+                                                 'retry_attempted': last.get('candidates_attempted'),
+                                                 'retry_resolved': last.get('resolved'),
+                                                 'retry_stop_reason': report.get('stop_reason'),
+                                                 'retry_limits': last.get('limits'),
+                                                 'resumed': report.get('resumed'),
+                                                 'checkpoint_at': report.get('checkpoint_at'),
+                                                 'elapsed_seconds': report.get('elapsed_seconds'),
+                                                 'remaining_seconds': report.get('remaining_seconds'),
+                                                 'reused_attempts': report.get('reused_attempts')})
+            runner = deep_retry.DeepRetryRunner(
+                graph, actions, profile, gate=gate, budgets=budgets, clock=clock,
+                deadline=(clock() + store.remaining('selection')) if store is not None
+                else started + plan['selection_deadline_seconds'],
+                cancel_check=lambda: cancel_requested(out_dir), on_progress=retry_progress,
+                store=store, resume_info=resume_info if store is not None else None)
+        t0 = clock()
+        task, receipt = selection.select_task(graph, actions, budgets=budgets, gate=gate, progress=selection_progress,
+                                              retry_capable=plan['retry_capable'], retry_runner=runner,
+                                              analysis_profile=profile)
+        span('task_selection', t0)
+        if runner is not None and runner.report.get('cancelled'):
+            raise AnalysisError('cancelled', 'Phân tích sâu đã được hủy theo yêu cầu.', 409)
     timing['selector'] = receipt.get('timing')
-    receipt['mode'] = 'auto'
+    receipt['mode'] = receipt['mode'] if explicit_mode else 'auto'
+    receipt['resume'] = resume_summary(resume_info) if store is not None else None
     receipt['dataset_id'] = dataset_id
     write_atomic(out_dir / 'task_selection.json', json.dumps(receipt, indent=2, ensure_ascii=False, default=str))
     write_atomic(out_dir / 'timings.json', json.dumps(timing, indent=2, ensure_ascii=False, default=str))
@@ -333,13 +695,14 @@ def run_workflow(request, out_dir, *, clock=perf_counter):
 
     # In-process only: the selector's complete exact work on THIS task, checked again inside analyze before reuse.
     t0 = clock()
-    task_proof = task_evidence.build(graph, actions, task, task.get('_parts'))
+    check_cancel(out_dir)
+    task_proof = None if explicit_mode else task_evidence.build(graph, actions, task, task.get('_parts'))
     span('evidence_build', t0)
     analysis_timing = {}
     t0 = clock()
     result = unified_v22.analyze(analysis_request, graph, actions, config, analyze_progress,
                                  run_id=out_dir.name, evidence=task_proof, deadline=deadline,
-                                 timings=analysis_timing)
+                                 timings=analysis_timing, limits=plan['final_limits'])
     span('analyze', t0)
     timing['analyze'] = analysis_timing
     if result.get('analysis_level') == 'adaptive_comparison':
@@ -354,10 +717,15 @@ def run_workflow(request, out_dir, *, clock=perf_counter):
                           'source_zip_sha256': request.get('sourceZipSha256'),
                           'dataset_id': dataset_id, 'dataset_reused': bool(request.get('datasetReused')),
                           'parent_run_id': request.get('parentRunId'),
-                          'workflow': workflow,
+                          'workflow': workflow, 'analysis_depth': profile['depth'], 'task_selection_mode': mode,
+                          'selection_strategy': strategy, 'selector_version': receipt.get('selector_version'),
+                          'workflow_deadline_seconds': plan['workflow_deadline_seconds'],
+                          'commit_margin_seconds': profile['commit_margin_seconds'],
                           'stages': [stage for stage, _, _ in stages.STAGES_BY_WORKFLOW[workflow]],
                           'elapsed_seconds': round(clock() - started, 3)}
     result['task_selection'] = receipt
+    result['evidence_level'] = evidence_level_of(result)
+    result['coverage'] = result_coverage(result, receipt)
     result['training_summary'] = summary
     result['evidence_summary'] = evidence
     result['graph_provenance'] = graph_provenance
@@ -369,6 +737,8 @@ def run_workflow(request, out_dir, *, clock=perf_counter):
     t0 = clock()
     write_atomic(out_dir / 'result.json', json.dumps(result, ensure_ascii=False, default=str))
     span('commit_result', t0)
+    if store is not None and runner is None:
+        store.finish('exhaustive_completed' if exhaustive else 'explicit_task_completed')
     timing['total_seconds'] = round(clock() - started, 3)
     write_atomic(out_dir / 'timings.json', json.dumps(timing, indent=2, ensure_ascii=False, default=str))
     emit('completed')
@@ -386,7 +756,9 @@ def main(argv=None):
         return 0
     except AnalysisError as error:
         write_atomic(out_dir / 'error.json', json.dumps({'code': error.code, 'message': error.message,
-                                                         'http': error.http}, ensure_ascii=False))
+                                                         'http': error.http,
+                                                         **({'fields': error.fields} if hasattr(error, 'fields') else {})},
+                                                        ensure_ascii=False))
         return 2
     except Exception as error:  # noqa: BLE001 - surfaced to the caller, never swallowed
         write_atomic(out_dir / 'error.json', json.dumps(

@@ -20,7 +20,6 @@
 | Lời gọi train sản phẩm | `src/rladpath/experiment_v2/capstone_evidence.py` | `train_with_diagnostics` (19–58): `rng_protocol='split-v1'`, `state_representation='decision-v3'`, curve 10 điểm, tiêu chí ổn định |
 | Lời gọi train nghiên cứu | `src/rladpath/experiment_v2/tuning_v22.py` | `train` (45–55), `Reference`, `evaluate_seed` (72–109), `cluster_gate` (113…) |
 | Chooser Q, fallback, replay | `src/rladpath/experiment_v2/pilot_v22.py` | `q_chooser` (105–119), `dp_chooser`, `nominal_replay` (126–138), `replan_value` |
-| Baseline | `src/rladpath/experiment_v2/policies.py`, `online_v22.py` | `static_bfs_path`, `static_dijkstra_path`, `exact_profile`, `replan_controller` |
 | DP oracle, gate | `src/rladpath/experiment_v2/adaptive_gate.py` | `solve_with_action_values`, `policy_switch_states`, hằng số ngưỡng |
 | Chọn task | `src/rladpath/experiment_v2/auto_task_selection.py` | `stratified_targets`, `prescreen`, `survey`, `select_task` |
 | Workflow tự động | `src/rladpath/experiment_v2/auto_analysis.py` | `build_gate`, `training_summary` (≈166) |

@@ -29,7 +29,6 @@ describe('actual exported pipeline data',()=>{
     const risk=await provider.getRiskResearchReport('SYNTHETIC_STEALTH')
     expect(risk?.reward_profile).toBe('RISK_UTILITY_V1')
     expect(risk?.risk_model?.status).toBe('synthetic_fixture')
-    expect((risk?.bfs.score as Record<string,unknown>).path_length).toBe(2)
     expect((risk?.dijkstra.score as Record<string,unknown>).path_length).toBe(3)
   })
 })

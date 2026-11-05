@@ -1,6 +1,6 @@
 ﻿"""V2.2 exact tools for the pre-training risk sensitivity check and the Q-learning pilot.
 
-Everything that decides a result is exact: the DP value, the static / BFS / replanning Dijkstra values and the value of a
+Everything that decides a result is exact: the DP value, the static / replanning Dijkstra values and the value of a
 frozen greedy Q-policy are expectations over the same transition model (no sampling). Monte Carlo is only a side check.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ from pathlib import Path
 from rladpath.experiment_v2 import adaptive_gate as ag
 from rladpath.experiment_v2 import v22
 from rladpath.experiment_v2.data import load_model, prepare_snapshot
-from rladpath.experiment_v2.policies import dijkstra_first_action, static_bfs_path, static_dijkstra_path
+from rladpath.experiment_v2.policies import dijkstra_first_action, static_dijkstra_path
 
 ROOT = v22.ROOT
 GRAPH_SEED = 2026102601          # canonical graph: the first locked development seed
@@ -148,11 +148,6 @@ def replan_value(env):
             cache[key] = dijkstra_first_action(env, state, 1.0, 1.0, True)
         return cache[key]
     return exact_policy_value(env, choose)
-
-
-def bfs_value(env):
-    path = static_bfs_path(env).get('path')
-    return ag.static_path_value(env, path), path
 
 
 def static_value(env):

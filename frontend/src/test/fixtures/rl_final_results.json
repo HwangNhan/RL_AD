@@ -1,0 +1,944 @@
+{
+ "methods": {
+  "q_learning": {
+   "key": "q_learning",
+   "label": "Q-learning — học từ trải nghiệm",
+   "values": {
+    "expected_return": 50.5648,
+    "p_goal": 0.643,
+    "p_detected": 0.2041,
+    "expected_actions": 3.5331,
+    "cold_latency_s": 0.009527,
+    "warm_latency_s": 6.5e-05,
+    "serving_ram_mib": 5.915,
+    "training_seconds": 39.99,
+    "choke_delta_V": 22.792,
+    "choke_delta_P_goal": 0.2339,
+    "choke_coverage": 0.538,
+    "choke_goal_unreachable": 0.3008
+   }
+  },
+  "dijkstra": {
+   "key": "dijkstra",
+   "label": "Dijkstra — đường ít bước nhất",
+   "values": {
+    "expected_return": 37.7915,
+    "p_goal": 0.5271,
+    "p_detected": 0.25,
+    "expected_actions": 2.4207,
+    "cold_latency_s": 0.251,
+    "warm_latency_s": 3.500203294377705e-08,
+    "serving_ram_mib": 17.696,
+    "training_seconds": 0.0,
+    "choke_delta_V": 18.2959,
+    "choke_delta_P_goal": 0.2075,
+    "choke_coverage": 0.2998,
+    "choke_goal_unreachable": 0.3,
+    "stored_path_bytes": 145.0
+   }
+  },
+  "greedy": {
+   "key": "greedy",
+   "label": "Greedy — bước gần mục tiêu nhất",
+   "values": {
+    "expected_return": 42.8133,
+    "p_goal": 0.601,
+    "p_detected": 0.2893,
+    "expected_actions": 2.8213,
+    "cold_latency_s": 0.097,
+    "warm_latency_s": 0.036,
+    "serving_ram_mib": 0.254,
+    "training_seconds": 0.0,
+    "choke_delta_V": 18.2959,
+    "choke_delta_P_goal": 0.2075,
+    "choke_coverage": 0.2998,
+    "choke_goal_unreachable": 0.3
+   }
+  }
+ },
+ "comparison": [
+  {
+   "metric": "expected_return",
+   "label": "Expected return",
+   "direction": "higher",
+   "unit": "",
+   "values": {
+    "q_learning": 50.5648,
+    "dijkstra": 37.7915,
+    "greedy": 42.8133
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "q_wins",
+     "diffFavourQ": 12.773308,
+     "ci95": [
+      3.917665,
+      21.628952
+     ],
+     "groupsWTL": [
+      10,
+      0,
+      0
+     ],
+     "tasksWTL": [
+      40,
+      0,
+      1
+     ]
+    },
+    "greedy": {
+     "outcome": "not_confirmed",
+     "diffFavourQ": 7.751533,
+     "ci95": [
+      -0.417105,
+      15.920171
+     ],
+     "groupsWTL": [
+      8,
+      0,
+      2
+     ],
+     "tasksWTL": [
+      33,
+      0,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "metric": "p_goal",
+   "label": "P(goal)",
+   "direction": "higher",
+   "unit": "",
+   "values": {
+    "q_learning": 0.643,
+    "dijkstra": 0.5271,
+    "greedy": 0.601
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "q_wins",
+     "diffFavourQ": 0.115913,
+     "ci95": [
+      0.043573,
+      0.188252
+     ],
+     "groupsWTL": [
+      10,
+      0,
+      0
+     ],
+     "tasksWTL": [
+      41,
+      0,
+      0
+     ]
+    },
+    "greedy": {
+     "outcome": "not_confirmed",
+     "diffFavourQ": 0.042049,
+     "ci95": [
+      -0.019387,
+      0.103486
+     ],
+     "groupsWTL": [
+      7,
+      0,
+      3
+     ],
+     "tasksWTL": [
+      26,
+      0,
+      15
+     ]
+    }
+   }
+  },
+  {
+   "metric": "p_detected",
+   "label": "P(detected)",
+   "direction": "lower",
+   "unit": "",
+   "values": {
+    "q_learning": 0.2041,
+    "dijkstra": 0.25,
+    "greedy": 0.2893
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "q_wins",
+     "diffFavourQ": 0.045889,
+     "ci95": [
+      0.007053,
+      0.084725
+     ],
+     "groupsWTL": [
+      9,
+      0,
+      1
+     ],
+     "tasksWTL": [
+      38,
+      0,
+      3
+     ]
+    },
+    "greedy": {
+     "outcome": "q_wins",
+     "diffFavourQ": 0.085168,
+     "ci95": [
+      0.039033,
+      0.131303
+     ],
+     "groupsWTL": [
+      10,
+      0,
+      0
+     ],
+     "tasksWTL": [
+      41,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "metric": "expected_actions",
+   "label": "Expected actions",
+   "direction": "lower",
+   "unit": "",
+   "values": {
+    "q_learning": 3.5331,
+    "dijkstra": 2.4207,
+    "greedy": 2.8213
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "q_loses",
+     "diffFavourQ": -1.1124,
+     "ci95": [
+      -1.407366,
+      -0.817433
+     ],
+     "groupsWTL": [
+      0,
+      0,
+      10
+     ],
+     "tasksWTL": [
+      0,
+      0,
+      41
+     ]
+    },
+    "greedy": {
+     "outcome": "q_loses",
+     "diffFavourQ": -0.711797,
+     "ci95": [
+      -0.868966,
+      -0.554628
+     ],
+     "groupsWTL": [
+      0,
+      0,
+      10
+     ],
+     "tasksWTL": [
+      0,
+      0,
+      41
+     ]
+    }
+   }
+  },
+  {
+   "metric": "cold_latency_s",
+   "label": "Cold inference latency (s)",
+   "direction": "lower",
+   "unit": "s",
+   "values": {
+    "q_learning": 0.009527,
+    "dijkstra": 0.251,
+    "greedy": 0.097
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "q_wins",
+     "diffFavourQ": 0.241822,
+     "ci95": [
+      0.022837,
+      0.460807
+     ],
+     "groupsWTL": [
+      10,
+      0,
+      0
+     ],
+     "tasksWTL": [
+      41,
+      0,
+      0
+     ]
+    },
+    "greedy": {
+     "outcome": "not_confirmed",
+     "diffFavourQ": 0.087595,
+     "ci95": [
+      -0.013976,
+      0.189166
+     ],
+     "groupsWTL": [
+      8,
+      0,
+      2
+     ],
+     "tasksWTL": [
+      38,
+      0,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "metric": "warm_latency_s",
+   "label": "Warm / cached latency per decision (s)",
+   "direction": "lower",
+   "unit": "s",
+   "values": {
+    "q_learning": 6.5e-05,
+    "dijkstra": 3.500203294377705e-08,
+    "greedy": 0.036
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "q_loses",
+     "diffFavourQ": -6.4e-05,
+     "ci95": [
+      -0.000104,
+      -2.5e-05
+     ],
+     "groupsWTL": [
+      0,
+      0,
+      10
+     ],
+     "tasksWTL": [
+      0,
+      0,
+      41
+     ]
+    },
+    "greedy": {
+     "outcome": "q_wins",
+     "diffFavourQ": 0.035693,
+     "ci95": [
+      0.0047,
+      0.066686
+     ],
+     "groupsWTL": [
+      10,
+      0,
+      0
+     ],
+     "tasksWTL": [
+      41,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "metric": "serving_ram_mib",
+   "label": "Peak serving RAM, cold (bytes)",
+   "direction": "lower",
+   "unit": "MiB",
+   "values": {
+    "q_learning": 5.915,
+    "dijkstra": 17.696,
+    "greedy": 0.254
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "not_confirmed",
+     "diffFavourQ": 11.781173989242554,
+     "ci95": [
+      -2.1048616479120255,
+      25.667209626398087
+     ],
+     "groupsWTL": [
+      8,
+      0,
+      2
+     ],
+     "tasksWTL": [
+      39,
+      0,
+      2
+     ]
+    },
+    "greedy": {
+     "outcome": "q_loses",
+     "diffFavourQ": -5.660246070755958,
+     "ci95": [
+      -9.620598988545417,
+      -1.6998931529664993
+     ],
+     "groupsWTL": [
+      0,
+      0,
+      10
+     ],
+     "tasksWTL": [
+      0,
+      0,
+      41
+     ]
+    }
+   }
+  },
+  {
+   "metric": "training_seconds",
+   "label": "Training time (s)",
+   "direction": "lower",
+   "unit": "s",
+   "values": {
+    "q_learning": 39.99,
+    "dijkstra": 0.0,
+    "greedy": 0.0
+   },
+   "vs": {
+    "dijkstra": {
+     "outcome": "q_loses",
+     "diffFavourQ": -39.990366,
+     "ci95": [
+      -54.795321,
+      -25.185412
+     ],
+     "groupsWTL": [
+      0,
+      0,
+      10
+     ],
+     "tasksWTL": [
+      0,
+      0,
+      41
+     ]
+    },
+    "greedy": {
+     "outcome": "q_loses",
+     "diffFavourQ": -39.990366,
+     "ci95": [
+      -54.795321,
+      -25.185412
+     ],
+     "groupsWTL": [
+      0,
+      0,
+      10
+     ],
+     "tasksWTL": [
+      0,
+      0,
+      41
+     ]
+    }
+   }
+  }
+ ],
+ "choke_points": {
+  "scope": "counterfactual_on_graph_clone",
+  "k": 3,
+  "rows": [
+   {
+    "metric": "choke_delta_V",
+    "label": "Choke top-3 delta_V",
+    "direction": "higher",
+    "unit": "",
+    "values": {
+     "q_learning": 22.792,
+     "dijkstra": 18.2959,
+     "greedy": 18.2959
+    },
+    "vs": {
+     "dijkstra": {
+      "outcome": "q_wins",
+      "diffFavourQ": 4.496179,
+      "ci95": [
+       1.926471,
+       7.065887
+      ],
+      "groupsWTL": [
+       8,
+       2,
+       0
+      ],
+      "tasksWTL": [
+       39,
+       2,
+       0
+      ]
+     },
+     "greedy": {
+      "outcome": "q_wins",
+      "diffFavourQ": 4.496179,
+      "ci95": [
+       1.926471,
+       7.065887
+      ],
+      "groupsWTL": [
+       8,
+       2,
+       0
+      ],
+      "tasksWTL": [
+       39,
+       2,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "metric": "choke_delta_P_goal",
+    "label": "Choke top-3 delta_P_goal",
+    "direction": "higher",
+    "unit": "",
+    "values": {
+     "q_learning": 0.2339,
+     "dijkstra": 0.2075,
+     "greedy": 0.2075
+    },
+    "vs": {
+     "dijkstra": {
+      "outcome": "q_wins",
+      "diffFavourQ": 0.026333,
+      "ci95": [
+       0.00808,
+       0.044587
+      ],
+      "groupsWTL": [
+       6,
+       3,
+       1
+      ],
+      "tasksWTL": [
+       33,
+       5,
+       3
+      ]
+     },
+     "greedy": {
+      "outcome": "q_wins",
+      "diffFavourQ": 0.026333,
+      "ci95": [
+       0.00808,
+       0.044587
+      ],
+      "groupsWTL": [
+       6,
+       3,
+       1
+      ],
+      "tasksWTL": [
+       33,
+       5,
+       3
+      ]
+     }
+    }
+   },
+   {
+    "metric": "choke_coverage",
+    "label": "Alternative-edge coverage",
+    "direction": "higher",
+    "unit": "",
+    "values": {
+     "q_learning": 0.538,
+     "dijkstra": 0.2998,
+     "greedy": 0.2998
+    },
+    "vs": {
+     "dijkstra": {
+      "outcome": "q_wins",
+      "diffFavourQ": 0.238151,
+      "ci95": [
+       0.118912,
+       0.357391
+      ],
+      "groupsWTL": [
+       10,
+       0,
+       0
+      ],
+      "tasksWTL": [
+       41,
+       0,
+       0
+      ]
+     },
+     "greedy": {
+      "outcome": "q_wins",
+      "diffFavourQ": 0.238151,
+      "ci95": [
+       0.118912,
+       0.357391
+      ],
+      "groupsWTL": [
+       10,
+       0,
+       0
+      ],
+      "tasksWTL": [
+       41,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "metric": "choke_goal_unreachable",
+    "label": "Share of entries with no path to goal (top-3)",
+    "direction": "higher",
+    "unit": "",
+    "values": {
+     "q_learning": 0.3008,
+     "dijkstra": 0.3,
+     "greedy": 0.3
+    },
+    "vs": {
+     "dijkstra": {
+      "outcome": "not_confirmed",
+      "diffFavourQ": 0.000833,
+      "ci95": [
+       -0.001052,
+       0.002718
+      ],
+      "groupsWTL": [
+       1,
+       9,
+       0
+      ],
+      "tasksWTL": [
+       1,
+       40,
+       0
+      ]
+     },
+     "greedy": {
+      "outcome": "not_confirmed",
+      "diffFavourQ": 0.000833,
+      "ci95": [
+       -0.001052,
+       0.002718
+      ],
+      "groupsWTL": [
+       1,
+       9,
+       0
+      ],
+      "tasksWTL": [
+       1,
+       40,
+       0
+      ]
+     }
+    }
+   }
+  ],
+  "note": "Top-3 của Greedy topology trùng Dijkstra ít hop ở 123/123 task × manifest."
+ },
+ "metadata": {
+  "source": "frozen holdout evidence (read-only)",
+  "freezeDate": "2026-11-04 22:09:57 +0700",
+  "finalMethod": "Goal-aware filtered Q-learning (grounded-v2 C5), configs/grounded_v2_c5_freeze.yaml",
+  "holdout": {
+   "entries": 41,
+   "manifests": [
+    20261111,
+    20261112,
+    20261113
+   ],
+   "q_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+   ],
+   "groups": 10,
+   "q_runs": 615,
+   "baseline_evaluations": 123
+  },
+  "strengths": [
+   {
+    "metric": "Expected return",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "50.5648",
+    "opponent_value": "37.7915",
+    "improvement_favour_Q": "12.773308",
+    "ci95": "[3.917665, 21.628952]",
+    "groups_w_t_l": "[10, 0, 0]"
+   },
+   {
+    "metric": "P(goal)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "0.6430",
+    "opponent_value": "0.5271",
+    "improvement_favour_Q": "0.115913",
+    "ci95": "[0.043573, 0.188252]",
+    "groups_w_t_l": "[10, 0, 0]"
+   },
+   {
+    "metric": "P(detected)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "0.2041",
+    "opponent_value": "0.2500",
+    "improvement_favour_Q": "0.045889",
+    "ci95": "[0.007053, 0.084725]",
+    "groups_w_t_l": "[9, 0, 1]"
+   },
+   {
+    "metric": "P(detected)",
+    "opponent": "Greedy topology",
+    "Q": "0.2041",
+    "opponent_value": "0.2893",
+    "improvement_favour_Q": "0.085168",
+    "ci95": "[0.039033, 0.131303]",
+    "groups_w_t_l": "[10, 0, 0]"
+   },
+   {
+    "metric": "Cold inference latency (s)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "0.009527",
+    "opponent_value": "0.251",
+    "improvement_favour_Q": "0.241822",
+    "ci95": "[0.022837, 0.460807]",
+    "groups_w_t_l": "[10, 0, 0]"
+   },
+   {
+    "metric": "Warm / cached latency per decision (s)",
+    "opponent": "Greedy topology",
+    "Q": "0.000065",
+    "opponent_value": "0.036",
+    "improvement_favour_Q": "0.035693",
+    "ci95": "[0.0047, 0.066686]",
+    "groups_w_t_l": "[10, 0, 0]"
+   },
+   {
+    "metric": "Choke top-3 delta_V",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "22.7920",
+    "opponent_value": "18.2959",
+    "improvement_favour_Q": "4.496179",
+    "ci95": "[1.926471, 7.065887]",
+    "groups_w_t_l": "[8, 2, 0]"
+   },
+   {
+    "metric": "Choke top-3 delta_V",
+    "opponent": "Greedy topology",
+    "Q": "22.7920",
+    "opponent_value": "18.2959",
+    "improvement_favour_Q": "4.496179",
+    "ci95": "[1.926471, 7.065887]",
+    "groups_w_t_l": "[8, 2, 0]"
+   },
+   {
+    "metric": "Choke top-3 delta_P_goal",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "0.2339",
+    "opponent_value": "0.2075",
+    "improvement_favour_Q": "0.026333",
+    "ci95": "[0.00808, 0.044587]",
+    "groups_w_t_l": "[6, 3, 1]"
+   },
+   {
+    "metric": "Choke top-3 delta_P_goal",
+    "opponent": "Greedy topology",
+    "Q": "0.2339",
+    "opponent_value": "0.2075",
+    "improvement_favour_Q": "0.026333",
+    "ci95": "[0.00808, 0.044587]",
+    "groups_w_t_l": "[6, 3, 1]"
+   },
+   {
+    "metric": "Alternative-edge coverage",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "0.5380",
+    "opponent_value": "0.2998",
+    "improvement_favour_Q": "0.238151",
+    "ci95": "[0.118912, 0.357391]",
+    "groups_w_t_l": "[10, 0, 0]"
+   },
+   {
+    "metric": "Alternative-edge coverage",
+    "opponent": "Greedy topology",
+    "Q": "0.5380",
+    "opponent_value": "0.2998",
+    "improvement_favour_Q": "0.238151",
+    "ci95": "[0.118912, 0.357391]",
+    "groups_w_t_l": "[10, 0, 0]"
+   }
+  ],
+  "limitations": [
+   {
+    "metric": "Expected return",
+    "opponent": "Greedy topology",
+    "Q": "50.5648",
+    "opponent_value": "42.8133",
+    "improvement_favour_Q": "7.751533",
+    "ci95": "[-0.417105, 15.920171]",
+    "groups_w_t_l": "[8, 0, 2]"
+   },
+   {
+    "metric": "P(goal)",
+    "opponent": "Greedy topology",
+    "Q": "0.6430",
+    "opponent_value": "0.6010",
+    "improvement_favour_Q": "0.042049",
+    "ci95": "[-0.019387, 0.103486]",
+    "groups_w_t_l": "[7, 0, 3]"
+   },
+   {
+    "metric": "Expected actions",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "3.5331",
+    "opponent_value": "2.4207",
+    "improvement_favour_Q": "-1.1124",
+    "ci95": "[-1.407366, -0.817433]",
+    "groups_w_t_l": "[0, 0, 10]"
+   },
+   {
+    "metric": "Expected actions",
+    "opponent": "Greedy topology",
+    "Q": "3.5331",
+    "opponent_value": "2.8213",
+    "improvement_favour_Q": "-0.711797",
+    "ci95": "[-0.868966, -0.554628]",
+    "groups_w_t_l": "[0, 0, 10]"
+   },
+   {
+    "metric": "Cold inference latency (s)",
+    "opponent": "Greedy topology",
+    "Q": "0.009527",
+    "opponent_value": "0.097",
+    "improvement_favour_Q": "0.087595",
+    "ci95": "[-0.013976, 0.189166]",
+    "groups_w_t_l": "[8, 0, 2]"
+   },
+   {
+    "metric": "Warm / cached latency per decision (s)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "0.000065",
+    "opponent_value": "0.000000",
+    "improvement_favour_Q": "-6.4e-05",
+    "ci95": "[-0.000104, -2.5e-05]",
+    "groups_w_t_l": "[0, 0, 10]"
+   },
+   {
+    "metric": "Peak serving RAM, cold (bytes)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "5.915 MiB",
+    "opponent_value": "17.696 MiB",
+    "improvement_favour_Q": "12353456.296944",
+    "ci95": "[-2207107.407321, 26914020.00121]",
+    "groups_w_t_l": "[8, 0, 2]"
+   },
+   {
+    "metric": "Peak serving RAM, cold (bytes)",
+    "opponent": "Greedy topology",
+    "Q": "5.915 MiB",
+    "opponent_value": "0.254 MiB",
+    "improvement_favour_Q": "-5935198.183889",
+    "ci95": "[-10087929.205013, -1782467.162765]",
+    "groups_w_t_l": "[0, 0, 10]"
+   },
+   {
+    "metric": "Serving RAM with a stored path (bytes)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "5.915 MiB",
+    "opponent_value": "0.000 MiB",
+    "improvement_favour_Q": "-6201797.450556",
+    "ci95": "[-10586442.0118, -1817152.889312]",
+    "groups_w_t_l": "[0, 0, 10]"
+   },
+   {
+    "metric": "Training time (s)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "39.990",
+    "opponent_value": "0.000000",
+    "improvement_favour_Q": "-39.990366",
+    "ci95": "[-54.795321, -25.185412]",
+    "groups_w_t_l": "[0, 0, 10]"
+   },
+   {
+    "metric": "Training time (s)",
+    "opponent": "Greedy topology",
+    "Q": "39.990",
+    "opponent_value": "0.000000",
+    "improvement_favour_Q": "-39.990366",
+    "ci95": "[-54.795321, -25.185412]",
+    "groups_w_t_l": "[0, 0, 10]"
+   },
+   {
+    "metric": "Share of entries with no path to goal (top-3)",
+    "opponent": "Dijkstra fewest hop",
+    "Q": "0.3008",
+    "opponent_value": "0.3000",
+    "improvement_favour_Q": "0.000833",
+    "ci95": "[-0.001052, 0.002718]",
+    "groups_w_t_l": "[1, 9, 0]"
+   },
+   {
+    "metric": "Share of entries with no path to goal (top-3)",
+    "opponent": "Greedy topology",
+    "Q": "0.3008",
+    "opponent_value": "0.3000",
+    "improvement_favour_Q": "0.000833",
+    "ci95": "[-0.001052, 0.002718]",
+    "groups_w_t_l": "[1, 9, 0]"
+   }
+  ],
+  "winRule": "difference favours Q AND the 95% CI excludes 0 AND Q is better in >= 6/10 groups (unchanged after results)",
+  "amendment": {
+   "name": "baseline_alignment_v1",
+   "made_after_holdout": true,
+   "plan_sha256": "7efe5f11204ca6398d627919548f31775b177abe8f0dd2e1ce845f5d2703ba43",
+   "reason": "align baselines with the registered proposal (fewest-hop Dijkstra, topology Greedy)"
+  },
+  "qRetrained": false,
+  "verifiedFiles": {
+   "outputs/reward_reference_v2_grounded/baseline_alignment_v1/main_benchmark.csv": "6bc646e88ed05f6c7c8d167131fa60783b8c1d9f4caed97ea74cb0542b88f170",
+   "outputs/reward_reference_v2_grounded/baseline_alignment_v1/traditional_baseline_results.csv": "fcd93e697bf1608f06c96d9c035b34395b2278b339c0f8f30b61b3f34fad2fd4",
+   "outputs/reward_reference_v2_grounded/baseline_alignment_v1/traditional_group_summary.csv": "aa081e62f5c7dc10b08239a406a541d01994306bbf818c78dcf133510a11d2b2",
+   "outputs/reward_reference_v2_grounded/baseline_alignment_v1/plan.yaml": "7efe5f11204ca6398d627919548f31775b177abe8f0dd2e1ce845f5d2703ba43",
+   "outputs/reward_reference_v2_grounded/baseline_alignment_v1/rl_strengths_traditional.csv": "6fab620561e1003fdf738d5ce2d979ac6cce8c13182c2a4f99728589643b46ee",
+   "outputs/reward_reference_v2_grounded/baseline_alignment_v1/limitations_traditional.csv": "a857738e6f6f104dff15aa58f5e2d80ee8ed3c12c72735ef6a88d7377a33029a"
+  },
+  "strongComparatorNote": "Đối chứng mạnh (Dijkstra −ln(ps), Greedy theo ps, DP) chỉ có trong outputs/review3/R3_FINAL_RL_RESULTS.md; không thuộc ba phương pháp chính. Q thua Dijkstra −ln(ps) về return và choke point.",
+  "forbiddenClaims": [
+   "Q thắng toàn diện",
+   "Q luôn nhanh hơn",
+   "Q tối ưu",
+   "Q thắng Greedy về return",
+   "Q tốt hơn weighted Dijkstra",
+   "remediation đã áp dụng trên AD thật"
+  ],
+  "figures": [
+   "fig_alternative_coverage.png",
+   "fig_choke_delta.png",
+   "fig_expected_actions.png",
+   "fig_expected_return.png",
+   "fig_goal_detection.png",
+   "fig_latency.png",
+   "fig_q_convergence.png",
+   "fig_serving_ram.png",
+   "fig_win_loss_matrix.png"
+  ]
+ }
+}

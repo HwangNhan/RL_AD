@@ -35,7 +35,6 @@ from rladpath.evaluation.statistical_tests import (
     win_tie_loss,
 )
 from rladpath.policies.baseline_policies import (
-    BFSHopPolicy,
     DijkstraEffortPolicy,
     DijkstraRiskStaticPolicy,
     RandomLegalPolicy,
@@ -103,7 +102,7 @@ class TestReturnModeMismatch:
 
     def test_fair_evaluator_separates_metrics(self, mp_env, eval_seeds):
         env, _ = mp_env
-        policy = BFSHopPolicy()
+        policy = DijkstraEffortPolicy()
         result = evaluate_policy_fair(
             env, policy, eval_seeds[:5],
             rng_protocol='split-v1', gamma=1.0,
@@ -117,7 +116,7 @@ class TestReturnModeMismatch:
     def test_planner_gets_expected_score_separately(self, mp_env, eval_seeds):
         env, _ = mp_env
         from rladpath.evaluation.fair_evaluator import _planner_expected_score
-        score = _planner_expected_score(env, 'bfs', 5000, 2.0, 1.0)
+        score = _planner_expected_score(env, 'dijkstra', 5000, 2.0, 1.0)
         if score is not None:
             assert 'discounted_return' in score
             assert 'reward_semantics' in score
@@ -166,7 +165,7 @@ class TestComparisonGate:
             ql_beats_all_baselines=True, ci95_lower_bound_positive=True,
             win_gt_loss=True, fallback_rate=0.1,
         )
-        # BFS/Dijkstra vs QL always have different objectives
+        # Dijkstra vs QL always have different objectives
         assert contract.objectives_aligned is False
 
     def test_superiority_requires_all_gates(self):
@@ -301,7 +300,6 @@ class TestReplayValidity:
 
         policies = {
             'random': RandomLegalPolicy(),
-            'bfs': BFSHopPolicy(),
             'dijkstra_effort': DijkstraEffortPolicy(),
         }
 
@@ -324,19 +322,19 @@ class TestFailedSuperiorityGate:
         """An empty Q-table should NOT pass the superiority gate."""
         # Synthetic returns: untrained is worse
         ql_returns = [10.0, 12.0, 8.0, 11.0, 9.0]
-        baseline_returns = {'bfs': [15.0, 14.0, 16.0, 13.0, 15.0]}
+        baseline_returns = {'dijkstra': [15.0, 14.0, 16.0, 13.0, 15.0]}
         result = superiority_test(ql_returns, baseline_returns)
         assert not result['all_baselines_beaten']
 
     def test_tie_does_not_pass(self):
         ql_returns = [10.0] * 10
-        baseline_returns = {'bfs': [10.0] * 10}
+        baseline_returns = {'dijkstra': [10.0] * 10}
         result = superiority_test(ql_returns, baseline_returns)
         assert not result['all_baselines_beaten']
 
     def test_genuine_win_passes(self):
         ql_returns = [50.0] * 30
-        baseline_returns = {'bfs': [10.0] * 30, 'random': [5.0] * 30}
+        baseline_returns = {'dijkstra': [10.0] * 30, 'random': [5.0] * 30}
         result = superiority_test(ql_returns, baseline_returns)
         assert result['all_baselines_beaten']
         assert result['ci95_lower_bound_positive']
@@ -351,11 +349,11 @@ class TestMultiPathBenchmark:
     def test_at_least_two_replayable_paths(self, mp_env):
         env, meta = mp_env
         from rladpath.planning import plan, replay
-        # BFS should find path A (shortest)
-        result_bfs = plan(env.base_env, algorithm='bfs', max_states=5000, max_seconds=2)
-        assert result_bfs['status'] == 'found'
-        replay_bfs = replay(env.base_env, result_bfs['path'])
-        assert replay_bfs['success']
+        # the planner should find path A
+        result_plan = plan(env.base_env, algorithm='dijkstra', max_states=5000, max_seconds=2)
+        assert result_plan['status'] == 'found'
+        replay_plan = replay(env.base_env, result_plan['path'])
+        assert replay_plan['success']
 
         # Branch B should also be replayable
         branch_b = meta['designed_paths']['branch_B_safe_long']
@@ -368,14 +366,6 @@ class TestMultiPathBenchmark:
         branch_c = meta['designed_paths']['branch_C_dead_end']
         replay_c = replay(env.base_env, branch_c)
         assert not replay_c['success'], 'Branch C must NOT reach the target'
-
-    def test_bfs_finds_branch_a_not_b(self, mp_env):
-        """BFS optimizes for min hops and should prefer Branch A (2 hops) over B (3 hops)."""
-        env, meta = mp_env
-        from rladpath.planning import plan
-        result = plan(env.base_env, algorithm='bfs', max_states=5000, max_seconds=2)
-        assert result['status'] == 'found'
-        assert len(result['path']) <= 2, 'BFS should find the 2-hop path A'
 
     def test_reward_not_changed_after_creation(self, mp_env):
         """Ensure reward config is the default R3; no post-hoc tuning."""
@@ -395,7 +385,7 @@ class TestFairEvaluationIntegration:
 
         policies = {
             'random': RandomLegalPolicy(),
-            'bfs': BFSHopPolicy(),
+            'dijkstra_effort': DijkstraEffortPolicy(),
         }
 
         results = evaluate_all_policies(
@@ -412,7 +402,7 @@ class TestFairEvaluationIntegration:
 
         policies = {
             'random': RandomLegalPolicy(),
-            'bfs': BFSHopPolicy(),
+            'dijkstra_effort': DijkstraEffortPolicy(),
         }
 
         results = evaluate_all_policies(
@@ -438,7 +428,7 @@ class TestCheckpointCHierarchicalEvaluation:
 
         # Simulate 20 models across 5 eval seeds
         matrix = {seed: [85.0 + (i % 5)] * 5 for i, seed in enumerate(LOCKED_TRAINING_SEEDS_20)}
-        baselines = {'bfs': [77.0] * 5}
+        baselines = {'dijkstra': [77.0] * 5}
 
         stats = compute_training_seed_stability(matrix, baselines)
         assert stats['count'] == len(LOCKED_TRAINING_SEEDS_20), 'Must evaluate all 20 training seeds'
@@ -537,12 +527,12 @@ class TestCheckpointCHierarchicalEvaluation:
 
 
 # ---------------------------------------------------------------------------
-# 10. Project Scope Streamlining: Strictly 3 Primary Algorithms (Q-learning, BFS, Dijkstra)
+# 10. Project Scope Streamlining: Strictly 2 Primary Algorithms (Q-learning, Dijkstra)
 # ---------------------------------------------------------------------------
 
 class TestPrimaryScopeStreamlining:
     def test_primary_comparison_scope_only_three_algorithms(self):
-        """Claims scope specifies exactly Q-learning, BFS, and Dijkstra in primary comparison."""
+        """Claims scope specifies exactly Q-learning and Dijkstra in primary comparison."""
         contract = ComparisonContract.build(
             dataset_id='test', entry='E', target='T',
             goal_mode='OBJECT_CONTROL', goal_spec=None,
@@ -554,13 +544,13 @@ class TestPrimaryScopeStreamlining:
             all_methods_ran=True, all_replay_valid=True,
             all_same_seeds=True, all_same_reward=True, all_same_env=True,
             ql_success_rate=1.0, ql_replay_validity=1.0,
-            ql_beats_bfs=True, ql_beats_dijkstra=True,
-            ci95_vs_bfs_positive=True, ci95_vs_dijkstra_positive=True,
-            training_seed_win_rate_vs_bfs=1.0, training_seed_win_rate_vs_dijkstra=1.0,
+            ql_beats_dijkstra=True,
+            ci95_vs_dijkstra_positive=True,
+            training_seed_win_rate_vs_dijkstra=1.0,
             win_gt_loss=True, fallback_rate=0.01,
         )
         scope = contract.claims_scope
-        assert scope['primary_comparison'] == ['q_learning', 'bfs', 'dijkstra']
+        assert scope['primary_comparison'] == ['q_learning', 'dijkstra']
         assert 'oracle' in scope['internal_validation']
         assert 'estimating_replanning_dijkstra' in scope['internal_validation']
         assert 'random' in scope['internal_validation']
@@ -581,13 +571,13 @@ class TestPrimaryScopeStreamlining:
             all_methods_ran=True, all_replay_valid=True,
             all_same_seeds=True, all_same_reward=True, all_same_env=True,
             ql_success_rate=1.0, ql_replay_validity=1.0,
-            # QL beats BFS and Dijkstra (primary baselines)
-            ql_beats_bfs=True, ql_beats_dijkstra=True,
-            ci95_vs_bfs_positive=True, ci95_vs_dijkstra_positive=True,
-            training_seed_win_rate_vs_bfs=1.0, training_seed_win_rate_vs_dijkstra=1.0,
+            # QL beats Dijkstra (primary baseline)
+            ql_beats_dijkstra=True,
+            ci95_vs_dijkstra_positive=True,
+            training_seed_win_rate_vs_dijkstra=1.0,
             win_gt_loss=True, fallback_rate=0.01,
         )
-        assert contract.superiority_claim_allowed is True, 'Primary comparison must pass when beating BFS and Dijkstra'
+        assert contract.superiority_claim_allowed is True, 'Primary comparison must pass when beating Dijkstra'
 
     def test_dijkstra_static_composite_cost_selects_branch_a(self, mp_env):
         """Canonical Dijkstra evaluates static composite cost (effort + risk) and chooses Branch A (2 hops, lower static cost)."""

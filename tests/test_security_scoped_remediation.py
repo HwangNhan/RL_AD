@@ -113,8 +113,8 @@ def test_analysis_independent_alternative_and_export(tmp_path):
     assert report['remediation']
     for simulation in report['remediation']:
         assert simulation['candidate']['remediable']
-        assert simulation['before_bfs']['reachable'] is True
-        assert simulation['after_bfs']['reachable'] is True
+        assert simulation['before_dijkstra']['reachable'] is True
+        assert simulation['after_dijkstra']['reachable'] is True
         assert simulation['conclusion']=='alternative_found'
         assert simulation['after_dijkstra']['score']['success']
         assert simulation['scope']==report['scope']
@@ -127,9 +127,9 @@ def test_analysis_independent_alternative_and_export(tmp_path):
 
 def test_sample_coverage_is_not_global_cut_and_sampling_methods_are_honored():
     env=security_fixture('independent')
-    report=analyze(env,seeds=[42],episodes=5,path_methods=['bfs'],max_paths=1,remediation_limit=10)
+    report=analyze(env,seeds=[42],episodes=5,path_methods=['dijkstra'],max_paths=1,remediation_limit=10)
     assert report['security_choke_points']['unique_paths']==1
-    assert report['security_choke_points']['sampling']['methods']==['bfs']
+    assert report['security_choke_points']['sampling']['methods']==['dijkstra']
     assert all(r['path_coverage']==1 for r in report['security_choke_points']['ranking'])
     assert all(r['conclusion']=='alternative_found' for r in report['remediation'])
 
@@ -139,9 +139,8 @@ def test_sample_coverage_is_not_global_cut_and_sampling_methods_are_honored():
 def test_unreachable_and_search_exhaustion_stay_distinct(kind,budget,status,reachable):
     env=security_fixture(kind)
     report=analyze(env,seeds=[42],episodes=3,max_states=budget,remediation_limit=5,
-                   path_methods=['survey','bfs','dijkstra'])
-    assert report['bfs']['status']==status and report['bfs']['reachable'] is reachable
-    assert report['dijkstra']['status']==status
+                   path_methods=['survey','dijkstra'])
+    assert report['dijkstra']['status']==status and report['dijkstra']['reachable'] is reachable
     assert report['security_choke_points']['unique_paths']==0
     assert report['remediation']==[]
 
@@ -149,7 +148,7 @@ def test_unreachable_and_search_exhaustion_stay_distinct(kind,budget,status,reac
 def test_planner_scores_and_rl_use_same_gamma_cost_and_scope():
     env=security_fixture('independent')
     report=analyze(env,seeds=[42],episodes=50,gamma=.7,remediation_limit=0)
-    for algorithm in ('bfs','dijkstra'):
+    for algorithm in ('dijkstra',):
         value=report[algorithm]
         assert value['score']['gamma']==.7
         assert value['score']['discounted_return']==pytest.approx(-1+.7*100)
@@ -180,18 +179,18 @@ def test_alternative_nested_witness_prevents_false_bottleneck_claim():
     report=analyze(env,seeds=[42],episodes=5,remediation_limit=100)
     candidate=next(row for row in report['remediation'] if row['kind']=='membership' and row['candidate']['edge']['target']=='H0')
     assert candidate['candidate']['path_coverage']==1
-    assert candidate['after_bfs']['reachable'] is True
+    assert candidate['after_dijkstra']['reachable'] is True
     assert candidate['sample_replay']['invalidated']==0
     assert candidate['conclusion']=='alternative_found'
-    assert candidate['after_bfs']['score']['action_evidence'][0]['membership_witness'][0]['target']=='H1'
+    assert candidate['after_dijkstra']['score']['action_evidence'][0]['membership_witness'][0]['target']=='H1'
 
 
 def test_post_remediation_limit_does_not_mean_blocked():
     report=analyze(security_fixture('independent'),seeds=[42],episodes=30,
                    max_states=1,path_methods=['trained'],remediation_limit=2)
     assert report['remediation']
-    assert all(row['after_bfs']['reachable'] is None and row['conclusion']=='inconclusive' for row in report['remediation'])
-    assert report['bfs']['limit_reason']=='max_states'
+    assert all(row['after_dijkstra']['reachable'] is None and row['conclusion']=='inconclusive' for row in report['remediation'])
+    assert report['dijkstra']['limit_reason']=='max_states'
 
 
 def test_cost_overrides_survive_remediation_without_unknown_deleted_action_errors():

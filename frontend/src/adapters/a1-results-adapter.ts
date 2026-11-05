@@ -35,16 +35,10 @@ export function adaptRunToPath(run: RawRun, p: RawLearnedPath = run.path!): Atta
   return {id:(run.metadata?.run_id??run.id)+':qlearning:'+p.entry_node+':'+p.target_node,
     scenarioId:run.metadata?.scenario_id,modelVersion:run.metadata?.action_catalog_version,runId:run.metadata?.run_id,algorithm:'qlearning',success:p.success,hopCount:p.path_length,totalReward:p.total_reward,
     sourceId:p.entry_node,targetId:p.target_node,sourceName:p.entry_name??'N/A',targetName:p.target_name??'N/A',
-    bfsHopCount:p.bfs_length,goalMode:p.goal_mode,actions:p.actions.map(action)}
+    shortestPathHopCount:p.shortest_path_length,goalMode:p.goal_mode,actions:p.actions.map(action)}
 }
 export function getRunPaths(run: RawRun): AttackPath[] {
   const learned = run.paths ?? (run.path ? [run.path] : [])
   const result = learned.map(p=>adaptRunToPath(run,p))
-  if (run.bfs) {
-    const b=run.bfs
-    result.push({id:(run.metadata?.run_id??run.id)+':bfs:'+b.entry_node+':'+b.target_node,
-      scenarioId:run.metadata?.scenario_id,modelVersion:run.metadata?.action_catalog_version,runId:run.metadata?.run_id,algorithm:'bfs',success:b.reachable,hopCount:b.path_length,sourceId:b.entry_node,targetId:b.target_node,
-      sourceName:b.entry_name??'N/A',targetName:b.target_name??'N/A',goalMode:b.goal_mode,actions:b.actions.map(action)})
-  }
   return result
 }

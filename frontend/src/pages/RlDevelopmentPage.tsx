@@ -16,7 +16,7 @@ const wtl=(x:WinTieLoss|null|undefined)=>x&&isNum(x.win)?`${x.win}/${x.tie}/${x.
 const asRows=(x:unknown)=>Array.isArray(x)?x as ClusterRow[]:[]
 const obj=(x:unknown)=>x&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,unknown>:{}
 
-const BASELINES:[Baseline,string][]=[['bfs','BFS'],['static_dijkstra','Dijkstra tĩnh'],['replanning_dijkstra','Dijkstra lập lại kế hoạch']]
+const BASELINES:[Baseline,string][]=[['static_dijkstra','Dijkstra tĩnh'],['replanning_dijkstra','Dijkstra lập lại kế hoạch']]
 const OUTCOME:Record<string,[string,'good'|'warn'|'neutral']>={
   negative_control:['Đối chứng âm','neutral'],frozen:['Đã khóa','good'],failed:['Không đạt gate gốc','warn'],
   selected:['Đã chọn Candidate C','good'],passed:['Đạt','good'],partial:['Đạt một phần','warn'],
@@ -59,7 +59,7 @@ function StageBody({stage,research}:{stage:DevelopmentStage;research:boolean}){
         {research&&<p className="text-xs text-neutral break-all">Công thức: {text(d.formula)} · freeze {text(d.declared_freeze_sha256)}</p>}</>
     case 'v2_2_pilot':{
       const c=obj(d.comparisons),range=Array.isArray(d.q_over_dp_range)?d.q_over_dp_range:[]
-      return <><p className="text-sm">Q-learning thắng BFS {num(c.q_beats_bfs,0)}/{num(c.total,0)}, Dijkstra tĩnh {num(c.q_beats_static_dijkstra,0)}/{num(c.total,0)}, Dijkstra lập lại kế hoạch {num(c.q_beats_replanning_dijkstra,0)}/{num(c.total,0)} so sánh seed–cluster;
+      return <><p className="text-sm">Q-learning thắng Dijkstra tĩnh {num(c.q_beats_static_dijkstra,0)}/{num(c.total,0)}, Dijkstra lập lại kế hoạch {num(c.q_beats_replanning_dijkstra,0)}/{num(c.total,0)} so sánh seed–cluster;
         kết luận pilot: <strong>{d.verdict==='failed_under_original_gate'?'không đạt gate chẩn đoán gốc':text(d.verdict)}</strong>{d.original_gate_unchanged===true?'; gate gốc không bị sửa':''}.</p>
         <Facts items={[['Q/DP',range.length===2?`${ratio(range[0])} – ${ratio(range[1])}`:NA],['Hành động không hợp lệ',num(d.invalid_actions,0)],['Replay hợp lệ',yes(d.replay_valid_all)]]}/>
         {research&&<p className="text-xs text-neutral">Điều kiện không đạt: {Array.isArray(d.failed_conditions)?d.failed_conditions.join(', '):NA}. {text(d.note)}</p>}</>

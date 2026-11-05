@@ -10,9 +10,9 @@ const titleStatus=(value:unknown)=>{const text=label(value);return text==='Chưa
 export default function ChokePointPanel({view,benchmark,research,onGraph}:{view:UnifiedAnalysisViewModel|null;benchmark:Row|null;research:boolean;onGraph?:()=>void}){
   const candidates=view?.chokePoints.slice(0,3)??[]
   const methods=obj(obj(obj(benchmark?.choke_point).analysis).methods)
-  const primary=['rl_derived','bfs_single_path','dijkstra_single_path']
+  const primary=['rl_derived','dijkstra_single_path']
     .map(name=>[name,obj(methods[name])] as const).filter(([,value])=>Object.keys(value).length)
-  const researchOnly=Object.entries(methods).filter(([name])=>!['rl_derived','bfs_single_path','dijkstra_single_path'].includes(name))
+  const researchOnly=Object.entries(methods).filter(([name])=>!['rl_derived','dijkstra_single_path'].includes(name))
   const reductions=primary.map(([,value])=>Number(value.reachability_reduction??0))
   const zero=primary.length>0&&reductions.every(value=>value===0)
   return <section className="space-y-4" data-testid="choke-point-panel">

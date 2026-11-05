@@ -38,7 +38,7 @@ def test_pipeline_exports_nodes_edges_and_conversion_report(tmp_path):
         training_seconds=2,
         max_paths=10,
         remediation_limit=1,
-        path_methods=['bfs']
+        path_methods=['dijkstra']
     )
     run(args, ROOT)
 

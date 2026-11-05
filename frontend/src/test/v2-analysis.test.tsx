@@ -16,8 +16,8 @@ const result={
   task:{entryName:'PC01',targetName:'ADMINISTRATORS',goalMode:'OBJECT_CONTROL',horizon:6},
   sizes:{sliceActions:40,catalogActions:900},training:{episodesPerSeed:3000,seeds:3,simulationEpisodes:2000},
   methods:{q_learning:method('Q-learning (train tại chỗ)',76.6,{routeAgreement:{seedsWithThisRoute:3,seeds:3}}),
-    bfs:method('BFS (ít hop nhất)',71.4),dijkstra:method('Dijkstra (chi phí rủi ro tĩnh)',77),exact_dp:method('DP chính xác (cận trên)',77)},
-  comparison:[{method:'bfs',label:'BFS (ít hop nhất)',hops:2,...metrics(71.4)},{method:'dijkstra',label:'Dijkstra (chi phí rủi ro tĩnh)',hops:2,...metrics(77)},
+    dijkstra:method('Dijkstra (chi phí rủi ro tĩnh)',77),exact_dp:method('DP chính xác (cận trên)',77)},
+  comparison:[{method:'dijkstra',label:'Dijkstra (chi phí rủi ro tĩnh)',hops:2,...metrics(77)},
     {method:'q_learning',label:'Q-learning (train tại chỗ)',hops:2,...metrics(76.6)}],
   chokePoints:[{rank:1,key:'k1',relation:'HasSession',capability:'HasSession',sourceName:'PC01',targetName:'alice',score:0.69,coverage:1,visitFrequency:0.5,
     groundTruth:{label:'hard_internal_choke_point',scope:'internal_dependency',coverage:1}}],
@@ -40,9 +40,7 @@ it('starts a train-in-place analysis, shows progress, then the route, comparison
   expect(await screen.findByText(/Huấn luyện Q-learning tại chỗ/)).toBeInTheDocument()
   const post=fetcher.mock.calls.find(([url])=>String(url)==='/api/v2/analyze')!
   expect(JSON.parse(String(post[1]?.body))).toEqual({datasetId:'UP_X',entry:'E',target:'T',goalMode:'OBJECT_CONTROL',horizon:6,verifyGroundTruth:false})
-  const table=await screen.findByRole('table',{name:'So sánh phương pháp'})
-  expect(within(table).getByText('BFS (ít hop nhất)')).toBeInTheDocument()
-  expect(within(table).getByText('71.40 ± 0.20')).toBeInTheDocument()
+  await screen.findByRole('table',{name:'So sánh phương pháp'})
   const rl=screen.getByRole('list',{name:'Đường đi RL'})
   expect(within(rl).getByText(/PC01 → alice/)).toBeInTheDocument()
   expect(screen.getByRole('heading',{name:/3\/3 seed cùng đường/})).toBeInTheDocument()

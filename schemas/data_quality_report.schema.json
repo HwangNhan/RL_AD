@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RL-ADPath data-quality report (rladpath-data-quality-v1)",
+  "description": "Intake/build diagnostics. Contains counts, types and provenance only; never raw objects, never an analysis conclusion.",
+  "type": "object",
+  "required": ["schema_version", "status", "dataset_id", "warnings", "known_limitations"],
+  "properties": {
+    "schema_version": {"const": "rladpath-data-quality-v1"},
+    "status": {"enum": ["ready", "ready_with_warnings", "blocked_invalid_source"]},
+    "dataset_id": {"type": "string"},
+    "blocked": {"type": "object", "required": ["code", "message"],
+                "properties": {"code": {"type": "string"}, "message": {"type": "string"}}},
+    "provenance": {
+      "type": "object",
+      "required": ["provenance_level", "parser_version", "graph_schema_version", "action_model_version", "canonicalisation_policy", "member_filenames"],
+      "properties": {
+        "provenance_level": {"const": "category"},
+        "source_zip_sha256": {"type": ["string", "null"]},
+        "source_zip_name": {"type": ["string", "null"]},
+        "collector_version": {"type": ["string", "null"]},
+        "schema_versions": {"type": "object"},
+        "member_filenames": {"type": "object", "additionalProperties": {"type": "string"}},
+        "parser_version": {"type": "string"},
+        "graph_schema_version": {"type": "string"},
+        "action_model_version": {"type": "string"},
+        "canonicalisation_policy": {"type": "string"}
+      }
+    },
+    "collections": {
+      "type": "object",
+      "required": ["present", "missing_required", "missing_optional", "object_counts", "empty"],
+      "properties": {
+        "present": {"type": "array", "items": {"type": "string"}},
+        "missing_required": {"type": "array", "items": {"type": "string"}},
+        "missing_optional": {"type": "array", "items": {"type": "string"}},
+        "object_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "empty": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": ["objects_missing_identifier", "duplicate_identifiers", "unsupported_node_types", "dangling_references", "local_groups"],
+      "properties": {
+        "objects_missing_identifier": {"type": "integer", "minimum": 0},
+        "duplicate_identifiers": {"type": "integer", "minimum": 0},
+        "unsupported_node_types": {"type": "object"},
+        "dangling_references": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "local_groups": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "booleans": {
+      "type": "object",
+      "required": ["highvalue", "admincount"],
+      "additionalProperties": {"$ref": "#/definitions/tally"}
+    },
+    "readiness": {
+      "type": "object",
+      "required": ["nodes", "edges", "actions", "entries", "targets", "registered_scenarios"],
+      "properties": {
+        "nodes": {"type": "integer", "minimum": 0},
+        "edges": {"type": "integer", "minimum": 0},
+        "node_types": {"type": "object"},
+        "actions": {"type": "object", "required": ["count", "by_type"]},
+        "entries": {"type": "object", "required": ["total", "eligible", "with_outgoing_action", "by_assurance"]},
+        "targets": {"type": "object", "required": ["eligible", "by_scope", "selectable_without_identity_scope"]},
+        "registered_scenarios": {"type": "integer", "minimum": 0}
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "count", "categories", "impact", "recommended_action"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "severity": {"enum": ["info", "warning"]},
+          "count": {"type": "integer", "minimum": 0},
+          "categories": {"type": "array", "items": {"type": "string"}},
+          "impact": {"type": "string", "minLength": 1},
+          "recommended_action": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "known_limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "inputs_fingerprint": {"type": "string"}
+  },
+  "definitions": {
+    "tally": {
+      "type": "object",
+      "required": ["true", "false", "missing", "invalid", "invalid_types", "by_category"],
+      "properties": {
+        "true": {"type": "integer", "minimum": 0},
+        "false": {"type": "integer", "minimum": 0},
+        "missing": {"type": "integer", "minimum": 0},
+        "invalid": {"type": "integer", "minimum": 0},
+        "invalid_types": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "by_category": {"type": "object"}
+      }
+    }
+  }
+}

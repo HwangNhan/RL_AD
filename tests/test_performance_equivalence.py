@@ -354,10 +354,10 @@ def test_choke_point_greedy_reproduction(adsynth_setup):
     """7. Greedy reduction produces exact expected tie-broken candidate and valid reachability reduction."""
     G, actions, scen, _, _ = adsynth_setup
     env = AttackPathEnv(G, actions, scen['entry_node'], scen['target_node'], max_steps=6, goal_mode='OBJECT_CONTROL')
-    bfs_res = plan(env, algorithm='bfs', max_states=2000, max_seconds=2.0)
-    assert bfs_res['status'] == 'found'
+    plan_res = plan(env, algorithm='dijkstra', max_states=2000, max_seconds=2.0)
+    assert plan_res['status'] == 'found'
 
-    choke = evaluate_choke_point_methods(env, [bfs_res['path']], k=3, max_states=2000, max_seconds=2.0)
+    choke = evaluate_choke_point_methods(env, [plan_res['path']], k=3, max_states=2000, max_seconds=2.0)
     greedy = choke['methods']['greedy']
     assert greedy['candidates_applied'] in (1, 2, 3)
     assert greedy['reachable_before'] is True

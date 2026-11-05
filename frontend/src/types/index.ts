@@ -1,5 +1,5 @@
 import type {RawProvenance} from './raw'
-export type Algorithm = 'qlearning' | 'bfs' | 'dijkstra'
+export type Algorithm = 'qlearning' | 'dijkstra'
 export interface Dataset {
   dataMaturity?: string;
   id: string; name: string; type: string; maturity: string; provenance: string; provenanceDetails?: RawProvenance;
@@ -24,7 +24,7 @@ export interface AttackPath {
   evidenceProfile?: string; evidenceRun?: string; seed?: number;
   id: string; algorithm: Algorithm; success: boolean; hopCount?: number | null; totalReward?: number;
   totalCost?: number; detectionRisk?: number; sourceId: string; targetId: string;
-  sourceName: string; targetName: string; bfsHopCount?: number | null; goalMode?: string; actions: AttackAction[]
+  sourceName: string; targetName: string; shortestPathHopCount?: number | null; goalMode?: string; actions: AttackAction[]
 }
 export interface PathQuery {datasetId: string; sourceId: string; targetId: string; algorithm: Algorithm}
 export interface DataProvider {

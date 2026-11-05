@@ -177,7 +177,13 @@ def test_a_deadline_after_proven_choke_points_keeps_them_but_stays_inconclusive(
     assert timings['deadline_hit_before'] == 'adaptive_gate'
     assert result['analysis_level'] == 'inconclusive' and result['ground_truth_status'] != 'complete'
     assert result['choke_points'] == [c for c in recomputed['choke_points'] if c['ground_truth_status'] == 'complete']
-    assert result['adaptive_gate']['pass'] is False
+    gate = result['adaptive_gate']
+    assert gate['pass'] is None, 'the gate did not run, so this is unknown rather than a negative verdict'
+    assert gate['status'] == 'inconclusive'
+    assert gate['reasons'] == [
+        'Hết ngân sách thời gian của workflow trước bước "adaptive_gate"; chưa đủ bằng chứng để kết luận.'
+    ]
+    assert result['training_summary'] == {'trained': False, 'not_trained_reason': 'workflow_deadline'}
 
 
 def test_the_remaining_budget_is_passed_down_never_re_granted(monkeypatch):

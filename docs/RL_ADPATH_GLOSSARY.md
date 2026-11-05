@@ -44,7 +44,6 @@ Ví dụ lấy từ run `bb3f3f65…` (entry `EX01U2`, target `EX01HVCOMPUTER`).
 | Exact DP / oracle | DP chính xác / "tiên tri" (cận trên) | Chính sách tối ưu giải chính xác; cận trên, không phải đối thủ phải thắng. | 66,93 |
 | Q/DP | Tỉ lệ Q trên DP | Giá trị kỳ vọng của Q chia cho DP; **không phải accuracy**. | 0,989531 |
 | Exact evaluation | Đánh giá chính xác | Tính kỳ vọng theo phân phối, không lấy mẫu Monte Carlo. | `exact_expectation_same_environment` |
-| BFS | Duyệt theo chiều rộng | Chọn đường ít hop nhất. | 58,44 |
 | Static Dijkstra | Dijkstra tĩnh | Đường chi phí thấp nhất tính ở alert 0. | 58,44 |
 | Replanning Dijkstra | Dijkstra lập lại | Tính lại đường sau mỗi quan sát. | 63,43 |
 | Win/Tie/Loss | Thắng/Hòa/Thua | So Q với từng baseline theo seed, dung sai 1e-9. | 5/0/0 |

@@ -74,7 +74,7 @@ const result = {
   methods:{q_learning:{role:'learner',expected_return:66.225926,goal_probability:0.927279,blockedProbability:0.05739,
     expectedSteps:5.709037,replay_valid:true,qOverDp:0.989531},
     exact_dp:{role:'oracle',expected_return:66.92657,goal_probability:0.931807,replay_valid:true}},
-  win_tie_loss:{bfs:{win:5,tie:0,loss:0,seeds:5}},
+  win_tie_loss:{dijkstra:{win:5,tie:0,loss:0,seeds:5}},
   choke_points:[{identity:{source_name:'A',target_name:'B',capability:'GenericAll'},
     label:'hard_internal_choke_point',ground_truth_status:'complete'},
     {identity:{source_name:'C',target_name:'D'},label:'not_choke_point',ground_truth_status:'complete'}],
@@ -88,7 +88,7 @@ it('builds a report that carries the run\'s real numbers and claims nothing extr
   const report = buildAnalysisReport(result)
   expect(report).toContain('EX01U2')
   expect(report).toContain('0,9895')                       // Q/DP
-  expect(report).toContain('| bfs | 5 | 0 | 0 | 5 |')      // W/T/L straight from the table
+  expect(report).toContain('| dijkstra | 5 | 0 | 0 | 5 |')      // W/T/L straight from the table
   expect(report).toContain('**1**')                        // one verified hard choke point out of two candidates
   expect(report).toContain('candidate C')
   expect(report).toContain('2b2b2b')                       // integrity hashes

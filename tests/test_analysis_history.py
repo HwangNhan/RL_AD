@@ -12,7 +12,7 @@ def completed_job(tmp_path):
     artifacts = job / "artifacts" / "run"
     artifacts.mkdir(parents=True)
     (artifacts / "run_metadata.json").write_text(json.dumps({"status": "completed"}), encoding="utf-8")
-    (artifacts / "analysis_report.json").write_text(json.dumps({"dataset_id": "DS", "bfs": {"status": "found"}}), encoding="utf-8")
+    (artifacts / "analysis_report.json").write_text(json.dumps({"dataset_id": "DS", "dijkstra": {"status": "found"}}), encoding="utf-8")
     record = {"run_id": "a" * 32, "status": "completed", "artifact_dir": "artifacts/run",
               "created_at": "2026-01-01T00:00:00+00:00", "finished_at": "2026-01-01T00:00:01+00:00",
               "parameters": {"datasetId": "DS", "algorithm": "analysis", "seed": 42},

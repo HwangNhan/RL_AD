@@ -10,7 +10,7 @@ Pipeline (see docs/V22_UNIFIED_CONTRACT.md):
     -> persist the unified result
 
 Nothing here is a new algorithm: every exact computation (path enumeration, counterfactual removal, the gate, the
-Q/BFS/Dijkstra/DP policies) reuses the existing V2.2 modules. This module only sequences, labels and assembles.
+Q/Dijkstra/DP policies) reuses the existing V2.2 modules. This module only sequences, labels and assembles.
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ from rladpath.data.dataset_config import load_dataset_config
 from rladpath.data.loader import load_dataset
 from rladpath.env.attack_path_env import AttackPathEnv
 from rladpath.evaluation import choke_point_ground_truth as gt
+from rladpath.experiment_v2.choke_reporting import is_reportable
 from rladpath.experiment_v2 import adaptive_gate as ag
 from rladpath.experiment_v2 import capstone_evidence
 from rladpath.experiment_v2 import freeze_v22, qfreeze_v22, tuning_v22 as tu, v22
@@ -38,6 +39,16 @@ from rladpath.graph.capability_graph import build_multigraph
 
 ROOT = Path(__file__).resolve().parents[3]
 CONTRACT_VERSION = 'RL_ADPATH_V2_2_UNIFIED'
+MANUAL_TIMEOUT_SECONDS = 600
+MANUAL_PHASES = {
+    'Kiểm tra cấu hình đã khóa': 'verifying_configuration',
+    'Liệt kê đường thành công chính xác': 'enumerating_paths',
+    'Kiểm chứng choke point phản thực tế': 'validating_choke_points',
+    'Cổng cơ hội thích ứng (exact, không đọc Q-table)': 'checking_adaptive_gate',
+    'So sánh phương pháp (Q-learning, Dijkstra)': 'training',
+    'Huấn luyện Q-learning (cấu hình Candidate C)': 'training',
+    'Hoàn tất': 'committing_evidence',
+}
 GOAL_MODES = ('OBJECT_CONTROL', 'PRIVILEGE_REACHED', 'REPLICATION_REACHED', 'MEMBERSHIP_REACHED', 'TGS_ACQUIRED')
 SEED_SOURCE = {'plan': 'configs/v2_2_tuning_plan_v1.yaml', 'key': 'confirmation_training_seeds'}
 LIMITATIONS = [
@@ -101,7 +112,7 @@ def choke_point_entries(label, graph, entry):
     name = lambda n: graph.nodes[n].get('name', n) if n in graph else n  # noqa: E731
     out = []
     for row in label['candidates']:
-        if row['identity']['source'] == entry:
+        if not is_reportable(row, entry):
             continue  # the entry itself is never reported as a choke point of its own route
         identity = row['identity']
         counterfactual = row.get('counterfactual')
@@ -158,20 +169,19 @@ def route_entries(graph, env, methods):
 
 
 # ------------------------------------------------------------------------------------------------ method comparison
-def run_methods(cfg, env, qf, seeds, progress):
+def run_methods(cfg, env, qf, seeds, progress, *, deadline=None):
     """Only called once the gate has passed. Every method is scored by the same exact evaluator on `env`."""
     hp = qf['q_learning']
     methods = {}
-    bfs = pol.static_bfs_path(env)
     static = pol.static_dijkstra_path(env)
-    for key, label, result in (('bfs', 'BFS (ít hop nhất)', bfs), ('dijkstra', 'Dijkstra tĩnh', static)):
+    for key, label, result in (('dijkstra', 'Dijkstra tĩnh', static),):
         path = result.get('path') if result.get('status') == 'found' else None
         choose, ctx0, advance = static_controller(env, path)
         t0 = perf_counter()
         profile = exact_profile(env, choose, ctx0, advance)
         route, ok = nominal_route(env, choose, ctx0, advance)
         methods[key] = contract_shape(method_row(env.G, env, label, 'baseline', profile, route, ok, perf_counter() - t0),
-                                      'minimize_hop_count' if key == 'bfs' else 'minimize_static_additive_cost')
+                                      'minimize_static_additive_cost')
     choose = replan_controller(env)
     t0 = perf_counter()
     profile = exact_profile(env, choose)
@@ -180,7 +190,9 @@ def run_methods(cfg, env, qf, seeds, progress):
         method_row(env.G, env, 'Dijkstra lập lại kế hoạch', 'baseline', profile, route, ok, perf_counter() - t0),
         'minimize_expected_cost_replanning_on_every_decision')
 
-    dp = ag.solve_with_action_values(env, deadline=perf_counter() + 120)
+    dp_deadline = perf_counter() + 120
+    if deadline is not None:dp_deadline = min(dp_deadline, deadline)
+    dp = ag.solve_with_action_values(env, deadline=dp_deadline)
     ref = tu.Reference(env, dp, ag)
     dp_choose = lambda state, ctx: ref.dp_choose(state)  # noqa: E731
     t0 = perf_counter()
@@ -193,6 +205,8 @@ def run_methods(cfg, env, qf, seeds, progress):
     rows, q_profiles, routes = [], [], {}
     t0 = perf_counter()
     for i, seed in enumerate(seeds):
+        if _expired(deadline):
+            raise AnalysisError('timeout', 'Hết ngân sách workflow trước seed tiếp theo; so sánh chưa hoàn tất.', 504)
         q_table, training = capstone_evidence.train_with_diagnostics(env, seed, hp)
         rows.append(tu.evaluate_seed(ref, q_table, training, seed))
         q_choose = pilot.q_chooser(env, q_table)
@@ -224,7 +238,7 @@ def run_methods(cfg, env, qf, seeds, progress):
         'seed_count': len(rows), 'stable_seed_count': sum(s == 'stability_observed' for s in statuses)}
 
     wtl = {}
-    for key, ref_value in (('bfs', ref.v_bfs), ('dijkstra', ref.v_static), ('replanning_dijkstra', ref.v_replan)):
+    for key, ref_value in (('dijkstra', ref.v_static), ('replanning_dijkstra', ref.v_replan)):
         diffs = [r['exact_q_value'] - ref_value for r in rows]
         wtl[key] = {'win': sum(d > 1e-9 for d in diffs), 'tie': sum(abs(d) <= 1e-9 for d in diffs),
                     'loss': sum(d < -1e-9 for d in diffs), 'seeds': len(diffs)}
@@ -241,10 +255,12 @@ def _expired(deadline):
 
 
 def analyze(request, graph, actions, config, progress=lambda phase, fraction: None, run_id=None, *,
-            evidence=None, deadline=None, timings=None):
+            evidence=None, deadline=None, timings=None, limits=None):
     """`evidence` (task_evidence, built in-process by the auto workflow) lets complete selector results be reused;
-    `deadline` (absolute perf_counter) is the workflow's remaining budget; `timings` collects spans and call counts.
-    All three default to None, which is exactly the previous behaviour (manual flow, other callers)."""
+    `deadline` (absolute perf_counter) is the workflow's remaining budget; `timings` collects spans and call counts;
+    `limits` (deep profile only: max_states / max_seconds / max_raw_paths) is passed explicitly to this task's own
+    enumeration, counterfactual labelling and gate instead of the module defaults, which are never mutated.
+    All four default to None, which is exactly the previous behaviour (manual flow, other callers)."""
     from rladpath.experiment_v2 import task_evidence
     record = timings if timings is not None else {}
     spans = record.setdefault('spans', {})
@@ -281,6 +297,7 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
         if slice_count is not None:  # unknown when no enumeration ran: absent, never null or 0
             summary['slice_actions'] = slice_count
         return {'contract_version': CONTRACT_VERSION, 'run_id': run_id or 'local', 'integrity': integrity,
+                'task_status': 'selected',
                 'dataset': dataset_view, 'graph_summary': summary,
                 'limitations': LIMITATIONS, 'artifact_manifest': {'result_path': None, 'config_files': {
                     'risk_freeze': 'configs/v2_2_risk_freeze.yaml', 'q_freeze': 'configs/v2_2_q_config_frozen_v1.yaml',
@@ -292,7 +309,7 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
         progress('Hoàn tất', 1.0)
         return {**base, 'analysis_level': 'inconclusive', 'ground_truth_status': 'inconclusive',
                 'comparison_status': 'inconclusive', 'routes': [], 'adaptive_gate': {
-                    'pass': False, 'reasons': [reason], 'uses_q_table_or_outcomes': False},
+                    'pass': None, 'status': 'inconclusive', 'reasons': [reason], 'uses_q_table_or_outcomes': False},
                 'methods': {}, 'choke_points': list(choke_points),
                 'training_summary': {'trained': False, 'not_trained_reason': not_trained_reason}}
 
@@ -310,8 +327,8 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
     elif _expired(deadline):
         return out_of_time('enumeration', make_base(None))
     else:
-        enumeration = (gt.enumerate_minimal_paths(plain, use_slice=True) if deadline is None
-                       else gt.enumerate_minimal_paths(plain, use_slice=True, deadline=deadline))
+        enumeration = (gt.enumerate_minimal_paths(plain, limits, use_slice=True) if deadline is None
+                       else gt.enumerate_minimal_paths(plain, limits, use_slice=True, deadline=deadline))
         calls['enumerate_minimal_paths'] += 1
     spans['enumeration'] = round(perf_counter() - t0, 3)
 
@@ -321,7 +338,7 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
         progress('Hoàn tất', 1.0)
         return {**base, 'analysis_level': 'inconclusive', 'ground_truth_status': 'inconclusive',
                 'comparison_status': 'inconclusive', 'routes': [], 'adaptive_gate': {
-                    'pass': False, 'reasons': [f"Liệt kê đường hết ngân sách trước khi kết luận ({enumeration['status']})."],
+                    'pass': None, 'status': 'not_evaluated', 'reasons': [f"Liệt kê đường hết ngân sách trước khi kết luận ({enumeration['status']})."],
                     'uses_q_table_or_outcomes': False},
                 'methods': {}, 'choke_points': [],
                 'training_summary': {'trained': False, 'not_trained_reason': 'search_inconclusive'}}
@@ -329,7 +346,7 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
         progress('Hoàn tất', 1.0)
         return {**base, 'analysis_level': 'unreachable', 'ground_truth_status': 'complete',
                 'comparison_status': 'not_run', 'routes': [], 'adaptive_gate': {
-                    'pass': False, 'reasons': [f'Liệt kê đường hoàn tất: không có đường tới đích trong horizon {horizon}.'],
+                    'pass': None, 'status': 'not_evaluated', 'reasons': [f'Liệt kê đường hoàn tất: không có đường tới đích trong horizon {horizon}.'],
                     'uses_q_table_or_outcomes': False},
                 'methods': {}, 'choke_points': [],
                 'training_summary': {'trained': False, 'not_trained_reason': 'target_unreachable'}}
@@ -342,7 +359,8 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
         return out_of_time('counterfactual_labelling', base)
     else:
         # One absolute deadline shared by the base search and every counterfactual removal (amendment A1).
-        label = gt.label_task(plain, use_slice=True, **({} if deadline is None else {'deadline': deadline}))
+        label = gt.label_task(plain, use_slice=True, **(limits or {}),
+                              **({} if deadline is None else {'deadline': deadline}))
         calls['label_task'] += 1
     spans['counterfactual_labelling'] = round(perf_counter() - t0, 3)
     choke_points = choke_point_entries(label, graph, entry)
@@ -364,11 +382,15 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
     elif _expired(deadline):
         return out_of_time('adaptive_gate', base, [c for c in choke_points if c.get('ground_truth_status') == 'complete'])
     else:
-        bounded = {} if deadline is None else {
-            'limits': {'max_states': cfg['tasks']['screen_max_states'],
-                       'max_seconds': max(0.001, min(30.0, _remaining(deadline))),
-                       'max_raw_paths': cfg['tasks']['screen_max_states']},
-            'deadline_seconds': max(0.001, min(120.0, _remaining(deadline))), 'deadline': deadline}
+        left = float('inf') if deadline is None else _remaining(deadline)
+        if limits is None:
+            states, enum_cap, dp_cap = cfg['tasks']['screen_max_states'], 30.0, 120.0
+        else:
+            states, enum_cap, dp_cap = int(limits['max_states']), float(limits['max_seconds']), float(limits['max_seconds'])
+        bounded = {} if deadline is None and limits is None else {
+            'limits': {'max_states': states, 'max_seconds': max(0.001, min(enum_cap, left)), 'max_raw_paths': states},
+            'deadline_seconds': max(0.001, min(dp_cap, left)),
+            **({} if deadline is None else {'deadline': deadline})}
         try:
             audit = v22.audit_task22(cfg, table, p_max, graph, actions, task, dataset_id, **bounded)
         except ValueError as error:
@@ -387,13 +409,13 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
             'policy_switch_states': audit['policy_switch_states'] or 0, 'uses_q_table_or_outcomes': False}
 
     env = v22.make_env22(cfg, table, p_max, graph, actions, task)
-    bfs_route = pol.static_bfs_path(env)
-    reachability_route = [] if bfs_route.get('status') != 'found' else [{
-        'method': 'bfs', 'hops': len(bfs_route['path']),
+    hop_route = pol.static_hop_path(env)
+    reachability_route = [] if hop_route.get('status') != 'found' else [{
+        'method': 'shortest_hops', 'hops': len(hop_route['path']),
         'steps': [{'action_id': aid, 'type': env.actions_dict[aid]['type'], 'capability': env.actions_dict[aid].get('capability'),
                   'source_id': env.actions_dict[aid]['source'], 'target_id': env.actions_dict[aid]['target'],
                   'source_name': name(env.actions_dict[aid]['source']), 'target_name': name(env.actions_dict[aid]['target'])}
-                 for aid in bfs_route['path']]}]
+                 for aid in hop_route['path']]}]
 
     # Evidence that needs no training is produced for every reachable task.
     capstone = {'risk_matrix': capstone_evidence.risk_matrix(actions, table),
@@ -412,9 +434,9 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
 
     if _expired(deadline):
         return out_of_time('method_comparison', base, [c for c in choke_points if c.get('ground_truth_status') == 'complete'])
-    progress('So sánh phương pháp (Q-learning, BFS, Dijkstra)', 0.5)
+    progress('So sánh phương pháp (Q-learning, Dijkstra)', 0.5)
     t0 = perf_counter()
-    methods, wtl = run_methods(cfg, env, qf, seeds, progress)
+    methods, wtl = run_methods(cfg, env, qf, seeds, progress, deadline=deadline)
     spans['methods_and_training'] = round(perf_counter() - t0, 3)
     progress('Hoàn tất', 1.0)
     return {**base, 'analysis_level': 'adaptive_comparison', 'ground_truth_status': 'complete',
@@ -425,6 +447,8 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
 
 def main(argv=None):
     """Worker process entry: python -m rladpath.experiment_v2.unified_v22 REQUEST.json OUTPUT_DIR"""
+    started = perf_counter()
+    deadline = started + MANUAL_TIMEOUT_SECONDS
     argv = argv or sys.argv[1:]
     request = json.loads(Path(argv[0]).read_text(encoding='utf-8'))
     out_dir = Path(argv[1])
@@ -432,13 +456,20 @@ def main(argv=None):
 
     def progress(phase, fraction):
         try:
-            write_atomic(out_dir / 'progress.json', json.dumps({'phase': phase, 'fraction': fraction}))
+            write_atomic(out_dir / 'progress.json', json.dumps({'phase': phase, 'label': phase,
+                'stage': MANUAL_PHASES.get(phase, 'building_graph'), 'fraction': fraction}))
         except OSError:
             pass
 
     try:
+        progress('Dựng graph và danh mục hành động', 0.0)
         config, graph, actions = load_graph(request['configPath'], request['root'])
-        result = analyze(request, graph, actions, config, progress, run_id=out_dir.name)
+        timings = {'graph_loading_seconds': round(perf_counter() - started, 3)}
+        result = analyze(request, graph, actions, config, progress, run_id=out_dir.name,
+                         deadline=deadline, timings=timings)
+        result['workflow'] = {'workflow_version': 'manual-analysis-workflow-v1', 'mode': 'manual',
+                              'elapsed_seconds': round(perf_counter() - started, 3)}
+        write_atomic(out_dir / 'timing.json', json.dumps(timings))
         result['artifact_manifest']['result_path'] = f'outputs/v2_2/api_jobs/{out_dir.name}/result.json'
         write_atomic(out_dir / 'result.json', json.dumps(result, default=str))
         return 0

@@ -48,9 +48,6 @@ def test_ranking_methods_structure():
     assert len(rl_ranked) > 0
     assert all(c.get('remediable') for c in rl_ranked)
 
-    bfs_ranked = rank_by_planner_paths(env, 'bfs')
-    assert len(bfs_ranked) > 0
-
     dijkstra_ranked = rank_by_planner_paths(env, 'dijkstra')
     assert len(dijkstra_ranked) > 0
 
@@ -83,7 +80,7 @@ def test_evaluate_choke_point_methods_full_contract():
     assert res['reachable_before'] is True
     assert 'methods' in res
 
-    required_methods = {'rl_derived', 'bfs_single_path', 'dijkstra_single_path', 'centrality', 'greedy', 'random'}
+    required_methods = {'rl_derived', 'dijkstra_single_path', 'centrality', 'greedy', 'random'}
     assert set(res['methods'].keys()) == required_methods
 
     for m_name, m_res in res['methods'].items():
@@ -228,7 +225,7 @@ def test_inconclusive_planners_receive_no_shared_pool_candidates(monkeypatch):
                 'limit_reason':'max_states','expanded_states':1,'seconds':0.01}
     monkeypatch.setattr(bench, 'plan', inconclusive)
     result = evaluate_choke_point_methods(env, [], k=3)
-    for name in ('bfs_single_path', 'dijkstra_single_path'):
+    for name in ('dijkstra_single_path',):
         row = result['methods'][name]
         assert row['planner_status'] == 'inconclusive'
         assert row['method_status'] == 'inconclusive_no_ranked_path'
@@ -245,7 +242,7 @@ def test_unreachable_planners_receive_no_shared_pool_candidates(monkeypatch):
                 'limit_reason':None,'expanded_states':1,'seconds':0.01}
     monkeypatch.setattr(bench, 'plan', unreachable)
     result = evaluate_choke_point_methods(env, [], k=3)
-    for name in ('bfs_single_path', 'dijkstra_single_path'):
+    for name in ('dijkstra_single_path',):
         row = result['methods'][name]
         assert row['planner_status'] == 'unreachable'
         assert row['method_status'] == 'unreachable_no_path'

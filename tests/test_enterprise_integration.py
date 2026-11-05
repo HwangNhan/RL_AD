@@ -5,7 +5,7 @@ from pathlib import Path
 from rladpath.graph.capability_graph import build_multigraph
 from rladpath.actions.action_model import build_action_candidates
 from rladpath.env.attack_path_env import AttackPathEnv
-from rladpath.baselines.bfs import check_reachability_bfs
+from rladpath.reachability import shortest_action_path
 from rladpath.scenarios import validate_scenario, validate_returned_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,8 +130,8 @@ def test_session_credential_access_action_model():
     assert act['id'] not in next_available
 
 
-def test_enterprise_scenario_end_to_end_bfs():
-    """Verify Enterprise scenario on real dataset artifacts using BFS."""
+def test_enterprise_scenario_end_to_end_reachability():
+    """Verify Enterprise scenario on real dataset artifacts using the shortest-path reference."""
     from rladpath.data.dataset_loader import load_dataset
 
     data_dir = ROOT / 'datasets/A1/E1_ENTERPRISE_MAIN/json'
@@ -148,7 +148,7 @@ def test_enterprise_scenario_end_to_end_bfs():
     dc_sid = 'S-1-5-21-1466586123-1960960237-480500863-1000'         # RLAD-DC-FSIU
 
     env = AttackPathEnv(G, actions, entry_node=collector_sid, target_node=dc_sid, max_steps=20)
-    reachable, path = check_reachability_bfs(env)
+    reachable, path = shortest_action_path(env)
 
     assert reachable is True
     assert len(path) == 3

@@ -44,7 +44,9 @@ def parse_sid(identifier):
 def target_eligibility(node, data, source_highvalue=False):
     """Locked target gate. Returns a metadata dict with eligible=True/False and the reason."""
     sid, rid, scope = parse_sid(node)
-    base = {'target_sid': sid or node, 'source_highvalue_property': bool(source_highvalue),
+    # Only a real boolean True is source evidence; "false", 1 or any other value is not (and is not a confirmed False).
+    source_highvalue = source_highvalue is True
+    base = {'target_sid': sid or node, 'source_highvalue_property': source_highvalue,
             'eligible': False, 'target_security_class': None, 'target_eligibility_reason': None}
     kind = (data or {}).get('type')
     if kind == 'Domain' or scope == 'domain_object':
@@ -87,7 +89,8 @@ def privileged_closure(graph, node):
 def entry_eligibility(graph, node, source_highvalue, target):
     """Entry must be a low-privilege principal: not high value, not Tier-0, not the target."""
     data = graph.nodes[node]
-    out = {'entry_sid': parse_sid(node)[0] or node, 'entry_source_highvalue_property': bool(source_highvalue),
+    source_highvalue = source_highvalue is True  # never truthiness: the text "false" is not evidence either way
+    out = {'entry_sid': parse_sid(node)[0] or node, 'entry_source_highvalue_property': source_highvalue,
            'eligible': False, 'entry_security_class': None}
     kind = data.get('type')
     if node == target or kind not in ('User', 'Computer'):

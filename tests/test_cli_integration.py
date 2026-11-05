@@ -14,7 +14,7 @@ from rladpath.data.manifest import generate_manifest
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_ARTIFACTS = {
     'run_metadata.json', 'validation_report.json', 'graph_summary.json', 'action_catalog.json',
-    'scenario_validation.json', 'bfs_result.json', 'training_history.json',
+    'scenario_validation.json', 'shortest_path_result.json', 'training_history.json',
     'training_history.csv', 'learned_path.json', 'semantic_diff.json',
 }
 
@@ -86,7 +86,7 @@ def test_all_cli_artifacts_and_integrity(tmp_path, config, scenario, length, cou
     assert REQUIRED_ARTIFACTS <= {p.name for p in out.iterdir()}
     learned = read(out, 'learned_path.json')
     assert learned['success'] and learned['path_length'] == length
-    assert learned['bfs_length'] == length and learned['optimal_against_bfs'] is True
+    assert learned['shortest_path_length'] == length and learned['optimal_against_shortest_path'] is True
     assert learned['expected_action_seen']
     assert action in [a['type'] for a in learned['actions']]
     assert all(a['source_sid'] and a['target_sid'] and a['source_name'] and a['target_name']

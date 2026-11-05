@@ -34,7 +34,6 @@ export default function AlgorithmComparison({report, graph}: Props) {
   }
 
   const rows = [
-    deterministic('BFS', report.bfs),
     deterministic('Dijkstra có trọng số', report.dijkstra)
   ]
 
@@ -92,16 +91,16 @@ export default function AlgorithmComparison({report, graph}: Props) {
   const firstSuccessfulRun = report.runs.find(r => record(r.trained).success === true) || report.runs[0]
   const trainedRun = record(firstSuccessfulRun?.trained)
   const trainedScore = record(trainedRun.score)
-  const bfsScore = record(report.bfs.score)
+  const dijkstraScore = record(report.dijkstra.score)
 
   const rawActionEvidence = Array.isArray(trainedScore.action_evidence) && trainedScore.action_evidence.length > 0
     ? (trainedScore.action_evidence as Record<string, unknown>[])
-    : Array.isArray(bfsScore.action_evidence) && bfsScore.action_evidence.length > 0
-    ? (bfsScore.action_evidence as Record<string, unknown>[])
+    : Array.isArray(dijkstraScore.action_evidence) && dijkstraScore.action_evidence.length > 0
+    ? (dijkstraScore.action_evidence as Record<string, unknown>[])
     : []
   const actionEvidenceSource = Array.isArray(trainedScore.action_evidence) && trainedScore.action_evidence.length > 0
     ? 'Q-learning'
-    : rawActionEvidence.length > 0 ? 'BFS' : 'Không có dữ liệu'
+    : rawActionEvidence.length > 0 ? 'Dijkstra' : 'Không có dữ liệu'
   const trainingEpisodes = report.runs.reduce((total, run) => {
     const history = Array.isArray(run.training_history) ? run.training_history : []
     return total + history.length
@@ -115,7 +114,6 @@ export default function AlgorithmComparison({report, graph}: Props) {
 
   const isSameEndpoints = report.source_id && report.target_id && report.source_id === report.target_id
   const qlSuccess = policyStats['trained']?.successes !== undefined && policyStats['trained']?.successes > 0
-  const bfsSuccess = report.bfs.reachable === true
   const dijkstraSuccess = report.dijkstra.reachable === true
 
   return (
@@ -132,8 +130,8 @@ export default function AlgorithmComparison({report, graph}: Props) {
         </div>
         <p className="text-sm text-neutral mt-2">
           {risk
-            ? 'BFS tối thiểu số hành động; Dijkstra tối thiểu chi phí cộng; Q-learning tối ưu phần thưởng có xét rủi ro. Các mục tiêu này có thể khác nhau.'
-            : 'BFS là mốc số hành động ít nhất. Q-learning được đánh giá độc lập sau huấn luyện; kết quả tìm được đường chưa đủ chứng minh ưu thế học.'}
+            ? 'Dijkstra tối thiểu chi phí cộng; Q-learning tối ưu phần thưởng có xét rủi ro. Các mục tiêu này có thể khác nhau.'
+            : 'Dijkstra là mốc đường đi tĩnh. Q-learning được đánh giá độc lập sau huấn luyện; kết quả tìm được đường chưa đủ chứng minh ưu thế học.'}
         </p>
       </div>
 
@@ -144,7 +142,7 @@ export default function AlgorithmComparison({report, graph}: Props) {
       )}
 
       {/* 3 Thẻ KPI tổng quan dễ hiểu */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Q-Learning AI Card */}
         <div className={`p-4 rounded-xl border transition ${qlSuccess ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-panel border-border'}`}>
           <div className="flex items-center justify-between">
@@ -185,37 +183,6 @@ export default function AlgorithmComparison({report, graph}: Props) {
           </div>
           <p className="mt-3 text-[11px] text-neutral italic">
             Tự động học chuỗi hành động tối ưu theo chính sách tích lũy phần thưởng.
-          </p>
-        </div>
-
-        {/* BFS Card */}
-        <div className="p-4 rounded-xl border border-border bg-panel">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
-              <span>🔍</span> BFS (Ít bước nhất)
-            </span>
-            <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${bfsSuccess ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30' : 'bg-red-500/20 text-red-300'}`}>
-              {bfsSuccess ? '✅ Tìm thấy đường' : 'Không có đường'}
-            </span>
-          </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-foreground">
-              {display(report.bfs.path_length)}
-            </span>
-            <span className="text-xs text-neutral">bước tối thiểu</span>
-          </div>
-          <div className="mt-3 pt-3 border-t border-border/50 text-xs space-y-1.5">
-            <div className="flex justify-between">
-              <span className="text-neutral">Mục tiêu tối ưu:</span>
-              <span className="text-foreground">Số hành động ít nhất</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-neutral">Thời gian tìm:</span>
-              <span className="text-neutral font-mono">{typeof report.bfs.seconds==='number' ? `${(Number(report.bfs.seconds)*1000).toFixed(2)} ms` : 'Chưa có'}</span>
-            </div>
-          </div>
-          <p className="mt-3 text-[11px] text-neutral italic">
-            Duyệt đồ thị theo chiều rộng; mốc tham chiếu đường ngắn nhất về số cạnh.
           </p>
         </div>
 
@@ -305,18 +272,6 @@ export default function AlgorithmComparison({report, graph}: Props) {
             </thead>
             <tbody className="divide-y divide-border/60">
               <tr className="hover:bg-panel/40">
-                <td className="py-2.5 px-3 font-semibold text-sky-400">🔍 BFS (Số bước ít nhất)</td>
-                <td className="py-2.5 px-3">
-                  <span className={`text-xs px-2 py-0.5 rounded font-medium ${bfsSuccess ? 'bg-sky-500/20 text-sky-300' : 'bg-red-500/20 text-red-300'}`}>
-                    {bfsSuccess ? '✅ ' + reachability(report.bfs) : reachability(report.bfs)}
-                  </span>
-                </td>
-                <td className="py-2.5 px-3 font-mono">{report.bfs.path_length !== undefined ? `${display(report.bfs.path_length)} bước` : '—'}</td>
-                <td className="py-2.5 px-3 font-mono">{risk && record(report.bfs.score).total_reward !== undefined ? `${display(record(report.bfs.score).total_reward)} điểm` : '—'}</td>
-                {risk && <td className="py-2.5 px-3 font-mono">{record(report.bfs.score).cumulative_detection_probability !== undefined ? `${percent(record(report.bfs.score).cumulative_detection_probability)} rủi ro` : '—'}</td>}
-                <td className="py-2.5 px-3 text-neutral font-mono">{typeof report.bfs.seconds==='number' ? `${(Number(report.bfs.seconds)*1000).toFixed(2)} ms` : 'Chưa có'}</td>
-              </tr>
-              <tr className="hover:bg-panel/40">
                 <td className="py-2.5 px-3 font-semibold text-purple-400">⚖️ Dijkstra (Chi phí tối ưu)</td>
                 <td className="py-2.5 px-3">
                   <span className={`text-xs px-2 py-0.5 rounded font-medium ${dijkstraSuccess ? 'bg-purple-500/20 text-purple-300' : 'bg-red-500/20 text-red-300'}`}>
@@ -386,7 +341,7 @@ export default function AlgorithmComparison({report, graph}: Props) {
           </table>
         </div>
         <div className="mt-4 space-y-2 text-xs text-neutral leading-relaxed">
-          <p>Seed dự kiến: chưa có trường riêng trong báo cáo. Seed đã ghi nhận lấy từ attempted; tỷ lệ = đạt / đánh giá được. Một seed có thể hết ngân sách học nhưng vẫn được đánh giá. BFS và Dijkstra là kết quả tìm kiếm xác định, không phải tỷ lệ thành công qua nhiều seed. Số bước và rủi ro của các chính sách chỉ tính trên lượt đạt mục tiêu; phần thưởng đánh giá gồm cả lượt thất bại. Thời gian đánh giá không bao gồm huấn luyện.</p>
+          <p>Seed dự kiến: chưa có trường riêng trong báo cáo. Seed đã ghi nhận lấy từ attempted; tỷ lệ = đạt / đánh giá được. Một seed có thể hết ngân sách học nhưng vẫn được đánh giá. Dijkstra là kết quả tìm kiếm xác định, không phải tỷ lệ thành công qua nhiều seed. Số bước và rủi ro của các chính sách chỉ tính trên lượt đạt mục tiêu; phần thưởng đánh giá gồm cả lượt thất bại. Thời gian đánh giá không bao gồm huấn luyện.</p>
           <p>Chưa có baseline Greedy độc lập. Đánh giá tham lam của bảng Q chọn hành động theo giá trị Q, không thay thế cho một thuật toán Greedy riêng.</p>
         </div>
       </details>

@@ -1,0 +1,315 @@
+{
+ "taken": "2026-11-04 22:54:58 +0700",
+ "stage": "rl_final_integration_v1 section 8+",
+ "evidence_unchanged": true,
+ "evidence_changed": [],
+ "old_locked_dependencies_unchanged": true,
+ "old_locked_changed": [],
+ "service_py": {
+  "prefix_unchanged": true,
+  "appended": "\n\n# rl_final_integration_v1: versioned grounded-v2 endpoints live in their own module; nothing above is changed.\nfrom rladpath.api import grounded_v2_api as _grounded_v2_api  # noqa: E402\napp.include_router(_grounded_v2_api.router)\n"
+ },
+ "protected_and_core_sources_sha256_now": {
+  "src/rladpath/evaluation/choke_point_ground_truth.py": "f87a34059154370698f12888a39e54d0fba9f7aecf8c5d84056370a9e82d48a1",
+  "src/rladpath/data/snapshot_importer.py": "89ede63f520c511dd61dfbe8eb244df01831b551f31a659dfef5eeb2f99d8bbb",
+  "src/rladpath/api/intake.py": "2ff1e775ca2df499ec0a22adee1fe86b10a45688d866699d2d50f58e7c63c4b8",
+  "src/rladpath/experiment_v2/v22.py": "f3e8b8657aadf9ce6f2d305ff6068546bdd09f1c4382d6aa93dc10145106f162",
+  "src/rladpath/experiment_v2/adaptive_gate.py": "b227c13d8a4b759b58bd98f2d22478da310c313fb7a82d8ed1926203ad80894c",
+  "src/rladpath/planning.py": "1e7bb1ba66c82ce4e19f156d692cff569f13e911b3aa30832865fe50da01c96c",
+  "src/rladpath/env/attack_path_env.py": "8d046256a7e01b34dfee3c53e5ec8ccb8a022e5a266f6338a069587281cddf7a",
+  "src/rladpath/actions/action_model.py": "7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a",
+  "src/rladpath/experiment_v2/unified_v22.py": "be57d984aadc4e02732e142bd6b47b46b596e85b4575f642fcfc4752250bfa07",
+  "src/rladpath/experiment_v2/policies.py": "76b9d63d160ee42366228f02edb542ad728093641e3ca4f51670016feed807ff",
+  "src/rladpath/experiment_v2/traditional_baselines_v1.py": "27acec7b1ef733103a4bebfb132fa23695b30a756c3720505ab68c482805db2d",
+  "src/rladpath/training/grounded_q_trainer_v2.py": "7dd37240ab9d02ebcbe492398505f3201bf14e328094429cd6b5fc3fc6d9b7c0",
+  "src/rladpath/training/q_trainer_counted.py": "32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd",
+  "src/rladpath/env/grounded_transition_v2.py": "fedc846807d5a7f3a359518637664a7e91e5c15750a56f14fb43fc4b09d3d59f",
+  "src/rladpath/env/grounded_exact_eval_v2.py": "f3cc032dfaabef27af10d6bb13d2052d41869173a971044af1d908b3afe777e3",
+  "src/rladpath/experiment_v2/choke_ranking_v1.py": "6846c87a5247a07236b4c31e37276264b64e2c156b5faf565f1b1f8e34540973",
+  "configs/grounded_v2_c5_freeze.yaml": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "configs/reward_profile_rigaki_goel_v1.yaml": "2f12852b7e67d85270b4381e054a3db96cb18a9f2805e8febb646c3b6d5c8e85"
+ },
+ "protected_sources_edited_this_stage": [],
+ "code_footprint": {
+  "new": [
+   "src/rladpath/api/grounded_v2_api.py",
+   "src/rladpath/experiment_v2/grounded_analysis_v1.py",
+   "src/rladpath/experiment_v2/grounded_q_cache_v1.py",
+   "tests/test_grounded_v2_integration.py",
+   "scripts/rl_final_integration_build.py",
+   "scripts/rl_final_demo_audit.py",
+   "scripts/rl_final_demo_run.py",
+   "frontend/src/services/grounded-v2.ts",
+   "frontend/src/components/grounded/GroundedResultView.tsx",
+   "frontend/src/pages/GroundedAnalysisPage.tsx",
+   "frontend/src/pages/RlFinalResultsPage.tsx",
+   "frontend/src/test/grounded-v2.test.tsx",
+   "frontend/src/test/fixtures/grounded_v2_acl.json",
+   "frontend/src/test/fixtures/rl_final_results.json"
+  ],
+  "modified": [
+   "src/rladpath/api/service.py",
+   "frontend/src/App.tsx",
+   "frontend/src/components/layout/Layout.tsx",
+   "frontend/src/test/review2-ux.test.tsx"
+  ]
+ },
+ "code_footprint_sha256": {
+  "src/rladpath/api/grounded_v2_api.py": "6ecb32af77a96db663bbebdb85acbb473611b959b8031f5dca22b6e9f852bde4",
+  "src/rladpath/experiment_v2/grounded_analysis_v1.py": "2690415e6f10620e104d0970c0981222d9b657cb73469e3af7a31ed92e76ea90",
+  "src/rladpath/experiment_v2/grounded_q_cache_v1.py": "b2ded6a8bc4ba152908f1a1119451cf7b478cf78ab57f6f8de4eafb2160f88cd",
+  "tests/test_grounded_v2_integration.py": "77009610341d76ac82a93ffe7eb3cfd4c36bdf7ba054839638cdd5735d7305a2",
+  "scripts/rl_final_integration_build.py": "c4bf97dd4949d0f5024d79b239f1a9c15325faea4d0a727b4ea0d253c695c8c0",
+  "scripts/rl_final_demo_audit.py": "c0a4668391d826f49d9d8d2c98edbb284e73521b5b372e821e3ce0305bc3c523",
+  "scripts/rl_final_demo_run.py": "1a1e94f20bced7aa8e1ffe241b0b23a2a599303f65d3c84f76286c1c759937be",
+  "frontend/src/services/grounded-v2.ts": "b1c90494f202adb3a63ee8cfaac8768ac43c628a07b61c9da783ee47053e7293",
+  "frontend/src/components/grounded/GroundedResultView.tsx": "b6c91f4a369782a5958d13b146a3235a722947ca5e96e0efee8736106148f5c9",
+  "frontend/src/pages/GroundedAnalysisPage.tsx": "4c06c8b1830afbd6d475bc084b5af582dafb9ae6badee0bfdbe4a8f16164e6a9",
+  "frontend/src/pages/RlFinalResultsPage.tsx": "75e63288b517bcc1117bfefde4b76049de1b4fa4e747a0d742446d73de1a65f0",
+  "frontend/src/test/grounded-v2.test.tsx": "d1aae3b9e2ae2184aad4858e9211977b9c6fac8c542365c0662f1c4b8d07a20a",
+  "frontend/src/test/fixtures/grounded_v2_acl.json": "4c38793584deb3f1c29b587531681ce2cb995a92a8d418e1e967288c35d2aade",
+  "frontend/src/test/fixtures/rl_final_results.json": "6dc154d1506cdf2255e05e542ad11513582aec529b99d4a11c826c866b65cc36",
+  "src/rladpath/api/service.py": "3328c815930e876700a226bdd341b417fdd3615f34ea7a5a60925a36f10344a2",
+  "frontend/src/App.tsx": "257dc4207257efceae097c0198985354eff0a98eade683d20fdb16165087b4d8",
+  "frontend/src/components/layout/Layout.tsx": "abcf15b210728871d0fe47cb744aaeec2ac78a38e134099fc56643c22a45411d",
+  "frontend/src/test/review2-ux.test.tsx": "8c91cfdb891467497ab8e4529fe65a101728f0601de89598a49ef24eb1c523da"
+ },
+ "q_retrained_on_holdout": false,
+ "thesis_numbers_changed": false,
+ "evidence": {
+  "outputs/review3/R3_FINAL_RL_RESULTS_ALIGNED.md": {
+   "before": "c871c6e556cadcdea2a83d3e4500bd2be7f035e4e5bd874b55c87502b2e65e95",
+   "after": "c871c6e556cadcdea2a83d3e4500bd2be7f035e4e5bd874b55c87502b2e65e95"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/main_benchmark.csv": {
+   "before": "6bc646e88ed05f6c7c8d167131fa60783b8c1d9f4caed97ea74cb0542b88f170",
+   "after": "6bc646e88ed05f6c7c8d167131fa60783b8c1d9f4caed97ea74cb0542b88f170"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/traditional_baseline_results.csv": {
+   "before": "fcd93e697bf1608f06c96d9c035b34395b2278b339c0f8f30b61b3f34fad2fd4",
+   "after": "fcd93e697bf1608f06c96d9c035b34395b2278b339c0f8f30b61b3f34fad2fd4"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/traditional_group_summary.csv": {
+   "before": "aa081e62f5c7dc10b08239a406a541d01994306bbf818c78dcf133510a11d2b2",
+   "after": "aa081e62f5c7dc10b08239a406a541d01994306bbf818c78dcf133510a11d2b2"
+  },
+  "outputs/reward_reference_v2_grounded/final_evaluation_v1/final_runs.jsonl.gz": {
+   "before": "5eb94eb5226b9e40b0b629d8499f33037d9b9b585b6a78d614402a4f94fedee0",
+   "after": "5eb94eb5226b9e40b0b629d8499f33037d9b9b585b6a78d614402a4f94fedee0"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/rl_strengths_traditional.csv": {
+   "before": "6fab620561e1003fdf738d5ce2d979ac6cce8c13182c2a4f99728589643b46ee",
+   "after": "6fab620561e1003fdf738d5ce2d979ac6cce8c13182c2a4f99728589643b46ee"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/limitations_traditional.csv": {
+   "before": "a857738e6f6f104dff15aa58f5e2d80ee8ed3c12c72735ef6a88d7377a33029a",
+   "after": "a857738e6f6f104dff15aa58f5e2d80ee8ed3c12c72735ef6a88d7377a33029a"
+  },
+  "outputs/review3/R3_FINAL_RL_RESULTS.md": {
+   "before": "4a0a5bd7b041d261505a75f87de826e8033ebdea94042567ec7cc517fd141e34",
+   "after": "4a0a5bd7b041d261505a75f87de826e8033ebdea94042567ec7cc517fd141e34"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/AMENDMENT.md": {
+   "before": "2a6487434c701a962bbb65cf07e80e7a3ac3f53b827820154819f1adb859f4cb",
+   "after": "2a6487434c701a962bbb65cf07e80e7a3ac3f53b827820154819f1adb859f4cb"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/plan.yaml": {
+   "before": "7efe5f11204ca6398d627919548f31775b177abe8f0dd2e1ce845f5d2703ba43",
+   "after": "7efe5f11204ca6398d627919548f31775b177abe8f0dd2e1ce845f5d2703ba43"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/BASELINE_ALIGNMENT_REPORT.md": {
+   "before": "75b2e2eb7c2f76aeab58cc792bca64681f81536bb484f6f269aa3e05f05710c4",
+   "after": "75b2e2eb7c2f76aeab58cc792bca64681f81536bb484f6f269aa3e05f05710c4"
+  },
+  "outputs/reward_reference_v2_grounded/baseline_alignment_v1/integrity_after.json": {
+   "before": "952541ce828f1ddd2c7cbf8d76bae058f1b2f2a872bb3532e1f4c0d003805119",
+   "after": "952541ce828f1ddd2c7cbf8d76bae058f1b2f2a872bb3532e1f4c0d003805119"
+  },
+  "outputs/reward_reference_v2_grounded/final_evaluation_v1/plan.yaml": {
+   "before": "578ceb28db2994e03c16aab3ed55bc52ec35fd3ab9da1bf9657cb6c77fa04b7a",
+   "after": "578ceb28db2994e03c16aab3ed55bc52ec35fd3ab9da1bf9657cb6c77fa04b7a"
+  },
+  "outputs/reward_reference_v2_grounded/final_evaluation_v1/freeze.yaml": {
+   "before": "eeabf87b072f7f8c8bae7d271221b4785bc07cde85e214e30076700925d407c0",
+   "after": "eeabf87b072f7f8c8bae7d271221b4785bc07cde85e214e30076700925d407c0"
+  },
+  "outputs/reward_reference_v2_grounded/final_evaluation_v1/FINAL_RL_REPORT.md": {
+   "before": "e826d378b57a2c779b4e6c45e78760b83f8b8345868459e7242a31e200615c08",
+   "after": "e826d378b57a2c779b4e6c45e78760b83f8b8345868459e7242a31e200615c08"
+  },
+  "outputs/reward_reference_v2_grounded/final_evaluation_v1/complete_benchmark.csv": {
+   "before": "fa12df058499175b677a25b823b1db19ba828319b9a0035e51080fcaaea5914b",
+   "after": "fa12df058499175b677a25b823b1db19ba828319b9a0035e51080fcaaea5914b"
+  },
+  "outputs/reward_reference_v2_grounded/final_evaluation_v1/integrity_report.json": {
+   "before": "2053f68b8b0c9bcdbc596fb12d53e8e3a92b06765ee76c318acc9c55de923480",
+   "after": "2053f68b8b0c9bcdbc596fb12d53e8e3a92b06765ee76c318acc9c55de923480"
+  },
+  "configs/grounded_v2_c5_freeze.yaml": {
+   "before": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+   "after": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af"
+  },
+  "configs/reward_profile_rigaki_goel_v1.yaml": {
+   "before": "2f12852b7e67d85270b4381e054a3db96cb18a9f2805e8febb646c3b6d5c8e85",
+   "after": "2f12852b7e67d85270b4381e054a3db96cb18a9f2805e8febb646c3b6d5c8e85"
+  },
+  "configs/reward_profile_rigaki_goel_v1_pilot.yaml": {
+   "before": "1d98114ee092006eb1e28ef2968d4221d7e955953f9d3217734a118bd0552ab4",
+   "after": "1d98114ee092006eb1e28ef2968d4221d7e955953f9d3217734a118bd0552ab4"
+  },
+  "src/rladpath/env/reward_grounded_v2.py": {
+   "before": "6482d030b9d023d0a5be4e126c799045e747c307c354e5ed674ee977cfe9491a",
+   "after": "6482d030b9d023d0a5be4e126c799045e747c307c354e5ed674ee977cfe9491a"
+  },
+  "src/rladpath/env/grounded_transition_v2.py": {
+   "before": "fedc846807d5a7f3a359518637664a7e91e5c15750a56f14fb43fc4b09d3d59f",
+   "after": "fedc846807d5a7f3a359518637664a7e91e5c15750a56f14fb43fc4b09d3d59f"
+  },
+  "src/rladpath/env/grounded_exact_eval_v2.py": {
+   "before": "f3cc032dfaabef27af10d6bb13d2052d41869173a971044af1d908b3afe777e3",
+   "after": "f3cc032dfaabef27af10d6bb13d2052d41869173a971044af1d908b3afe777e3"
+  },
+  "src/rladpath/training/grounded_q_trainer_v2.py": {
+   "before": "7dd37240ab9d02ebcbe492398505f3201bf14e328094429cd6b5fc3fc6d9b7c0",
+   "after": "7dd37240ab9d02ebcbe492398505f3201bf14e328094429cd6b5fc3fc6d9b7c0"
+  },
+  "src/rladpath/experiment_v2/traditional_baselines_v1.py": {
+   "before": "27acec7b1ef733103a4bebfb132fa23695b30a756c3720505ab68c482805db2d",
+   "after": "27acec7b1ef733103a4bebfb132fa23695b30a756c3720505ab68c482805db2d"
+  },
+  "src/rladpath/experiment_v2/choke_ranking_v1.py": {
+   "before": "6846c87a5247a07236b4c31e37276264b64e2c156b5faf565f1b1f8e34540973",
+   "after": "6846c87a5247a07236b4c31e37276264b64e2c156b5faf565f1b1f8e34540973"
+  }
+ },
+ "old_locked_dependencies": {
+  "src/rladpath/training/q_trainer_counted.py": {
+   "before": "32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd",
+   "after": "32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd"
+  },
+  "src/rladpath/training/q_trainer.py": {
+   "before": "f1df7f133e0653fdeeea79748faba025c429b350881992fad39b8f05a07cf1e9",
+   "after": "f1df7f133e0653fdeeea79748faba025c429b350881992fad39b8f05a07cf1e9"
+  },
+  "src/rladpath/training/state_keys.py": {
+   "before": "dbfc3045ee187d6f1abd64b4398edb1af768e06432e39ebd6c7902f4db4f35c1",
+   "after": "dbfc3045ee187d6f1abd64b4398edb1af768e06432e39ebd6c7902f4db4f35c1"
+  },
+  "src/rladpath/env/reward_reference.py": {
+   "before": "47a28f6570b19cccad205fee1f771ffa8c3fbbfa4af9f57e729ddaad66c00035",
+   "after": "47a28f6570b19cccad205fee1f771ffa8c3fbbfa4af9f57e729ddaad66c00035"
+  },
+  "src/rladpath/env/reward_reference_exact.py": {
+   "before": "a0472dba6a5bcd31de4c1ed30b3a0dec0d0b7b87c43872608289299a4c9fb719",
+   "after": "a0472dba6a5bcd31de4c1ed30b3a0dec0d0b7b87c43872608289299a4c9fb719"
+  },
+  "src/rladpath/env/reward_reference_fast_train.py": {
+   "before": "62517aca82e416c120466058ce5091c52d107132a06312c0b758412783fbc1e1",
+   "after": "62517aca82e416c120466058ce5091c52d107132a06312c0b758412783fbc1e1"
+  },
+  "src/rladpath/env/reward_reference_fast_eval.py": {
+   "before": "14965b9a02d09155cfc194e818066b1d926e00ff89ffd3e924f81df82f3b9697",
+   "after": "14965b9a02d09155cfc194e818066b1d926e00ff89ffd3e924f81df82f3b9697"
+  },
+  "src/rladpath/env/legal_cache.py": {
+   "before": "778af8c1a8464b4d3d2ee248080db6cda977413e604df3014c7ee3842326e9cc",
+   "after": "778af8c1a8464b4d3d2ee248080db6cda977413e604df3014c7ee3842326e9cc"
+  },
+  "src/rladpath/env/membership_index.py": {
+   "before": "06c18e2aa18c989a1539b029d5ce2eb07c9dfb666793aad396de20cf614337e2",
+   "after": "06c18e2aa18c989a1539b029d5ce2eb07c9dfb666793aad396de20cf614337e2"
+  },
+  "src/rladpath/experiment_v2/pilot_v22.py": {
+   "before": "01f1fad80c3d0928b7667aeafd48a886ab83fc169e7709c9976faba4284ace8c",
+   "after": "01f1fad80c3d0928b7667aeafd48a886ab83fc169e7709c9976faba4284ace8c"
+  },
+  "src/rladpath/experiment_v2/static_baselines.py": {
+   "before": "a8b9803fd89ad59af79f0ab218c838b0b5cd41745b22c8d8c1ba08f7f8b03452",
+   "after": "a8b9803fd89ad59af79f0ab218c838b0b5cd41745b22c8d8c1ba08f7f8b03452"
+  },
+  "scripts/overnight_rr_benchmark.py": {
+   "before": "e2b2a7914a0cecc2aa97f6bdb35385f743df47daa8e3e004a61b16c7242cfadd",
+   "after": "e2b2a7914a0cecc2aa97f6bdb35385f743df47daa8e3e004a61b16c7242cfadd"
+  },
+  "scripts/r3_tuning.py": {
+   "before": "ef771b3b97a40129788807cc0410307a801fabe1c673ae995b9961a1c4bd0495",
+   "after": "ef771b3b97a40129788807cc0410307a801fabe1c673ae995b9961a1c4bd0495"
+  },
+  "scripts/r3_build_graph.py": {
+   "before": "ff0c642abbee2de2a588ea3428c7863e94ace2c3c0ad6806eb71a585c43f5acc",
+   "after": "ff0c642abbee2de2a588ea3428c7863e94ace2c3c0ad6806eb71a585c43f5acc"
+  },
+  "src/rladpath/env/attack_path_env.py": {
+   "before": "8d046256a7e01b34dfee3c53e5ec8ccb8a022e5a266f6338a069587281cddf7a",
+   "after": "8d046256a7e01b34dfee3c53e5ec8ccb8a022e5a266f6338a069587281cddf7a"
+  },
+  "src/rladpath/env/security_aware_env.py": {
+   "before": "ba15c706e3549d76559b019954bc49369992980682ecb93653cd3bb80739ab0b",
+   "after": "ba15c706e3549d76559b019954bc49369992980682ecb93653cd3bb80739ab0b"
+  },
+  "src/rladpath/experiment_v2/env_v3.py": {
+   "before": "a4b2e8f963540068b8004349c0422ed2de424676a4a5aad2ec390416c9c4fbf5",
+   "after": "a4b2e8f963540068b8004349c0422ed2de424676a4a5aad2ec390416c9c4fbf5"
+  },
+  "src/rladpath/experiment_v2/v22.py": {
+   "before": "f3e8b8657aadf9ce6f2d305ff6068546bdd09f1c4382d6aa93dc10145106f162",
+   "after": "f3e8b8657aadf9ce6f2d305ff6068546bdd09f1c4382d6aa93dc10145106f162"
+  },
+  "src/rladpath/env/goal_filter.py": {
+   "before": "32fa2e3a3c3ff45fbc1490634760713791a80af3a2ac5ca47db53984743cf3e6",
+   "after": "32fa2e3a3c3ff45fbc1490634760713791a80af3a2ac5ca47db53984743cf3e6"
+  },
+  "src/rladpath/domain/state.py": {
+   "before": "57ee629830b42654df656e42d92dc66a450980e4ba8589e72079f91baddbdde6",
+   "after": "57ee629830b42654df656e42d92dc66a450980e4ba8589e72079f91baddbdde6"
+  },
+  "configs/r3_action_risk.yaml": {
+   "before": "8f19facfd76f87206c4c621ef40f1a6e0882492eb2dd212ab0eca85253bdcbf2",
+   "after": "8f19facfd76f87206c4c621ef40f1a6e0882492eb2dd212ab0eca85253bdcbf2"
+  },
+  "configs/v2_2.yaml": {
+   "before": "117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b",
+   "after": "117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b"
+  },
+  "datasets/ad_r3.jsonl": {
+   "before": "bc93fb0573651e6b1f9aad45d98e9be7cc7ea716a65d2a361d4a1be028d14aed",
+   "after": "bc93fb0573651e6b1f9aad45d98e9be7cc7ea716a65d2a361d4a1be028d14aed"
+  },
+  "outputs/review3/training/tuning_plan_v2.yaml": {
+   "before": "fd8c1de5c7c8e9933f752507c45469bc36d183f3ca88cd3ba061063956fdba19",
+   "after": "fd8c1de5c7c8e9933f752507c45469bc36d183f3ca88cd3ba061063956fdba19"
+  },
+  "outputs/review3/training/reach_scan_s20261103_v2.json": {
+   "before": "ccd2cb5e63172ec4f23c15f59fffc99bd862a8c87129ffbdbd036cd87421f9c7",
+   "after": "ccd2cb5e63172ec4f23c15f59fffc99bd862a8c87129ffbdbd036cd87421f9c7"
+  },
+  "outputs/reward_reference_v1/tuning_r5_20261102T104745Z/r5_final_freeze.yaml": {
+   "before": "b78bd059951d8512905f7b666f0f0e53ea22c37a7dd786dcf62a558753fd35fd",
+   "after": "b78bd059951d8512905f7b666f0f0e53ea22c37a7dd786dcf62a558753fd35fd"
+  },
+  "outputs/reward_reference_v1/tuning_r5_20261102T104745Z/runs/C5/results.jsonl": {
+   "before": "18a5c750a4417da30036896b77bf2f4c40fdde1df2db016f6fb9bebd0fca86cb",
+   "after": "18a5c750a4417da30036896b77bf2f4c40fdde1df2db016f6fb9bebd0fca86cb"
+  },
+  "configs/reward_reference_v1_budget_v1_freeze.yaml": {
+   "before": "01e17a51e91816c6da9abec852d7a49885507b9c9a3fd27c005438e17c3e50b5",
+   "after": "01e17a51e91816c6da9abec852d7a49885507b9c9a3fd27c005438e17c3e50b5"
+  },
+  "configs/ucb_pilot_v1.yaml": {
+   "before": "c7105de9f03b6388e96deb303ecc860271491946053a6f3ddad23afcc28c568e",
+   "after": "c7105de9f03b6388e96deb303ecc860271491946053a6f3ddad23afcc28c568e"
+  },
+  "configs/episode_budget_pilot_v1.yaml": {
+   "before": "f96a1c1c64c72ea41c1bfb96307eb2c86a504fbab3195df32b7d3b5b99eccac5",
+   "after": "f96a1c1c64c72ea41c1bfb96307eb2c86a504fbab3195df32b7d3b5b99eccac5"
+  },
+  "configs/budget_v1_generalization_pilot_v1.yaml": {
+   "before": "b856820dbc8222f800e55bd748c678725bbf761342c4cb01394e2d1c24fa2224",
+   "after": "b856820dbc8222f800e55bd748c678725bbf761342c4cb01394e2d1c24fa2224"
+  },
+  "outputs/reward_reference_v1/pilot_base_h1_r4full_20261102T081956Z/pilot/results.jsonl": {
+   "before": "22734552370c0554154e146f3cc8b4e0bea6c5b207c06c2b01d2da38cf187f0f",
+   "after": "22734552370c0554154e146f3cc8b4e0bea6c5b207c06c2b01d2da38cf187f0f"
+  }
+ }
+}

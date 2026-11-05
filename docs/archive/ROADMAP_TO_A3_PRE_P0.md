@@ -7,7 +7,6 @@ Preserved for provenance; not current instructions.
 ## Current state
 
 Implemented: A1/ToyGraph imports with read-only integrity validation, capability
-graph/action catalog, explicit goal modes, exact scenario actions, BFS, seeded
 tabular Q-learning R1, separate greedy evaluation, versioned artifacts, React
 artifact viewer, graph filters and ID-based selected-path overlays, controlled
 packaging. A1 validates functional modeled behavior, not exploit success.
@@ -25,7 +24,6 @@ flowchart LR
   S[Read-only SharpHound / synthetic files] --> V[Manifest + schema + provenance validation]
   V --> G[Immutable capability graph + action catalog]
   G --> E[Shared state transition + goal semantics]
-  E --> B[BFS reference]
   E --> Q[Q-learning R1]
   B --> R[Versioned per-run artifacts]
   Q --> R

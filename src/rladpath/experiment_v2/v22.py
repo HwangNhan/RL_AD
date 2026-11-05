@@ -79,7 +79,7 @@ def make_env22(cfg, table, p_max, graph, actions, task):
 def fixture_report(cfg, table, p_max, fixture):
     """Everything the fixture tests assert, from exact computations only (no Q-learning, no sampling)."""
     from rladpath.env.attack_path_env import AttackPathEnv
-    from rladpath.experiment_v2.policies import dijkstra_weight, static_bfs_path, static_dijkstra_path
+    from rladpath.experiment_v2.policies import dijkstra_weight, static_dijkstra_path
     from rladpath.planning import replay
 
     task = {'entry': fixture['entry'], 'target': fixture['target'], 'horizon': fixture['horizon']}
@@ -95,7 +95,6 @@ def fixture_report(cfg, table, p_max, fixture):
         switch['valid'] = (switch['occupancy'] > 0 and switch['depth'] >= adaptive_gate.MIN_SWITCH_DEPTH
                            and switch['witness_length'] >= adaptive_gate.MIN_SWITCH_WITNESS_PATH_LENGTH)
     static = static_dijkstra_path(env)
-    bfs = static_bfs_path(env)
     dp_value = dp[env.decision_key(env.initial_state())]['value']
     static_value = adaptive_gate.static_path_value(env, static.get('path'))
     cost = lambda path: sum(dijkstra_weight(env, a, 0) for a in path)  # noqa: E731
@@ -103,7 +102,7 @@ def fixture_report(cfg, table, p_max, fixture):
             'switches': switches, 'valid_by_type': {t: sum(1 for s in switches if s['valid'] and s['type'] == t)
                                                     for t in ('alert_switch', 'failure_value_switch', 'failure_recovery_switch')},
             'dp_value': dp_value, 'static_value': static_value, 'gap': dp_value - static_value,
-            'bfs_path': bfs.get('path'), 'static_path': static.get('path'),
+            'static_path': static.get('path'),
             'min_hops': min(len(p['actions']) for p in paths),
             'static_is_min_cost': static.get('path') is not None and cost(static['path']) <= min(cost(p['actions']) for p in paths) + 1e-9}
 

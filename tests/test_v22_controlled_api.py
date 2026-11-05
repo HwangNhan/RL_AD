@@ -1,4 +1,9 @@
-"""V2.2 Controlled benchmark API: registry, fail-closed eligibility, locked inputs, exact results against the official artifacts."""
+"""V2.2 Controlled benchmark API: registry, fail-closed eligibility, locked inputs, and exact results of the CURRENT runtime.
+
+Two baselines, never mixed: the historical artifacts (generated while AdminTo could be inferred from a name) are immutable and
+checked only for integrity in test_v22_historical_baseline.py; the runtime (parser v3) is compared with the reconciliation artifact
+generated under the hashed plan, loaded through `reconciliation_v3.load_artifact`, which fails closed on any provenance mismatch.
+"""
 import hashlib
 import json
 import time
@@ -10,6 +15,7 @@ import yaml
 from rladpath.api import service as api
 from rladpath.experiment_v2 import controlled_v22 as reg
 from rladpath.experiment_v2 import online_v22 as o
+from rladpath.experiment_v2 import reconciliation_v3 as recon
 from rladpath.experiment_v2.data import load_model
 from test_upload_workflow import live_client, synthetic_zip, upload
 
@@ -18,8 +24,6 @@ POLICY_ZIP = ROOT / 'outputs/v2_2/graphs/seed2026102601/v22_dev_2026102601/conve
 CHOKE_ZIP = ROOT / 'outputs/v2_2/graphs/ext_seed2026102701/v22_ext_2026102701/converted/v22_ext_2026102701.zip'
 POLICY_SNAPSHOT = ROOT / 'outputs/v2_2/graphs/seed2026102601/v22_dev_2026102601/snapshot'
 CHOKE_SNAPSHOT = ROOT / 'outputs/v2_2/graphs/ext_seed2026102701/v22_ext_2026102701/snapshot'
-EXTENSION = ROOT / 'outputs/v2_2/extension/20261024T100057Z/extension_result.json'
-CONFIRMATION = ROOT / 'outputs/v2_2/tuning/20261024T092558Z/confirmation_result.json'
 LOCKED = ['configs/v2_2_risk_freeze.yaml', 'configs/v2_2_q_config_frozen_v1.yaml', 'configs/v2_2_action_risk.yaml', 'configs/v2_2.yaml',
           'outputs/v2_2/V2_2_VERDICT.json', 'outputs/v2_2/tuning/20261024T092558Z/confirmation_result.json',
           'outputs/v2_2/extension/20261024T100057Z/extension_result.json']
@@ -39,6 +43,15 @@ def snapshot_config(snapshot):
 def graph_of(snapshot):
     graph, actions, _ = load_model({'dataset_dir': str(Path(snapshot) / 'json'), 'manifest': str(Path(snapshot) / 'manifest.yaml')})
     return graph, actions
+
+
+@pytest.fixture(scope='module')
+def baseline():
+    """Expected values of the parser-v3 runtime. A missing or mismatching artifact is a provenance failure, not a skip."""
+    try:
+        return recon.load_artifact()
+    except recon.ReconciliationError as error:
+        pytest.fail(f'parser-v3 baseline provenance failed closed: {error}')
 
 
 @pytest.fixture(scope='module')
@@ -216,8 +229,6 @@ def test_exact_profile_reproduces_the_reference_exact_values(policy_graph):
     value, goal, blocked, detections, steps = o.exact_profile(env, lambda s, c: ref.dp_choose(s))
     assert value == pytest.approx(ref.v_dp, abs=1e-9) and 0 < goal <= 1 and 0 <= blocked < 1 and detections > 0 and steps > 1
     assert goal + blocked <= 1 + 1e-9
-    choose, ctx0, advance = o.static_controller(env, o.pol.static_bfs_path(env)['path'])
-    assert o.exact_profile(env, choose, ctx0, advance)[0] == pytest.approx(ref.v_bfs, abs=1e-9)
 
 
 # ------------------------------------------------------------------------------------------------ end to end, vs official artifacts
@@ -232,7 +243,7 @@ def t5(client, datasets):
     return record
 
 
-def test_t5_end_to_end_contract_integrity_and_values(t5):
+def test_t5_end_to_end_contract_integrity_and_values(t5, baseline):
     r = t5['result']
     assert t5['contract'] == 'V2.2_CONTROLLED' and r['evaluationContract'] == 'V2.2_CONTROLLED' and r['contractCompatible'] is True
     assert r['datasetClassification'] == {'datasetClass': 'adsynth_derived_controlled', 'synthetic': True, 'empirical': False,
@@ -243,18 +254,24 @@ def test_t5_end_to_end_contract_integrity_and_values(t5):
     assert r['training'] == {'algorithm': 'q_learning', 'episodesPerSeed': 10000, 'seeds': [31, 32, 33, 34, 35],
                              'exploration': 'epsilon_greedy', 'candidate': 'C', 'configFrozen': True}
     assert r['task']['taskId'] == 't5_late_branch' and r['task']['horizon'] == 9
-    assert set(r['methods']) == {'bfs', 'static_dijkstra', 'replanning_dijkstra', 'exact_dp', 'q_learning'}
+    assert set(r['methods']) == {'static_dijkstra', 'replanning_dijkstra', 'exact_dp', 'q_learning'}
     assert r['methods']['exact_dp']['role'] == 'oracle' and r['methods']['q_learning']['replayValid'] is True
-    official = next(c for c in json.loads(EXTENSION.read_text())['q_validation'] if c['cluster'] == 't5_late_branch')
-    assert r['policyComparison']['qOverDpMean'] == pytest.approx(official['gate']['means']['q_over_dp'], abs=1e-5)
-    assert r['policyComparison']['exactValues']['dp'] == pytest.approx(official['exact_values']['dp'], abs=1e-5)
-    assert r['policyComparison']['exactValues']['staticDijkstra'] == pytest.approx(official['exact_values']['static_dijkstra'], abs=1e-5)
-    assert [s['seed'] for s in r['methods']['q_learning']['seedValues']] == [s['seed'] for s in official['seeds']]
-    assert r['qualityGate']['policyGate']['pass'] is True and official['gate']['pass'] is True
-    assert r['qualityGate']['commonEvaluator'] is True and r['qualityGate']['discriminative'] is True
-    for key, wins in r['policyComparison']['winTieLoss'].items():
-        assert wins['win'] == 5 and wins['loss'] == 0, key
-    assert r['claimScope']['policyClaim'] == 'q_beats_all_baselines_in_this_cluster' and r['claimScope']['universalSuperiorityClaimed'] is False
+    expected = recon.expected_task(baseline, 't5_late_branch')
+    assert r['policyComparison']['qOverDpMean'] == pytest.approx(expected['policyComparison']['qOverDpMean'], abs=1e-5)
+    assert r['policyComparison']['exactValues']['dp'] == pytest.approx(expected['policyComparison']['exactValues']['dp'], abs=1e-5)
+    assert r['policyComparison']['exactValues']['staticDijkstra'] == pytest.approx(
+        expected['policyComparison']['exactValues']['staticDijkstra'], abs=1e-5)
+    assert [s['seed'] for s in r['methods']['q_learning']['seedValues']] == expected['seeds'] == [31, 32, 33, 34, 35]
+    assert r['qualityGate']['policyGate']['pass'] is expected['qualityGate']['policyGate']['pass']
+    assert r['qualityGate']['commonEvaluator'] is True and r['qualityGate']['discriminative'] is expected['qualityGate']['discriminative']
+    assert {k: (w['win'], w['tie'], w['loss']) for k, w in r['policyComparison']['winTieLoss'].items()} == {
+        k: (w['win'], w['tie'], w['loss']) for k, w in expected['policyComparison']['winTieLoss'].items()}
+    # the claim is whatever the analyzer decided for this baseline; it must also be consistent with the numbers behind it
+    assert r['claimScope']['policyClaim'] == expected['claimScope']['policyClaim']
+    if r['claimScope']['policyClaim'] == 'q_beats_all_baselines_in_this_cluster':
+        assert r['qualityGate']['policyGate']['pass'] and r['qualityGate']['discriminative']
+        assert all(w['win'] == w['seeds'] for w in r['policyComparison']['winTieLoss'].values())
+    assert r['claimScope']['universalSuperiorityClaimed'] is False
     assert r['claimScope']['dpIsOracleNotBaseline'] is True and r['limitations']
     def keys(node):
         if isinstance(node, dict):
@@ -268,42 +285,47 @@ def test_t5_end_to_end_contract_integrity_and_values(t5):
     assert any('không tạo remediation' in text for text in r['limitations'])
 
 
-def test_t5_choke_point_ranking_matches_the_official_artifact(t5):
+def test_t5_choke_point_ranking_matches_the_parser_v3_baseline(t5, baseline):
     c = t5['result']['chokePointComparison']
-    official = next(x for x in json.loads(EXTENSION.read_text())['choke_validation'] if x['task_id'] == 't5_late_branch')
-    assert c['groundTruthStatus'] == 'complete' and c['positiveCount'] == len(official['positives']) == 3
-    assert c['candidateUniverse'] == official['universe_size'] == 8
-    for name, key in (('q_learning', 'q_learning'), ('bfs', 'bfs'), ('static_dijkstra', 'static_dijkstra')):
-        assert c['methods'][name]['metrics']['first_positive_rank'] == official['metrics'][key]['first_positive_rank']
-        assert c['methods'][name]['metrics']['hit_at_1'] == official['metrics'][key]['hit_at_1']
-    assert c['methods']['q_learning']['metrics']['first_positive_rank'] == 1
-    assert c['methods']['bfs']['metrics']['first_positive_rank'] == 2 and c['methods']['bfs']['metrics']['hit_at_1'] == 0.0
-    assert c['methods']['q_learning']['top'][0]['groundTruthPositive'] is True
-    assert c['rollout'] == {'episodes': 3000, 'trainingSeeds': [31, 32, 33, 34, 35], 'replayChecked': True}
-    assert t5['result']['claimScope']['chokePointClaim'] == 'q_ranks_ground_truth_first_where_baselines_do_not'
+    expected = recon.expected_task(baseline, 't5_late_branch')['chokePointComparison']
+    assert c['groundTruthStatus'] == expected['groundTruthStatus'] == 'complete'
+    assert c['positiveCount'] == expected['positiveCount'] and c['candidateUniverse'] == expected['candidateUniverse']
+    for name in ('q_learning', 'static_dijkstra'):
+        for metric in ('first_positive_rank', 'hit_at_1'):
+            assert c['methods'][name]['metrics'][metric] == expected['methods'][name]['metrics'][metric], (name, metric)
+    assert c['rollout'] == {'episodes': 3000, 'trainingSeeds': [31, 32, 33, 34, 35], 'replayChecked': True} == expected['rollout']
+    claim = t5['result']['claimScope']['chokePointClaim']
+    assert claim == recon.expected_task(baseline, 't5_late_branch')['claimScope']['chokePointClaim']
+    if claim == 'q_ranks_ground_truth_first_where_baselines_do_not':   # a claim must be backed by the numbers behind it
+        q, d = (c['methods'][n]['metrics']['hit_at_1'] for n in ('q_learning', 'static_dijkstra'))
+        assert q > d and c['methods']['q_learning']['top'][0]['groundTruthPositive'] is True
 
 
-def test_t6_choke_rank_one_vs_five_and_policy_is_only_diagnostic(client, datasets):
+def test_t6_choke_ranks_follow_the_parser_v3_baseline_and_policy_is_only_diagnostic(client, datasets, baseline):
     record = wait(client, client.post('/api/v2-2/analyze', json={'datasetId': datasets['choke'], 'taskId': 't6_nested_switch'}).json()['jobId'])
     assert record['status'] == 'completed', record
     r = record['result']
     c = r['chokePointComparison']
-    assert c['methods']['q_learning']['metrics']['first_positive_rank'] == 1
-    assert c['methods']['bfs']['metrics']['first_positive_rank'] == 5 == c['methods']['static_dijkstra']['metrics']['first_positive_rank']
-    assert r['qualityGate']['policyGate']['pass'] is False
-    assert r['claimScope']['policyClaim'] == 'diagnostic_only' and r['claimScope']['policyIsDiagnosticOnly'] is True
-    assert r['policyComparison']['winTieLoss']['replanning_dijkstra']['loss'] > 0  # the failure is shown, not hidden
-    official = next(c for c in json.loads(EXTENSION.read_text())['q_validation'] if c['cluster'] == 't6_nested_switch')
-    assert r['policyComparison']['qOverDpMean'] == pytest.approx(official['gate']['means']['q_over_dp'], abs=1e-5)
+    expected = recon.expected_task(baseline, 't6_nested_switch')
+    for name in ('q_learning', 'static_dijkstra'):
+        assert c['methods'][name]['metrics']['first_positive_rank'] == expected['chokePointComparison']['methods'][name]['metrics']['first_positive_rank']
+    assert r['qualityGate']['policyGate']['pass'] is expected['qualityGate']['policyGate']['pass']
+    # the role of t6 makes the policy result diagnostic whatever the numbers are
+    assert r['claimScope']['policyClaim'] == expected['claimScope']['policyClaim'] == 'diagnostic_only'
+    assert r['claimScope']['policyIsDiagnosticOnly'] is True
+    assert r['policyComparison']['winTieLoss']['replanning_dijkstra']['loss'] == expected['policyComparison']['winTieLoss']['replanning_dijkstra']['loss']
+    assert r['policyComparison']['qOverDpMean'] == pytest.approx(expected['policyComparison']['qOverDpMean'], abs=1e-5)
 
 
-def test_policy_task_has_no_choke_section_and_history_is_tagged(client, datasets):
+def test_policy_task_has_no_choke_section_and_history_is_tagged(client, datasets, baseline):
     record = wait(client, client.post('/api/v2-2/analyze', json={'datasetId': datasets['policy'], 'taskId': 't1_admin_vs_acl'}).json()['jobId'])
     assert record['status'] == 'completed', record
     r = record['result']
     assert r['chokePointComparison'] is None and r['claimScope']['chokePointClaim'] == 'not_applicable'
-    official = next(c for c in json.loads(CONFIRMATION.read_text())['clusters'] if c['cluster'] == 't1_admin_vs_acl')
-    assert r['policyComparison']['qOverDpMean'] == pytest.approx(official['gate']['means']['q_over_dp'], abs=1e-5)
-    assert r['training']['seeds'] == [21, 22, 23, 24, 25]
+    expected = recon.expected_task(baseline, 't1_admin_vs_acl')
+    assert r['policyComparison']['qOverDpMean'] == pytest.approx(expected['policyComparison']['qOverDpMean'], abs=1e-5)
+    assert r['qualityGate']['policyGate']['pass'] is expected['qualityGate']['policyGate']['pass']
+    assert r['claimScope']['policyClaim'] == expected['claimScope']['policyClaim']
+    assert r['training']['seeds'] == expected['seeds'] == [21, 22, 23, 24, 25]
     jobs = client.get('/api/v2-2/jobs').json()
     assert jobs['contract'] == 'V2.2_CONTROLLED' and jobs['jobs'] and all(j['contract'] == 'V2.2_CONTROLLED' for j in jobs['jobs'])

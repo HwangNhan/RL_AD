@@ -63,7 +63,7 @@ def export_results(root=ROOT):
             required = ['graph_summary.json', 'action_catalog.json', 'validation_report.json']
             baseline = config.get('ui_graph_only',config_name == 'a1_b0.yaml')
             if not baseline:
-                required += ['learned_path.json', 'bfs_result.json', 'training_history.json', 'q_table.json']
+                required += ['learned_path.json', 'shortest_path_result.json', 'training_history.json', 'q_table.json']
             if (meta.get('schema_version') == 2 and meta.get('status') == 'completed' and meta.get('dataset_id') == config['dataset_id']
                     and meta.get('action_catalog_version') == config['action_model_version']
                     and meta.get('command') == ('build' if baseline else 'all')
@@ -133,14 +133,11 @@ def export_results(root=ROOT):
                                    for source, target, key, attrs in graph.edges(keys=True, data=True)]},
                'actions': actions}
         if not baseline:
-            for key, filename in [('path', 'learned_path.json'), ('bfs', 'bfs_result.json'),
+            for key, filename in [('path', 'learned_path.json'),
                                   ('history', 'training_history.json')]:
                 run[key] = read_json(directory / filename)
             q_table = read_json(directory / 'q_table.json')
             run['q_table'] = q_table['entries']
-            run['bfs'].update(entry_node=run['path']['entry_node'], target_node=run['path']['target_node'],
-                              entry_name=run['path']['entry_name'], target_name=run['path']['target_name'],
-                              goal_mode=run['path']['goal_mode'])
         analyses=[];risk_analyses=[]
         for report_path in (root/config['output_dir']).rglob('analysis_report.json'):
             analysis_meta=read_json(report_path.parent/'run_metadata.json')

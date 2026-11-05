@@ -41,7 +41,7 @@ def planned(snapshot, entry, domain):
     graph, actions = snapshot['graph'], snapshot['actions']
     env = AttackPathEnv(graph, actions, entry, domain, HORIZON, 'REPLICATION_REACHED',
                         action_model_version='a3-capabilities-v2')
-    result = plan(env, 'bfs', max_states=20000, max_seconds=30)
+    result = plan(env, 'dijkstra', max_states=20000, max_seconds=30)
     row = {'planner_status': result['status'], 'horizon': HORIZON, 'path': result.get('path')}
     if result['status'] == 'found':
         types = [actions[a]['type'] for a in result['path']]

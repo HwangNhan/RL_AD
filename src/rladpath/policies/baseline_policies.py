@@ -20,64 +20,6 @@ class BasePolicy:
         raise NotImplementedError
 
 
-class BFSHopPolicy(BasePolicy):
-    """Planner optimizing strictly for minimum step (hop) count using expected AD graph edges.
-    
-    Standard FIFO queue expansion:
-    1. Returns None if state is already at goal.
-    2. Pops front of queue (curr_state, hops, first_action, path).
-    3. Checks goal at popped state.
-    4. Expands valid legal actions within remaining horizon.
-    5. Returns None or transparent fallback if goal is unreachable.
-    """
-    def __init__(self, allow_fallback: bool = True):
-        super().__init__('BFS-hop', 'hop_count')
-        self.allow_fallback = allow_fallback
-
-    def select_action(self, state: SecurityAwareState, env: SecurityAwareEnv, rng: Optional[random.Random] = None) -> Optional[str]:
-        self.stale_entries_skipped = 0
-        if env.is_goal(state):
-            self.last_planner_status = 'already_goal'
-            self.last_fallback_used = False
-            return None
-
-        legal = env.legal_actions(state)
-        if not legal:
-            self.last_planner_status = 'unreachable'
-            self.last_fallback_used = False
-            return None
-
-        # FIFO queue: (curr_state, hops, first_action, path)
-        queue = collections.deque([(state, 0, None, [])])
-        visited = {state.canonical_sort_key(): 0}
-
-        while queue:
-            curr_state, hops, first_a, path = queue.popleft()
-            if env.is_goal(curr_state):
-                self.last_planner_status = 'found'
-                self.last_fallback_used = False
-                return first_a
-
-            if hops >= env.max_steps or curr_state.ad_state.remaining_steps <= 0:
-                continue
-
-            for a_id in env.legal_actions(curr_state):
-                next_st, _, done, info = env.expected_transition(curr_state, a_id)
-                next_key = next_st.canonical_sort_key()
-                next_hops = hops + 1
-                if next_key not in visited or next_hops < visited[next_key]:
-                    visited[next_key] = next_hops
-                    act_first = first_a if first_a is not None else a_id
-                    queue.append((next_st, next_hops, act_first, path + [a_id]))
-
-        self.last_planner_status = 'unreachable'
-        if self.allow_fallback and legal:
-            self.last_fallback_used = True
-            return legal[0]
-        self.last_fallback_used = False
-        return None
-
-
 class DijkstraEffortPolicy(BasePolicy):
     """Planner optimizing for cumulative operational effort cost (static additive effort).
     

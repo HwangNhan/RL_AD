@@ -84,7 +84,7 @@ def main():
     choke_rows, q1, b1, q3, b3, qr, br, stab = [], [], [], [], [], [], [], []
     for name in CHOKE_CLUSTERS:
         c = choke[name]
-        for method in ('q_learning', 'bfs', 'static_dijkstra', 'dp_policy'):
+        for method in ('q_learning', 'static_dijkstra', 'dp_policy'):
             m = c['metrics'][method]
             choke_rows.append({'cluster': name, 'method': method, 'hit_at_1': m['hit_at_1'], 'hit_at_3': m['hit_at_3'],
                                'recall_at_3': m['recall_at_3'], 'first_positive_rank': m['first_positive_rank'],
@@ -94,7 +94,7 @@ def main():
         q3.append(c['metrics']['q_learning']['hit_at_3'])
         qr.append(c['metrics']['q_learning']['first_positive_rank'])
         stab.append(c['seed_stability']['top1_agreement'])
-        for method in ('bfs', 'static_dijkstra'):
+        for method in ('static_dijkstra',):
             b1.append(c['metrics'][method]['hit_at_1'])
             b3.append(c['metrics'][method]['hit_at_3'])
             br.append(c['metrics'][method]['first_positive_rank'])
@@ -110,7 +110,7 @@ def main():
         'q_first_positive_rank': v(max(qr), 'v2_2_structural_extension'),
         'baseline_median_first_positive_rank': v(statistics.median(br), 'v2_2_structural_extension'),
         'seed_stability_top1_agreement': v(statistics.fmean(stab), 'v2_2_structural_extension'),
-        'baselines': 'BFS and static Dijkstra (the two have identical rankings here)', 'top_choke_point': top,
+        'baselines': 'static Dijkstra', 'top_choke_point': top,
         'candidate_universe_note': 'small universes (8-11 candidates): Hit@3 by chance is 27-82 %; Hit@1 is the informative metric'}
 
     # ---- supported policy claim (t1-t3 confirmation, t5 structural validation)
@@ -119,7 +119,7 @@ def main():
     for c in ext['q_validation']:
         policy_clusters[c['cluster']] = ('v2_2_structural_extension', c)
         exact[c['cluster']] = c['exact_values']
-    method_rows, wins, total, replay, invalid = [], {'bfs': 0, 'static_dijkstra': 0, 'replanning_dijkstra': 0}, 0, True, 0
+    method_rows, wins, total, replay, invalid = [], {'static_dijkstra': 0, 'replanning_dijkstra': 0}, 0, True, 0
     per_cluster = {}
     for name in POLICY_CLUSTERS:
         key, c = policy_clusters[name]
@@ -128,8 +128,8 @@ def main():
         if values is None:
             ref = seeds[0]
             values = {'dp': ref['exact_q_value'] / ref['q_over_dp'], 'static_dijkstra': ref['exact_q_value'] - ref['q_minus_static'],
-                      'bfs': ref['exact_q_value'] - ref['q_minus_bfs'], 'replanning_dijkstra': ref['exact_q_value'] - ref['q_minus_replan']}
-        counts = {'bfs': sum(s['q_minus_bfs'] > 0 for s in seeds), 'static_dijkstra': sum(s['q_minus_static'] > 0 for s in seeds),
+                      'replanning_dijkstra': ref['exact_q_value'] - ref['q_minus_replan']}
+        counts = {'static_dijkstra': sum(s['q_minus_static'] > 0 for s in seeds),
                   'replanning_dijkstra': sum(s['q_minus_replan'] > 0 for s in seeds)}
         for k in wins:
             wins[k] += counts[k]
@@ -140,7 +140,7 @@ def main():
         per_cluster[name] = {'mean_q_over_dp': v(statistics.fmean(s['q_over_dp'] for s in seeds), key),
                              'min_q_over_dp': v(min(s['q_over_dp'] for s in seeds), key),
                              'wins': v(counts, key), 'seeds': [s['seed'] for s in seeds]}
-        for method in ('dp', 'bfs', 'static_dijkstra', 'replanning_dijkstra'):
+        for method in ('dp', 'static_dijkstra', 'replanning_dijkstra'):
             method_rows.append({'cluster': name, 'method': method, 'exact_value': round(values[method], 4),
                                 'q_minus_method': '' if method == 'dp' else round(q_mean - values[method], 4),
                                 'q_wins_seeds': '' if method == 'dp' else f"{counts[method]}/{len(seeds)}",
@@ -160,7 +160,7 @@ def main():
     t6 = next(c for c in v23['clusters'] if c['cluster'] == 't6_nested_switch')
     ablation = {
         'status': v(v23['status'], 'v2_3_confirmation'),
-        'q_beats_bfs_static': v(f"{sum(s['q_minus_static'] > 0 for s in v23_seeds)}/{len(v23_seeds)}", 'v2_3_confirmation'),
+        'q_beats_static': v(f"{sum(s['q_minus_static'] > 0 for s in v23_seeds)}/{len(v23_seeds)}", 'v2_3_confirmation'),
         'q_beats_replanning': v(f"{sum(s['q_minus_replan'] > 0 for s in v23_seeds)}/{len(v23_seeds)}", 'v2_3_confirmation'),
         'strict_gate_clusters_passed': v(f"{sum(c['gate']['pass'] for c in v23['clusters'])}/{len(v23['clusters'])}", 'v2_3_confirmation'),
         't6_mean_q_over_dp': v(round(t6['gate']['means']['q_over_dp'], 3), 'v2_3_confirmation'),
@@ -215,9 +215,9 @@ def main():
     (run_dir / 'limitations.json').write_text(json.dumps(limitations, indent=1), encoding='utf-8')
     readme = io.StringIO()
     readme.write(f'# Review 2 release {run_id}\n\nBuilt only from hash-checked artifacts (see manifest.json `sources`).\n\n')
-    readme.write(f"* Choke points (t4-t6): Q Hit@1 {primary['q_hit_at_1']['value']:.2f}, BFS/static Dijkstra "
+    readme.write(f"* Choke points (t4-t6): Q Hit@1 {primary['q_hit_at_1']['value']:.2f}, static Dijkstra "
                  f"{primary['baseline_hit_at_1']['value']:.2f}.\n")
-    readme.write(f"* Policy (t1, t2, t3, t5): Q beats BFS {supported['q_wins_against']['bfs']['value']}, static Dijkstra "
+    readme.write(f"* Policy (t1, t2, t3, t5): Q beats static Dijkstra "
                  f"{supported['q_wins_against']['static_dijkstra']['value']}, replanning Dijkstra "
                  f"{supported['q_wins_against']['replanning_dijkstra']['value']}.\n")
     readme.write(f"* A3: AddMember ranked first in {a3_summary['q_rank_1_seeds']['value']} Q seeds; ACE delta 0-1-0.\n")

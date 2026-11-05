@@ -1,0 +1,1425 @@
+[
+ {
+  "sha256": "e5dde5eace00a25a07b7fc74854ca9dfc5e93ba8c601bc78b5c9732588508586",
+  "paths": [
+   "A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_BloodHound.zip",
+   "outputs/v2/a3_snapshots/acl_abuse/source/A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_BloodHound.zip"
+  ],
+  "bytes": 39439,
+  "a3": true,
+  "json": {
+   "computers": 11,
+   "users": 26,
+   "groups": 93,
+   "containers": 207,
+   "domains": 1,
+   "gpos": 15,
+   "ous": 15
+  },
+  "issues": [],
+  "domain": "AD.RLADPATH.COM",
+  "collector": "2.16.0.0",
+  "meta_version": 6,
+  "class": "real_sharphound",
+  "status": "excluded_a3"
+ },
+ {
+  "sha256": "837793e0635b2b496c6bc613ebd09eefc67811b0b82f15ea278e7a43e6709408",
+  "paths": [
+   "A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/A3_CHOKEPOINT_20261023_01_baseline_20261023182446_BloodHound.zip",
+   "outputs/v2/a3_snapshots/baseline/source/A3_CHOKEPOINT_20261023_01_baseline_20261023182446_BloodHound.zip"
+  ],
+  "bytes": 39276,
+  "a3": true,
+  "json": {
+   "computers": 11,
+   "users": 26,
+   "groups": 93,
+   "containers": 207,
+   "domains": 1,
+   "gpos": 15,
+   "ous": 15
+  },
+  "issues": [],
+  "domain": "AD.RLADPATH.COM",
+  "collector": "2.16.0.0",
+  "meta_version": 6,
+  "class": "real_sharphound",
+  "status": "excluded_a3"
+ },
+ {
+  "sha256": "62bbbfc3742d99e9379b9fbcd51c41fc3afb9d1960285e9bda1f16f6c1d5ebe9",
+  "paths": [
+   "A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/A3_CHOKEPOINT_20261023_01_restored_20261023194126_BloodHound.zip",
+   "outputs/v2/a3_snapshots/restored/source/A3_CHOKEPOINT_20261023_01_restored_20261023194126_BloodHound.zip"
+  ],
+  "bytes": 39268,
+  "a3": true,
+  "json": {
+   "computers": 11,
+   "users": 26,
+   "groups": 93,
+   "containers": 207,
+   "domains": 1,
+   "gpos": 15,
+   "ous": 15
+  },
+  "issues": [],
+  "domain": "AD.RLADPATH.COM",
+  "collector": "2.16.0.0",
+  "meta_version": 6,
+  "class": "real_sharphound",
+  "status": "excluded_a3"
+ },
+ {
+  "sha256": "4f1c2e869717043a44853b8f0d52241dca701b584f8f2000e2793b7f67c2f8c8",
+  "paths": [
+   "A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/A3_REAL_V2_KERBEROAST_20261023_01_baseline_20261023195329_BloodHound.zip"
+  ],
+  "bytes": 39161,
+  "a3": true,
+  "json": {
+   "computers": 11,
+   "users": 26,
+   "groups": 93,
+   "containers": 207,
+   "domains": 1,
+   "gpos": 15,
+   "ous": 15
+  },
+  "issues": [],
+  "domain": "AD.RLADPATH.COM",
+  "collector": "2.16.0.0",
+  "meta_version": 6,
+  "class": "real_sharphound",
+  "status": "excluded_a3"
+ },
+ {
+  "sha256": "ecc0048982daa62bdfd3b154392f83c94c55fb3b672aa30d24b303b835c5e173",
+  "paths": [
+   "A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/A3_REAL_V2_KERBEROAST_20261023_01_kerberoast_20261023195805_BloodHound.zip"
+  ],
+  "bytes": 39821,
+  "a3": true,
+  "json": {
+   "computers": 11,
+   "users": 26,
+   "groups": 93,
+   "containers": 207,
+   "domains": 1,
+   "gpos": 15,
+   "ous": 15
+  },
+  "issues": [],
+  "domain": "AD.RLADPATH.COM",
+  "collector": "2.16.0.0",
+  "meta_version": 6,
+  "class": "real_sharphound",
+  "status": "excluded_a3"
+ },
+ {
+  "sha256": "83beb1f02620e972bfff3fddbe9123f9491b87f5ec3c7705d6d33c0f5cd85edc",
+  "paths": [
+   "A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_BloodHound.zip"
+  ],
+  "bytes": 39443,
+  "a3": true,
+  "json": {
+   "computers": 11,
+   "users": 26,
+   "groups": 93,
+   "containers": 207,
+   "domains": 1,
+   "gpos": 15,
+   "ous": 15
+  },
+  "issues": [],
+  "domain": "AD.RLADPATH.COM",
+  "collector": "2.16.0.0",
+  "meta_version": 6,
+  "class": "real_sharphound",
+  "status": "excluded_a3"
+ },
+ {
+  "sha256": "b73b9cff2f9b5904d569039b98dce1a273f8add982e6d683788b8effa9a7c2e6",
+  "paths": [
+   "outputs/review3/sharphound/ad_r3_sharphound.zip"
+  ],
+  "bytes": 563240,
+  "a3": false,
+  "json": {
+   "computers": 3009,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 2550,
+   "ous": 48,
+   "users": 3005
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "status": "excluded_thesis_dataset"
+ },
+ {
+  "sha256": "c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f",
+  "paths": [
+   "outputs/selector_v3/gd10/data_root/outputs/uploads/UP_46f7f35107d74139/snapshot/source/v22_ext_2026102701 (1).zip",
+   "outputs/v2_2/graphs/ext_seed2026102701/v22_ext_2026102701/converted/v22_ext_2026102701.zip",
+   "outputs/v2_2/graphs/ext_seed2026102701/v22_ext_2026102701/snapshot/source/v22_ext_2026102701.zip"
+  ],
+  "bytes": 55277,
+  "a3": false,
+  "json": {
+   "computers": 318,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 218,
+   "ous": 48,
+   "users": 518
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_6e4360eb39a84334",
+  "nodes": 1147,
+  "edges": 5598,
+  "actions": 22818,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1353",
+    "sourceName": "MPEALE00343@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1216",
+    "sourceName": "NJUDICE00206@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1333",
+    "sourceName": "MLATTUS00323@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1312",
+    "sourceName": "JCRAAN00302@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1460",
+    "sourceName": "ACIRCELLI00450@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1353",
+    "entryName": "MPEALE00343@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 58
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1216",
+    "entryName": "NJUDICE00206@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 58
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1333",
+    "entryName": "MLATTUS00323@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 58
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1312",
+    "entryName": "JCRAAN00302@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 58
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1460",
+    "entryName": "ACIRCELLI00450@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 58
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "9fe02214512b6ce01e9505698f6fa540be9d2794140b60169e9d65114739668e",
+  "paths": [
+   "outputs/selector_v3/gd10/data_root/outputs/uploads/UP_b172f5bd64b8402a/snapshot/source/20261027001812_BloodHound.zip",
+   "outputs/selector_v3/gd10_1/data_root/outputs/uploads/UP_025865219164469f/snapshot/source/20261027001812_BloodHound.zip"
+  ],
+  "bytes": 41446,
+  "a3": false,
+  "json": {
+   "computers": 11,
+   "users": 26,
+   "groups": 93,
+   "containers": 206,
+   "domains": 1,
+   "gpos": 15,
+   "ous": 15,
+   "sites": 1,
+   "siteservers": 1
+  },
+  "issues": [],
+  "domain": "AD.RLADPATH.COM",
+  "collector": "2.17.1.0",
+  "meta_version": 6,
+  "class": "real_sharphound",
+  "status": "excluded_same_lab_as_a3"
+ },
+ {
+  "sha256": "fbf9c8b8e372ca1650204a60533fcc2efc2cce09204e75a39fb23d42b576bf85",
+  "paths": [
+   "outputs/v2/dev_1413/converted/dev_1413.zip",
+   "outputs/v2/dev_1413/snapshot/source/dev_1413.zip"
+  ],
+  "bytes": 54223,
+  "a3": false,
+  "json": {
+   "computers": 309,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 202,
+   "ous": 48,
+   "users": 505
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_077505ed834c4714",
+  "nodes": 1109,
+  "edges": 5535,
+  "actions": 32576,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1408",
+    "sourceName": "AROSELIUS00398@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1141",
+    "sourceName": "LLLEWELLYN00131@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1221",
+    "sourceName": "GDEHLER00211@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1367",
+    "sourceName": "SNORTHWAY00357@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1487",
+    "sourceName": "NCLEATH00477@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1408",
+    "entryName": "AROSELIUS00398@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 39
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1141",
+    "entryName": "LLLEWELLYN00131@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 39
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1221",
+    "entryName": "GDEHLER00211@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 39
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1367",
+    "entryName": "SNORTHWAY00357@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 39
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1487",
+    "entryName": "NCLEATH00477@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 39
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "6e370ef374c29c9ee01ff7177611918bac5670755c8d5af60f71dfca38f12be9",
+  "paths": [
+   "outputs/v2/report_1414/converted/report_1414.zip",
+   "outputs/v2/report_1414/snapshot/source/report_1414.zip"
+  ],
+  "bytes": 45491,
+  "a3": false,
+  "json": {
+   "computers": 159,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 142,
+   "ous": 48,
+   "users": 655
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_01f4e93199a548d3",
+  "nodes": 1049,
+  "edges": 3639,
+  "actions": 52717,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1198",
+    "sourceName": "VCLAMMER00188@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1095",
+    "sourceName": "LMARCO00085@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1072",
+    "sourceName": "AUBALLE00062@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1040",
+    "sourceName": "DDEFRATES00030@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1055",
+    "sourceName": "SNORI00045@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1198",
+    "entryName": "VCLAMMER00188@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 29
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1095",
+    "entryName": "LMARCO00085@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 29
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1072",
+    "entryName": "AUBALLE00062@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 29
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1040",
+    "entryName": "DDEFRATES00030@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 29
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1055",
+    "entryName": "SNORI00045@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 29
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "b377af347d2b2023a7c1cdc7e97a1058954825986f622ff2fd6c6f38fbcfa736",
+  "paths": [
+   "outputs/v2_1/graphs/seed2026102501/v21_dev_2026102501/converted/v21_dev_2026102501.zip",
+   "outputs/v2_1/graphs/seed2026102501/v21_dev_2026102501/snapshot/source/v21_dev_2026102501.zip"
+  ],
+  "bytes": 54147,
+  "a3": false,
+  "json": {
+   "computers": 309,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 206,
+   "ous": 48,
+   "users": 505
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_51e04f6a8ab04f42",
+  "nodes": 1113,
+  "edges": 5481,
+  "actions": 29409,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1070",
+    "sourceName": "IFELTZ00060@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1309",
+    "sourceName": "CKAFTON00299@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1746",
+    "sourceName": "S-00047@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1223",
+    "sourceName": "AHABROCK00213@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1249",
+    "sourceName": "VDULDULAO00239@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1070",
+    "entryName": "IFELTZ00060@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 34
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1309",
+    "entryName": "CKAFTON00299@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 34
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1746",
+    "entryName": "S-00047@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 34
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1223",
+    "entryName": "AHABROCK00213@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 34
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1249",
+    "entryName": "VDULDULAO00239@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 34
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "7101e53354bb1364a92383506681be0f54f62e0001df0d15cd998b12af0eb0ad",
+  "paths": [
+   "outputs/v2_1/graphs/seed2026102502/v21_dev_2026102502/converted/v21_dev_2026102502.zip",
+   "outputs/v2_1/graphs/seed2026102502/v21_dev_2026102502/snapshot/source/v21_dev_2026102502.zip"
+  ],
+  "bytes": 54549,
+  "a3": false,
+  "json": {
+   "computers": 309,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 205,
+   "ous": 48,
+   "users": 505
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_7772a19485044e26",
+  "nodes": 1112,
+  "edges": 5640,
+  "actions": 28157,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1447",
+    "sourceName": "GWAHNER00437@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1037",
+    "sourceName": "HBOOK00027@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1194",
+    "sourceName": "LDER00184@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1205",
+    "sourceName": "KVOKES00195@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1433",
+    "sourceName": "DHALLADA00423@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1447",
+    "entryName": "GWAHNER00437@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 55
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1037",
+    "entryName": "HBOOK00027@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 55
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1194",
+    "entryName": "LDER00184@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 55
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1205",
+    "entryName": "KVOKES00195@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 55
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1433",
+    "entryName": "DHALLADA00423@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 55
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "11c1bd16250009378c361961706fa8bbea058b5990f54eafed53bf6a05ffd995",
+  "paths": [
+   "outputs/v2_1/graphs/seed2026102503/v21_dev_2026102503/converted/v21_dev_2026102503.zip",
+   "outputs/v2_1/graphs/seed2026102503/v21_dev_2026102503/snapshot/source/v21_dev_2026102503.zip"
+  ],
+  "bytes": 54308,
+  "a3": false,
+  "json": {
+   "computers": 309,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 203,
+   "ous": 48,
+   "users": 505
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_8a309d51308d4ad9",
+  "nodes": 1110,
+  "edges": 5589,
+  "actions": 20751,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1621",
+    "sourceName": "S-00017@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1431",
+    "sourceName": "AMELTON00421@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1396",
+    "sourceName": "MDU00386@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1362",
+    "sourceName": "TBERNARDINI00352@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1384",
+    "sourceName": "LFERTITTA00374@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1621",
+    "entryName": "S-00017@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 101
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1431",
+    "entryName": "AMELTON00421@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 101
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1396",
+    "entryName": "MDU00386@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 101
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1362",
+    "entryName": "TBERNARDINI00352@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 101
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1384",
+    "entryName": "LFERTITTA00374@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 101
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "a899f8efcc3fafcddae20a78c134702588e28c1d94d8f1b117c3575e3163b654",
+  "paths": [
+   "outputs/v2_1/graphs/seed2026102504/v21_dev_2026102504/converted/v21_dev_2026102504.zip",
+   "outputs/v2_1/graphs/seed2026102504/v21_dev_2026102504/snapshot/source/v21_dev_2026102504.zip"
+  ],
+  "bytes": 54097,
+  "a3": false,
+  "json": {
+   "computers": 309,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 208,
+   "ous": 48,
+   "users": 505
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_603425acce254a4a",
+  "nodes": 1115,
+  "edges": 5465,
+  "actions": 23732,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1318",
+    "sourceName": "YHATTMAN00308@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1026",
+    "sourceName": "CMALO00016@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1267",
+    "sourceName": "ICOPPLE00257@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1474",
+    "sourceName": "SFRANZMANN00464@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1203",
+    "sourceName": "JKUECHLE00193@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1318",
+    "entryName": "YHATTMAN00308@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 91
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+    "entryName": "CMALO00016@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 91
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1267",
+    "entryName": "ICOPPLE00257@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 91
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1474",
+    "entryName": "SFRANZMANN00464@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 91
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1203",
+    "entryName": "JKUECHLE00193@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 91
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "83498f40ae3e9f5b6f2295c73a7e1b24b34682d07b71b59960619565a89d1ae1",
+  "paths": [
+   "outputs/v2_2/graphs/seed2026102601/v22_dev_2026102601/converted/v22_dev_2026102601.zip",
+   "outputs/v2_2/graphs/seed2026102601/v22_dev_2026102601/snapshot/source/v22_dev_2026102601.zip"
+  ],
+  "bytes": 55512,
+  "a3": false,
+  "json": {
+   "computers": 321,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 219,
+   "ous": 48,
+   "users": 525
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_91e92d54036f4d86",
+  "nodes": 1158,
+  "edges": 5605,
+  "actions": 22097,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1386",
+    "sourceName": "RMISRA00376@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1530",
+    "sourceName": "S-00001@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1480",
+    "sourceName": "LHEDQUIST00470@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1169",
+    "sourceName": "LMULLING00159@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1531",
+    "sourceName": "PAW-00006@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1386",
+    "entryName": "RMISRA00376@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 98
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1530",
+    "entryName": "S-00001@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 98
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1480",
+    "entryName": "LHEDQUIST00470@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 98
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1169",
+    "entryName": "LMULLING00159@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 98
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1531",
+    "entryName": "PAW-00006@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 98
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "59ab15a7280810ff3a72bc6b8dc6f14d87ea4787de3a54b08164549fea3aee2c",
+  "paths": [
+   "outputs/v2_2/graphs/seed2026102602/v22_dev_2026102602/converted/v22_dev_2026102602.zip",
+   "outputs/v2_2/graphs/seed2026102602/v22_dev_2026102602/snapshot/source/v22_dev_2026102602.zip"
+  ],
+  "bytes": 55456,
+  "a3": false,
+  "json": {
+   "computers": 321,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 215,
+   "ous": 48,
+   "users": 525
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_d9a45d7993874566",
+  "nodes": 1154,
+  "edges": 5602,
+  "actions": 23414,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1614",
+    "sourceName": "WS-00073@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1029",
+    "sourceName": "AHERSHKOP00019@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1593",
+    "sourceName": "S-00015@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1644",
+    "sourceName": "WS-00093@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1626",
+    "sourceName": "WS-00080@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1614",
+    "entryName": "WS-00073@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 86
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1029",
+    "entryName": "AHERSHKOP00019@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 86
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1593",
+    "entryName": "S-00015@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 86
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1644",
+    "entryName": "WS-00093@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 86
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1626",
+    "entryName": "WS-00080@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 86
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "124b2b56b185550cacab7ba7e2667d931f0114d4494657120848d9959d6a35cc",
+  "paths": [
+   "outputs/v2_2/graphs/seed2026102603/v22_dev_2026102603/converted/v22_dev_2026102603.zip",
+   "outputs/v2_2/graphs/seed2026102603/v22_dev_2026102603/snapshot/source/v22_dev_2026102603.zip"
+  ],
+  "bytes": 55742,
+  "a3": false,
+  "json": {
+   "computers": 321,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 216,
+   "ous": 48,
+   "users": 525
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_f6162435d5aa4639",
+  "nodes": 1155,
+  "edges": 5654,
+  "actions": 30848,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1100",
+    "sourceName": "RMCWILLIAM00090@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1421",
+    "sourceName": "LALTONEN00411@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1210",
+    "sourceName": "JLEGLEITER00200@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1340",
+    "sourceName": "AMAROUDAS00330@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1328",
+    "sourceName": "ALAGUNA00318@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1100",
+    "entryName": "RMCWILLIAM00090@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 151
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1421",
+    "entryName": "LALTONEN00411@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 151
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1210",
+    "entryName": "JLEGLEITER00200@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 151
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1340",
+    "entryName": "AMAROUDAS00330@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 151
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1328",
+    "entryName": "ALAGUNA00318@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 151
+   }
+  ],
+  "status": "importable"
+ },
+ {
+  "sha256": "54465748e7d52a7c03bb0c1906455bbd6f03c0e36563b566764c4864a9e59f14",
+  "paths": [
+   "outputs/v2_2/graphs/seed2026102604/v22_dev_2026102604/converted/v22_dev_2026102604.zip",
+   "outputs/v2_2/graphs/seed2026102604/v22_dev_2026102604/snapshot/source/v22_dev_2026102604.zip"
+  ],
+  "bytes": 55620,
+  "a3": false,
+  "json": {
+   "computers": 321,
+   "containers": 1,
+   "domains": 1,
+   "gpos": 41,
+   "groups": 223,
+   "ous": 48,
+   "users": 525
+  },
+  "issues": [],
+  "domain": "TESTLAB.LOCALE",
+  "collector": null,
+  "meta_version": 5,
+  "class": "synthetic_converted_adsynth",
+  "datasetId": "UP_a94e539dfe744259",
+  "nodes": 1162,
+  "edges": 5624,
+  "actions": 25199,
+  "suggestions": [
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1802",
+    "sourceName": "PAW-00066@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1179",
+    "sourceName": "SRODRIGUEL00169@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1673",
+    "sourceName": "PAW-00041@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1121",
+    "sourceName": "DCOPPINGER00111@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   },
+   {
+    "sourceId": "S-1-5-21-883232822-274137685-4173207997-1084",
+    "sourceName": "CWATTERSON00074@TESTLAB.LOCALE",
+    "targetId": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL"
+   }
+  ],
+  "verifiedTasks": [
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1802",
+    "entryName": "PAW-00066@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 96
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1179",
+    "entryName": "SRODRIGUEL00169@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 96
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1673",
+    "entryName": "PAW-00041@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 2,
+    "sliceActions": 96
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1121",
+    "entryName": "DCOPPINGER00111@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 96
+   },
+   {
+    "entry": "S-1-5-21-883232822-274137685-4173207997-1084",
+    "entryName": "CWATTERSON00074@TESTLAB.LOCALE",
+    "target": "S-1-5-21-883232822-274137685-4173207997-519",
+    "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+    "goalMode": "OBJECT_CONTROL",
+    "dStar": 1,
+    "sliceActions": 96
+   }
+  ],
+  "status": "importable"
+ }
+]

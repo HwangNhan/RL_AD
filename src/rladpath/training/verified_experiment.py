@@ -11,7 +11,7 @@ from pathlib import Path
 from rladpath.benchmark.security_aware_benchmark import create_security_aware_benchmark_graph
 from rladpath.env.security_aware_env import SecurityAwareEnv
 from rladpath.policies.baseline_policies import (
-    BFSHopPolicy, DijkstraEffortPolicy, DijkstraRiskStaticPolicy, RandomLegalPolicy,
+    DijkstraEffortPolicy, DijkstraRiskStaticPolicy, RandomLegalPolicy,
     LowestDetectionPolicy, TrainedQLearningPolicy, EstimatingReplanningPlannerPolicy,
     evaluate_policy_stochastic, replay_stochastic_trace,
 )
@@ -71,7 +71,7 @@ def run_verified(root):
         'tie_tolerance':1e-9, 'candidate_k':3, 'candidate_budget_meaning':'ranking_comparison: cumulative top-k source revocations on a fresh clone per method',
         'individual_validation_budget_meaning':'validation.json interventions remain separate single-permission diagnostics',
         'choke_benchmark_schema_version':2, 'choke_intervention_mode':'cumulative_top_k',
-        'planner_candidate_ranking':'single-path BFS and single-path unit-action-v1 Dijkstra',
+        'planner_candidate_ranking':'single-path unit-action-v1 Dijkstra',
         'selection_rule':'highest mean dev base return across three independent training runs; first grid candidate on ties',
         'ci_method':'95% t interval across three independent model means; conditional on one fixed topology and shared evaluation seed set',
         'limitations':['One historical topology; not final evidence across graph families.',
@@ -153,7 +153,7 @@ def run_verified(root):
             ('empty_lowest_detection',TrainedQLearningPolicy({},fallback='lowest_detection')),
             ('trained_random',TrainedQLearningPolicy(loaded,config,fallback='random')),
             ('trained_lowest_detection',TrainedQLearningPolicy(loaded,config,fallback='lowest_detection')),
-            ('bfs',BFSHopPolicy()),('dijkstra_effort',DijkstraEffortPolicy()),('dijkstra_risk',DijkstraRiskStaticPolicy())]
+            ('dijkstra_effort',DijkstraEffortPolicy()),('dijkstra_risk',DijkstraRiskStaticPolicy())]
         estimating = EstimatingReplanningPlannerPolicy()
         estimating.fit_from_interactions(env,[seed],episodes_per_seed=protocol['episodes_per_model'],rng_protocol='split-v1')
         policies.append(('estimating_replanner',estimating))
@@ -209,7 +209,7 @@ def run_verified(root):
         'reward_components':specification(env,config['gamma'])['components']}
     save('statistics/summary.json',summary)
     save('ablation/summary.json',rows)
-    save('baselines/objectives.json',{'bfs':'minimum successful-transition hops','dijkstra_effort':'declared effort',
+    save('baselines/objectives.json',{'dijkstra_effort':'declared effort',
         'dijkstra_risk':'effort + declared expected alert increments','known_model':True,
         'estimating_replanner':'dijkstra replanning on transition probabilities and costs estimated from interaction',
         'caching':'no cache for any policy; full episode timings recorded; no speed superiority claim'})

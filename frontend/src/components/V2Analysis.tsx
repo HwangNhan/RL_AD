@@ -73,7 +73,7 @@ export default function V2Analysis({datasetId,entry,target,goalMode,horizon,poll
     <div className="flex items-center justify-between flex-wrap gap-2"><h2 className="font-semibold">3. Phân tích bằng RL (train tại chỗ)</h2><ContractBadge contract={null}/></div>
     <p className="notice">Phân tích tại chỗ / exploratory: huấn luyện nhẹ ngay trên đồ thị đã nạp. Đây không phải kết quả V2.2 chính thức; kết quả chính thức nằm ở trang Kết quả Review 2.</p>
     <p className="text-sm text-neutral">Q-learning được huấn luyện ngay trên đồ thị đã nạp (không dùng checkpoint đóng băng, vì bảng Q gắn với SID của từng đồ thị),
-      rồi so với BFS, Dijkstra và quy hoạch động chính xác trên cùng môi trường mô phỏng. Tham số lấy từ cấu hình thí nghiệm V2 đã khóa.</p>
+      rồi so với Dijkstra và quy hoạch động chính xác trên cùng môi trường mô phỏng. Tham số lấy từ cấu hình thí nghiệm V2 đã khóa.</p>
     {disabledReason && <p role="alert" className="notice warning">{disabledReason}</p>}
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={verify} disabled={running} onChange={event=>setVerify(event.target.checked)}/>
       Xác minh choke point bằng liệt kê chính xác (chậm hơn: có thể tới ~1 phút với đồ thị lớn)</label>
@@ -105,7 +105,7 @@ export default function V2Analysis({datasetId,entry,target,goalMode,horizon,poll
       </div>
 
       <div>
-        <h3 className="font-semibold">So sánh với BFS / Dijkstra / DP ({result.training.simulationEpisodes} lượt mô phỏng dùng chung số ngẫu nhiên)</h3>
+        <h3 className="font-semibold">So sánh với Dijkstra / DP ({result.training.simulationEpisodes} lượt mô phỏng dùng chung số ngẫu nhiên)</h3>
         <div className="comparison-table-wrap"><table className="evidence-table" aria-label="So sánh phương pháp"><thead><tr>
           <th>Phương pháp</th><th>Hop</th><th>Return TB ± SE</th><th>Tới đích</th><th>Bị chặn</th><th>Phát hiện TB</th></tr></thead><tbody>
           {result.comparison.map(row=><tr key={row.method}><th>{row.label}</th><td>{row.hops ?? '—'}</td><td>{num(row.meanReturn)} ± {num(row.se)}</td>

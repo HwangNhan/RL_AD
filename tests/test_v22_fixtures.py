@@ -65,7 +65,6 @@ def test_static_dijkstra_reads_the_initial_alert_only(reports):
 def test_every_fixture_replays_and_keeps_the_traditional_baseline_roles(name, reports):
     r = reports[name]
     assert r['replay_ok']
-    assert len(r['bfs_path']) == r['min_hops']          # BFS = fewest hops
     assert r['static_is_min_cost']                      # static Dijkstra = cheapest at the initial alert level
     assert r['gap'] >= ag.MIN_ADAPTIVE_VALUE_GAP        # DP - static Dijkstra, exact
 

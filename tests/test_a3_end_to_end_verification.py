@@ -38,12 +38,12 @@ def test_a3_acl_abuse_addmember_semantics():
     entry, target = validate_scenario(scenario, scenario["dataset_id"], graph, actions)
     env = AttackPathEnv(graph, actions, entry, target, max_steps=10, goal_mode="MEMBERSHIP_REACHED")
 
-    bfs = plan(env, max_states=100)
-    assert bfs["status"] == "found"
-    assert bfs["reachable"] is True
-    assert bfs["path_length"] == 1
+    plan_result = plan(env, max_states=100)
+    assert plan_result["status"] == "found"
+    assert plan_result["reachable"] is True
+    assert plan_result["path_length"] == 1
 
-    action_id = bfs["path"][0]
+    action_id = plan_result["path"][0]
     action = env.actions_dict[action_id]
     assert action["type"] == "ADD_MEMBER"
     assert action["capability"] == "AddMember"
@@ -63,7 +63,7 @@ def test_a3_acl_abuse_addmember_semantics():
     eff = env.get_effective_privileges(next_state)
     assert target in eff
 
-    validate_returned_path(scenario, env, bfs["path"])
+    validate_returned_path(scenario, env, plan_result["path"])
 
 
 def test_a3_kerberoast_tgs_no_account_control():
@@ -79,12 +79,12 @@ def test_a3_kerberoast_tgs_no_account_control():
     entry, target = validate_scenario(scenario, scenario["dataset_id"], graph, actions)
     env = AttackPathEnv(graph, actions, entry, target, max_steps=10, goal_mode="TGS_ACQUIRED")
 
-    bfs = plan(env, max_states=100)
-    assert bfs["status"] == "found"
-    assert bfs["reachable"] is True
-    assert bfs["path_length"] == 1
+    plan_result = plan(env, max_states=100)
+    assert plan_result["status"] == "found"
+    assert plan_result["reachable"] is True
+    assert plan_result["path_length"] == 1
 
-    action_id = bfs["path"][0]
+    action_id = plan_result["path"][0]
     action = env.actions_dict[action_id]
     assert action["type"] == "KERBEROAST"
     assert action["capability"] == "hasspn"
@@ -104,7 +104,7 @@ def test_a3_kerberoast_tgs_no_account_control():
     obj_env = AttackPathEnv(graph, actions, entry, target, max_steps=10, goal_mode="OBJECT_CONTROL")
     assert obj_env.is_goal(next_state) is False
 
-    validate_returned_path(scenario, env, bfs["path"])
+    validate_returned_path(scenario, env, plan_result["path"])
 
 
 def test_a3_restored_vs_baseline_semantic_diff():

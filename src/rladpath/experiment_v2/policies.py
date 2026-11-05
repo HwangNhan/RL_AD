@@ -65,9 +65,9 @@ class StaticPath(Policy):
             self.stopped = True
 
 
-def static_bfs_path(env, max_states=20000, max_seconds=30):
-    result = plan(env.base_env, 'bfs', max_states=max_states, max_seconds=max_seconds)
-    return result
+def static_hop_path(env, max_states=20000, max_seconds=30):
+    """Fewest-action path (every action costs 1). A route reference for reachability, not a compared method."""
+    return plan(env.base_env, 'dijkstra', max_states=max_states, max_seconds=max_seconds)
 
 
 def static_dijkstra_path(env, lam=1.0, effort_weight=1.0, max_states=20000, max_seconds=30):

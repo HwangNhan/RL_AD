@@ -27,7 +27,6 @@ Pipeline xử lý dữ liệu hoạt động theo quy trình một chiều, có 
            │ Goal Modes: OBJECT_CONTROL | MEMBERSHIP_REACHED | TGS_ACQUIRED
            │ Reward Engine: R1_GOAL_STEP_V1
            ▼
-[ Q-Learning Policy / BFS / Dijkstra / Replay Validation ]
 ```
 
 ---

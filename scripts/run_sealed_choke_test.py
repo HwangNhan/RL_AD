@@ -104,7 +104,7 @@ def score_stage(out, config, tasks, main, labels, label_checks):
     compare = config['comparison']
     methods = [m for m in sealed.MAIN_METHODS]
     comparisons = [sealed.win_tie_loss(task_rows, 'q_learning', base, compare['metric'], compare['tie_tolerance'])
-                   for base in ('bfs', 'dijkstra')]
+                   for base in ('dijkstra',)]
     macro = []
     for method in methods:
         rows = [r for r in task_rows if r['method'] == method]

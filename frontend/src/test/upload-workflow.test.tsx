@@ -20,7 +20,7 @@ it('uploads ZIP, creates task without oracle, polls the exact run and clears res
     if(url.endsWith('/tasks'))return init?.method==='POST'?response({id:'T',kind:'analysis_task',title:'Task',entry_node:'U',target_node:'G',goal_mode:'MEMBERSHIP_REACHED',goal_spec:{},max_steps:10},201):response([])
     if(url==='/api/training')return response({run_id:'RUN1',status:'queued'},202)
     if(url==='/api/jobs/RUN1')return response({run_id:'RUN1',status:'completed',parameters:{datasetId:'UP_NEW',taskId:'T'}})
-    if(url==='/api/jobs/RUN1/result')return response({job:{run_id:'RUN1',status:'completed',parameters:{datasetId:'UP_NEW',taskId:'T'}},artifacts:{'analysis_report.json':{dataset_id:'UP_NEW',task_id:'T',source_id:'U',target_id:'G',goal_mode:'MEMBERSHIP_REACHED',goal_spec:{},max_steps:10,bfs:{status:'unreachable',reachable:false},dijkstra:{},runs:[],security_choke_points:{ranking:[]},remediation:[],limits:{}}}})
+    if(url==='/api/jobs/RUN1/result')return response({job:{run_id:'RUN1',status:'completed',parameters:{datasetId:'UP_NEW',taskId:'T'}},artifacts:{'analysis_report.json':{dataset_id:'UP_NEW',task_id:'T',source_id:'U',target_id:'G',goal_mode:'MEMBERSHIP_REACHED',goal_spec:{},max_steps:10,dijkstra:{},runs:[],security_choke_points:{ranking:[]},remediation:[],limits:{}}}})
     throw new Error(url)
   })
   render(<UploadWorkspace pollMilliseconds={10}/>)
@@ -36,7 +36,7 @@ it('uploads ZIP, creates task without oracle, polls the exact run and clears res
   await waitFor(()=>expect(screen.getByLabelText('Task đã lưu')).toHaveValue('T'))
   const create=fetcher.mock.calls.find(([url,init])=>String(url).endsWith('/tasks')&&init?.method==='POST')!
   expect(String(create[1]?.body)).not.toContain('expected_reachable')
-  fireEvent.click(screen.getByRole('button',{name:'Chạy BFS / RL và remediation'}))
+  fireEvent.click(screen.getByRole('button',{name:'Chạy Dijkstra / RL và remediation'}))
   expect(await screen.findByText(/Run ID: RUN1/)).toBeInTheDocument()
   await screen.findByRole('region',{name:'Kết quả upload trực tiếp'})
   fireEvent.change(screen.getByLabelText('Task đã lưu'),{target:{value:''}})

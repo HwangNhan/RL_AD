@@ -30,7 +30,6 @@
 
 **12. Q có thể vượt DP không?** Không (trong cùng mô hình DP là tối ưu). Mọi claim "Q beats DP" bị cấm. Seed 25 đạt 0,9996, vẫn < 1.
 
-**13. Vì sao Q > BFS/Dijkstra nhưng < DP?** BFS/Dijkstra tĩnh không phản ứng với cảnh báo/thất bại; Q học phản ứng đó từ mẫu hữu hạn nên gần nhưng không bằng nghiệm chính xác.
 
 **14. 5 seed có đủ không?** Đủ để cho thấy tính nhất quán trong task này (5/5 thắng, Q/DP 0,984–0,9996), **không** đủ để khái quát hóa. Hãy nói "5 seed xác nhận, chưa chứng minh tổng quát".
 
@@ -50,7 +49,6 @@
 
 **22. W/T/L tính thế nào?** Với từng seed so expected return chính xác của Q với từng baseline, hòa nếu chênh ≤ 1e-9. Run: 5/0/0 trước cả ba baseline; DP không nằm trong W/T/L.
 
-**23. Phương pháp tốt nhất có phải đi ít bước nhất?** Không. Q (5,71 bước kỳ vọng) và DP (5,68) nhiều hơn BFS (5,07) vì thử lại và né rủi ro để tăng xác suất tới đích (0,93 so với 0,84).
 
 **24. Q-table chỉ 219 mục có nhỏ quá không?** Môi trường là lát phụ thuộc của target (10 action); số trạng thái thực sự đạt được nhỏ. Đây là đặc điểm của task, không phải lỗi.
 

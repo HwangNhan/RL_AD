@@ -30,8 +30,7 @@
       {"action_id": "a2", "type": "CONTROL_OBJECT", "capability": "GenericAll",
        "source_id": "S-1-5-21-883232822-274137685-4173207997-980111", "source_name": "EX01U1",
        "target_id": "S-1-5-21-883232822-274137685-4173207997-980119", "target_name": "EX01HVCOMPUTER"}
-    ]},
-    {"method": "bfs", "hops": 7, "steps": []}
+    ]}
   ],
   "adaptive_gate": {
     "pass": true,
@@ -42,8 +41,6 @@
     "uses_q_table_or_outcomes": false
   },
   "methods": {
-    "bfs": {"role": "baseline", "objective": "minimize_hop_count", "expected_return": 23.020593,
-      "goal_probability": 0.657809, "replay_valid": true, "evaluator": "exact_expectation_same_environment"},
     "dijkstra": {"role": "baseline", "objective": "minimize_static_additive_cost", "expected_return": 23.020593,
       "goal_probability": 0.657809, "replay_valid": true, "evaluator": "exact_expectation_same_environment"},
     "q_learning": {"role": "learner", "objective": "maximize_discounted_state_dependent_return",
@@ -53,7 +50,6 @@
       "goal_probability": 0.742745, "replay_valid": true, "evaluator": "exact_expectation_same_environment"}
   },
   "win_tie_loss": {
-    "bfs": {"win": 5, "tie": 0, "loss": 0, "seeds": 5},
     "dijkstra": {"win": 5, "tie": 0, "loss": 0, "seeds": 5},
     "replanning_dijkstra": {"win": 5, "tie": 0, "loss": 0, "seeds": 5}
   },

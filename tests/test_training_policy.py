@@ -108,7 +108,7 @@ def test_a_synthetic_adaptive_task_still_trains_and_compares():
                        fixture['graph'], fixture['actions'], SYNTHETIC)
     assert result['analysis_level'] == 'adaptive_comparison'
     assert result['comparison_status'] == 'eligible'
-    assert set(result['methods']) >= {'q_learning', 'bfs', 'dijkstra'}
+    assert set(result['methods']) >= {'q_learning', 'dijkstra'}
     assert result['win_tie_loss']
     assert result['training_summary']['trained'] is True
 

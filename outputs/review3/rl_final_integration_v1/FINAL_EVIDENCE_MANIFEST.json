@@ -1,0 +1,240 @@
+{
+ "freeze_date": "2026-11-04 22:09:57 +0700",
+ "stage": "rl_final_integration_v1",
+ "final_method": "Goal-aware filtered Q-learning (grounded-v2 C5), configs/grounded_v2_c5_freeze.yaml",
+ "main_baselines": [
+  "Traditional static fewest-hop Dijkstra",
+  "Traditional topology-only Greedy"
+ ],
+ "strong_comparators_supplementary_only": [
+  "Dijkstra -ln(ps) static-abort",
+  "Dijkstra -ln(ps) fallback",
+  "probability-aware Greedy",
+  "DP oracle"
+ ],
+ "metrics": [
+  "expected return",
+  "P(goal)",
+  "P(detected)",
+  "expected actions",
+  "cold latency",
+  "warm/cached latency",
+  "serving RAM",
+  "training time",
+  "choke top-3 delta_V",
+  "choke top-3 delta_P_goal",
+  "alternative-edge coverage",
+  "share of entries with no path to goal"
+ ],
+ "holdout": {
+  "entries": 41,
+  "manifests": [
+   20261111,
+   20261112,
+   20261113
+  ],
+  "q_seeds": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "groups": 10,
+  "q_runs": 615,
+  "baseline_evaluations": 123
+ },
+ "amendment": {
+  "name": "baseline_alignment_v1",
+  "made_after_holdout": true,
+  "plan_sha256": "7efe5f11204ca6398d627919548f31775b177abe8f0dd2e1ce845f5d2703ba43",
+  "reason": "align baselines with the registered proposal (fewest-hop Dijkstra, topology Greedy)"
+ },
+ "q_retrained": false,
+ "new_episodes": false,
+ "win_rule": "difference favours Q AND the 95% CI excludes 0 AND Q is better in >= 6/10 groups (unchanged after results)",
+ "files": [
+  {
+   "path": "outputs/review3/R3_FINAL_RL_RESULTS_ALIGNED.md",
+   "size_bytes": 11777,
+   "sha256": "c871c6e556cadcdea2a83d3e4500bd2be7f035e4e5bd874b55c87502b2e65e95",
+   "role": "báo cáo luận văn cuối (sau amendment)",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/main_benchmark.csv",
+   "size_bytes": 2870,
+   "sha256": "6bc646e88ed05f6c7c8d167131fa60783b8c1d9f4caed97ea74cb0542b88f170",
+   "role": "benchmark chính Q / Dijkstra ít hop / Greedy topology",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/traditional_baseline_results.csv",
+   "size_bytes": 87124,
+   "sha256": "fcd93e697bf1608f06c96d9c035b34395b2278b339c0f8f30b61b3f34fad2fd4",
+   "role": "kết quả baseline truyền thống theo task × manifest",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/traditional_group_summary.csv",
+   "size_bytes": 2582,
+   "sha256": "aa081e62f5c7dc10b08239a406a541d01994306bbf818c78dcf133510a11d2b2",
+   "role": "tổng hợp theo 10 nhóm",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/final_evaluation_v1/final_runs.jsonl.gz",
+   "size_bytes": 204205,
+   "sha256": "5eb94eb5226b9e40b0b629d8499f33037d9b9b585b6a78d614402a4f94fedee0",
+   "role": "dữ liệu Q holdout (615 run) + smoke Dyna",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/rl_strengths_traditional.csv",
+   "size_bytes": 1270,
+   "sha256": "6fab620561e1003fdf738d5ce2d979ac6cce8c13182c2a4f99728589643b46ee",
+   "role": "metric Q thắng (luật khóa)",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/limitations_traditional.csv",
+   "size_bytes": 1551,
+   "sha256": "a857738e6f6f104dff15aa58f5e2d80ee8ed3c12c72735ef6a88d7377a33029a",
+   "role": "metric Q thua / chưa xác nhận",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/review3/R3_FINAL_RL_RESULTS.md",
+   "size_bytes": 13017,
+   "sha256": "4a0a5bd7b041d261505a75f87de826e8033ebdea94042567ec7cc517fd141e34",
+   "role": "báo cáo đối chứng mạnh (probability-aware) trước amendment",
+   "source": "phụ"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/AMENDMENT.md",
+   "size_bytes": 2954,
+   "sha256": "2a6487434c701a962bbb65cf07e80e7a3ac3f53b827820154819f1adb859f4cb",
+   "role": "lý do và thời điểm amendment",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/plan.yaml",
+   "size_bytes": 6149,
+   "sha256": "7efe5f11204ca6398d627919548f31775b177abe8f0dd2e1ce845f5d2703ba43",
+   "role": "plan amendment (khóa trước kết quả)",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/BASELINE_ALIGNMENT_REPORT.md",
+   "size_bytes": 6368,
+   "sha256": "75b2e2eb7c2f76aeab58cc792bca64681f81536bb484f6f269aa3e05f05710c4",
+   "role": "báo cáo amendment",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/baseline_alignment_v1/integrity_after.json",
+   "size_bytes": 571,
+   "sha256": "952541ce828f1ddd2c7cbf8d76bae058f1b2f2a872bb3532e1f4c0d003805119",
+   "role": "integrity amendment",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/final_evaluation_v1/plan.yaml",
+   "size_bytes": 12319,
+   "sha256": "578ceb28db2994e03c16aab3ed55bc52ec35fd3ab9da1bf9657cb6c77fa04b7a",
+   "role": "plan đánh giá cuối (holdout design)",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/final_evaluation_v1/freeze.yaml",
+   "size_bytes": 1559,
+   "sha256": "eeabf87b072f7f8c8bae7d271221b4785bc07cde85e214e30076700925d407c0",
+   "role": "freeze phase 0",
+   "source": "chính"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/final_evaluation_v1/FINAL_RL_REPORT.md",
+   "size_bytes": 12627,
+   "sha256": "e826d378b57a2c779b4e6c45e78760b83f8b8345868459e7242a31e200615c08",
+   "role": "báo cáo đánh giá cuối (strong comparator)",
+   "source": "phụ"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/final_evaluation_v1/complete_benchmark.csv",
+   "size_bytes": 3774,
+   "sha256": "fa12df058499175b677a25b823b1db19ba828319b9a0035e51080fcaaea5914b",
+   "role": "benchmark probability-aware",
+   "source": "phụ"
+  },
+  {
+   "path": "outputs/reward_reference_v2_grounded/final_evaluation_v1/integrity_report.json",
+   "size_bytes": 1635,
+   "sha256": "2053f68b8b0c9bcdbc596fb12d53e8e3a92b06765ee76c318acc9c55de923480",
+   "role": "integrity đánh giá cuối",
+   "source": "phụ"
+  },
+  {
+   "path": "configs/grounded_v2_c5_freeze.yaml",
+   "size_bytes": 1598,
+   "sha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+   "role": "freeze phương pháp C5",
+   "source": "chính"
+  },
+  {
+   "path": "configs/reward_profile_rigaki_goel_v1.yaml",
+   "size_bytes": 3090,
+   "sha256": "2f12852b7e67d85270b4381e054a3db96cb18a9f2805e8febb646c3b6d5c8e85",
+   "role": "đặc tả reward / transition",
+   "source": "chính"
+  },
+  {
+   "path": "configs/reward_profile_rigaki_goel_v1_pilot.yaml",
+   "size_bytes": 3054,
+   "sha256": "1d98114ee092006eb1e28ef2968d4221d7e955953f9d3217734a118bd0552ab4",
+   "role": "tên phương pháp + nguồn Goel",
+   "source": "chính"
+  },
+  {
+   "path": "src/rladpath/env/reward_grounded_v2.py",
+   "size_bytes": 2433,
+   "sha256": "6482d030b9d023d0a5be4e126c799045e747c307c354e5ed674ee977cfe9491a",
+   "role": "code reward",
+   "source": "chính"
+  },
+  {
+   "path": "src/rladpath/env/grounded_transition_v2.py",
+   "size_bytes": 11157,
+   "sha256": "fedc846807d5a7f3a359518637664a7e91e5c15750a56f14fb43fc4b09d3d59f",
+   "role": "code transition + manifest",
+   "source": "chính"
+  },
+  {
+   "path": "src/rladpath/env/grounded_exact_eval_v2.py",
+   "size_bytes": 10356,
+   "sha256": "f3cc032dfaabef27af10d6bb13d2052d41869173a971044af1d908b3afe777e3",
+   "role": "exact DP / evaluator",
+   "source": "chính"
+  },
+  {
+   "path": "src/rladpath/training/grounded_q_trainer_v2.py",
+   "size_bytes": 2724,
+   "sha256": "7dd37240ab9d02ebcbe492398505f3201bf14e328094429cd6b5fc3fc6d9b7c0",
+   "role": "trainer C5 (bọc q_trainer_counted)",
+   "source": "chính"
+  },
+  {
+   "path": "src/rladpath/experiment_v2/traditional_baselines_v1.py",
+   "size_bytes": 4418,
+   "sha256": "27acec7b1ef733103a4bebfb132fa23695b30a756c3720505ab68c482805db2d",
+   "role": "Dijkstra ít hop + Greedy topology",
+   "source": "chính"
+  },
+  {
+   "path": "src/rladpath/experiment_v2/choke_ranking_v1.py",
+   "size_bytes": 3407,
+   "sha256": "6846c87a5247a07236b4c31e37276264b64e2c156b5faf565f1b1f8e34540973",
+   "role": "occupancy ranking + counterfactual removal",
+   "source": "chính"
+  }
+ ]
+}

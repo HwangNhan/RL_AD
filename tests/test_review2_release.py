@@ -99,10 +99,10 @@ def test_repository_release_is_valid_and_carries_the_review2_claims():
     assert claim['q_hit_at_3']['value'] == 1.0 and claim['baseline_hit_at_3']['value'] == pytest.approx(0.6667)
     assert claim['q_first_positive_rank']['value'] == 1 and claim['baseline_median_first_positive_rank']['value'] == 3
     wins = s['supported_policy_claim']['q_wins_against']
-    assert {k: x['value'] for k, x in wins.items()} == {'bfs': '20/20', 'static_dijkstra': '20/20', 'replanning_dijkstra': '20/20'}
+    assert {k: x['value'] for k, x in wins.items()} == {'static_dijkstra': '20/20', 'replanning_dijkstra': '20/20'}
     assert s['v23_ablation']['status']['value'] == 'v2_3_confirmation_failed' and s['v23_ablation']['final_configuration'] is False
     assert data['a3_validation']['q_rank_1_seeds']['value'] == '5/5' and data['a3_validation']['addmember_delta'] == [0, 1, 0]
-    for value in (claim['q_hit_at_1'], wins['bfs'], s['v23_ablation']['status']):
+    for value in (claim['q_hit_at_1'], wins['static_dijkstra'], s['v23_ablation']['status']):
         assert (ROOT / value['source']).is_file() and len(value['sha256']) == 64
 
 

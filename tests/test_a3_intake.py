@@ -80,7 +80,7 @@ def test_no_path_is_scoped_to_horizon(tmp_path,expected,status):
     path=tmp_path/'scenario.yaml';path.write_text(yaml.safe_dump(scenario))
     report=preflight(tmp_path/'configs/datasets/toy.yaml',[path],ROOT,max_steps=1)
     row=report['scenarios'][0]
-    assert row['bfs']['reachable'] is False and row['horizon']==1
+    assert row['dijkstra']['reachable'] is False and row['horizon']==1
     assert row['status']==status
 
 

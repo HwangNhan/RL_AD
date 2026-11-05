@@ -21,11 +21,11 @@ function strings(value: unknown, where: string) {
   if (value === undefined) return
   array(value, where).forEach(item => string(item, where))
 }
-function path(value: unknown, where: string, bfs = false) {
+function path(value: unknown, where: string) {
   const p = record(value, where)
   string(p.entry_node, where + '.entry_node'); string(p.target_node, where + '.target_node')
   for(const key of ['entry_name','target_name','termination_reason'])optionalText(p[key],where+'.'+key)
-  if (typeof p[bfs ? 'reachable' : 'success'] !== 'boolean') throw new Error(where + ': missing success/reachable')
+  if (typeof p.success !== 'boolean') throw new Error(where + ': missing success')
   optionalNumber(p.path_length, where + '.path_length', true)
   optionalNumber(p.total_reward, where + '.total_reward')
   if (p.goal_mode !== undefined && !['OBJECT_CONTROL', 'PRIVILEGE_REACHED', 'REPLICATION_REACHED','MEMBERSHIP_REACHED','TGS_ACQUIRED','TICKET_OBTAINED'].includes(String(p.goal_mode))) throw new Error(where + ': invalid goal mode')
@@ -89,7 +89,6 @@ export function parseExport(value: unknown): RawExport {
     }
     if (run.path !== undefined) path(run.path, 'path')
     if (run.paths !== undefined) array(run.paths, 'paths').forEach(p => path(p, 'paths'))
-    if (run.bfs !== undefined) path(run.bfs, 'bfs', true)
     if (run.history !== undefined) array(run.history, 'history').forEach(value=>{
       const episode=record(value,'history.episode')
       for(const key of ['episode','episode_length']){

@@ -1,9 +1,9 @@
-"""Tests for BFS, planning, replay, scenario validation and Q-learning on A3 state."""
+"""Tests for planning, replay, scenario validation and Q-learning on A3 state."""
 import pytest
 import networkx as nx
 from rladpath.actions.action_model import build_action_candidates
 from rladpath.env.attack_path_env import AttackPathEnv
-from rladpath.baselines.bfs import check_reachability_bfs
+from rladpath.reachability import shortest_action_path
 from rladpath.planning import plan, replay
 from rladpath.agents.qlearning import QLearningAgent
 from rladpath.scenarios import validate_returned_path
@@ -31,7 +31,7 @@ def make_a3_kerberoast_graph():
     return G, user_sid, svc_sid
 
 
-def test_bfs_and_replay_on_a3_acl():
+def test_reachability_and_replay_on_a3_acl():
     G = make_a3_acl_graph()
     actions = build_action_candidates(G)
     env = AttackPathEnv(
@@ -41,14 +41,14 @@ def test_bfs_and_replay_on_a3_acl():
         goal_mode='PRIVILEGE_REACHED'
     )
 
-    # 1. BFS check
-    reachable, path = check_reachability_bfs(env)
+    # 1. Reachability check
+    reachable, path = shortest_action_path(env)
     assert reachable is True
     assert len(path) == 1
     assert actions[path[0]]['type'] == 'ADD_MEMBER'
 
-    # 2. Planning BFS
-    plan_result = plan(env, algorithm='bfs')
+    # 2. Planning
+    plan_result = plan(env, algorithm='dijkstra')
     assert plan_result['status'] == 'found'
     assert plan_result['reachable'] is True
     assert plan_result['path_length'] == 1
@@ -79,7 +79,7 @@ def test_bfs_and_replay_on_a3_acl():
     assert seen is True
 
 
-def test_bfs_and_replay_on_a3_kerberoast():
+def test_reachability_and_replay_on_a3_kerberoast():
     G, user_sid, svc_sid = make_a3_kerberoast_graph()
     actions = build_action_candidates(G)
     env = AttackPathEnv(
@@ -89,12 +89,12 @@ def test_bfs_and_replay_on_a3_kerberoast():
         goal_mode='TGS_ACQUIRED'
     )
 
-    reachable, path = check_reachability_bfs(env)
+    reachable, path = shortest_action_path(env)
     assert reachable is True
     assert len(path) == 1
     assert actions[path[0]]['type'] == 'KERBEROAST'
 
-    plan_result = plan(env, algorithm='bfs')
+    plan_result = plan(env, algorithm='dijkstra')
     assert plan_result['status'] == 'found'
     assert plan_result['path_length'] == 1
 

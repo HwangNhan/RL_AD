@@ -1,8 +1,8 @@
 import {AlertTriangle,CheckCircle2} from 'lucide-react'
 import {DASH,num,pct,type MethodResult,type V22Result} from '@/services/v22-controlled'
 
-const baselineRows:[keyof V22Result['methods'],string][] = [['bfs','BFS (ít hop nhất)'],['static_dijkstra','Dijkstra tĩnh'],['replanning_dijkstra','Dijkstra lập lại kế hoạch']]
-const wtlLabel:Record<string,string> = {bfs:'BFS',static_dijkstra:'Dijkstra tĩnh',replanning_dijkstra:'Dijkstra lập lại kế hoạch'}
+const baselineRows:[keyof V22Result['methods'],string][] = [['static_dijkstra','Dijkstra tĩnh'],['replanning_dijkstra','Dijkstra lập lại kế hoạch']]
+const wtlLabel:Record<string,string> = {static_dijkstra:'Dijkstra tĩnh',replanning_dijkstra:'Dijkstra lập lại kế hoạch'}
 const replay = (method:MethodResult) => method.replayValid ? 'Hợp lệ' : 'Không hợp lệ'
 
 function Row({method,label,highlight,oracle}:{method:MethodResult;label:string;highlight?:boolean;oracle?:boolean}) {
@@ -19,7 +19,7 @@ export default function V22PolicyComparison({result}:{result:V22Result}) {
   const gateStatus = gate.policyGate.pass ? 'đạt' : 'không đạt'
   return <div className="space-y-4" data-testid="v22-policy">
     {claimed
-      ? <p className="notice success" role="status"><CheckCircle2 size={14} className="inline mr-1"/>Q-learning thắng cả ba baseline ở 5/5 seed trên cấu trúc này (gate chính sách {gateStatus}). Đây là kết luận cho cấu trúc đã đăng ký, không phải kết luận chung.</p>
+      ? <p className="notice success" role="status"><CheckCircle2 size={14} className="inline mr-1"/>Q-learning thắng cả hai baseline ở 5/5 seed trên cấu trúc này (gate chính sách {gateStatus}). Đây là kết luận cho cấu trúc đã đăng ký, không phải kết luận chung.</p>
       : <p className="notice warning" role="alert"><AlertTriangle size={14} className="inline mr-1"/>
           {claim.policyClaim==='diagnostic_only'
             ? `Kết quả chính sách của task này chỉ mang tính chẩn đoán (gate chính sách ${gateStatus}); không dùng để tuyên bố Q-learning thắng.`

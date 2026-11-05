@@ -196,7 +196,7 @@ class QLearningAgent:
         return self.history
 
     def evaluate(self, max_steps=None):
-        # Use the same pure transition as BFS; preserve the training environment.
+        # Use the same pure transition as the planners; preserve the training environment.
         limit = self.env.max_steps if max_steps is None else min(max_steps, self.env.max_steps)
         if limit < 1:
             raise ValueError('evaluation max_steps must be positive')

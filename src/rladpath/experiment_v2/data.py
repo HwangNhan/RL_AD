@@ -10,6 +10,7 @@ from pathlib import Path
 
 from rladpath.actions.action_model import build_action_candidates
 from rladpath.data.loader import load_dataset
+from rladpath.data.source_booleans import read_source_boolean
 from rladpath.data.snapshot_importer import ImportLimits, import_snapshot
 from rladpath.graph.capability_graph import build_multigraph
 
@@ -47,7 +48,7 @@ def load_model(info: dict):
     """(graph, actions, highvalue) for a prepared snapshot."""
     data = load_dataset(info['dataset_dir'], info['manifest'])
     graph = build_multigraph(data, action_model_version=ACTION_MODEL)
-    highvalue = {obj['ObjectIdentifier']: bool(obj['Properties'].get('highvalue'))
+    highvalue = {obj['ObjectIdentifier']: read_source_boolean(obj['Properties'], 'highvalue')['value'] is True
                  for objects in data.values() for obj in objects}
     return graph, build_action_candidates(graph), highvalue
 

@@ -105,27 +105,26 @@ def rows(method, values):
 
 
 def comparisons_for(task_rows):
-    return [sealed.win_tie_loss(task_rows, 'q_learning', base, 'precision_at_1', 0.1) for base in ('bfs', 'dijkstra')]
+    return [sealed.win_tie_loss(task_rows, 'q_learning', base, 'precision_at_1', 0.1) for base in ('dijkstra',)]
 
 
-def run_verdict(q, b, d, replay_ok=True):
-    task_rows = rows('q_learning', q) + rows('bfs', b) + rows('dijkstra', d)
+def run_verdict(q, d, replay_ok=True):
+    task_rows = rows('q_learning', q) + rows('dijkstra', d)
     return sealed.verdict(task_rows, comparisons_for(task_rows), replay_ok, len(q), 'precision_at_1', 0.1)
 
 
 def test_verdict_covers_equal_win_loss_mixed_and_invalid():
-    assert run_verdict([1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]) == 'equivalent_on_locked_tasks'
-    assert run_verdict([1, 1, 1, 1], [0.95, 1, 1, 1], [1, 1, 1, 1.0]) == 'equivalent_on_locked_tasks'  # inside tolerance
-    assert run_verdict([1, 1, 1, 1], [0, 1, 1, 1], [0, 1, 1, 1]) == 'rl_advantage'
-    assert run_verdict([0, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]) == 'baseline_advantage'
-    assert run_verdict([1, 0, 1, 1], [0, 1, 1, 1], [1, 1, 1, 1]) == 'mixed_result'
-    assert run_verdict([1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], replay_ok=False) == 'invalid_run'
-    assert run_verdict([1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, None]) == 'insufficient_evidence'
+    assert run_verdict([1, 1, 1, 1], [1, 1, 1, 1]) == 'equivalent_on_locked_tasks'
+    assert run_verdict([1, 1, 1, 1], [0.95, 1, 1, 1]) == 'equivalent_on_locked_tasks'  # inside tolerance
+    assert run_verdict([1, 1, 1, 1], [0, 1, 1, 1]) == 'rl_advantage'
+    assert run_verdict([0, 1, 1, 1], [1, 1, 1, 1]) == 'baseline_advantage'
+    assert run_verdict([1, 0, 1, 1], [0, 1, 1, 1]) == 'mixed_result'
+    assert run_verdict([1, 1, 1, 1], [1, 1, 1, 1], replay_ok=False) == 'invalid_run'
+    assert run_verdict([1, 1, 1, 1], [1, 1, 1, None]) == 'insufficient_evidence'
 
 
 def test_hit_at_3_alone_never_produces_an_advantage_verdict():
-    task_rows = [{**r, 'hit_at_3': 1.0} for r in rows('q_learning', [1, 1, 1, 1]) + rows('bfs', [1, 1, 1, 1])
-                 + rows('dijkstra', [1, 1, 1, 1])]
+    task_rows = [{**r, 'hit_at_3': 1.0} for r in rows('q_learning', [1, 1, 1, 1]) + rows('dijkstra', [1, 1, 1, 1])]
     assert sealed.verdict(task_rows, comparisons_for(task_rows), True, 4, 'precision_at_1', 0.1) \
         == 'equivalent_on_locked_tasks'
 
@@ -133,10 +132,10 @@ def test_hit_at_3_alone_never_produces_an_advantage_verdict():
 def test_baselines_are_not_multiplied_by_q_learning_seeds():
     seed_rows = [{'method': 'q_learning', 'task_id': 't', 'positive_count': 1, 'precision_at_1': v,
                   'first_positive_rank': 1} for v in (1.0, 0.0, 1.0, 1.0, 1.0)]
-    seed_rows += [{'method': 'bfs', 'task_id': 't', 'positive_count': 1, 'precision_at_1': 1.0, 'first_positive_rank': 1}]
+    seed_rows += [{'method': 'dijkstra', 'task_id': 't', 'positive_count': 1, 'precision_at_1': 1.0, 'first_positive_rank': 1}]
     results = {r['method']: r for r in sealed.per_task_results(seed_rows, ('precision_at_1',))}
     assert results['q_learning']['samples'] == 5 and results['q_learning']['precision_at_1'] == pytest.approx(0.8)
-    assert results['bfs']['samples'] == 1
+    assert results['dijkstra']['samples'] == 1
 
 
 def test_verdict_values_are_the_closed_set_and_four_tasks_claim_nothing_statistical():

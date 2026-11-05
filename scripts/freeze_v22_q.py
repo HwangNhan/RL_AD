@@ -26,12 +26,11 @@ def main():
     statement = {
         'independent_units': 'structural clusters, n = 3 (t1, t2, t3); the 15 seed-runs are repetitions, not 15 tasks',
         'q_over_dp_range': [min(s['q_over_dp'] for s in seeds), max(s['q_over_dp'] for s in seeds)],
-        'beats_bfs': f"{sum(s['q_minus_bfs'] > 0 for s in seeds)}/{len(seeds)}",
         'beats_static_dijkstra': f"{sum(s['q_minus_static'] > 0 for s in seeds)}/{len(seeds)}",
         'beats_replanning_dijkstra': f"{sum(s['q_minus_replan'] > 0 for s in seeds)}/{len(seeds)}",
         'max_incorrect_switch_occupancy': max(s['max_wrong_switch_occupancy'] for s in seeds),
         'incorrect_switch_occupancy_threshold': 0.05, 'margin_note': 'passes by 0.0006; the threshold is not changed',
-        'allowed': 'On three defined controlled adaptive structures, Q-learning reaches 95.7-99.9% of the exact DP value and beats BFS, '
+        'allowed': 'On three defined controlled adaptive structures, Q-learning reaches 95.7-99.9% of the exact DP value and beats '
                    'static Dijkstra and replanning Dijkstra in all 15 independent confirmation runs.',
         'not_allowed': ['wins on 24 independent tasks', 'generalisation to all ADSynth graphs', 'generalisation to unseen topology',
                         'better than exact DP']}

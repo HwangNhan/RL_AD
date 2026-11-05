@@ -14,6 +14,7 @@ beforeEach(()=>{
 })
 
 it('exposes the Review 2 routes plus analysis history and keeps display mode presentational',async()=>{
+  localStorage.setItem('rladpath-display-mode','research')   // legacy page: its navigation entry exists in Research / Archive Mode
   vi.spyOn(globalThis,'fetch').mockImplementation(async input=>{
     const url=String(input)
     if(url==='/api/health')return json({status:'ok'})
@@ -22,8 +23,11 @@ it('exposes the Review 2 routes plus analysis history and keeps display mode pre
   })
   render(<MemoryRouter initialEntries={['/overview']}><App/></MemoryRouter>)
   const nav=screen.getByRole('navigation',{name:'Điều hướng chính'})
-  expect(nav.querySelectorAll('a')).toHaveLength(7)
-  for(const name of ['Tổng quan','Dữ liệu & phân tích','Kết quả','Lịch sử','Kết quả Review 2','Quá trình phát triển RL','Báo cáo'])expect(screen.getByRole('link',{name})).toBeInTheDocument()
+  // rl_final_integration_v1 adds two entries: the grounded-v2 analysis and the frozen RL evidence page
+  expect(nav.querySelectorAll('a')).toHaveLength(9)
+  for(const name of ['Tổng quan','Dữ liệu & phân tích','Kết quả','Lịch sử','Phân tích grounded-v2','Kết quả RL cuối','Kết quả Review 2','Quá trình phát triển RL','Báo cáo'])expect(screen.getByRole('link',{name})).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:'Phân tích grounded-v2'})).toHaveAttribute('href','/grounded')
+  expect(screen.getByRole('link',{name:'Kết quả RL cuối'})).toHaveAttribute('href','/rl-final-results')
   expect(screen.getByRole('link',{name:'Báo cáo'})).toHaveAttribute('href','/evidence')
   expect(screen.getByRole('link',{name:'Quá trình phát triển RL'})).toHaveAttribute('href','/rl-development')
   fireEvent.change(screen.getByLabelText('Chế độ hiển thị'),{target:{value:'research'}})
@@ -139,7 +143,7 @@ it('prevents duplicate analysis submission and never marks pending phases comple
   await waitFor(()=>expect(posts).toBe(1))
   expect(await screen.findByRole('status')).toHaveTextContent('queued')
   expect(screen.queryByText('Hoàn tất')).not.toBeInTheDocument()
-  expect(screen.getAllByText('Đang chờ')).toHaveLength(9)
+  expect(screen.getAllByText('Đang chờ')).toHaveLength(8)
 })
 
 it('keeps A3 visible but disables new RL training while the A3 contract is paused',async()=>{
@@ -173,7 +177,7 @@ it('loads artifacts when the analysis POST already returns completed',async()=>{
   fireEvent.click(await screen.findByRole('button',{name:/Chạy phân tích RL/}))
   await waitFor(()=>expect(fetcher.mock.calls.map(([url])=>String(url))).toContain('/api/jobs/FAST/result'))
   expect(await screen.findByRole('button',{name:/Xem kết quả/})).toBeInTheDocument()
-  expect(screen.getAllByText(/Hoàn tất/)).toHaveLength(9)
+  expect(screen.getAllByText(/Hoàn tất/)).toHaveLength(8)
   expect(screen.queryByText(/Đang chờ/)).not.toBeInTheDocument()
 })
 
@@ -197,7 +201,7 @@ it('does not hydrate a legacy task whose entry and target are identical',async()
 
 it('labels a historical initial-goal run as invalid instead of a learned path',async()=>{
   localStorage.setItem('rladpath-live-selection-v2',JSON.stringify({datasetId:'UP_LIVE',taskId:'BAD',runId:'RUN_BAD',seed:42,artifactStatus:'ready'}))
-  const report={analysis_schema_version:1,dataset_id:'UP_LIVE',task_id:'BAD',source_id:'U',target_id:'U',goal_mode:'OBJECT_CONTROL',goal_interpretation:'modeled OBJECT_CONTROL',max_steps:6,action_model_version:'a3-capabilities-v2',objective_note:'test',bfs:{status:'found',reachable:true,path:[],path_length:0},dijkstra:{status:'found',reachable:true,path:[],path_length:0},trainability:{initial_goal:true},summary:{},runs:[{seed:42,trained:{success:true,path:[],path_length:0,total_reward:0}}],security_choke_points:{ranking:[]},remediation:[],limitations:[]}
+  const report={analysis_schema_version:1,dataset_id:'UP_LIVE',task_id:'BAD',source_id:'U',target_id:'U',goal_mode:'OBJECT_CONTROL',goal_interpretation:'modeled OBJECT_CONTROL',max_steps:6,action_model_version:'a3-capabilities-v2',objective_note:'test',dijkstra:{status:'found',reachable:true,path:[],path_length:0},trainability:{initial_goal:true},summary:{},runs:[{seed:42,trained:{success:true,path:[],path_length:0,total_reward:0}}],security_choke_points:{ranking:[]},remediation:[],limitations:[]}
   vi.spyOn(globalThis,'fetch').mockImplementation(async input=>{
     const url=String(input)
     if(url==='/api/health')return json({status:'ok'})
@@ -215,7 +219,7 @@ it('labels a historical initial-goal run as invalid instead of a learned path',a
 
 it('does not mix a saved scenario form into a live benchmark report',async()=>{
   localStorage.setItem('rladpath-live-selection-v2',JSON.stringify({datasetId:'UP_LIVE',taskId:'TASK',runId:'RUN',seed:42,artifactStatus:'ready'}))
-  const report={analysis_schema_version:1,dataset_id:'UP_LIVE',task_id:'TASK',source_id:'U',target_id:'G',goal_mode:'OBJECT_CONTROL',goal_interpretation:'modeled',max_steps:10,action_model_version:'a3-capabilities-v2',objective_note:'test',bfs:{status:'found',reachable:true,path:['A'],path_length:1},dijkstra:{status:'found',reachable:true,path:['A'],path_length:1},trainability:{initial_goal:false},summary:{trained:{attempted:1,evaluated:1,successes:0,successful_path_length:{mean:null},observed_return:{mean:-10},evaluation_seconds:{mean:.01}}},runs:[{seed:42,status:'completed',evaluation_status:'evaluated_unsuccessful',recorded_episodes:30,trained:{success:false,path_length:10,total_reward:-10}}],security_choke_points:{ranking:[]},remediation:[],limitations:[]}
+  const report={analysis_schema_version:1,dataset_id:'UP_LIVE',task_id:'TASK',source_id:'U',target_id:'G',goal_mode:'OBJECT_CONTROL',goal_interpretation:'modeled',max_steps:10,action_model_version:'a3-capabilities-v2',objective_note:'test',dijkstra:{status:'found',reachable:true,path:['A'],path_length:1},trainability:{initial_goal:false},summary:{trained:{attempted:1,evaluated:1,successes:0,successful_path_length:{mean:null},observed_return:{mean:-10},evaluation_seconds:{mean:.01}}},runs:[{seed:42,status:'completed',evaluation_status:'evaluated_unsuccessful',recorded_episodes:30,trained:{success:false,path_length:10,total_reward:-10}}],security_choke_points:{ranking:[]},remediation:[],limitations:[]}
   vi.spyOn(globalThis,'fetch').mockImplementation(async input=>{
     const url=String(input)
     if(url==='/api/health')return json({status:'ok'})
@@ -237,7 +241,6 @@ it('shows bounded-planner notices and hides invalid speedup claims',async()=>{
     if(url==='/api/benchmark/latest')return json({
       amortized:{report:{comparison_valid:false,comparison_status:'unavailable_incomparable_outcomes',speedup_ratio:null,break_even:null}},
       choke_point:{analysis:{methods:{
-        bfs_single_path:{method_status:'inconclusive_no_ranked_path',planner_status:'inconclusive'},
         dijkstra_single_path:{method_status:'inconclusive_no_ranked_path',planner_status:'inconclusive'},
         rl_derived:{top_candidates:['{"relation":"AdminTo","source":"U","target":"C"}'],candidates_selected:1,candidates_applied:1,after:{status:'unreachable',reachable:false},alternative_paths_found:false,alternative_path:null},
         greedy:{top_candidates:['{"relation":"AdminTo","source":"U","target":"C"}'],candidates_selected:1,candidates_applied:1,after:{status:'unreachable',reachable:false},alternative_paths_found:false,alternative_path:null},
@@ -247,7 +250,7 @@ it('shows bounded-planner notices and hides invalid speedup claims',async()=>{
   })
   render(<MemoryRouter initialEntries={['/results-legacy']}><App/></MemoryRouter>)
   fireEvent.click(await screen.findByRole('tab',{name:'Nút thắt'}))
-  expect(screen.getAllByText(/không tạo ranked path/)).toHaveLength(2)
+  expect(screen.getAllByText(/không tạo ranked path/)).toHaveLength(1)
   expect(screen.getAllByText('AdminTo · U → C').length).toBeGreaterThanOrEqual(1)
   expect(screen.getAllByText('Unreachable').length).toBeGreaterThanOrEqual(1)
   fireEvent.click(screen.getByRole('tab',{name:'So sánh thuật toán'}))

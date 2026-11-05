@@ -30,7 +30,7 @@ def action_matches(action, spec):
 
 
 def validate_returned_path(scenario, env, path):
-    """Replay on the same pure transition/goal rules used by BFS and RL."""
+    """Replay on the same pure transition/goal rules used by the planners and RL."""
     if env.goal_mode != scenario.get('goal_mode', 'OBJECT_CONTROL'):
         raise ValueError('Returned path goal mode differs from scenario')
     if env.target_node != resolve_node(env.G, scenario['target_node']):

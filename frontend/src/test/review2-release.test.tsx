@@ -11,13 +11,13 @@ const release={
   summary:{evidence_basis:'V2.2 (closed); V2.3 appendix only',
     primary_choke_point_claim:{scope:'t4-t6',q_hit_at_1:s(1),baseline_hit_at_1:s(0),q_hit_at_3:s(1),baseline_hit_at_3:s(0.6667),
       q_first_positive_rank:s(1),baseline_median_first_positive_rank:s(3),seed_stability_top1_agreement:s(1),
-      baselines:'BFS and static Dijkstra (the two have identical rankings here)',candidate_universe_note:'small universes (8-11 candidates)',
+      baselines:'static Dijkstra',candidate_universe_note:'small universes (8-11 candidates)',
       top_choke_point:{t4_three_routes:{top_key:'transition_dependency|permission_dependency|S-1-5-21-1-980101|S-1-5-21-1-980102|ACLCapability|GenericAll||',
         positives:['transition_dependency|permission_dependency|S-1-5-21-1-980101|S-1-5-21-1-980102|ACLCapability|GenericAll||']}}},
-    supported_policy_claim:{scope:'t1,t2,t3,t5',q_wins_against:{bfs:s('20/20'),static_dijkstra:s('20/20'),replanning_dijkstra:s('20/20')},
+    supported_policy_claim:{scope:'t1,t2,t3,t5',q_wins_against:{static_dijkstra:s('20/20'),replanning_dijkstra:s('20/20')},
       replay_validity:s(1),invalid_actions:s(0),exact_dp_role:'oracle',independent_units:'clusters',
-      per_cluster:{t1_admin_vs_acl:{mean_q_over_dp:s(0.989020806),min_q_over_dp:s(0.973),wins:s({bfs:5}),seeds:[21,22,23,24,25]}}},
-    v23_ablation:{status:s('v2_3_confirmation_failed'),q_beats_bfs_static:s('30/30'),q_beats_replanning:s('26/30'),
+      per_cluster:{t1_admin_vs_acl:{mean_q_over_dp:s(0.989020806),min_q_over_dp:s(0.973),wins:s({}),seeds:[21,22,23,24,25]}}},
+    v23_ablation:{status:s('v2_3_confirmation_failed'),q_beats_static:s('30/30'),q_beats_replanning:s('26/30'),
       strict_gate_clusters_passed:s('2/6'),t6_mean_q_over_dp:s(0.777),conclusion:'capacity_scaling_improved_some_structures_but_not_stable',
       final_configuration:false},
     source_hashes:{'outputs/v2_2/V2_2_VERDICT.json':'e807672e'+'0'.repeat(56)}},
@@ -27,7 +27,7 @@ const release={
   limitations:{items:['Benchmarks t1-t6 are controlled synthetic overlays','All risk probabilities are designed assumptions (calibrated = false)',
     'Only six structural clusters exist','Exact DP is the oracle','No claim of universal return superiority','V2.3 is not a final configuration',
     'Kerberoast is corroboration only','No replication was executed','No remediation is produced'],v2_analyze_endpoint:'exploratory'},
-  method_comparison:[{cluster:'t1_admin_vs_acl',method:'bfs',exact_value:'55.6677',q_minus_method:'9.2221',q_wins_seeds:'5/5'}],
+  method_comparison:[{cluster:'t1_admin_vs_acl',method:'static_dijkstra',exact_value:'55.6677',q_minus_method:'9.2221',q_wins_seeds:'5/5'}],
   choke_point_metrics:[{cluster:'t4_three_routes',method:'q_learning',hit_at_1:'1.0',hit_at_3:'1.0',first_positive_rank:'1'}]}
 const respond=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status})
 const noBrokenValues=()=>{for(const bad of ['NaN','undefined','[object Object]'])expect(document.body.textContent).not.toContain(bad)}
@@ -40,7 +40,7 @@ it('demo mode shows the headline numbers concisely from the canonical release on
   expect(within(choke).getByText('Hit@1').closest('tr')).toHaveTextContent('Hit@1100%0%')
   expect(within(choke).getByText('Hit@3').closest('tr')).toHaveTextContent('Hit@3100%66,67%')
   expect(within(choke).getByText('Hạng positive đầu tiên').closest('tr')).toHaveTextContent('#1trung vị #3')
-  expect(screen.getByText(/BFS 20\/20 · Dijkstra tĩnh 20\/20 · Dijkstra lập lại kế hoạch 20\/20/)).toBeInTheDocument()
+  expect(screen.getByText(/Dijkstra tĩnh 20\/20 · Dijkstra lập lại kế hoạch 20\/20/)).toBeInTheDocument()
   expect(screen.getByText(/Replay hợp lệ 100%, hành động không hợp lệ 0/)).toBeInTheDocument()
   expect(screen.getByText(/AddMember được Q-learning xếp hạng 1 ở 5\/5 seed/)).toBeInTheDocument()
   expect(screen.getByText(/không được chọn làm cấu hình final/)).toBeInTheDocument()

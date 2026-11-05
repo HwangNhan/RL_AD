@@ -98,7 +98,6 @@ Audit tooling/documentation to include:
 
 ## Next milestone
 
-Stop architecture work. Prepare reviewed A3 ground truth with real identities and provenance; collect an immutable vulnerable snapshot; confirm at least two multi-step low-privilege-to-Tier-0 paths in BloodHound and NetworkX/BFS before RL. No A3 data or unverified risk values created here. Existing GPO object support does not establish executable GPO abuse support.
 
 ## Checkpoint
 

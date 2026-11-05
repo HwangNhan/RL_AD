@@ -39,7 +39,7 @@ def build(draft_run, relative):
             (draft_run / 'run_manifest.json').read_text(encoding='utf-8'))['versions']['prediction_schema'],
         'candidate_normalizer': 'rladpath.evaluation.choke_point_ground_truth._step_dependencies / canonical identity',
         'primary_methods': list(sealed.MAIN_METHODS),
-        'diagnostic_only': ['q_learning_exploratory', 'bfs_k3', 'dijkstra_k3'],
+        'diagnostic_only': ['q_learning_exploratory', 'dijkstra_k3'],
         'dijkstra_cost_status': 'modeled_assumption',
         'dijkstra_sensitivity': 'four cost profiles on train/development gave identical development metrics',
         'comparison': COMPARISON,

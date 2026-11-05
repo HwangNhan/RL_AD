@@ -203,7 +203,7 @@ function GraphWorkspace({
         : ({name: 'fcose', padding: 60, animate: false} as cytoscape.LayoutOptions)
       const css = getComputedStyle(document.documentElement)
       const color = (key: string) => css.getPropertyValue(key).trim()
-      const pathColor = selectedPath?.algorithm === 'qlearning' ? '#8b5cf6' : selectedPath?.algorithm === 'bfs' ? '#3b82f6' : '#0d9488'
+      const pathColor = selectedPath?.algorithm === 'qlearning' ? '#8b5cf6' : '#0d9488'
       const themed: StylesheetJson = [
         ...graphStyle,
         {selector: 'node', style: {color: color('--ink'), 'text-background-color': color('--graph-label')}},
@@ -290,7 +290,6 @@ function GraphWorkspace({
           <label>Thuật toán
             <select aria-label="Thuật toán" value={selection.algorithm} onChange={e => updateSelection({algorithm: e.target.value as Algorithm})}>
               <option value="qlearning">{algorithmName('qlearning')}</option>
-              <option value="bfs">{algorithmName('bfs')}</option>
               <option value="dijkstra">{algorithmName('dijkstra')}</option>
             </select>
           </label>
@@ -372,7 +371,6 @@ function GraphWorkspace({
             <span className="observed">Observed SharpHound relation</span>
             <span className="capability">Modeled capability</span>
             <span className="rl">Q-learning validated path</span>
-            <span className="bfs">BFS validated path</span>
             <span className="assumption">Assumption</span>
             <span className="choke">Choke point</span>
           </div>

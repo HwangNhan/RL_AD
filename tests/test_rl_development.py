@@ -52,9 +52,9 @@ def test_cluster_q_over_dp_matches_the_official_verdict():
 
 
 def test_win_tie_loss_uses_the_unified_tie_rule():
-    seeds = [{'q_minus_bfs': 1.0}, {'q_minus_bfs': 0.0}, {'q_minus_bfs': 5e-10}, {'q_minus_bfs': -2.0}]
-    assert dev.win_tie_loss(seeds, 'q_minus_bfs') == {'win': 1, 'tie': 2, 'loss': 1, 'seeds': 4}
-    assert dev.win_tie_loss([{}], 'q_minus_bfs') is None, 'no stored difference must be null, never 0/0/0'
+    seeds = [{'q_minus_static': 1.0}, {'q_minus_static': 0.0}, {'q_minus_static': 5e-10}, {'q_minus_static': -2.0}]
+    assert dev.win_tie_loss(seeds, 'q_minus_static') == {'win': 1, 'tie': 2, 'loss': 1, 'seeds': 4}
+    assert dev.win_tie_loss([{}], 'q_minus_static') is None, 'no stored difference must be null, never 0/0/0'
 
 
 def test_extension_reports_the_t4_t6_shortfall_instead_of_hiding_it():

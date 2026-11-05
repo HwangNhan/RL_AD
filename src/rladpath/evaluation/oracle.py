@@ -1,6 +1,6 @@
 """Exhaustive state-aware oracle for finding the true optimal policy.
 
-Uses breadth-first/value-iteration style expansion over the full SecurityAwareState
+Uses layer-by-layer/value-iteration style expansion over the full SecurityAwareState
 space to compute the exact expected return of the optimal policy under the R3 MDP,
 including stochastic success/detection outcomes.
 
@@ -41,7 +41,7 @@ def exhaustive_value_iteration(
         initial_value : float                  — V*(s_0)
         initial_action : str | None            — π*(s_0)
     """
-    # Phase 1: Enumerate all reachable states via BFS
+    # Phase 1: Enumerate all reachable states layer by layer
     s0 = env.initial_state()
     s0_key = s0.canonical_sort_key()
 

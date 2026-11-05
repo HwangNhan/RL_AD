@@ -1,6 +1,6 @@
 """Audit the existing V2 tasks with the adaptive-opportunity gate (read-only; V2 config and artifacts untouched).
 
-No Q-learning, BFS/Dijkstra result or sampled return is read: eligibility comes from exact enumeration and exact DP only.
+No Q-learning, Dijkstra result or sampled return is read: eligibility comes from exact enumeration and exact DP only.
 """
 import csv
 import json

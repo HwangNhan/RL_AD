@@ -52,14 +52,14 @@ def test_golden_baseline_checksums(tmp_path, config_name, scenario_name):
     assert len(run_dirs) == 1, f"Expected 1 run dir, found: {run_dirs}"
     run_dir = run_dirs[0]
 
-    # Verify bfs_result.json
-    bfs_file = run_dir / 'bfs_result.json'
-    assert bfs_file.is_file()
-    with open(bfs_file, 'r', encoding='utf-8') as f:
-        bfs_data = json.load(f)
-    assert bfs_data['reachable'] == expected['bfs_result']['reachable']
-    assert bfs_data['path_length'] == expected['bfs_result']['path_length']
-    assert canonical_hash(bfs_data) == expected['bfs_result']['canonical_sha256']
+    # Verify shortest_path_result.json
+    ref_file = run_dir / 'shortest_path_result.json'
+    assert ref_file.is_file()
+    with open(ref_file, 'r', encoding='utf-8') as f:
+        ref_data = json.load(f)
+    assert ref_data['reachable'] == expected['shortest_path_result']['reachable']
+    assert ref_data['path_length'] == expected['shortest_path_result']['path_length']
+    assert canonical_hash(ref_data) == expected['shortest_path_result']['canonical_sha256']
 
     # Verify learned_path.json
     learned_file = run_dir / 'learned_path.json'

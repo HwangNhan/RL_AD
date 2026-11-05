@@ -21,11 +21,15 @@ from time import perf_counter
 
 from rladpath.env.attack_path_env import AttackPathEnv
 from rladpath.evaluation import choke_point_ground_truth as gt
+from rladpath.experiment_v2 import analysis_profiles
+from rladpath.experiment_v2 import candidate_classes as classes
+from rladpath.experiment_v2.choke_reporting import summarize_candidates
+from rladpath.experiment_v2.verified_route import replay_route, verified_route_record
 from rladpath.evaluation.adsynth_discovery import (bounded_action_paths, lower_bound_action_distances,
                                                    relevant_action_slice, stable_digest)
 from rladpath.evaluation.choke_point_targets import entry_eligibility, target_eligibility
 
-SELECTOR_VERSION = 'auto-task-selection-v2-stratified'
+SELECTOR_VERSION = 'auto-task-selection-v3'
 ACTION_MODEL_VERSION = 'a3-capabilities-v2'
 
 DEFAULT_BUDGETS = {
@@ -72,7 +76,8 @@ ROASTABLE_GOAL, ROASTABLE_HORIZON = 'TGS_ACQUIRED', 8
 
 
 def _highvalue(data):
-    return bool((data or {}).get('highvalue'))
+    # Only a real boolean True is evidence. Missing and invalid values (the graph records which) are neither True nor False.
+    return (data or {}).get('highvalue') is True
 
 
 def _check_budgets(budgets):
@@ -225,13 +230,14 @@ def _pair_rows(graph, actions, targets, rejected, *, budgets):
     return per_target, pairs_generated
 
 
-def _round_robin(per_target, limit, *, start_lap=0, taken=None):
-    """One candidate per target per lap, in the order the lists are already in."""
+def _round_robin(per_target, limit, *, start_lap=0, taken=None, accept=None):
+    """One candidate per target per lap, in the order the lists are already in. `accept` filters candidates."""
     picked, lap = [], start_lap
     taken = set() if taken is None else taken  # the caller's set is shared on purpose: `or` would copy an empty one
     while len(picked) < limit and any(lap < len(rows) for rows in per_target):
         for rows in per_target:
-            if lap < len(rows) and len(picked) < limit and rows[lap]['digest'] not in taken:
+            if (lap < len(rows) and len(picked) < limit and rows[lap]['digest'] not in taken
+                    and (accept is None or accept(rows[lap]))):
                 picked.append(rows[lap])
                 taken.add(rows[lap]['digest'])
         lap += 1
@@ -255,7 +261,8 @@ def prescreen(graph, actions, candidate, *, budgets, slice_cache=None, remaining
     if remaining_seconds is not None:
         seconds = min(seconds, float(remaining_seconds))
     features = {'dependency_slice_size': len(slice_cache[key]), 'bounded_path_count': 0,
-                'shared_branching_actions': 0, 'shortest_path_length': None, 'prescreen_status': 'skipped_deadline'}
+                'shared_branching_actions': 0, 'shortest_path_length': None, 'prescreen_status': 'skipped_deadline',
+                '_witness_paths': []}
     if seconds > 0:
         env = AttackPathEnv(graph, sliced, candidate['entry'], candidate['target'], candidate['horizon'],
                             candidate['goal_mode'], action_model_version=ACTION_MODEL_VERSION)
@@ -264,6 +271,7 @@ def prescreen(graph, actions, candidate, *, budgets, slice_cache=None, remaining
         paths = [list(path) for path in found['paths']]
         per_path = [set(path) for path in paths]
         features['bounded_path_count'] = len(paths)
+        features['_witness_paths'] = paths  # private: replayed later; a bounded path is a witness, not a proof
         features['shortest_path_length'] = min((len(path) for path in paths), default=None)
         features['prescreen_status'] = found['status']
         if len(per_path) >= 2:
@@ -277,6 +285,56 @@ def prescreen(graph, actions, candidate, *, budgets, slice_cache=None, remaining
                                   + WEIGHT_PROXIMITY * proximity
                                   + WEIGHT_SLICE * (1 if features['dependency_slice_size'] else 0))
     return {**candidate, **features}
+
+
+# Selector v3 diversity: (entry cap, target cap) per round. A fresh entry on a fresh target comes first, then a fresh
+# entry, then a second use of an entry (on a fresh target first), and only the last round places no cap, so a graph
+# with few entries or targets still fills the shortlist by topology score alone.
+SHORTLIST_ROUNDS = ((1, 1), (1, None), (2, 1), (2, None), (None, 1), (None, None))
+ENTRY_CAPS = (1, 2, None)
+
+
+def _diverse_pick(group_lists, scored, limit, quota):
+    """Pick up to `limit` candidates: class-group quota first, then the best remaining scores, each in rounds that
+    allow 1, then 2, then any number of candidates per entry. Deterministic: every order is by score then digest."""
+    taken, picked = set(), []
+    per_group = {name: 0 for name, _ in group_lists}
+    per_entry, per_target = Counter(), Counter()
+
+    def take(row):
+        picked.append(row)
+        taken.add(row['digest'])
+        per_entry[row['entry']] += 1
+        per_target[row['target']] += 1
+
+    def room(caps):
+        entry_cap, target_cap = caps
+        return lambda row: ((entry_cap is None or per_entry[row['entry']] < entry_cap)
+                            and (target_cap is None or per_target[row['target']] < target_cap))
+
+    for cap in SHORTLIST_ROUNDS:  # the quota: one candidate per class group per lap, so a crowded group cannot spend another's minimum
+        progressed = True
+        while progressed and len(picked) < limit:
+            progressed = False
+            for name, lists in group_lists:
+                if per_group[name] >= quota or len(picked) >= limit:
+                    continue
+                nxt = _round_robin(lists, 1, taken=taken, accept=room(cap))
+                if nxt:
+                    take(nxt[0])
+                    per_group[name] += 1
+                    progressed = True
+    leftovers = sorted((row for row in scored if row['digest'] not in taken),
+                       key=lambda row: (-row['topology_score'],
+                                        CLASS_GROUP_ORDER.index(row['target_class_group']),
+                                        -CLASS_RANK.get(row['target_security_class'], 0), row['digest']))
+    for cap in SHORTLIST_ROUNDS:  # whatever is left goes to the best remaining scores, still spreading over entries
+        for row in leftovers:
+            if len(picked) >= limit:
+                break
+            if row['digest'] not in taken and room(cap)(row):
+                take(row)
+    return picked
 
 
 def structural_shortlist(graph, actions, *, budgets=None, clock=perf_counter, deadline=None):
@@ -363,33 +421,8 @@ def structural_shortlist(graph, actions, *, budgets=None, clock=perf_counter, de
 
     limit = int(budgets['max_pairs'])
     quota = min(int(budgets['min_candidates_per_class']), limit)
-    taken, picked, per_group = set(), [], {name: [] for name, _ in group_lists}
-    # Phase 1: the quota. One candidate per class group per lap, so a crowded group cannot spend another
-    # group's minimum.
-    lap = 0
-    while len(picked) < limit and any(len(per_group[name]) < quota for name, _ in group_lists):
-        progressed = False
-        for name, lists in group_lists:
-            if len(per_group[name]) >= quota or len(picked) >= limit:
-                continue
-            nxt = _round_robin(lists, 1, taken=taken)
-            if nxt:
-                per_group[name].append(nxt[0])
-                picked.append(nxt[0])
-                progressed = True
-        if not progressed:
-            break
-        lap += 1
-    # Phase 2: whatever is left goes to the best remaining scores, wherever they are.
-    leftovers = sorted((row for row in scored if row['digest'] not in taken),
-                       key=lambda row: (-row['topology_score'],
-                                        CLASS_GROUP_ORDER.index(row['target_class_group']),
-                                        -CLASS_RANK.get(row['target_security_class'], 0), row['digest']))
-    for row in leftovers:
-        if len(picked) >= limit:
-            break
-        picked.append(row)
-        taken.add(row['digest'])
+    picked = _diverse_pick(group_lists, scored, limit, quota)
+    per_group = {name: sum(1 for row in picked if row['target_class_group'] == name) for name, _ in group_lists}
 
     chosen = {row['digest'] for row in picked}
     for row in screened:
@@ -399,8 +432,11 @@ def structural_shortlist(graph, actions, *, budgets=None, clock=perf_counter, de
         if not row['shortlisted']:
             row['exclusion_reason'] = 'below_class_quota_and_topology_cut'
     counts['prescreen_seconds'] = round(clock() - started, 3)
-    counts['shortlisted_per_class'] = {name: sum(1 for row in picked if row['target_class_group'] == name)
-                                       for name, _ in group_lists}
+    counts['shortlisted_per_class'] = per_group
+    per_entry = Counter(row['entry'] for row in picked)
+    counts['shortlist_diversity'] = {'entry_caps': list(ENTRY_CAPS), 'distinct_entries': len(per_entry),
+                                     'max_per_entry': max(per_entry.values(), default=0),
+                                     'distinct_targets': len({row['target'] for row in picked})}
     return picked, screened, counts
 
 
@@ -416,7 +452,21 @@ def _limits(budgets):
             'max_seconds': min(float(budgets['max_seconds_per_pair']), float(gt.DEFAULT_LIMITS['max_seconds']))}
 
 
-def _call_gate(gate, candidate, remaining_seconds, enumeration=None):
+def _effective_limits(budgets, limits):
+    """The standard capped limits, or the caller's explicit ones (deep rounds). Explicit limits are never merged with
+    or clamped by `gt.DEFAULT_LIMITS`; they carry their own `max_raw_paths` so the module default cannot starve them."""
+    if limits is None:
+        return _limits(budgets)
+    return {'max_states': int(limits['max_states']), 'max_seconds': float(limits['max_seconds']),
+            'max_raw_paths': int(limits.get('max_raw_paths', limits['max_states']))}
+
+
+def _search_limits(limits):
+    """What goes to the enumerator: exactly the keys present (standard has no max_raw_paths and keeps the default)."""
+    return {k: limits[k] for k in ('max_states', 'max_seconds', 'max_raw_paths') if k in limits}
+
+
+def _call_gate(gate, candidate, remaining_seconds, enumeration=None, limits=None):
     """Offer the gate the time it has left, when it is willing to accept one.
 
     The gate's exact enumeration/DP has to be able to run out of budget *inside* the selector's deadline and say
@@ -431,6 +481,8 @@ def _call_gate(gate, candidate, remaining_seconds, enumeration=None):
         kwargs['deadline'] = remaining_seconds
     if 'enumeration' in params and enumeration is not None:
         kwargs['enumeration'] = enumeration  # the gate re-checks its identity before reusing it
+    if 'limits' in params and limits is not None:
+        kwargs['limits'] = limits  # deep rounds only; the standard call is byte-for-byte what it was
     return gate(candidate, **kwargs) or {}
 
 
@@ -454,7 +506,7 @@ def _shared_branching_states(label):
     return len(anywhere - everywhere)
 
 
-def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=None):
+def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=None, limits=None):
     """Cheap first pass: exact enumeration + the gate, WITHOUT the counterfactual labelling.
 
     Counterfactual removal re-enumerates once per high-coverage dependency, so a single rich target can cost
@@ -462,7 +514,8 @@ def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
     deadline and hide every other target. The verdicts produced here (reachable, route count, branching, gate)
     are still exact; the choke-point labels are added afterwards, for the candidate that actually wins.
     """
-    limits = _limits(budgets)
+    explicit = limits is not None
+    limits = _effective_limits(budgets, limits)
     if remaining_seconds is not None:
         limits['max_seconds'] = max(0.0, min(limits['max_seconds'], float(remaining_seconds)))
     if limits['max_seconds'] <= 0:
@@ -479,9 +532,7 @@ def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
     pair_deadline = started + limits['max_seconds']
     env = AttackPathEnv(graph, actions, candidate['entry'], candidate['target'], candidate['horizon'],
                         candidate['goal_mode'], action_model_version=ACTION_MODEL_VERSION)
-    found = gt.enumerate_minimal_paths(env, {'max_states': limits['max_states'],
-                                             'max_seconds': limits['max_seconds']}, use_slice=True,
-                                       deadline=pair_deadline)
+    found = gt.enumerate_minimal_paths(env, _search_limits(limits), use_slice=True, deadline=pair_deadline)
     complete = found['status'] in ('complete_reachable', 'complete_unreachable')
     surveyed = {
         **candidate,
@@ -497,6 +548,8 @@ def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
     }
     if not complete:
         surveyed['budget_exhausted_stage'] = 'enumeration'
+    if explicit:
+        surveyed['_limits'] = dict(limits)  # recorded for the receipt; the standard path keeps its old row shape
     # Private (underscore) keys never reach the receipt; they let analyze reuse this exact work for the winner.
     found['identity'] = {'graph_fingerprint': gt.graph_fingerprint(env.G),
                          'catalog_fingerprint': gt.catalog_fingerprint(env.actions_dict),
@@ -513,7 +566,7 @@ def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
         # The gate gets what is left of the selector's single deadline (never the per-pair search cap, which cut
         # Tier-0 gates off mid-DP and turned complete verdicts into inconclusive ones).
         gate_seconds = limits['max_seconds'] if remaining_seconds is None else max(0.001, remaining_seconds - (perf_counter() - started))
-        verdict = _call_gate(gate, candidate, gate_seconds, enumeration=found)
+        verdict = _call_gate(gate, candidate, gate_seconds, enumeration=found, limits=limits if explicit else None)
         surveyed['_timing']['gate_seconds'] = round(perf_counter() - gate_started, 3)
         # Tri-state: True completed and eligible, False completed and not eligible, None did not finish.
         # `_rank` reads this by truthiness, so an unfinished gate never outranks a completed adaptive one and
@@ -525,9 +578,9 @@ def survey(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
     return surveyed
 
 
-def label_choke_points(graph, actions, row, *, budgets, remaining_seconds=None):
+def label_choke_points(graph, actions, row, *, budgets, remaining_seconds=None, limits=None):
     """Second pass for one candidate: the exact counterfactual ground truth behind its choke points."""
-    limits = _limits(budgets)
+    limits = _effective_limits(budgets, limits)
     if remaining_seconds is not None:
         limits['max_seconds'] = max(0.0, min(limits['max_seconds'], float(remaining_seconds)))
     if limits['max_seconds'] <= 0:
@@ -539,10 +592,8 @@ def label_choke_points(graph, actions, row, *, budgets, remaining_seconds=None):
     # inconclusive instead of recording a reduction from an unfinished search. The per-enumeration cap is kept.
     started = perf_counter()
     timed = {} if remaining_seconds is None else {'deadline': started + float(remaining_seconds)}
-    label = gt.label_task(env, max_states=limits['max_states'], max_seconds=limits['max_seconds'], use_slice=True,
-                          **timed)
-    hard = [c for c in label['candidates']
-            if c['label'] in ('hard_internal_choke_point', 'hard_terminal_transition')]
+    label = gt.label_task(env, **_search_limits(limits), use_slice=True, **timed)
+    choke_counts = summarize_candidates(label['candidates'], row['entry'])
     return {**row, '_label': label, '_limits': limits,
             '_timing': {**row.get('_timing', {}), 'label_seconds': round(perf_counter() - started, 3)},
             'search_status': label['search_status'],
@@ -550,8 +601,8 @@ def label_choke_points(graph, actions, row, *, budgets, remaining_seconds=None):
             'search_complete': label['ground_truth_status'] == 'complete',
             'reachable': label['reachable_before'],
             'route_count': label['successful_path_count'],
-            'choke_point_count': len(label['candidates']), 'hard_choke_point_count': len(hard),
-            'has_hard_choke_point': bool(hard), 'choke_points_labelled': True}
+            'choke_point_count': choke_counts['candidate_count'], **choke_counts,
+            'has_hard_choke_point': bool(choke_counts['hard_choke_point_count']), 'choke_points_labelled': True}
 
 
 def verify(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=None):
@@ -571,8 +622,7 @@ def verify(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
     env = AttackPathEnv(graph, actions, candidate['entry'], candidate['target'], candidate['horizon'],
                         candidate['goal_mode'], action_model_version=ACTION_MODEL_VERSION)
     label = gt.label_task(env, max_states=limits['max_states'], max_seconds=limits['max_seconds'], use_slice=True)
-    hard = [row for row in label['candidates']
-            if row['label'] in ('hard_internal_choke_point', 'hard_terminal_transition')]
+    choke_counts = summarize_candidates(label['candidates'], candidate['entry'])
     verified = {
         **candidate,
         'search_status': label['search_status'],
@@ -580,9 +630,9 @@ def verify(graph, actions, candidate, *, budgets, gate=None, remaining_seconds=N
         'search_complete': label['ground_truth_status'] == 'complete',
         'reachable': label['reachable_before'],
         'route_count': label['successful_path_count'],
-        'choke_point_count': len(label['candidates']),
-        'hard_choke_point_count': len(hard),
-        'has_hard_choke_point': bool(hard),
+        'choke_point_count': choke_counts['candidate_count'],
+        **choke_counts,
+        'has_hard_choke_point': bool(choke_counts['hard_choke_point_count']),
         'shared_branching_states': _shared_branching_states(label),
         'adaptive_gate_pass': None,
         'adaptive_gate_reasons': [],
@@ -610,14 +660,56 @@ def _rank(row):
     """
     return (1 if row['search_complete'] else 0,
             1 if row['reachable'] is True else 0,
-            1 if row['adaptive_gate_pass'] else 0,
+            2 if row.get('adaptive_gate_pass') is True else 1 if row.get('adaptive_gate_pass') is False else 0,
             1 if row['has_hard_choke_point'] else 0,
             min(row.get('route_count', 0), 8),
             min(row.get('shared_branching_states', 0), 8),
             CLASS_RANK.get(row['target_security_class'], 0))
 
 
-def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock=perf_counter):
+WITNESS_REPLAY_CANDIDATES = 5  # how many prescreened pairs may be replayed to find one verifiable witness
+
+
+def verify_witness(graph, actions, screened, verified):
+    """Replay the bounded paths the prescreen found; return (verified witness or None, replay report).
+
+    Called only when exact verification produced no task. The witness is for display and for deeper retries: it
+    never makes a pair reachable-by-exact-search, never decides unreachability, and carries `minimality_proven=False`.
+    """
+    status_of = {(row['entry'], row['target']): row.get('search_status') for row in verified}
+    pool = sorted((row for row in screened if row.get('_witness_paths')),
+                  key=lambda row: (-row.get('topology_score', 0), row['digest']))
+    report = {'attempted': 0, 'verified': False, 'failures': []}
+    for row in pool[:WITNESS_REPLAY_CANDIDATES]:
+        env = AttackPathEnv(graph, actions, row['entry'], row['target'], row['horizon'], row['goal_mode'],
+                            action_model_version=ACTION_MODEL_VERSION)
+        for path in sorted(row['_witness_paths'], key=lambda p: (len(p), list(p))):
+            report['attempted'] += 1
+            replayed = replay_route(graph, env, path)
+            if replayed['verified']:
+                report['verified'] = True
+                return verified_route_record(
+                    row, replayed, enumeration_status=status_of.get((row['entry'], row['target']),
+                                                                    'not_surveyed')), report
+            report['failures'].append({'entry': row['entry'], 'target': row['target'],
+                                       **replayed['failure']})
+    return None, report
+
+
+def _limit_counts(rows):
+    """Count pairs affected anywhere in exact search, including a counterfactual after base enumeration."""
+    timeout = state_limit = 0
+    for row in rows:
+        statuses = [str(row.get('search_status', ''))]
+        statuses.extend(str((candidate.get('counterfactual') or {}).get('status', ''))
+                        for candidate in (row.get('_label') or {}).get('candidates', []))
+        timeout += any('timeout' in status or 'deadline' in status for status in statuses)
+        state_limit += any('max_states' in status for status in statuses)
+    return timeout, state_limit
+
+
+def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock=perf_counter,
+                retry_capable=False, retry_runner=None, analysis_profile=None):
     """Return (task, receipt). `task` is None when no eligible task could be verified as reachable.
 
     `gate(candidate) -> {'pass': bool, 'reasons': [...]}` is injected by the caller so this module never imports
@@ -652,9 +744,27 @@ def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock
             stopped_early = 'adaptive_task_found'
             break
 
+    # Retry stage (v3). Only candidates whose verdict more exact work could still change are retried (budget-limited
+    # search, a gate that did not finish, adaptive potential), and only by a profile that can: the standard profile
+    # keeps its budgets and just persists the queue. The runner is called once with the pending list in queue order and
+    # returns replacement survey rows (same digests) produced under deeper explicit limits. It owns its own deadline
+    # and cancel handling, so this stage is deliberately not bound by the standard Tier-B deadline above.
+    profile = analysis_profile or analysis_profiles.resolve('standard')
+    retry_ran, retry_report = False, None
+    if retry_capable and retry_runner is not None:
+        order = {q['digest']: index for index, q in enumerate(classes.retry_queue(verified, actions))
+                 if q['needs_retry']}
+        pending = sorted((row for row in verified if row['digest'] in order), key=lambda row: order[row['digest']])
+        if pending:
+            replaced = {row['digest']: row for row in (retry_runner([dict(row) for row in pending]) or [])}
+            verified = [replaced.get(row['digest'], row) for row in verified]
+            retry_ran, retry_report = True, getattr(retry_runner, 'report', None)
+
     # Pass 2: exact counterfactual ground truth for the leading candidates, best first, within what is left.
-    ordered = sorted((row for row in verified if row['search_complete'] and row['reachable'] is True),
-                     key=_rank, reverse=True)
+    # After a deep retry the winner's counterfactual labelling belongs to the final analysis, which has its own
+    # reserved budget; running it here would spend whatever the survey left over.
+    ordered = [] if retry_ran else sorted(
+        (row for row in verified if row['search_complete'] and row['reachable'] is True), key=_rank, reverse=True)
     for row in ordered[:int(budgets['max_labelled_pairs'])]:
         remaining = deadline - clock()
         if remaining <= 0:
@@ -691,7 +801,30 @@ def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock
     else:
         outcome = 'inconclusive'
 
+    queue = classes.retry_queue(verified, actions)
+    pending_potential = [q for q in queue if q['candidate_class'] == 'adaptive_potential']
+    # Never settle on a fallback while adaptive potential is still waiting and the profile could retry it. Having an
+    # adaptive-verified task already is the top class, so nothing is left to wait for.
+    best_is_adaptive = best is not None and best.get('adaptive_gate_pass') is True
+    ladder_done = retry_ran and bool((retry_report or {}).get('completed_ladder'))  # nothing deeper left to try
+    selection_final = not (retry_capable and pending_potential and not best_is_adaptive and not ladder_done)
+    if not selection_final and stopped_early is None:
+        stopped_early = 'pending_adaptive_potential_retry'
+    witness, witness_report = (verify_witness(graph, actions, screened, verified) if outcome == 'inconclusive'
+                               else (None, {'attempted': 0, 'verified': False, 'failures': []}))
     elapsed = round(clock() - started, 3)
+    timeout_pairs, state_limit_pairs = _limit_counts(verified)
+    not_evaluated_pairs = max(0, counts['pairs_generated'] - len(verified))
+    selection_scope = ('complete' if not counts['prescreen_truncated'] and not_evaluated_pairs == 0
+                       and not inconclusive and stopped_early is None else 'partial')
+    if best is None:
+        selection_classification, selection_purpose = 'no_verified_task', None
+    elif best.get('adaptive_gate_pass') is True:
+        selection_classification, selection_purpose = 'adaptive_verified', 'adaptive_comparison'
+    elif best.get('adaptive_gate_pass') is False:
+        selection_classification, selection_purpose = 'path_verified_non_adaptive', 'path_and_choke_point'
+    else:
+        selection_classification, selection_purpose = 'path_verified_gate_inconclusive', 'path_and_choke_point'
     receipt = {
         'selector_version': SELECTOR_VERSION,
         'uses_q_table_or_outcomes': False,
@@ -702,6 +835,7 @@ def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock
         # Shortlisted pairs never surveyed because the selector stopped first (deadline or an adaptive task found);
         # they are unknown, neither negative nor unreachable.
         'unvisited_pairs': len(candidates) - len(verified),
+        'not_evaluated_pairs': not_evaluated_pairs,
         'prescreened_pairs': len(screened),
         'prescreen_seconds': counts['prescreen_seconds'],
         'prescreen_truncated': counts['prescreen_truncated'],
@@ -713,11 +847,39 @@ def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock
             'lower_bound_distance', 'dependency_slice_size', 'bounded_path_count', 'shared_branching_actions',
             'shortest_path_length', 'prescreen_status', 'topology_score', 'shortlisted', 'exclusion_reason')}
             for row in screened],
+        'retry_queue': queue,
+        'analysis_profile': {**{k: profile[k] for k in ('depth', 'deep_retry', 'ladder', 'workflow_deadline_seconds',
+                                                       'commit_margin_seconds', 'final_analysis_budget_seconds',
+                                                       'final_analysis_limits')},
+                             'watchdog_seconds': analysis_profiles.watchdog_seconds(profile)},
+        'retry_policy': {'retry_capable': bool(retry_capable), 'profile': profile['depth'],
+                         'deep_execution': retry_ran},
+        'retry_rounds': retry_report,
+        'labelling_deferred_to_final_analysis': retry_ran,
+        'retry_pending_count': sum(q['needs_retry'] for q in queue),
+        'selection_final': selection_final,
+        'shortlist_diversity': counts.get('shortlist_diversity'),
+        'verified_witness': witness,
+        'witness_replay': witness_report,
+        # Three separate questions, three separate denominators: how far the shortlist got, and how much of the
+        # generated universe it stands for. (The selected task's own evidence level lives on the result.)
+        'coverage': {
+            'shortlist': {'shortlisted': len(candidates), 'considered': len(verified), 'complete': len(complete),
+                          'inconclusive': len(inconclusive), 'unvisited': len(candidates) - len(verified)},
+            'universe': {'eligible_targets': counts['eligible_target_count'], 'targets_kept': counts['target_count'],
+                         'pairs_generated': counts['pairs_generated'], 'prescreened': len(screened),
+                         'evaluated_exact': len(verified), 'not_evaluated': not_evaluated_pairs,
+                         'scope': 'shortlist_only'}},
         'complete_pairs': len(complete),
         'reachable_pairs': len(reachable),
         'adaptive_pairs': len(adaptive),
         'gate_inconclusive_pairs': len(gate_inconclusive),
         'inconclusive_pairs': len(inconclusive),
+        'timeout_pairs': timeout_pairs,
+        'state_limit_pairs': state_limit_pairs,
+        'selection_scope': selection_scope,
+        'selection_classification': selection_classification,
+        'selection_purpose': selection_purpose,
         'outcome': outcome,
         'stop_reason': stopped_early or 'all_candidates_verified',
         'stopped_early': stopped_early,
@@ -737,7 +899,9 @@ def select_task(graph, actions, *, budgets=None, gate=None, progress=None, clock
                                                       'hard_choke_point_count', 'shared_branching_states',
                                                       'adaptive_gate_pass', 'adaptive_gate_complete',
                                                       'adaptive_gate_reasons',
-                                                      'budget_exhausted_stage')} for row in verified],
+                                                      'budget_exhausted_stage', 'candidate_class',
+                                                      'adaptive_signals')}
+                             for row in (classes.annotate(r, actions) for r in verified)],
         'tie_break_digest': stable_digest([row['digest'] for row in candidates]),
         'selection_seconds': elapsed,
         # Inclusive wall-clock per surveyed pair. enumeration/gate/label spans do not nest in each other, but the

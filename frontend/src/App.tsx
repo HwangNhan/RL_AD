@@ -18,6 +18,8 @@ import ResearchPage from '@/pages/ResearchPage'
 import VerifiedResearchPage from '@/pages/VerifiedResearchPage'
 import Review2Page from '@/pages/Review2Page'
 import RlDevelopmentPage from '@/pages/RlDevelopmentPage'
+import GroundedAnalysisPage from '@/pages/GroundedAnalysisPage'
+import RlFinalResultsPage from '@/pages/RlFinalResultsPage'
 import LiveProvider from '@/state/LiveProvider'
 import AnalysisProvider from '@/state/AnalysisProvider'
 import DisplayModeProvider from '@/state/DisplayModeProvider'
@@ -27,7 +29,7 @@ function App() {
   return (
     <LiveProvider><AnalysisProvider><DisplayModeProvider><Routes>
       <Route path="/" element={<Layout />}>
-        <Route index element={<Navigate to="/overview" replace />} />
+        <Route index element={<Navigate to="/grounded" replace />} />
         <Route path="overview" element={<OverviewPage />} />
         <Route path="data" element={<DataPage />} />
         <Route path="analysis" element={<AnalysisWorkspacePage />} />
@@ -38,6 +40,9 @@ function App() {
         <Route path="results-legacy" element={<ResultsPage />} />
         <Route path="review2" element={<Review2Page />} />
         <Route path="rl-development" element={<RlDevelopmentPage />} />
+        <Route path="grounded" element={<GroundedAnalysisPage />} />
+        <Route path="grounded/:analysisId" element={<GroundedAnalysisPage />} />
+        <Route path="rl-final-results" element={<RlFinalResultsPage />} />
         <Route path="history" element={<AnalysisHistoryPage />} />
         <Route path="history-legacy" element={<LegacyAnalysisHistoryPage />} />
         <Route path="evidence" element={<EvidencePage />} />

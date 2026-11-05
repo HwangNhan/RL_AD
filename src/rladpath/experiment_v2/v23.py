@@ -106,7 +106,7 @@ def candidate_score(clusters: list, total_episodes: int):
     """Selection key, maximised lexicographically:
     (1) minimum cluster mean Q/DP; (2) number of clusters with >= 4/5 seeds at Q/DP >= 0.95;
     (3) mean occupancy-weighted switch accuracy; (4) -mean fallback occupancy mass; (5) -total training episodes.
-    Win counts against BFS / Dijkstra are deliberately not used."""
+    Win counts against Dijkstra are deliberately not used."""
     return (min(c['mean_q_over_dp'] for c in clusters),
             sum(1 for c in clusters if c['seeds_q_over_dp_at_least_095'] >= 4),
             statistics.fmean(c['mean_switch_accuracy_weighted'] for c in clusters),

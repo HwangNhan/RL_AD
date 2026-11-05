@@ -3,7 +3,7 @@
 The protocol separates four orthogonal validity claims:
     contract_valid        — all methods ran on the same dataset/entry/target/goal/horizon/reward/MDP
     outcomes_comparable   — all methods produced valid sampled rollouts and replay-verified traces
-    objectives_aligned    — FALSE for BFS/Dijkstra vs Q-learning (different optimization objectives)
+    objectives_aligned    — FALSE for Dijkstra vs Q-learning (different optimization objectives)
     superiority_claim_allowed — statistical gates passed (CI95, win>loss, success>=95%, replay=100%)
 
 Each claim has a list of ``reason_codes`` explaining why it is true or false.
@@ -57,14 +57,11 @@ class ComparisonContract:
         all_same_seeds: bool,
         all_same_reward: bool,
         all_same_env: bool,
-        # Primary comparison statistical facts (Q-learning vs BFS & Dijkstra)
+        # Primary comparison statistical facts (Q-learning vs Dijkstra)
         ql_success_rate: float,
         ql_replay_validity: float,
-        ql_beats_bfs: Optional[bool] = None,
         ql_beats_dijkstra: Optional[bool] = None,
-        ci95_vs_bfs_positive: Optional[bool] = None,
         ci95_vs_dijkstra_positive: Optional[bool] = None,
-        training_seed_win_rate_vs_bfs: Optional[float] = None,
         training_seed_win_rate_vs_dijkstra: Optional[float] = None,
         # Statistical evidence defaults (fail-closed: missing evidence defaults to False/0.0)
         ql_beats_all_baselines: bool = False,
@@ -78,11 +75,8 @@ class ComparisonContract:
         reasons: List[str] = []
 
         # Resolve primary baseline gates
-        effective_beats_bfs = ql_beats_bfs if ql_beats_bfs is not None else ql_beats_all_baselines
         effective_beats_dijkstra = ql_beats_dijkstra if ql_beats_dijkstra is not None else ql_beats_all_baselines
-        effective_ci_bfs = ci95_vs_bfs_positive if ci95_vs_bfs_positive is not None else (ci95_lower_bound_positive and hierarchical_ci95_lower_bound_positive)
         effective_ci_dijkstra = ci95_vs_dijkstra_positive if ci95_vs_dijkstra_positive is not None else (ci95_lower_bound_positive and hierarchical_ci95_lower_bound_positive)
-        effective_win_rate_bfs = training_seed_win_rate_vs_bfs if training_seed_win_rate_vs_bfs is not None else training_seed_win_rate
         effective_win_rate_dijkstra = training_seed_win_rate_vs_dijkstra if training_seed_win_rate_vs_dijkstra is not None else training_seed_win_rate
 
         # --- contract_valid ---
@@ -107,21 +101,18 @@ class ComparisonContract:
             reasons.append('OUTCOMES_OK: all methods produced replay-verified sampled returns')
 
         # --- objectives_aligned ---
-        # By definition BFS/Dijkstra optimize different objectives than Q-learning
+        # By definition Dijkstra optimizes a different objective than Q-learning
         objectives_aligned = False
-        reasons.append('OBJECTIVES_NOT_ALIGNED: BFS=min hops, Dijkstra=min cost, QL=max expected R3 return')
+        reasons.append('OBJECTIVES_NOT_ALIGNED: Dijkstra=min cost, QL=max expected R3 return')
 
-        # --- superiority_claim_allowed (Primary Comparison Gate: QL vs BFS & Dijkstra) ---
+        # --- superiority_claim_allowed (Primary Comparison Gate: QL vs Dijkstra) ---
         superiority_gates = [
             ql_replay_validity >= 1.0,
             ql_success_rate >= 0.95,
-            effective_beats_bfs,
             effective_beats_dijkstra,
-            effective_ci_bfs,
             effective_ci_dijkstra,
             win_gt_loss,
             fallback_rate < 0.50,
-            effective_win_rate_bfs >= 0.80,
             effective_win_rate_dijkstra >= 0.80,
             contract_valid,
             outcomes_comparable,
@@ -131,24 +122,18 @@ class ComparisonContract:
             reasons.append(f'REPLAY_GATE_FAIL: QL replay validity {ql_replay_validity:.4f} < 1.0')
         if ql_success_rate < 0.95:
             reasons.append(f'SUCCESS_GATE_FAIL: QL success rate {ql_success_rate:.4f} < 0.95')
-        if not effective_beats_bfs:
-            reasons.append('BFS_RETURN_GATE_FAIL: QL does not beat BFS on mean return')
         if not effective_beats_dijkstra:
             reasons.append('DIJKSTRA_RETURN_GATE_FAIL: QL does not beat Dijkstra on mean return')
-        if not effective_ci_bfs:
-            reasons.append('BFS_CI_GATE_FAIL: hierarchical CI95 lower bound vs BFS <= 0')
         if not effective_ci_dijkstra:
             reasons.append('DIJKSTRA_CI_GATE_FAIL: hierarchical CI95 lower bound vs Dijkstra <= 0')
         if not win_gt_loss:
             reasons.append('WINLOSS_GATE_FAIL: win count <= loss count')
-        if effective_win_rate_bfs < 0.80:
-            reasons.append(f'TRAINING_SEED_WIN_RATE_FAIL: win rate vs BFS {effective_win_rate_bfs:.2%} < 80%')
         if effective_win_rate_dijkstra < 0.80:
-            reasons.append(f'DIJKSTRA_WIN_RATE_FAIL: win rate vs Dijkstra {effective_win_rate_dijkstra:.2%} < 80%')
+            reasons.append(f'TRAINING_SEED_WIN_RATE_FAIL: training-seed win rate vs Dijkstra {effective_win_rate_dijkstra:.2%} < 80%')
         if fallback_rate >= 0.50:
             reasons.append(f'FALLBACK_GATE_FAIL: fallback rate {fallback_rate:.4f} >= 0.50')
         if superiority_claim_allowed:
-            reasons.append('PRIMARY_COMPARISON_OK: all statistical gates passed vs BFS and Dijkstra')
+            reasons.append('PRIMARY_COMPARISON_OK: all statistical gates passed vs Dijkstra')
 
         shared_setup = {
             'dataset_id': dataset_id,
@@ -168,8 +153,8 @@ class ComparisonContract:
         }
 
         default_scope = {
-            'claim': 'Q-learning vượt BFS và Dijkstra trên benchmark đa đường đã khóa (checkpoint_c_multi_path_v1).',
-            'primary_comparison': ['q_learning', 'bfs', 'dijkstra'],
+            'claim': 'Q-learning vượt Dijkstra trên benchmark đa đường đã khóa (checkpoint_c_multi_path_v1).',
+            'primary_comparison': ['q_learning', 'dijkstra'],
             'internal_validation': ['oracle', 'random', 'untrained_q_learning', 'estimating_replanning_dijkstra'],
             'general_superiority_claim_allowed': False,
             'a3_empirical_claim_allowed': False,

@@ -10,6 +10,8 @@ import App from '@/App'
 import AnalysisHistoryPage from '@/pages/AnalysisHistoryPage'
 import AnalysisWorkspacePage from '@/pages/AnalysisWorkspacePage'
 import UnifiedRunner from '@/components/unified/UnifiedRunner'
+import UnifiedAnalysisProgressPage from '@/pages/UnifiedAnalysisProgressPage'
+import UnifiedResultPage from '@/pages/UnifiedResultPage'
 import LiveProvider from '@/state/LiveProvider'
 import DisplayModeProvider from '@/state/DisplayModeProvider'
 
@@ -34,13 +36,12 @@ function adaptiveComparisonResult() {
     ],
     adaptive_gate:{pass:true,reasons:[],adaptive_value_gap:5.2,policy_switch_states:3,uses_q_table_or_outcomes:false},
     methods:{
-      bfs:{role:'baseline',objective:'minimize_hop_count',expected_return:20,goal_probability:.6,replay_valid:true,evaluator:'exact_expectation_same_environment'},
       dijkstra:{role:'baseline',objective:'minimize_static_additive_cost',expected_return:20,goal_probability:.6,replay_valid:true,evaluator:'exact_expectation_same_environment'},
       replanning_dijkstra:{role:'baseline',objective:'minimize_expected_cost_replanning_on_every_decision',expected_return:21,goal_probability:.62,replay_valid:true,evaluator:'exact_expectation_same_environment'},
       q_learning:{role:'learner',objective:'maximize_discounted_state_dependent_return',expected_return:30,goal_probability:.7,replay_valid:true,evaluator:'exact_expectation_same_environment',qOverDp:0.957},
       exact_dp:{role:'oracle',objective:'upper_bound_not_a_baseline',expected_return:31,goal_probability:.71,replay_valid:true,evaluator:'exact_expectation_same_environment'},
     },
-    win_tie_loss:{bfs:{win:5,tie:0,loss:0,seeds:5},dijkstra:{win:5,tie:0,loss:0,seeds:5}},
+    win_tie_loss:{dijkstra:{win:5,tie:0,loss:0,seeds:5}},
     choke_points:[{identity:{kind:'transition_dependency',subtype:'permission_dependency',source:'U',target:'G',relation:'AdminTo',source_name:'EntryUser',target_name:'TargetGroup'},
       scope:'internal_dependency',coverage:1,counterfactual:{status:'complete_unreachable'},removal_reachability:'unreachable',ground_truth_status:'complete',label:'hard_internal_choke_point'}],
     limitations:['Graph là overlay topology tổng hợp.'],artifact_manifest:baseArtifact,
@@ -51,7 +52,7 @@ function pathAndChokePointResult() {
     contract_version:'RL_ADPATH_V2_2_UNIFIED',run_id:'R2',analysis_level:'path_and_choke_point',
     ground_truth_status:'complete',comparison_status:'not_eligible',dataset:baseDataset,integrity:baseIntegrity,
     graph_summary:{nodes:2,edges:1},
-    routes:[{method:'bfs',hops:1,steps:[{action_id:'a1',type:'AddMember',source_name:'EntryUser',target_name:'TargetGroup'}]}],
+    routes:[{method:'shortest_hops',hops:1,steps:[{action_id:'a1',type:'AddMember',source_name:'EntryUser',target_name:'TargetGroup'}]}],
     adaptive_gate:{pass:false,reasons:['không có policy switch state'],uses_q_table_or_outcomes:false},
     methods:{},
     choke_points:[{identity:{kind:'transition_dependency',subtype:'permission_dependency',source:'U',target:'G',relation:'AddMember',source_name:'EntryUser',target_name:'TargetGroup'},
@@ -94,7 +95,11 @@ function mockRun(result:Record<string,unknown>,{forbid=[] as string[]}={}) {
 function renderAnalysisPage(datasetId='DS') {
   localStorage.setItem('rladpath-live-selection-v2',JSON.stringify({datasetId,taskId:'',runId:'',artifactStatus:'empty'}))
   return render(<MemoryRouter><DisplayModeProvider><LiveProvider>
-    <UnifiedRunner datasetId={datasetId} pollMilliseconds={10}/>
+    <Routes>
+      <Route path="/" element={<UnifiedRunner datasetId={datasetId}/>}/>
+      <Route path="/analysis/:runId" element={<UnifiedAnalysisProgressPage pollMilliseconds={10}/>}/>
+      <Route path="/results/:runId" element={<UnifiedResultPage/>}/>
+    </Routes>
   </LiveProvider></DisplayModeProvider></MemoryRouter>)
 }
 
@@ -104,24 +109,25 @@ it('renders adaptive_comparison with all three methods, the oracle label on exac
   mockRun(adaptiveComparisonResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('So sánh')
   const view = screen.getByTestId('comparison-view')
   expect(view).toHaveTextContent('q_learning')
   expect(view).toHaveTextContent('Oracle (cận trên, không phải baseline)')
   expect(within(view).getByText('Win / Tie / Loss (Q-learning so với từng baseline, qua các seed)')).toBeInTheDocument()
-  expect(within(view).getAllByText('bfs').length).toBeGreaterThan(0)
+  expect(within(view).getAllByText('dijkstra').length).toBeGreaterThan(0)
 })
 
 it('shows a prominent objective-mismatch notice and never concludes a winner from expected return alone',async () => {
   mockRun(adaptiveComparisonResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('So sánh')
   const view = screen.getByTestId('comparison-view')
   const notice = within(view).getByTestId('objective-notice')
-  expect(notice).toHaveTextContent('BFS tối thiểu số bước')
   expect(notice).toHaveTextContent('Dijkstra tối thiểu chi phí tĩnh')
   expect(notice).toHaveTextContent('DP chỉ được sử dụng làm oracle')
   expect(within(view).getByText(/Kết luận thắng\/thua chỉ dựa trên bảng này/)).toBeInTheDocument()
@@ -131,6 +137,7 @@ it('renders the real route/action steps per method in adaptive_comparison, never
   mockRun(adaptiveComparisonResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('So sánh')
   const view = screen.getByTestId('comparison-view')
@@ -142,6 +149,7 @@ it('shows Q/DP for q_learning from methods.q_learning.qOverDp, and "Chưa có d�
   mockRun(adaptiveComparisonResult())
   const first = renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('So sánh')
   const qRow = within(screen.getByTestId('comparison-view')).getByText('q_learning').closest('tr')!
@@ -154,6 +162,7 @@ it('shows Q/DP for q_learning from methods.q_learning.qOverDp, and "Chưa có d�
   mockRun(missing)
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('So sánh')
   const qRowMissing = within(screen.getByTestId('comparison-view')).getByText('q_learning').closest('tr')!
@@ -165,6 +174,7 @@ it('labels replanning Dijkstra\'s objective in Vietnamese, never the raw snake_c
   mockRun(adaptiveComparisonResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('So sánh')
   const view = screen.getByTestId('comparison-view')
@@ -181,6 +191,7 @@ it('translates adaptive-gate reasons in path_and_choke_point instead of showing 
   mockRun(result)
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-path-and-choke-point')
   const translated = within(view).getByText(/^Lý do chưa đủ cơ hội thích ứng:/).closest('div')!
   expect(translated).toHaveTextContent('Dataset có ít hơn hai nhóm đường tấn công độc lập.')
@@ -197,6 +208,7 @@ it('shows the integrity block with a short hash by default and the full hash in 
   mockRun(result)
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('Bằng chứng')
   const details = screen.getByTestId('integrity-details')
@@ -212,6 +224,7 @@ it('never claims integrity is OK when risk/Q are not actually frozen, and shows 
   mockRun(result)
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-path-and-choke-point')
   openTab('Bằng chứng')
   const details = screen.getByTestId('integrity-details')
@@ -225,6 +238,7 @@ it('shows graph summary and never turns a missing field into 0',async () => {
   mockRun(result)
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-path-and-choke-point')
   openTab('Bằng chứng')
   const summary = screen.getByTestId('graph-summary')
@@ -239,6 +253,7 @@ it('renders path_and_choke_point with no winner table and a verified hard choke 
   mockRun(pathAndChokePointResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-path-and-choke-point')
   expect(view).toHaveTextContent('chưa có đủ cơ hội thích ứng')
   expect(screen.queryByRole('table',{name:'Win tie loss'})).not.toBeInTheDocument()
@@ -251,6 +266,7 @@ it('renders unreachable as a completed search, never a system error',async () =>
   mockRun(unreachableResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-unreachable')
   expect(view).toHaveTextContent('Tìm kiếm đã hoàn tất nhưng không có đường tấn công')
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
@@ -260,6 +276,7 @@ it('renders inconclusive without ever becoming unreachable or "no choke point"',
   mockRun(inconclusiveResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-inconclusive')
   expect(view).toHaveTextContent('Chưa thể kết luận')
   expect(screen.queryByTestId('level-unreachable')).not.toBeInTheDocument()
@@ -269,6 +286,7 @@ it('never renders a winner table when comparison_status is not eligible',async (
   mockRun(pathAndChokePointResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-path-and-choke-point')
   expect(screen.queryByText('Q/DP')).not.toBeInTheDocument()
   expect(screen.queryByRole('table',{name:'Win tie loss'})).not.toBeInTheDocument()
@@ -278,6 +296,7 @@ it('never calls a legacy R1/R3 endpoint from the unified flow',async () => {
   const calls = mockRun(adaptiveComparisonResult(),{forbid:['/api/v2/analyze','/api/v2-2/analyze','/api/training']})
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   expect(calls.some(c => c.includes('/api/v2/analyze') || c.includes('/api/v2-2/analyze') || c.includes('/api/training'))).toBe(false)
   expect(calls.some(c => c.startsWith('POST /api/analysis'))).toBe(true)
@@ -292,10 +311,12 @@ it('polls create -> status -> result through the unified endpoints only',async (
     if (url === '/api/datasets/DS/graph') return json(graph)
     if (url === '/api/analysis' && method === 'POST') return json({runId:'R1',contractVersion:'RL_ADPATH_V2_2_UNIFIED',datasetId:'DS',status:'running'},202)
     if (url === '/api/analysis/R1') return json({runId:'R1',contractVersion:'RL_ADPATH_V2_2_UNIFIED',datasetId:'DS',status:'completed',result})
+    if (url === '/api/analysis/R1/result') return json(result)
     throw new Error('unexpected '+url)
   })
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   expect(calls).toContain('POST /api/analysis')
   expect(calls).toContain('GET /api/analysis/R1')
@@ -349,10 +370,11 @@ it('falls back to the raw entry/target id in history when no name is available',
 
 it('shows "Chưa có dữ liệu" for a missing optional metric instead of 0',async () => {
   const result = adaptiveComparisonResult()
-  ;(result.methods as Record<string,Record<string,unknown>>).bfs.goal_probability = null
+  ;(result.methods as Record<string,Record<string,unknown>>).dijkstra.goal_probability = null
   mockRun(result)
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   openTab('So sánh')
   const view = screen.getByTestId('comparison-view')
@@ -365,6 +387,7 @@ it('only shows a hard choke point when the ground truth is complete, otherwise "
   mockRun(result)
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-path-and-choke-point')
   openTab('Nút thắt')
   const view = screen.getByTestId('choke-view')
@@ -377,6 +400,7 @@ it('shows the V2.3 note only as an experimental preservation note in Research Mo
   mockRun(adaptiveComparisonResult())
   renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
+  fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   const note = await screen.findByTestId('v23-research-note')
   expect(note).toHaveTextContent('V2.3 capacity-scaled training được bảo lưu dưới dạng thử nghiệm')
@@ -404,6 +428,7 @@ it('keeps the unified analysis landing upload-free and exposes legacy only in Re
 })
 
 it('keeps /results on the unified empty state instead of redirecting to legacy',async () => {
+  localStorage.setItem('rladpath-display-mode','research')   // legacy page: its navigation entry exists in Research / Archive Mode
   vi.spyOn(globalThis,'fetch').mockImplementation(async input => {
     const url = String(input)
     if (url === '/api/health') return json({status:'ok'})

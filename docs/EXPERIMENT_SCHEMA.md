@@ -17,10 +17,8 @@ untouched and are excluded from current export selection.
 | graph_summary.json | Node/edge/action counts and type/relation counts, not raw object count |
 | action_catalog.json | Stable modeled action ID/type/source/target/capability and display names |
 | scenario_validation.json | Dataset/entry/target identity, goal mode, reachability result, validation status |
-| bfs_result.json | Reachability and shortest modeled action-count path using the shared transition |
 | training_history.json / .csv | Per-episode return, length, success, epsilon, termination |
 | q_table.json | `metadata_kind: immutable_training_metadata`, `training_metadata`, entries keyed by direct controlled-state/action ID; no mutable `running` status inside the saved model |
-| learned_path.json | Separate greedy evaluation with epsilon 0; explicit goal mode, endpoint IDs, actions, reward and BFS comparison |
 | semantic_diff.json | Versioned per-run snapshot comparison; complete history retained |
 | latest_semantic_diff.json | Explicit latest pointer/summary at snapshot output level; never replaces per-run history |
 | quality_reports/{run_id}/dataset_quality.json / .csv | Versioned quality reports with preserved history; explicit latest_dataset_quality companions |

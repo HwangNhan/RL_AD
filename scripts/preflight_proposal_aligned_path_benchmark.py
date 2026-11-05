@@ -489,7 +489,7 @@ The survey is bounded by the limits in `preflight_summary.json`. A qualified tas
 replay-valid semantic route families plus a shorter/high-detection versus longer/stealthier-or-higher-value
 tradeoff. Three route families are preferred and reported separately.
 
-BFS is minimum-hop, Dijkstra uses static additive effort cost, and Q-learning remains a state-dependent
+Dijkstra uses static additive effort cost, and Q-learning remains a state-dependent
 policy. All must later use the same graph, entry, target, goal, horizon, and evaluator.
 """
     (run_dir / "README.md").write_text(readme, encoding="utf-8")

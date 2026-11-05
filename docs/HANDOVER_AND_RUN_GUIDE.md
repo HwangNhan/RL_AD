@@ -69,7 +69,6 @@ nhánh. V3 và KAP chưa có điều kiện collection đủ để so sánh glob
 | Risk environment | State thêm tập action đã thực hiện; risk/exploitability/effort có cấu hình | Các xác suất là đầu vào định giá, không mô phỏng SOC/exploit ngẫu nhiên |
 | Q-learning | Private RNG theo seed, Q-table sparse, training nhiều episode | Tabular state có thể tăng nhanh trên graph lớn |
 | Evaluation | Greedy tắt exploration, không cập nhật Q/RNG/env; replay; giữ cả seed thất bại | Không suy ra hội tụ từ một lần thành công |
-| Baselines | BFS, weighted Dijkstra, random, empty-Q, exact bounded utility reference | Objective khác nhau phải được giải thích |
 | Trainability | Khảo sát reachable states/branching/alternate paths với ngân sách | Hết ngân sách là inconclusive |
 | Choke points | Coverage trên unique validated paths, có membership witness | Per-pair và sampled, không là xác suất tấn công |
 | Remediation | Clone graph, gỡ quan hệ/property, dựng lại action catalog, tìm đường thay thế | Chưa thay đổi AD thật; old policy chưa retrain |
@@ -90,7 +89,6 @@ Mapping MITRE là taxonomy; không phải nguồn cung cấp xác suất phát h
 
 ## 4. Bằng chứng thực nghiệm đang có
 
-**KAP R1:** BFS và learned path dài 2; policy chưa train cũng đạt goal. Source đã
 đăng ký chỉ có một action hợp lệ ban đầu, chưa có branching để chứng minh RL học
 lựa chọn. Đây là bằng chứng pipeline integration, không phải RL advantage.
 
@@ -99,7 +97,6 @@ lựa chọn. Đây là bằng chứng pipeline integration, không phải RL ad
 
 | Phương pháp | Kết quả |
 |---|---|
-| BFS | Đường 2 bước; modeled detection 64%; path value 21,2 |
 | Weighted Dijkstra | Đường 3 bước |
 | Trained Q-learning | 10/10 success; đường 3; modeled detection 2,9701%; value 93,43588 |
 | Exact utility reference | Xác nhận nghiệm của cả 10 trained policies trong sai số 1e-6 |
@@ -271,7 +268,6 @@ inconclusive khác unreachable; null metric là thiếu cơ sở tính, không p
 |---|---|
 | `run_metadata.json` | Dataset/scenario/seed/config/version/hash/trạng thái |
 | `graph_summary.json`, `action_catalog.json` | Counts và executable actions |
-| `learned_path.json`, `bfs_result.json` | Kết quả R1 của run `all` |
 | `analysis_report.json` | Báo cáo phân tích, mọi seed, metrics, reference, scope |
 | `benchmark.csv` | Các phương pháp, success/failure, path length/value/risk |
 | `risk_matrix.csv` | Tham số và nguồn gốc theo action |

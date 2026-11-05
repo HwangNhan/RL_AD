@@ -46,7 +46,7 @@
         "KERBEROAST": 2
       }
     },
-    "dijkstra_rationale": "type-weighted-v1 is a modeled static cost, not a measurement: session-credential and roasting actions are weighted above direct control and access actions because they need an existing session or a cracking step. The project has no measured risk (unit-action-v1 is its only canonical cost, and it makes Dijkstra equal BFS). Sensitivity is run on train/development only.",
+    "dijkstra_rationale": "type-weighted-v1 is a modeled static cost, not a measurement: session-credential and roasting actions are weighted above direct control and access actions because they need an existing session or a cracking step. The project has no measured risk (unit-action-v1 is its only canonical cost, and it makes hop count and cost coincide). Sensitivity is run on train/development only.",
     "dijkstra_cost_is_modeled_assumption": true
   },
   "action_context": "dependency_slice (target-derived, label-free), shared by all methods",
@@ -64,12 +64,10 @@
   "candidate_normalizer": "rladpath.evaluation.choke_point_ground_truth._step_dependencies / canonical identity",
   "primary_methods": [
     "q_learning",
-    "bfs",
     "dijkstra"
   ],
   "diagnostic_only": [
     "q_learning_exploratory",
-    "bfs_k3",
     "dijkstra_k3"
   ],
   "dijkstra_cost_status": "modeled_assumption",

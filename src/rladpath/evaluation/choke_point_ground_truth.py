@@ -1,6 +1,6 @@
 """Independent choke-point ground truth by exact action-state enumeration.
 
-Labels never come from BFS, Dijkstra or a learned policy. For one entry/target/goal/horizon
+Labels never come from Dijkstra or a learned policy. For one entry/target/goal/horizon
 the engine enumerates subsequence-minimal successful action paths in the original
 environment, maps them to canonical transition dependencies, and checks each candidate by
 counterfactual dependency validation on a graph clone (the source graph is never mutated).

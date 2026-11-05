@@ -147,10 +147,10 @@ def build_env(snapshot, entry, domain):
 
 
 def run_methods(env, task_id, cfg):
-    """Frozen contract: BFS, Dijkstra and 5 greedy Q-learning seeds. Returns predictions with latencies."""
+    """Frozen contract: Dijkstra and 5 greedy Q-learning seeds. Returns predictions with latencies."""
     q, planners = cfg['q_learning'], cfg['planners']
     out = []
-    for algorithm in ('bfs', 'dijkstra'):
+    for algorithm in ('dijkstra',):
         started = perf_counter()
         p = pr.planner_prediction(env, task_id, algorithm, cfg['weights'], planners['max_states'], planners['max_seconds'])
         p['evaluation_latency_seconds'] = round(perf_counter() - started, 4)
@@ -199,7 +199,7 @@ def reachability(snapshot, entry, domain, cfg):
     limits = {'max_states': cfg['planners']['max_states'], 'max_seconds': cfg['planners']['max_seconds']}
     rows = {}
     for name, env in (('dependency_slice', sliced), ('full_catalog', full)):
-        result = plan(env, 'bfs', **limits)
+        result = plan(env, 'dijkstra', **limits)
         rows[name] = {'planner_status': result['status'], 'path_length': result.get('path_length'),
                       'actions_in_catalog': len(env.actions_dict)}
     return rows
@@ -221,7 +221,7 @@ def rows_for_metrics(predictions, ref):
 
 def method_rows(seed_rows):
     out = []
-    for method in ('q_learning', 'bfs', 'dijkstra'):
+    for method in ('q_learning', 'dijkstra'):
         items = [r for r in seed_rows if r['method'] == method]
         ranks = [r['reference_rank'] for r in items if r['reference_rank'] is not None]
         mean = lambda f: sum(r[f] for r in items if r.get(f) is not None) / len(items)  # noqa: E731

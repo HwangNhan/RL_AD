@@ -1,7 +1,7 @@
 import {num,pct,rank,type V22Result} from '@/services/v22-controlled'
 
-const labels:Record<string,string> = {q_learning:'Q-learning',dp_policy:'Chính sách DP (oracle)',bfs:'BFS',static_dijkstra:'Dijkstra tĩnh'}
-const order = ['q_learning','dp_policy','bfs','static_dijkstra']
+const labels:Record<string,string> = {q_learning:'Q-learning',dp_policy:'Chính sách DP (oracle)',static_dijkstra:'Dijkstra tĩnh'}
+const order = ['q_learning','dp_policy','static_dijkstra']
 
 /** Choke-point tab: the same candidate universe for every method, scored against the exact counterfactual ground truth. */
 export default function V22ChokePointComparison({result}:{result:V22Result}) {

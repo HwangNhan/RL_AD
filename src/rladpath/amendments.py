@@ -40,6 +40,9 @@ def load_amendments(root=CODE_ROOT):
         for entry in manifest.get('files', []):
             legacy = path.parent / entry.get('legacy_copy', '')
             entry['_legacy_ok'] = legacy.is_file() and sha256_file(legacy) == entry.get('old_sha256')
+            # The patch baseline (what the amendment was patched from) is fingerprinted too; absent means none was declared.
+            baseline = path.parent / entry['patch_baseline'] if entry.get('patch_baseline') else None
+            entry['_patch_ok'] = baseline is None or (baseline.is_file() and sha256_file(baseline) == entry.get('patch_baseline_sha256'))
         rows.append({'id': manifest.get('id'), 'path': path, 'manifest': manifest, 'intact': intact})
     return rows
 
@@ -69,5 +72,7 @@ def check(rel_path, recorded_sha256, root=CODE_ROOT, source_root=None):
                     return None, f"amendment {amendment['id']} manifest hash broken"
                 if not entry.get('_legacy_ok'):
                     return None, f"amendment {amendment['id']} legacy copy missing or altered"
+                if not entry.get('_patch_ok', True):
+                    return None, f"amendment {amendment['id']} patch baseline missing or altered"
                 return f"amendment_verified:{amendment['id']}", None
     return None, 'hash mismatch and no matching amendment'

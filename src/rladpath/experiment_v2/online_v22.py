@@ -2,7 +2,7 @@
 
 Runs one registered controlled task with the FROZEN V2.2 configuration only: SecurityAwareEnvV22, the frozen risk table, the
 Candidate-C Q-learning configuration, the locked training seeds, and exact expected-value evaluation for every method (Q-learning,
-BFS, static Dijkstra, replanning Dijkstra, exact DP oracle) in the same environment. Nothing here changes a frozen file; the
+static Dijkstra, replanning Dijkstra, exact DP oracle) in the same environment. Nothing here changes a frozen file; the
 only inputs a caller chooses are the dataset and the task id.
 
 Run as a worker process:  python -m rladpath.experiment_v2.online_v22 REQUEST.json OUTPUT_DIR
@@ -209,7 +209,7 @@ def choke_compare(cfg, graph, actions, env, task, hp, seeds, rollout_episodes, p
         if task['task_id'] != 'applied':
             raise  # a registered task must always have its oracle
 
-    for name, path in (('bfs', pol.static_bfs_path(env).get('path')), ('static_dijkstra', pol.static_dijkstra_path(env).get('path'))):
+    for name, path in (('static_dijkstra', pol.static_dijkstra_path(env).get('path')),):
         rankings[name] = _non_entry(ck.ranking_from_evidence(env.base_env, [{'actions': path, 'weight': 1}] if path else []),
                                     task['entry'], task['target'])
     names = lambda n: graph.nodes[n].get('name', n) if n in graph else n  # noqa: E731
@@ -275,12 +275,12 @@ def verify_frozen(group):
 
 
 class NoOracleReference:
-    """Stand-in for tu.Reference when the exact DP is too large: only the three baselines' exact values, no oracle, no switch states."""
+    """Stand-in for tu.Reference when the exact DP is too large: only the two baselines' exact values, no oracle, no switch states."""
     v_dp = None
     switches: dict = {}
 
-    def __init__(self, v_bfs, v_static, v_replan):
-        self.v_bfs, self.v_static, self.v_replan = v_bfs, v_static, v_replan
+    def __init__(self, v_static, v_replan):
+        self.v_static, self.v_replan = v_static, v_replan
 
 
 def discrimination(gap, switch_states):
@@ -342,12 +342,12 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
                                 + ', '.join(f'{t}/{c}' for t, c in missing))
     env = v22.make_env22(cfg, table, p_max, graph, actions, spec)
     if applied:
-        reach = pol.static_bfs_path(env)
+        reach = pol.static_hop_path(env)
         if reach['status'] == 'unreachable':
             raise AnalysisError('goal_unreachable', f"Goal không tới được từ entry trong horizon {task['horizon']} "
-                                f'(BFS đã duyệt hết, {len(env.actions_dict)} action liên quan). Hãy chọn entry khác.')
+                                f'(tìm kiếm đã duyệt hết, {len(env.actions_dict)} action liên quan). Hãy chọn entry khác.')
         if reach['status'] != 'found':
-            raise AnalysisError('planner_inconclusive', 'BFS hết ngân sách trước khi kết luận; không coi là không tới được.')
+            raise AnalysisError('planner_inconclusive', 'Tìm kiếm hết ngân sách trước khi kết luận; không coi là không tới được.')
     if not getattr(env, 'is_v22', False):
         raise AnalysisError('wrong_environment', 'Môi trường không phải SecurityAwareEnvV22.', 500)
     hp = qf['q_learning']
@@ -367,10 +367,9 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
     timings['exact_dp_and_baselines'] = perf_counter() - t0
 
     methods = {}
-    progress('Đánh giá chính xác BFS và Dijkstra', 0.18)
-    bfs = pol.static_bfs_path(env)
+    progress('Đánh giá chính xác Dijkstra', 0.18)
     static = pol.static_dijkstra_path(env)
-    for key, label, result in (('bfs', 'BFS (ít hop nhất)', bfs), ('static_dijkstra', 'Dijkstra tĩnh', static)):
+    for key, label, result in (('static_dijkstra', 'Dijkstra tĩnh', static),):
         path = result.get('path') if result.get('status') == 'found' else None
         choose, ctx0, advance = static_controller(env, path)
         t0 = perf_counter()
@@ -389,14 +388,14 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
         profile = exact_profile(env, dp_choose)
         route, ok = nominal_route(env, dp_choose)
         methods['exact_dp'] = method_row(graph, env, 'DP chính xác (oracle / cận trên)', 'oracle', profile, route, ok, perf_counter() - t0)
-        checks = {'bfs': (methods['bfs']['expectedReturn'], ref.v_bfs), 'static_dijkstra': (methods['static_dijkstra']['expectedReturn'], ref.v_static),
+        checks = {'static_dijkstra': (methods['static_dijkstra']['expectedReturn'], ref.v_static),
                   'replanning_dijkstra': (methods['replanning_dijkstra']['expectedReturn'], ref.v_replan),
                   'exact_dp': (methods['exact_dp']['expectedReturn'], ref.v_dp)}
         mismatch = {k: abs(a - b) for k, (a, b) in checks.items() if abs(a - b) > 1e-4}
         if mismatch:
             raise AnalysisError('evaluator_mismatch', f'Evaluator chung không khớp giá trị chính xác tham chiếu: {mismatch}', 500)
     else:  # no oracle: the baselines' exact values come from the same evaluator
-        ref = NoOracleReference(methods['bfs']['expectedReturn'], methods['static_dijkstra']['expectedReturn'],
+        ref = NoOracleReference(methods['static_dijkstra']['expectedReturn'],
                                 methods['replanning_dijkstra']['expectedReturn'])
 
     rows, q_profiles, routes = [], [], {}
@@ -432,7 +431,7 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
 
     gate = tu.cluster_gate(rows, amendment) if dp is not None else {'pass': False, 'checks': {}, 'means': {}, 'worst_q_over_dp': None}
     wtl = {}
-    for key, ref_value in (('bfs', ref.v_bfs), ('static_dijkstra', ref.v_static), ('replanning_dijkstra', ref.v_replan)):
+    for key, ref_value in (('static_dijkstra', ref.v_static), ('replanning_dijkstra', ref.v_replan)):
         diffs = [r['exact_q_value'] - ref_value for r in rows]
         wtl[key] = {'win': sum(d > TIE for d in diffs), 'tie': sum(abs(d) <= TIE for d in diffs), 'loss': sum(d < -TIE for d in diffs),
                     'seeds': len(diffs), 'meanDifference': f(statistics.fmean(diffs))}
@@ -463,7 +462,7 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
     if choke is not None:
         qm = (choke.get('methods') or {}).get('q_learning', {}).get('metrics', {})
         base_best = max([(choke.get('methods') or {}).get(n, {}).get('metrics', {}).get('hit_at_1') or 0.0
-                         for n in ('bfs', 'static_dijkstra')] or [0.0])
+                         for n in ('static_dijkstra',)] or [0.0])
         choke_claim = ('q_ranks_ground_truth_first_where_baselines_do_not'
                        if not applied and choke.get('groundTruthStatus') == 'complete' and (qm.get('hit_at_1') or 0.0) > base_best else 'not_claimed')
 
@@ -490,7 +489,7 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
         'policyComparison': {'evaluator': 'exact_expectation_same_environment', 'oracle': 'exact_dp',
                              'winTieLoss': wtl, 'qOverDpMean': f(statistics.fmean(r['q_over_dp'] for r in rows)) if dp is not None else None,
                              'qOverDpWorstSeed': f(min(r['q_over_dp'] for r in rows)) if dp is not None else None,
-                             'exactValues': {'dp': f(ref.v_dp), 'staticDijkstra': f(ref.v_static), 'bfs': f(ref.v_bfs),
+                             'exactValues': {'dp': f(ref.v_dp), 'staticDijkstra': f(ref.v_static),
                                              'replanningDijkstra': f(ref.v_replan)}},
         'chokePointComparison': choke,
         'qualityGate': {'policyGate': {'pass': gate['pass'], 'checks': gate['checks'],

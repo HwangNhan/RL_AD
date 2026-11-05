@@ -1,0 +1,95 @@
+action_model_version: a3-capabilities-v2
+canonicalisation_policy: source-boolean-canonicalisation-v1
+code_fingerprints:
+  src/rladpath/actions/action_model.py: 7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a
+  src/rladpath/data/source_booleans.py: 018ae8b448f5ea8eb6804ead0a641ee2ccc65e8cf014bccd5c1ef1fe4473310e
+  src/rladpath/env/attack_path_env.py: 8d046256a7e01b34dfee3c53e5ec8ccb8a022e5a266f6338a069587281cddf7a
+  src/rladpath/env/security_aware_env.py: e252e1afa05105652008da9e4ff266297c5d096826ec8c7d94575a8842c73f1a
+  src/rladpath/evaluation/choke_point_ground_truth.py: 30110c6b7a8c448b774f0469fd29e9f119d273e89c921c819322711d75359d07
+  src/rladpath/experiment_v2/adaptive_gate.py: b227c13d8a4b759b58bd98f2d22478da310c313fb7a82d8ed1926203ad80894c
+  src/rladpath/experiment_v2/controlled_v22.py: 40fa17018630ffc0986c4f3e1700ae259e5e0c90d973d389cab736d143f085ad
+  src/rladpath/experiment_v2/env_v3.py: a4b2e8f963540068b8004349c0422ed2de424676a4a5aad2ec390416c9c4fbf5
+  src/rladpath/experiment_v2/online_v22.py: 16d86842a27319ea40bb22bbdf8e59ddab70fac4392ab679afa59fb727032203
+  src/rladpath/experiment_v2/pilot_v22.py: 872379da18d827e760483dc3db89016633301333f728dc19116b590e13cc1f8a
+  src/rladpath/experiment_v2/tuning_v22.py: 37e7007043303466fff8853705c88be7defb42c5f7b9b46d8c0a74d9814a56b7
+  src/rladpath/experiment_v2/v22.py: a25cb57b9a7adfb617cad35391c878c74f761fc30119a67a490c645c8d76b106
+  src/rladpath/graph/capability_graph.py: 9bb497309ce7d8add11b3da16839de9525db492dbaef8af48a1d42fa58b64972
+  src/rladpath/graph_cache.py: 412323a18b4a1fb296856c440e8d5a85380dca6408a3112af0f72cb7adaaa61e
+  src/rladpath/training/q_trainer.py: f1df7f133e0653fdeeea79748faba025c429b350881992fad39b8f05a07cf1e9
+frozen_inputs:
+  configs/evaluation/v2_2_controlled_demo_tasks.json: 4b63fb54f1300d4167c43f438a9692e4914cd52b739333df6bac3bbdfe7311be
+  configs/v2_2.yaml: 117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b
+  configs/v2_2_action_risk.yaml: 3d285c5ceaa73caee7c01b58e9f00c19838ad6285f93d14995f852ada1c61b7c
+  configs/v2_2_pilot_gate_amendment_v1.yaml: 8e167bce8dc225292e3e1aae49fba45ff2737254b7f59f2cdc74cd900767c7b9
+  configs/v2_2_q_config_frozen_v1.yaml: bfb69c8ef63a641a00d41724c0c109c07e85ba9955fda4e8a9e3083180ff5f30
+  configs/v2_2_risk_freeze.yaml: 126db783e242fd2badb1ef7fcc69b52f637d2089b94671e542125cbbd05c4135
+  configs/v2_2_structural_extension_plan_v1.yaml: 5e6c07aaddbc155e8222d672167b053a375233870133a85633bf834971e6d86c
+  configs/v2_2_tuning_plan_v1.yaml: a8f58fb545c8ceca876acbd29667874c491dcabe40dd094ba8faacab6c9d64d9
+graph_schema_version: capability-multidigraph-v1
+groups:
+  choke_t4_t6:
+    choke_rollout_episodes: 3000
+    episodes_per_seed: 10000
+    seeds:
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    source_zip_sha256: c35f66d88a14ea391de0c36c3536df6fa45b0a9a133b2215d62c7308bcd9be4f
+    tasks:
+    - t4_three_routes
+    - t5_late_branch
+    - t6_nested_switch
+  policy_t1_t3:
+    choke_rollout_episodes: null
+    episodes_per_seed: 10000
+    seeds:
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    source_zip_sha256: 83498f40ae3e9f5b6f2295c73a7e1b24b34682d07b71b59960619565a89d1ae1
+    tasks:
+    - t1_admin_vs_acl
+    - t2_two_step_prefix
+    - t3_admin_vs_acl_variant
+historical_baseline:
+  artifacts:
+    outputs/v2_2/V2_2_VERDICT.json: e807672ea8f66e4966a8a2e5e8e99f05545355a088064809cb596df4b671acdd
+    outputs/v2_2/extension/20261024T100057Z/extension_result.json: 2fbb251f5e6f54b99b5e328488785c0f5ca7936f3a59b0ae7843012b61ac8836
+    outputs/v2_2/tuning/20261024T092558Z/confirmation_result.json: f3043703a11aca9a9ec20371e7a2c65341b650a9e028c7980dc34cfad0d531b6
+  builder_semantics: 'legacy: AdminTo inferred from local-group display names (the
+    capability_graph before identity-only AdminTo)'
+  role: immutable history; never an expected value for the parser-v3 runtime
+id: v2_2_parser_v3_reconciliation_plan_v1
+only_semantic_change: AdminTo is created only from local-group identity (ObjectIdentifier),
+  never from a display name
+output_dir: outputs/v2_2_parser_v3_reconciliation/PV3_RECON_V1
+output_must_not_overlap:
+- outputs/v2_2
+- outputs/v2_1
+- outputs/v2_3
+parser_version: sharphound-loader-v3
+publication_decision: null
+purpose: 'runtime_compatibility_v3: a compatibility baseline for the controlled V2.2
+  runtime under parser v3. Not tuning, not an official replacement, no publication
+  decision.'
+rules:
+- no task or seed is changed after a result is seen
+- no retuning if a gate or claim changes
+- a gate or claim that no longer holds is reported as a failure/diagnostic, never
+  adjusted
+- the artifact is generated exactly once; the output directory must not exist
+unchanged:
+- source ZIP SHA-256
+- task ids
+- seeds
+- episodes
+- risk table
+- Q configuration
+- gate thresholds
+- evaluator
+- environment
+- adaptive gate

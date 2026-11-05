@@ -37,7 +37,7 @@ def test_abuse_is_reachable_and_restored_and_baseline_are_unreachable_with_compl
         for role in ('restored', 'baseline'):
             row = data['pathfinding'][goal][role]
             assert row['exact_enumeration']['status'] == 'complete_unreachable'
-            assert row['planners']['bfs_status'] == row['planners']['bfs_status_full_catalog'] == 'unreachable'
+            assert row['planners']['dijkstra_status'] == 'unreachable'
             assert all(m['goal_rate'] == 0.0 for m in row['simulation'].values())
     assert data['verdict']['horizon'] == 10
 

@@ -2,6 +2,7 @@
  * Mirrors schemas/v22_unified_result.schema.json exactly; see docs/V22_UNIFIED_CONTRACT.md.
  * Every number/label shown comes from this backend result — the frontend never invents a metric. */
 import {apiJson} from './research-report'
+import type {SearchProgress,SurveyCoverage} from './survey-language'
 
 export const UNIFIED_CONTRACT = 'RL_ADPATH_V2_2_UNIFIED'
 export const DASH = '—'
@@ -89,9 +90,43 @@ export interface TaskSelectionSection {
   outcome:'selected'|'unreachable'|'inconclusive'|'no_eligible_target'
   candidate_pairs_considered?:number;shortlisted_pairs?:number;complete_pairs?:number;reachable_pairs?:number
   adaptive_pairs?:number;inconclusive_pairs?:number;unvisited_pairs?:number
+  timeout_pairs?:number;state_limit_pairs?:number;not_evaluated_pairs?:number;pairs_generated?:number
+  selection_scope?:'complete'|'partial'
+  selection_classification?:'adaptive_verified'|'path_verified_non_adaptive'|'path_verified_gate_inconclusive'|'no_verified_task'
+  selection_purpose?:'adaptive_comparison'|'path_and_choke_point'|null
   selected?:Record<string,unknown>|null;selection_reasons?:string[]
   rejected_reason_counts?:Record<string,number>;search_budgets?:Record<string,number>
   effective_search_limits?:Record<string,number>;tie_break_digest?:string;selection_seconds?:number|null
+  stop_reason?:string;selection_strategy?:string;selected_is_best_so_far?:boolean
+  verified_witness?:VerifiedRoute|null;coverage?:SelectionCoverage
+  // selector v3: scheduling metadata for deeper retries (nothing here is a verdict about a candidate)
+  retry_queue?:RetryQueueEntry[];retry_pending_count?:number;selection_final?:boolean
+  retry_policy?:{retry_capable:boolean;profile:string;deep_execution:boolean}
+  shortlist_diversity?:{distinct_entries?:number;max_per_entry?:number;distinct_targets?:number}
+}
+export type CandidateClass = 'adaptive_verified'|'adaptive_potential'|'path_verified_multi_route_non_adaptive'
+  |'path_verified_single_route'|'inconclusive_without_adaptive_signal'|'complete_unreachable'
+export interface RetryQueueEntry {
+  entry?:string|null;target?:string|null;digest?:string;candidate_class:CandidateClass;retry_priority:number
+  adaptive_signals?:string[];needs_retry:boolean;search_status?:string|null;limited_stage?:string|null
+}
+export type EvidenceLevel = 'exact'|'verified_path_partial'|'scalable_summary'
+/** A route that replayed successfully in AttackPathEnv. It is never claimed minimal or exhaustive. */
+export interface VerifiedRoute {
+  method?:string;evidence_level?:'verified_path_partial';minimality_proven:false;hops:number;steps:RouteStep[]
+  replay:{valid:true;goal_reached:true;steps_checked?:number};enumeration_status?:string
+  entry?:string|null;entry_name?:string|null;target?:string|null;target_name?:string|null
+  goal_mode?:string|null;horizon?:number|null;note?:string
+}
+export interface SelectionCoverage {
+  exhaustive?:SurveyCoverage
+  shortlist?:{shortlisted?:number;considered?:number;complete?:number;inconclusive?:number;unvisited?:number}
+  universe?:{eligible_targets?:number;pairs_generated?:number;prescreened?:number;evaluated_exact?:number
+    not_evaluated?:number;scope?:string}
+}
+export interface ResultCoverage extends SelectionCoverage {
+  selected_task?:{selected:boolean;evidence_level:EvidenceLevel;gate:boolean|null
+    choke_points:'verified'|'unknown';route:'exact'|'verified_partial'|'none'}
 }
 export interface RewardPoint {episode:number;mean_return:number;success_rate:number}
 export interface SeedValue {seed:number;expectedReturn?:number|null;qOverDp?:number|null;replayValid?:boolean
@@ -111,13 +146,14 @@ export interface TrainingSummarySection {
 export interface EvidenceSummarySection {
   integrity?:UnifiedIntegrity|null;artifact_manifest?:ArtifactManifest|null;ground_truth_status?:string|null
   choke_point_count?:number|null;hard_choke_point_count?:number|null;all_methods_replay_valid?:boolean|null
+  candidate_count?:number|null;not_choke_point_count?:number|null;inconclusive_choke_point_count?:number|null
   replay_evidence_present?:boolean|null;limitations?:string[]|null
 }
 
 export interface UnifiedResult {
   contract_version:'RL_ADPATH_V2_2_UNIFIED';run_id:string;analysis_level:AnalysisLevel
   ground_truth_status:GroundTruthStatus;comparison_status:ComparisonStatus
-  dataset:UnifiedDataset;task_status?:TaskStatus;diagnostic_candidate?:DiagnosticCandidate|null;integrity:UnifiedIntegrity;graph_summary:GraphSummary
+  dataset:UnifiedDataset;task_status?:TaskStatus;evidence_level?:EvidenceLevel;verified_route?:VerifiedRoute|null;coverage?:ResultCoverage;diagnostic_candidate?:DiagnosticCandidate|null;integrity:UnifiedIntegrity;graph_summary:GraphSummary
   routes:Route[];adaptive_gate:AdaptiveGate;methods:Record<string,MethodResult>
   win_tie_loss?:Record<string,WinTieLoss>;choke_points:ChokePoint[];limitations:string[]
   artifact_manifest:ArtifactManifest
@@ -131,13 +167,27 @@ export interface UnifiedResult {
 /** Machine-readable stage from the backend plus its Vietnamese label; the UI never invents a stage. */
 export interface StageProgress {stage?:string;label?:string;fraction?:number;phase?:string;detail?:Record<string,unknown>}
 
+export type AnalysisDepth='standard'|'deep'
+/** What the backend knows about an unfinished run after a crash or restart. Absent on runs that predate checkpoints. */
+export interface RecoveryInfo {classification:'completed'|'cancelled'|'cancelling'|'cancelling_orphan'|'running'|'running_orphan'|'resumable'|'fingerprint_mismatch'|'deadline_exhausted'|'crashed_unrecoverable'
+  reason?:string;fields?:string[];remaining_seconds?:number|null;checkpoint_at?:string;attempts_committed?:number;resume_count?:number
+  no_absolute_deadline?:boolean;stop_reason?:string|null}
 export interface UnifiedJob {
   runId:string;contractVersion:string;mode?:'auto'|'manual';datasetId:string|null
   entry?:string|null;target?:string|null;entryName?:string|null;targetName?:string|null
-  status:'running'|'completed'|'failed'|'interrupted';progress?:StageProgress
+  status:'running'|'completed'|'failed'|'interrupted'|'resumable';progress?:StageProgress
   phase?:string;label?:string;fraction?:number
   sourceFilename?:string|null;sourceZipSha256?:string|null;datasetReused?:boolean|null;parentRunId?:string|null
   elapsedSeconds?:number|null;timeoutSeconds?:number;result?:UnifiedResult;error?:{code:string;message:string}
+  analysisDepth?:AnalysisDepth;cancelRequested?:boolean;recovery?:RecoveryInfo;taskSelectionMode?:TaskSelectionMode
+  selectionScope?:'complete'|'partial'|null;selectionStopReason?:string|null
+  selectionInconclusivePairs?:number|null;selectionNotEvaluatedPairs?:number|null
+  /** Exhaustive Auto (GD8): how far the survey of the whole candidate universe got; absent for runs made by the older selector. */
+  selectionUnvisitedPairs?:number|null
+  selectionStrategy?:string|null;noAbsoluteDeadline?:boolean;surveyCoverage?:SurveyCoverage|null
+  surveyProgress?:{coverage?:SurveyCoverage;pair?:{entry_name?:string;target_name?:string;priority_band?:string}|null;round?:number|null;batch?:number|null
+    search?:SearchProgress|null;window?:{index:number;of:number}|null;best_so_far?:{entry_name?:string;target_name?:string;adaptive_gate_pass?:boolean|null}|null}|null
+  pauseReason?:{code:string;message:string}
 }
 export interface UnifiedHistoryRow {
   runId:string;contractVersion:string;mode?:'auto'|'manual';datasetId:string|null
@@ -145,7 +195,15 @@ export interface UnifiedHistoryRow {
   status:string;finishedAt:string;analysisLevel:AnalysisLevel|null;comparisonStatus:ComparisonStatus|null
   sourceFilename?:string|null;sourceZipSha256?:string|null;datasetReused?:boolean|null;parentRunId?:string|null
   phase?:string;label?:string;fraction?:number;startedAt?:string|null;elapsedSeconds?:number|null
-  taskStatus?:TaskStatus|null;chokePointCount?:number|null;diagnosticCandidate?:DiagnosticCandidate|null;qOverDp?:number|null;winTieLoss?:Record<string,WinTieLoss>|null
+  taskStatus?:TaskStatus|null;evidenceLevel?:EvidenceLevel|null;chokePointCount?:number|null;diagnosticCandidate?:DiagnosticCandidate|null;qOverDp?:number|null;winTieLoss?:Record<string,WinTieLoss>|null
+  selectionScope?:'complete'|'partial'|null;selectionStopReason?:string|null
+  selectionInconclusivePairs?:number|null;selectionNotEvaluatedPairs?:number|null
+  /** Exhaustive Auto (GD8): how far the survey of the whole candidate universe got; absent for runs made by the older selector. */
+  selectionUnvisitedPairs?:number|null
+  selectionStrategy?:string|null;noAbsoluteDeadline?:boolean;surveyCoverage?:SurveyCoverage|null
+  surveyProgress?:{coverage?:SurveyCoverage;pair?:{entry_name?:string;target_name?:string;priority_band?:string}|null;round?:number|null;batch?:number|null
+    search?:SearchProgress|null;window?:{index:number;of:number}|null;best_so_far?:{entry_name?:string;target_name?:string;adaptive_gate_pass?:boolean|null}|null}|null
+  pauseReason?:{code:string;message:string}
   error?:{code:string;message:string}
 }
 
@@ -158,7 +216,7 @@ export const stageLabel:Record<string,string> = {
   building_graph:'Dựng graph và danh mục hành động',verifying_graph_provenance:'Đóng gói và kiểm tra nguồn Neo4j',discovering_task:'Tự chọn mục tiêu phân tích',
   enumerating_paths:'Liệt kê đường tấn công chính xác',validating_choke_points:'Kiểm chứng nút thắt bằng phản thực tế',
   checking_adaptive_gate:'Kiểm tra cơ hội thích ứng',training:'Huấn luyện Q-learning',
-  evaluating_baselines:'Đánh giá BFS/Dijkstra/DP',replaying:'Replay và kiểm tra tính hợp lệ',
+  evaluating_baselines:'Đánh giá Dijkstra/DP',replaying:'Replay và kiểm tra tính hợp lệ',
   committing_evidence:'Khóa bằng chứng',completed:'Hoàn tất',
 }
 /** Demo-mode stepper: the pipeline grouped into the four steps a viewer needs to follow. */
@@ -207,6 +265,20 @@ export function gateText(r:UnifiedResult,passed='Đạt',failed='Chưa đạt'):
   if (status === 'legacy_unknown' && r.analysis_level === 'inconclusive') return 'Chưa kết luận'
   return r.adaptive_gate.pass ? passed : failed
 }
+/** Evidence level of the result. Stored value when present; otherwise derived the way the backend derives it. */
+export function evidenceLevelOf(r:UnifiedResult):EvidenceLevel {
+  if (r.evidence_level === 'exact' || r.evidence_level === 'verified_path_partial' || r.evidence_level === 'scalable_summary')
+    return r.evidence_level
+  if (r.ground_truth_status === 'complete') return 'exact'
+  return r.verified_route ? 'verified_path_partial' : 'scalable_summary'
+}
+export const evidenceLevelText:Record<EvidenceLevel,string> = {
+  exact:'Bằng chứng exact: đã liệt kê và kiểm chứng đầy đủ',
+  verified_path_partial:'Đã xác minh một đường; exact enumeration chưa hoàn tất',
+  scalable_summary:'Chưa có đường nào được xác minh; chỉ có thống kê graph và phạm vi khảo sát',
+}
+/** Choke points are only a verified count (possibly 0) when the exact ground truth finished for a selected task. */
+export const chokeKnown = (r:UnifiedResult) => taskStatusOf(r) !== 'not_selected' && r.ground_truth_status === 'complete'
 export const NO_TASK_MESSAGE = 'Chưa xác định được task phù hợp trong phạm vi đã khảo sát.'
 
 export const analysisLevelLabel:Record<AnalysisLevel,string> = {
@@ -216,7 +288,6 @@ export const analysisLevelLabel:Record<AnalysisLevel,string> = {
   inconclusive:'Chưa thể kết luận',
 }
 export const methodObjectiveLabel:Record<string,string> = {
-  minimize_hop_count:'BFS: tối thiểu số bước (hop)',
   minimize_static_additive_cost:'Dijkstra: tối thiểu chi phí cộng tĩnh',
   minimize_expected_cost_replanning_on_every_decision:'Dijkstra lập lại kế hoạch: tối thiểu chi phí kỳ vọng, tính lại ở mỗi quyết định',
   maximize_discounted_state_dependent_return:'Q-learning: tối đa expected return phụ thuộc trạng thái',
@@ -266,8 +337,8 @@ export const errorTitle:Record<string,string> = {
   worker_crashed:'Tiến trình bị dừng đột ngột',interrupted:'Phân tích bị gián đoạn',
 }
 
-export async function startUnifiedAnalysis(req:{datasetId:string;entry:string;target:string;goalMode:string;horizon:number}):Promise<UnifiedJob> {
-  return apiJson('/api/analysis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req)}) as Promise<UnifiedJob>
+export async function startUnifiedAnalysis(req:{datasetId:string;entry:string;target:string;goalMode:string;horizon:number},signal?:AbortSignal):Promise<UnifiedJob> {
+  return apiJson('/api/analysis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req),signal}) as Promise<UnifiedJob>
 }
 export async function getUnifiedStatus(runId:string,signal?:AbortSignal):Promise<UnifiedJob> {
   return apiJson(`/api/analysis/${encodeURIComponent(runId)}`,{signal}) as Promise<UnifiedJob>
@@ -281,9 +352,79 @@ export async function startAutoAnalysis(file:File):Promise<UnifiedJob> {
     'X-Upload-Filename':file.name},body:file}) as Promise<UnifiedJob>
 }
 /** Start the frozen auto workflow for a dataset that already exists in the registry. */
-export async function startAutoAnalysisForDataset(datasetId:string):Promise<UnifiedJob> {
+export async function startAutoAnalysisForDataset(datasetId:string,analysisDepth:AnalysisDepth='standard',task?:TaskPayload|null):Promise<UnifiedJob> {
+  // The default body is exactly what it always was: depth and task fields are sent only when asked for.
   return apiJson('/api/analysis/auto',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({datasetId})}) as Promise<UnifiedJob>
+    body:JSON.stringify({datasetId,...(analysisDepth==='deep'?{analysisDepth}:{}),...(task??{})})}) as Promise<UnifiedJob>
+}
+
+export interface DataQualityWarning {code:string;severity:'info'|'warning';count:number;categories:string[];impact:string;recommended_action:string}
+/** Intake/build diagnostics. Counts and provenance only; absent on a backend that predates it. */
+export interface DataQualityResponse {
+  report:{status:'ready'|'ready_with_warnings'|'blocked_invalid_source'|string;warnings:DataQualityWarning[];blocked?:{code:string;message:string}
+    readiness?:{entries?:{eligible:number;total?:number;with_outgoing_action?:number;by_assurance?:Record<string,number>}
+      targets?:{eligible:number;by_scope?:Record<string,number>;selectable_without_identity_scope?:number};registered_scenarios?:number}
+    booleans?:Record<string,{true:number;false:number;missing:number;invalid:number;invalid_types:Record<string,number>}>}
+  summary?:{status?:string;warningCount?:number;warningCodes?:string[]}
+  recordedParserVersion?:string|null;effectiveParserVersion?:string;parserVersionMismatch?:boolean}
+export async function getDataQuality(datasetId:string,signal?:AbortSignal):Promise<DataQualityResponse> {
+  return apiJson(`/api/datasets/${encodeURIComponent(datasetId)}/data-quality`,{signal}) as Promise<DataQualityResponse>
+}
+
+export type TaskSelectionMode='auto'|'registered_scenario'|'user_selected_validated'
+/** The modes a user can choose. `registered_scenario` stays in TaskSelectionMode only so historical runs can still be read. */
+export type UserTaskMode='auto'|'user_selected_validated'
+export type TaskPayload={taskSelectionMode:'user_selected_validated';entry:string;target:string;goalMode:string;horizon:number}
+export interface EntryCandidate {id:string;name?:string;type:string|null;assurance:'explicit_low_privilege'|'no_known_privileged_signal'|'rejected_known_privileged'|'unknown'
+  eligible:boolean;rejections:string[];warnings:string[];note?:string}
+export interface TargetCandidate {id:string;name?:string;type:string|null;eligible:boolean;target_scope:string|null;security_class:string|null
+  selectable:boolean;reason:string;provenance:Record<string,unknown>}
+export interface CandidatePage<T> {items:T[];total:number;limit:number;offset:number;summary?:{nodes:number;eligible_count:number;source_highvalue_count:number}}
+export interface TaskValidation {valid:boolean;rejections:string[];warnings:string[];
+  prescreen:{status:'prescreen_path_found'|'prescreen_inconclusive'|'prescreen_unreachable'|'not_run'|string;enumeration_status?:string|null;limits?:Record<string,number>}
+  /** `null` is unknown (not evaluated), never "no": validation only checks inputs. */
+  claims:{inputs_valid:boolean;path_proven:boolean|null;choke_point_verified:boolean|null;adaptive_opportunity:boolean|null
+    path_status?:'not_evaluated'|'prescreen_signal'|'verified';choke_point_status?:'not_evaluated'|string;adaptive_status?:'not_evaluated'|string}}
+/** Read-only candidates for choosing a task; nothing is analysed to build the list. */
+export async function getTaskCandidates<T>(datasetId:string,kind:'entries'|'targets',
+  params:{q?:string;limit?:number;offset?:number;selectable?:boolean} = {},signal?:AbortSignal):Promise<CandidatePage<T>> {
+  const query = new URLSearchParams({kind});
+  if (params.q) query.set('q',params.q);if (params.limit) query.set('limit',String(params.limit))
+  if (params.offset) query.set('offset',String(params.offset));if (params.selectable) query.set('selectable','true')
+  return apiJson(`/api/datasets/${encodeURIComponent(datasetId)}/task-candidates?${query}`,{signal}) as Promise<CandidatePage<T>>
+}
+export type RecommendationLevel='very_high'|'high'|'medium'|'unknown'|'not_recommended'
+/** A structural hint, never a verdict: `exact_evaluated` is always false and every claim is `null` until an exact run concludes. */
+export interface RecommendationItem {
+  digest:string;entry:string;entry_name?:string;target:string;target_name?:string;goal_mode:string;horizon:number
+  target_scope:string|null;target_security_class?:string|null;entry_assurance:string;level:RecommendationLevel
+  priority_band:string;reasons:string[];structural_signals:string[];prescreen_status:string;lower_bound_distance?:number|null
+  claims:{reachable:boolean|null;adaptive_gate_pass:boolean|null;choke_points:boolean|null;hard_choke_points:boolean|null}
+  exact_evaluated:false}
+export interface RecommendationPage {
+  items:RecommendationItem[];total:number;limit:number;offset:number;next_offset:number|null
+  level_counts:Record<RecommendationLevel,number>;level:RecommendationLevel|null;exact_evaluated:false
+  universe:{pairs:number;prescreened:number}}
+/** Read-only suggestions in small batches; nothing is analysed exactly to build them. */
+export async function getTaskRecommendations(datasetId:string,params:{level?:RecommendationLevel|null;limit?:number;offset?:number} = {},
+  signal?:AbortSignal):Promise<RecommendationPage> {
+  const query = new URLSearchParams()
+  if (params.level) query.set('level',params.level);if (params.limit) query.set('limit',String(params.limit))
+  if (params.offset) query.set('offset',String(params.offset))
+  return apiJson(`/api/datasets/${encodeURIComponent(datasetId)}/task-recommendations${query.size?`?${query}`:''}`,{signal}) as Promise<RecommendationPage>
+}
+/** Validate an explicit task before any run exists. Returns the record even when the task is refused. */
+export async function validateTask(datasetId:string,task:TaskPayload):Promise<TaskValidation> {
+  return apiJson(`/api/datasets/${encodeURIComponent(datasetId)}/task-validation`,{method:'POST',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify(task)}) as Promise<TaskValidation>
+}
+/** Ask a running auto analysis to stop. Cooperative: the backend stops it between candidates, or kills it after a grace period. */
+export async function cancelUnifiedRun(runId:string):Promise<UnifiedJob> {
+  return apiJson(`/api/analysis/${encodeURIComponent(runId)}/cancel`,{method:'POST'}) as Promise<UnifiedJob>
+}
+/** Explicit user action: continue a resumable run from its checkpoint (never automatic; the deadline is not renewed). */
+export async function resumeUnifiedRun(runId:string):Promise<UnifiedJob> {
+  return apiJson(`/api/analysis/${encodeURIComponent(runId)}/resume`,{method:'POST'}) as Promise<UnifiedJob>
 }
 /** Permanently deletes a finished run and all of its artifacts on the server (not a hide). */
 export async function deleteUnifiedRun(runId:string):Promise<{status:'deleted';runId:string}> {

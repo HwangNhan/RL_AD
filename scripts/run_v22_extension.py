@@ -5,7 +5,7 @@ Order and stopping rules (all fixed before running):
   2. generate the one development-extension graph, apply the overlay, convert and import;
   3. gate (no Q-learning). If any template fails: stop and report, no Q-learning;
   4. Q validation: Candidate C unchanged, one canonical task per template, training seeds 31-35, amended gate, exact values of
-     Q / BFS / static Dijkstra / replanning Dijkstra / DP; a Q failure is reported, never tuned away;
+     Q / static Dijkstra / replanning Dijkstra / DP; a Q failure is reported, never tuned away;
   5. choke validation: exact counterfactual ground truth, rankings from successful policy rollouts.
 No holdout, no official run.
 """
@@ -63,7 +63,7 @@ def q_stage(cfg, table, p_max, graph, actions, tasks, hp, seeds, amendment):
         for seed in seeds:
             q_table, training = tu.train(env, seed, hp)
             rows.append(tu.evaluate_seed(ref, q_table, training, seed))
-        clusters.append({'cluster': task['task_id'], 'exact_values': {'dp': ref.v_dp, 'static_dijkstra': ref.v_static, 'bfs': ref.v_bfs,
+        clusters.append({'cluster': task['task_id'], 'exact_values': {'dp': ref.v_dp, 'static_dijkstra': ref.v_static,
                                                                          'replanning_dijkstra': ref.v_replan},
                          'seeds': rows, 'gate': tu.cluster_gate(rows, amendment)})
     return clusters
@@ -101,7 +101,7 @@ def choke_stage(cfg, table, p_max, graph, actions, task, hp, seeds, rollout_epis
     dp = pol.exact_dp(env, 300000)
     rankings['dp_policy'] = _non_entry(ck.ranking_from_evidence(
         env.base_env, ck.rollout_evidence(env, pol.TablePolicy(env, dp['table']), episode_seeds)), task['entry'], task['target'])
-    for name, path in (('bfs', pol.static_bfs_path(env).get('path')), ('static_dijkstra', pol.static_dijkstra_path(env).get('path'))):
+    for name, path in (('static_dijkstra', pol.static_dijkstra_path(env).get('path')),):
         rankings[name] = _non_entry(ck.ranking_from_evidence(env.base_env, [{'actions': path, 'weight': 1}] if path else []),
                                     task['entry'], task['target'])
     metrics = {name: ck.score_ranking(rank, positives) for name, rank in rankings.items()}

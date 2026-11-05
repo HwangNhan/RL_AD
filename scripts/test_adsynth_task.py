@@ -37,11 +37,11 @@ def main():
     initial_actions = env.get_available_actions(env.initial_state())
     print(f"Initial legal actions for PCHERNAY: {len(initial_actions)}")
 
-    res = plan(env, algorithm='bfs', max_states=2000, max_seconds=2.0)
+    res = plan(env, algorithm='dijkstra', max_states=2000, max_seconds=2.0)
     print(f"Plan result status: {res.get('status')}")
     if res.get('status') == 'found':
         path = res['path']
-        print(f"BFS Path found! Length: {len(path)} steps:")
+        print(f"Path found! Length: {len(path)} steps:")
         for i, aid in enumerate(path):
             act = act_map[aid]
             s_name = G.nodes.get(act['source'], {}).get('name', act['source'][:15])

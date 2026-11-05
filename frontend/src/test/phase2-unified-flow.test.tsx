@@ -67,7 +67,7 @@ it('starts the selected registered dataset once and navigates to its progress UR
   await waitFor(()=>expect(screen.getByTestId('route')).toHaveTextContent('/analysis/RUN_1'))
 })
 
-it('hides protected system datasets in Demo Mode and exposes them in Research Mode',async()=>{
+it('hides protected system datasets in both Demo Mode and Research Mode',async()=>{
   vi.spyOn(globalThis,'fetch').mockImplementation(async input=>String(input)==='/api/datasets'
     ?json([{id:'A3_SYSTEM',nodeCount:0,edgeCount:0,actionCount:0,canDelete:false,
       deleteBlockReason:'Dataset hệ thống được bảo vệ'}]):Promise.reject(new Error(`unexpected ${String(input)}`)))
@@ -77,9 +77,8 @@ it('hides protected system datasets in Demo Mode and exposes them in Research Mo
   demo.unmount()
   localStorage.setItem('rladpath-display-mode','research')
   render(<MemoryRouter><Providers><DataPage/></Providers></MemoryRouter>)
-  const row=await screen.findByTestId('dataset-row-A3_SYSTEM')
-  expect(within(row).getByText('Được bảo vệ')).toBeInTheDocument()
-  expect(within(row).queryByTitle('Xóa dataset này')).not.toBeInTheDocument()
+  expect(await screen.findByText(/Dataset hệ thống được ẩn/)).toBeInTheDocument()
+  expect(screen.queryByTestId('dataset-row-A3_SYSTEM')).not.toBeInTheDocument()
 })
 
 it('shows the elapsed time the backend measured and no extrapolated time remaining',()=>{

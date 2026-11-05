@@ -1,7 +1,7 @@
 # RL-ADPath Frontend
 
 This is the official React artifact viewer for RL-ADPath A1. It displays saved
-Python graph, BFS and tabular Q-learning results. Choke points and remediation are planned.
+Python graph, Dijkstra and tabular Q-learning results. Choke points and remediation are planned.
 
 ## Architecture
 The typed `ArtifactDataProvider` validates schema version 2, then maps raw JSON
@@ -50,6 +50,6 @@ The local export contains lab data and is ignored by Git; use the synthetic
 is present. B0 is valid without a path; ToyGraph appears only once.
 
 KAP is exported as `KAP · Combined Demo`, with stage A1, experimental quality,
-limited comparison, source/target IDs, real BFS/learned paths and saved training metrics.
+limited comparison, source/target IDs, real Dijkstra/learned paths and saved training metrics.
 Its provenance detail preserves collector/host availability and collection failures.
 `A1 Experimental – Not A3` is explicit. Public packages continue to include only ToyGraph.

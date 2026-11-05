@@ -8,6 +8,7 @@ import {
   deleteUnifiedRun,getUnifiedHistory,NO_DATA,num,retryAutoAnalysis,stageLabel,type UnifiedHistoryRow,
 } from '@/services/unified-analysis'
 import {useLiveSession} from '@/state/live-context'
+import {coverageSentence,legacyCoverageSentence} from '@/services/survey-language'
 
 type Filter = 'all'|'running'|'completed'|'unfinished'
 const FILTERS:[Filter,string][] = [['all','Tất cả'],['running','Đang chạy'],['completed','Hoàn tất'],
@@ -21,11 +22,13 @@ const LEVEL_TEXT:Record<string,string> = {
   unreachable:'Không có đường',inconclusive:'Chưa kết luận',
 }
 const STATUS_TEXT:Record<string,string> = {running:'Đang chạy',completed:'Hoàn tất',failed:'Thất bại',
-  interrupted:'Bị gián đoạn'}
+  interrupted:'Bị gián đoạn',resumable:'Có thể tiếp tục'}
+const statusText = (row:UnifiedHistoryRow) => row.error?.code === 'cancelled' ? 'Đã hủy'
+  : row.error?.code === 'deadline_exhausted' ? 'Hết thời hạn' : STATUS_TEXT[row.status] ?? row.status
 
 function matches(row:UnifiedHistoryRow,filter:Filter) {
   if (filter === 'all') return true
-  if (filter === 'running') return row.status === 'running'
+  if (filter === 'running') return row.status === 'running' || row.status === 'resumable'
   if (filter === 'completed') return row.status === 'completed'
   return row.status === 'failed' || row.status === 'interrupted'
 }
@@ -108,10 +111,15 @@ export default function AnalysisHistoryPage() {
           : <td title={`${row.entry ?? ''} → ${row.target ?? ''}`}>
             {row.entryName ?? row.entry ?? NO_DATA} → {row.targetName ?? row.target ?? NO_DATA}
             {row.taskStatus === 'legacy_unknown' && <span className="block text-[11px] text-neutral">kết quả cũ, chưa xác định task</span>}</td>}
-        <td>{STATUS_TEXT[row.status] ?? row.status}
+        <td>{statusText(row)}
+          {row.status === 'completed' && row.selectionScope === 'partial' && <span className="block text-[11px] text-neutral">
+            Task hoàn tất · {row.surveyCoverage ? coverageSentence(row.surveyCoverage,{taskSelected:true})
+              : legacyCoverageSentence(row.selectionScope,row.selectionUnvisitedPairs,row.selectionInconclusivePairs,row.selectionNotEvaluatedPairs)}</span>}
           {row.status === 'running' && row.phase && <span className="block text-[11px] text-neutral">
             {row.label ?? stageLabel[row.phase] ?? row.phase}</span>}</td>
-        <td>{row.analysisLevel ? LEVEL_TEXT[row.analysisLevel] ?? row.analysisLevel : NO_DATA}</td>
+        <td>{row.analysisLevel ? LEVEL_TEXT[row.analysisLevel] ?? row.analysisLevel : NO_DATA}
+          {row.evidenceLevel && row.evidenceLevel !== 'exact' && <span className="block text-[11px] text-neutral" data-testid="history-evidence">
+            {row.evidenceLevel === 'verified_path_partial' ? 'Đã xác minh một đường' : 'Chỉ có thống kê graph'}</span>}</td>
         <td className="text-right" data-testid="history-choke">{chokeCell(row)}</td>
         <td className="text-right">{num(row.qOverDp)}</td>
         <td className="text-right">{row.elapsedSeconds === null || row.elapsedSeconds === undefined

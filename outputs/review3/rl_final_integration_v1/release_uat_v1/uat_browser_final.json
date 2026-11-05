@@ -1,0 +1,525 @@
+{
+ "label": "final",
+ "taken": "2026-11-05T03:20:57.619Z",
+ "tool": "Edge headless via DevTools protocol (Node built-in WebSocket)",
+ "total": 50,
+ "passed": 50,
+ "failed": 0,
+ "runtime": [
+  {
+   "name": "backend",
+   "command": "python -m uvicorn rladpath.api.main:app --app-dir src --host 127.0.0.1 --port 8000",
+   "pid": 24940,
+   "cwd": "C:\\Users\\NguyenNhan\\Desktop\\A1",
+   "started": 1793848282878,
+   "startup_seconds": 0.832,
+   "health": 200
+  },
+  {
+   "name": "frontend",
+   "command": "C:\\Program Files\\nodejs\\node.exe C:\\Users\\NguyenNhan\\Desktop\\A1\\frontend\\node_modules\\vite\\bin\\vite.js --host 127.0.0.1 --port 5173 --strictPort",
+   "pid": 14740,
+   "cwd": "C:\\Users\\NguyenNhan\\Desktop\\A1\\frontend",
+   "started": 1793848283701,
+   "startup_seconds": 0.394,
+   "health": 200
+  },
+  {
+   "name": "edge",
+   "command": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe --headless=new --remote-debugging-port=9333 --user-data-dir=C:\\Users\\NGUYEN~1\\AppData\\Local\\Temp\\claude\\77fb71efa86c511c\\210042e0-57c0-4abf-a541-9b796e4b0e75\\scratchpad\\uat\\final_edge --no-first-run --disable-gpu --window-size=1440,1000 about:blank",
+   "pid": 7856,
+   "cwd": "C:\\Users\\NguyenNhan\\Desktop\\A1",
+   "started": 1793848284102
+  },
+  {
+   "progress_phases_seen": [
+    "Nạp dataset và dựng graph",
+    "Đang train Q-learning C5 (50.000 episode)"
+   ]
+  },
+  {
+   "downloads": [
+    {
+     "name": "grounded_v2_76b6fc4e3b594c4b8722b949ee014b60.csv",
+     "bytes": 1954
+    },
+    {
+     "name": "grounded_v2_76b6fc4e3b594c4b8722b949ee014b60.json",
+     "bytes": 19882
+    },
+    {
+     "name": "grounded_v2_76b6fc4e3b594c4b8722b949ee014b60.md",
+     "bytes": 4155
+    }
+   ]
+  },
+  {
+   "exceptions_outside_app_origin": [
+    "chrome-extension://nmhdhpibnnopknkmonacoephklnflpho/inject/inject.js :: Uncaught (in promise) Object"
+   ]
+  },
+  {
+   "stopped": [
+    24940,
+    14740,
+    7856
+   ]
+  }
+ ],
+ "timing": [
+  {
+   "screenshot": "uat08_01_grounded_open",
+   "seconds": 0.105
+  },
+  {
+   "screenshot": "uat08_E1_broken_zip",
+   "seconds": 0.033
+  },
+  {
+   "screenshot": "uat08_02_uploaded",
+   "seconds": 0.091
+  },
+  {
+   "screenshot": "uat08_03_selected",
+   "seconds": 0.599
+  },
+  {
+   "screenshot": "uat08_06_completed",
+   "seconds": 44.457
+  },
+  {
+   "screenshot": "uat08_11_history",
+   "seconds": 7.152
+  },
+  {
+   "screenshot": "uat08_13_cache_hit",
+   "seconds": 46.514
+  },
+  {
+   "screenshot": "uat08_E2_no_path",
+   "seconds": 1.866
+  },
+  {
+   "screenshot": "uat08_15_evidence_desktop",
+   "seconds": 50.213
+  },
+  {
+   "navigate": "evidence@390",
+   "seconds": 1.558,
+   "app_load_ms": 472
+  },
+  {
+   "screenshot": "uat08_16_evidence_narrow",
+   "seconds": 60.013
+  },
+  {
+   "navigate": "result@390",
+   "seconds": 1.524,
+   "app_load_ms": 462
+  },
+  {
+   "screenshot": "uat08_16_result_narrow",
+   "seconds": 59.659
+  },
+  {
+   "navigate": "form@390",
+   "seconds": 1.514,
+   "app_load_ms": 393
+  },
+  {
+   "screenshot": "uat08_16_form_narrow",
+   "seconds": 59.679
+  },
+  {
+   "navigate": "evidence@1440",
+   "seconds": 1.543,
+   "app_load_ms": 382
+  },
+  {
+   "screenshot": "uat08_16_evidence_desktop",
+   "seconds": 59.743
+  },
+  {
+   "navigate": "result@1440",
+   "seconds": 1.518,
+   "app_load_ms": 413
+  },
+  {
+   "screenshot": "uat08_16_result_desktop",
+   "seconds": 59.698
+  },
+  {
+   "navigate": "form@1440",
+   "seconds": 1.521,
+   "app_load_ms": 418
+  },
+  {
+   "screenshot": "uat08_16_form_desktop",
+   "seconds": 59.692
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "uat08_01_grounded_open.png",
+   "step": "8.1 mở /grounded"
+  },
+  {
+   "file": "uat08_E1_broken_zip.png",
+   "step": "8.E upload ZIP hỏng"
+  },
+  {
+   "file": "uat08_02_uploaded.png",
+   "step": "8.2 upload ZIP"
+  },
+  {
+   "file": "uat08_03_selected.png",
+   "step": "8.3 chọn start/goal"
+  },
+  {
+   "file": "uat08_06_completed.png",
+   "step": "8.6 completed: kết quả lần chạy đầu"
+  },
+  {
+   "file": "uat08_11_history.png",
+   "step": "8.11 lịch sử"
+  },
+  {
+   "file": "uat08_13_cache_hit.png",
+   "step": "8.13 chạy lại: cache hit"
+  },
+  {
+   "file": "uat08_E2_no_path.png",
+   "step": "8.E không có đường start→goal"
+  },
+  {
+   "file": "uat08_15_evidence_desktop.png",
+   "step": "8.15 /rl-final-results desktop"
+  },
+  {
+   "file": "uat08_16_evidence_narrow.png",
+   "step": "8.16 evidence ở 390px"
+  },
+  {
+   "file": "uat08_16_result_narrow.png",
+   "step": "8.16 result ở 390px"
+  },
+  {
+   "file": "uat08_16_form_narrow.png",
+   "step": "8.16 form ở 390px"
+  },
+  {
+   "file": "uat08_16_evidence_desktop.png",
+   "step": "8.16 evidence ở 1440px"
+  },
+  {
+   "file": "uat08_16_result_desktop.png",
+   "step": "8.16 result ở 1440px"
+  },
+  {
+   "file": "uat08_16_form_desktop.png",
+   "step": "8.16 form ở 1440px"
+  }
+ ],
+ "checks": [
+  {
+   "step": "8.1",
+   "name": "/grounded opens with the upload control",
+   "pass": true,
+   "at_seconds": 4.2
+  },
+  {
+   "step": "8.1",
+   "name": "no A3 wording on /grounded",
+   "pass": true,
+   "at_seconds": 4.2
+  },
+  {
+   "step": "8.E",
+   "name": "broken ZIP shows a readable error with a code",
+   "pass": true,
+   "at_seconds": 4.4
+  },
+  {
+   "step": "8.E",
+   "name": "the page is not stuck busy after a failed upload",
+   "pass": true,
+   "at_seconds": 4.4
+  },
+  {
+   "step": "8.2",
+   "name": "ZIP upload shows the dataset",
+   "pass": true,
+   "at_seconds": 7.4
+  },
+  {
+   "step": "8.2",
+   "name": "the old error disappears after a successful upload",
+   "pass": true,
+   "at_seconds": 7.4
+  },
+  {
+   "step": "8.3",
+   "name": "the Start box still shows the chosen start after searching for the goal",
+   "pass": true,
+   "at_seconds": 24.5
+  },
+  {
+   "step": "8.3",
+   "name": "the Goal box shows the chosen goal",
+   "pass": true,
+   "at_seconds": 24.5
+  },
+  {
+   "step": "8.3",
+   "name": "the top bar does not claim \"Dataset: Chưa chọn\" on this page",
+   "pass": true,
+   "at_seconds": 24.5
+  },
+  {
+   "step": "8.4",
+   "name": "Analyze navigates to the analysis URL",
+   "pass": true,
+   "at_seconds": 29.4
+  },
+  {
+   "step": "8.5",
+   "name": "progress is visible during the run",
+   "pass": true,
+   "at_seconds": 29.4
+  },
+  {
+   "step": "8.6",
+   "name": "run reaches the result view",
+   "pass": true,
+   "at_seconds": 29.4
+  },
+  {
+   "step": "8.7",
+   "name": "exactly three method cards",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.7",
+   "name": "card label: Q-learning — học từ trải nghiệm",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.7",
+   "name": "card label: Dijkstra — đường ít bước nhất",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.7",
+   "name": "card label: Greedy — bước gần mục tiêu nhất",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.7",
+   "name": "variants are shown",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.7",
+   "name": "first run says cache miss",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.8",
+   "name": "metric table has only the three methods",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.8",
+   "name": "metric table has rows",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.9",
+   "name": "a path is drawn for each method",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.10",
+   "name": "choke top-3 for each method",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.10",
+   "name": "choke note says clone, not real AD",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.11",
+   "name": "history lists the run",
+   "pass": true,
+   "at_seconds": 73.8
+  },
+  {
+   "step": "8.11",
+   "name": "reloading the analysis URL shows the stored result",
+   "pass": true,
+   "at_seconds": 82
+  },
+  {
+   "step": "8.12",
+   "name": "Export JSON downloads a file",
+   "pass": true,
+   "at_seconds": 82.3
+  },
+  {
+   "step": "8.12",
+   "name": "Export CSV downloads a file",
+   "pass": true,
+   "at_seconds": 82.4
+  },
+  {
+   "step": "8.12",
+   "name": "Export MD downloads a file",
+   "pass": true,
+   "at_seconds": 82.5
+  },
+  {
+   "step": "8.12",
+   "name": "downloaded JSON equals the API result",
+   "pass": true,
+   "at_seconds": 82.5
+  },
+  {
+   "step": "8.13",
+   "name": "re-uploading the same ZIP reuses the dataset without an error",
+   "pass": true,
+   "at_seconds": 82.7
+  },
+  {
+   "step": "8.13",
+   "name": "second run says cache hit, nothing trained",
+   "pass": true,
+   "at_seconds": 96.2
+  },
+  {
+   "step": "8.E",
+   "name": "no path shows a stable code and no result",
+   "pass": true,
+   "at_seconds": 152.2
+  },
+  {
+   "step": "8.E",
+   "name": "no spinner is left after the failure",
+   "pass": true,
+   "at_seconds": 152.2
+  },
+  {
+   "step": "8.14",
+   "name": "shows Return 50,56",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.14",
+   "name": "shows Return 37,79",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.14",
+   "name": "shows Return 42,81",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.14",
+   "name": "no A3 wording on /rl-final-results",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.15",
+   "name": "return vs Greedy reads \"Chưa xác nhận\", never a win",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.15",
+   "name": "evidence table has only the three methods",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.15",
+   "name": "strengths are listed",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.15",
+   "name": "limitations are listed",
+   "pass": true,
+   "at_seconds": 154.5
+  },
+  {
+   "step": "8.15",
+   "name": "9 figures load with real pixels",
+   "pass": true,
+   "at_seconds": 154.6
+  },
+  {
+   "step": "8.16",
+   "name": "evidence at 390px: no sideways page scroll",
+   "pass": true,
+   "at_seconds": 207.1
+  },
+  {
+   "step": "8.16",
+   "name": "result at 390px: no sideways page scroll",
+   "pass": true,
+   "at_seconds": 268.7
+  },
+  {
+   "step": "8.16",
+   "name": "form at 390px: no sideways page scroll",
+   "pass": true,
+   "at_seconds": 329.8
+  },
+  {
+   "step": "8.16",
+   "name": "evidence at 1440px: no sideways page scroll",
+   "pass": true,
+   "at_seconds": 391.6
+  },
+  {
+   "step": "8.16",
+   "name": "result at 1440px: no sideways page scroll",
+   "pass": true,
+   "at_seconds": 452.9
+  },
+  {
+   "step": "8.16",
+   "name": "form at 1440px: no sideways page scroll",
+   "pass": true,
+   "at_seconds": 514.1
+  },
+  {
+   "step": "8.X",
+   "name": "no uncaught JavaScript exception from app code in the whole session",
+   "pass": true,
+   "at_seconds": 573.8
+  },
+  {
+   "step": "8.X",
+   "name": "no HTTP 5xx in the whole session",
+   "pass": true,
+   "at_seconds": 573.8
+  }
+ ]
+}

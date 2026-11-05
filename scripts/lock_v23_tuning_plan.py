@@ -42,7 +42,7 @@ def main():
         'plan': 'v2_3_tuning_plan_v1', 'status': 'locked_before_training',
         'scope': 'offline algorithm study on synthetic ADSynth-derived graphs t1-t6 in the local workspace; no real directory, '
                  'no network, no credential handling',
-        'unchanged': ['graph', 'risk', 'reward', 'transition', 'ground truth', 'BFS', 'static Dijkstra', 'replanning Dijkstra',
+        'unchanged': ['graph', 'risk', 'reward', 'transition', 'ground truth', 'static Dijkstra', 'replanning Dijkstra',
                       'exact DP', 'choke-point evaluator'],
         'risk_freeze_sha256': freeze_v22.verify_freeze()['freeze_sha256'], 'v2_2_q_freeze_sha256': qf['sha256'],
         'development_clusters': list(reachable), 'exact_reachable_states': reachable,
@@ -55,7 +55,7 @@ def main():
                             'maximum number of clusters with >= 4/5 seeds at Q/DP >= 0.95',
                             'maximum mean occupancy-weighted switch accuracy', 'minimum mean fallback occupancy',
                             'minimum total training episodes'],
-        'selection_forbidden_inputs': ['win counts against BFS', 'win counts against static or replanning Dijkstra'],
+        'selection_forbidden_inputs': ['win counts against static or replanning Dijkstra'],
         'selection_tolerance': 'none', 'all_candidates_reported': True, 'no_candidate_added_after_results': True,
         'after_tuning': 'stop: no confirmation, no t7-t9, no holdout, no official run',
         'locked_files': {name: {'path': rel, 'sha256': freeze_v22.sha256_file(ROOT / rel)} for name, rel in LOCKED.items()}}

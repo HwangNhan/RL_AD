@@ -6,7 +6,7 @@ import pytest
 
 from rladpath.actions.action_model import build_action_candidates
 from rladpath.agents.qlearning import QLearningAgent
-from rladpath.baselines.bfs import check_reachability_bfs
+from rladpath.reachability import shortest_action_path
 from rladpath.env.attack_path_env import AttackPathEnv
 
 
@@ -185,13 +185,13 @@ def test_valid_histories_with_same_control_set_have_same_time_and_future_actions
 @pytest.mark.parametrize('budget,success,length,reward', [
     (1, False, 1, -1), (2, True, 2, 99), (3, True, 2, 99),
 ])
-def test_training_greedy_and_bfs_agree_on_the_same_finite_horizon(budget, success, length, reward):
+def test_training_greedy_and_planner_agree_on_the_same_finite_horizon(budget, success, length, reward):
     env = environment([('S', 'A'), ('A', 'T')], budget=budget)
     agent = QLearningAgent(env, gamma=0.9, ep_start=0, ep_min=0, seed=42)
     row = agent.train(1)[0]
     before = (snapshot(env), deepcopy(agent.q_table), agent.rng.getstate(), agent.epsilon)
     result = agent.evaluate()
-    reachable, path = check_reachability_bfs(env)
+    reachable, path = shortest_action_path(env)
     assert result['success'] is success and reachable is success and row['success'] is success
     assert result['path_length'] == row['episode_length'] == length
     assert result['total_reward'] == row['episode_return'] == reward

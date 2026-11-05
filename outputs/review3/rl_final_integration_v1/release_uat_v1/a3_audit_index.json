@@ -1,0 +1,1010 @@
+[
+ {
+  "path": "frontend/src/test/fixtures/grounded_v2_acl.json",
+  "hits": 8,
+  "action_model_mentions": 0,
+  "category": "ACTIVE_A3_ONLY"
+ },
+ {
+  "path": "scripts/rl_final_demo_audit.py",
+  "hits": 12,
+  "action_model_mentions": 0,
+  "category": "ACTIVE_A3_ONLY"
+ },
+ {
+  "path": "scripts/rl_final_demo_run.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "ACTIVE_A3_ONLY"
+ },
+ {
+  "path": "src/rladpath/actions/scaled_catalog.py",
+  "hits": 1,
+  "action_model_mentions": 2,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/data/dataset_config.py",
+  "hits": 8,
+  "action_model_mentions": 6,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/data/snapshot_importer.py",
+  "hits": 5,
+  "action_model_mentions": 0,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/data/snapshot_manifest.py",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/domain/capabilities.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/env/attack_path_env.py",
+  "hits": 2,
+  "action_model_mentions": 5,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/model_context.py",
+  "hits": 17,
+  "action_model_mentions": 0,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/risk.py",
+  "hits": 1,
+  "action_model_mentions": 2,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "src/rladpath/risk_profiles.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "GENERIC_SHARED"
+ },
+ {
+  "path": "configs/amendments/A1_reliability_v1/legacy_sources/src/rladpath/data/snapshot_importer.py",
+  "hits": 5,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/legacy_a3_20261018/README.md",
+  "hits": 15,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/legacy_a3_20261018/a3_acl_abuse.yaml",
+  "hits": 14,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/legacy_a3_20261018/a3_baseline.yaml",
+  "hits": 6,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/legacy_a3_20261018/a3_kerberoast.yaml",
+  "hits": 8,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/legacy_a3_20261018/a3_restored.yaml",
+  "hits": 7,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/reset_20261024/A3_REAL_V2_ACL_ABUSE.yaml",
+  "hits": 12,
+  "action_model_mentions": 1,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/reset_20261024/A3_REAL_V2_ACL_BASELINE.yaml",
+  "hits": 11,
+  "action_model_mentions": 1,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/reset_20261024/A3_REAL_V2_ACL_RESTORED.yaml",
+  "hits": 11,
+  "action_model_mentions": 1,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/reset_20261024/A3_REAL_V2_KERBEROAST_BASELINE.yaml",
+  "hits": 11,
+  "action_model_mentions": 1,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/reset_20261024/A3_REAL_V2_KERBEROAST_ENABLED.yaml",
+  "hits": 11,
+  "action_model_mentions": 1,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/reset_20261024/A3_REAL_V2_KERBEROAST_RESTORED.yaml",
+  "hits": 11,
+  "action_model_mentions": 1,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/archive/reset_20261024/mapping.json",
+  "hits": 18,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/CHOKE_POINT_GROUND_TRUTH_CONTRACT.md",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/EXPERIMENT_SCHEMA.md",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/JSON_TO_ATTACK_GRAPH.md",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/LEARNABILITY_ABLATION_REPORT.md",
+  "hits": 7,
+  "action_model_mentions": 5,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/QL_LEARNING_EVIDENCE.md",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/REVIEW2_DATA_TO_RL.md",
+  "hits": 11,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/REWARD_AUDIT_A3.md",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/WORKSPACE_ARCHIVE_INDEX.json",
+  "hits": 6,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/archive/ROADMAP_TO_A3_PRE_P0.md",
+  "hits": 7,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/refactor/REFACTOR_PLAN.md",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/refactor/REFACTOR_WALKTHROUGH.md",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/refactor/SOURCE_AUDIT.md",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/refactor/TEST_RESULTS_AFTER.md",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/refactor/TEST_RESULTS_BEFORE.md",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/training_walkthrough_20261026T152831Z/CHECKPOINT.md",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/training_walkthrough_20261026T152831Z/FULL_TRAINING_WALKTHROUGH.md",
+  "hits": 16,
+  "action_model_mentions": 2,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/training_walkthrough_20261026T152831Z/SOURCE_AND_EVIDENCE_MAP.md",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "docs/training_walkthrough_20261026T152831Z/UNVERIFIED_AND_INCONSISTENCIES.md",
+  "hits": 8,
+  "action_model_mentions": 0,
+  "category": "HISTORICAL_EVIDENCE"
+ },
+ {
+  "path": "configs/scenarios/a3_acl_addmember.yaml",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "configs/scenarios/a3_kerberoast_tgs.yaml",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "configs/scenarios/a3_real_v2_acl_addmember.yaml",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "configs/scenarios/a3_real_v2_acl_replication.yaml",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "configs/scenarios/a3_real_v2_kerberoast_tgs.yaml",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/integration/current-a3.test.ts",
+  "hits": 2,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/integration/export-fixture.test.ts",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/public/data/dataset_results.json",
+  "hits": 170,
+  "action_model_mentions": 14,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/adapters/validate-export.ts",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/components/CheckpointCSection.tsx",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/components/PaperEvidenceSection.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/components/QualityNotice.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/components/Review2Readiness.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/components/UploadWorkspace.tsx",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/pages/DataSourcesPage.tsx",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/pages/EvidencePage.tsx",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/pages/LegacyAnalysisWorkspacePage.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/pages/Review2Page.tsx",
+  "hits": 6,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/pages/SystemInfoPage.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/a3-context.test.ts",
+  "hits": 1,
+  "action_model_mentions": 4,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/checkpoint-c-scope.test.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/contract.test.ts",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/evidence-page.test.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/interactions.test.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/overview-and-report.test.tsx",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/phase2-unified-flow.test.tsx",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/project-ui.test.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/r3-contract.test.tsx",
+  "hits": 1,
+  "action_model_mentions": 4,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/release-gate-ux.test.tsx",
+  "hits": 17,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/review2-release.test.tsx",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/test/review2-ux.test.tsx",
+  "hits": 16,
+  "action_model_mentions": 10,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "frontend/src/utils/display.ts",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/archive_workspace.py",
+  "hits": 9,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/build_a3_evidence_bundle.py",
+  "hits": 33,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/build_a3_real_v2_registry.py",
+  "hits": 23,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/build_a3_review2_evidence.py",
+  "hits": 13,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/build_review2_release.py",
+  "hits": 21,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/capture_release_screenshots.ps1",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/compare_review2_snapshots.py",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/fix90_finish_integrity.py",
+  "hits": 13,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/fix90_finish_smoke.py",
+  "hits": 7,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/fix90_preflight.py",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/fix90_smoke.py",
+  "hits": 45,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/manual_stabilization_acceptance.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/manual_stabilization_handoff.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/r3_probes/rl_release_uat_a3_audit.py",
+  "hits": 18,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/r3_probes/rl_release_uat_dataset_audit.py",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/r3_probes/rl_release_uat_integrity.py",
+  "hits": 5,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/register_a3_real_v2.py",
+  "hits": 22,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/run_a3_choke_point_validation.py",
+  "hits": 29,
+  "action_model_mentions": 3,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/run_v2_a3.py",
+  "hits": 21,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/smoke_review2_live.py",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/survey_a3_tasks.py",
+  "hits": 5,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "scripts/verify_a3_v2_bundle.py",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "src/rladpath/api/service.py",
+  "hits": 13,
+  "action_model_mentions": 6,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "src/rladpath/benchmark/multi_path_benchmark.py",
+  "hits": 1,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "src/rladpath/evaluation/comparison_protocol.py",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "src/rladpath/experiment_v2/online.py",
+  "hits": 1,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "src/rladpath/experiment_v2/unified_v22.py",
+  "hits": 5,
+  "action_model_mentions": 4,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "src/rladpath/pipeline.py",
+  "hits": 4,
+  "action_model_mentions": 10,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "src/rladpath/review2_release.py",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/conftest.py",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/generated_evidence_fixtures/A3_20261018_01/dc/CaptureBaseline/powershell_transcript.txt",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/generated_evidence_fixtures/A3_20261018_01/dc/EnableACL/powershell_transcript.txt",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/generated_evidence_fixtures/A3_20261018_01/dc/RollbackACL/powershell_transcript.txt",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/generated_evidence_fixtures/A3_20261018_01/dc/VerifyRestored/verify_restored_output.json",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/generated_evidence_fixtures/A3_20261018_01/events/acl_abuse/security_events_4728_4729_5136.json",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/generated_evidence_fixtures/A3_20261018_01/events/kerberoast/security_events_4769.json",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/generated_evidence_fixtures/A3_20261018_01/evidence-manifest.json",
+  "hits": 27,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/synthetic_inputs.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a1_datasets.py",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_authenticated.py",
+  "hits": 0,
+  "action_model_mentions": 3,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_choke_point_validation.py",
+  "hits": 9,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_end_to_end_verification.py",
+  "hits": 18,
+  "action_model_mentions": 4,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_intake.py",
+  "hits": 9,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_model_goal_contract.py",
+  "hits": 5,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_pipeline_and_exporters.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_planners_and_replay.py",
+  "hits": 10,
+  "action_model_mentions": 2,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_real_v2_registry.py",
+  "hits": 9,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_a3_study_diagnostics.py",
+  "hits": 9,
+  "action_model_mentions": 6,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_action_model_version_enforcement.py",
+  "hits": 20,
+  "action_model_mentions": 12,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_active_workspace.py",
+  "hits": 16,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_adsynth_runner.py",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_auto_worker_lifecycle.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_choke_point_ground_truth_artifact.py",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_choke_point_ground_truth_contract.py",
+  "hits": 4,
+  "action_model_mentions": 6,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_dataset_deletion_fail_closed.py",
+  "hits": 2,
+  "action_model_mentions": 2,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_dataset_quarantine.py",
+  "hits": 4,
+  "action_model_mentions": 2,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_evidence_bundle.py",
+  "hits": 9,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_experiment_v2_a3.py",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_fixture_cleanup.py",
+  "hits": 6,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_hygiene_ui_quality.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_import_snapshot_cli.py",
+  "hits": 5,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_package_modes.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_performance_equivalence.py",
+  "hits": 1,
+  "action_model_mentions": 2,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_r3_checkpoint_a.py",
+  "hits": 4,
+  "action_model_mentions": 1,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_r3_pipeline_checkpoint_b.py",
+  "hits": 18,
+  "action_model_mentions": 4,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_registry_rebuild.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_review2_release.py",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_snapshot_importer.py",
+  "hits": 3,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_snapshot_manifest.py",
+  "hits": 4,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_strict_model_types.py",
+  "hits": 8,
+  "action_model_mentions": 3,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_training_policy.py",
+  "hits": 15,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_unified_auto_dataset_api.py",
+  "hits": 9,
+  "action_model_mentions": 4,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "tests/test_v22_unified.py",
+  "hits": 5,
+  "action_model_mentions": 0,
+  "category": "LEGACY_V22_DEPENDENCY"
+ },
+ {
+  "path": "configs/evaluation/adsynth_candidate_benchmark_a1_10.yaml",
+  "hits": 2,
+  "action_model_mentions": 1,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "configs/evaluation/adsynth_seed_stability_a1_9.yaml",
+  "hits": 1,
+  "action_model_mentions": 1,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "configs/evaluation/choke_point_ground_truth_contract.yaml",
+  "hits": 5,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "configs/templates/a3_snapshot.pending.yaml",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "configs/templates/lab_final.dataset.pending.yaml",
+  "hits": 1,
+  "action_model_mentions": 1,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "configs/v2_action_risk_a3.yaml",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/build_output_evidence_audit.py",
+  "hits": 40,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/evaluate_adsynth_seed_stability.py",
+  "hits": 2,
+  "action_model_mentions": 1,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/export_ui_results.py",
+  "hits": 2,
+  "action_model_mentions": 1,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/generate_choke_point_ground_truth.py",
+  "hits": 9,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/import_kap_dataset.py",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/import_snapshot.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/live_performance_runs.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/measure_persistence_performance.py",
+  "hits": 1,
+  "action_model_mentions": 1,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/organize_a1_dataset.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/package_a1.py",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/rebuild_registry.py",
+  "hits": 7,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/reward_grounded_v2_afterstate.py",
+  "hits": 2,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/run_legacy_regression.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ },
+ {
+  "path": "scripts/smoke_v22_controlled_live.py",
+  "hits": 1,
+  "action_model_mentions": 0,
+  "category": "UNCERTAIN"
+ }
+]

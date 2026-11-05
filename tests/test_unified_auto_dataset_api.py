@@ -101,6 +101,15 @@ def test_selected_dataset_auto_creates_one_run_without_intake(client, monkeypatc
         'source_filename': None, 'source_zip_sha256': None, 'dataset_id': 'DS',
         'dataset_reused': True, 'parent_run_id': None, 'stage': 'verifying_frozen_config',
         'workflow': 'registered_dataset', 'started_at': manifest['started_at'],
+        # GD8: the default Auto strategy is recorded (additive keys only) and has no absolute workflow deadline
+        'selection_strategy': 'auto_exhaustive', 'selector_version': 'auto-exhaustive-v1',
+        'candidate_universe_version': 'candidate-universe-v1', 'no_absolute_deadline': True,
+        'commit_margin_seconds': 60.0, 'startup_grace_seconds': api.AUTO_TIMEOUT_SECONDS,
+        # GD9: continuous search; the ladder sizes ONE slice, it is not a retry ceiling
+        'search_engine_version': 'resumable-layered-v1', 'checkpoint_schema': 'rladpath-search-checkpoint-v1', 'continuous_search': True,
+        'slice_limits': [{'round': 1, 'max_states': 20000, 'max_seconds': 8.0}],
+        # GD9.1: every candidate is analysed to the end, subtask by subtask
+        'full_candidate_analysis': True, 'analysis_stages': ['reachability', 'routes', 'adaptive_gate', 'choke_points'],
     }
     assert manifest['started_at']
     assert not list(run_dir.glob('*.zip')) and not (run_dir / 'snapshot').exists()
@@ -111,7 +120,7 @@ def test_selected_dataset_auto_creates_one_run_without_intake(client, monkeypatc
     assert payload == {
         'datasetId': 'DS', 'configPath': str(config_path), 'root': str(api.ROOT),
         'sourceFilename': None, 'sourceZipSha256': None,
-        'datasetReused': True, 'parentRunId': None, 'workflow': 'registered_dataset',
+        'datasetReused': True, 'parentRunId': None, 'workflow': 'registered_dataset', 'selectionStrategy': 'auto_exhaustive',
     }
     history = http.get('/api/analysis/history').json()['runs']
     assert any(item['runId'] == row['runId'] and item['status'] == 'running' for item in history)
@@ -251,3 +260,34 @@ def test_service_source_contains_no_known_mojibake_tokens():
     source = Path(api.__file__).read_text(encoding='utf-8')
     for token in ('Bá»', 'khÃ', 'Ä‘', 'Æ'):
         assert token not in source, f'mojibake token remains: {token}'
+
+
+def test_a_deep_run_records_its_depth_deadline_and_watchdog_and_passes_depth_to_the_worker(client):
+    http, calls, _, tmp_path = client
+    response = post_auto(http, {'datasetId': 'DS', 'analysisDepth': 'deep'})
+    assert response.status_code == 202, response.text
+    row = response.json()
+    assert row['analysisDepth'] == 'deep' and row['timeoutSeconds'] == 14520.0
+    manifest = json.loads((tmp_path / 'analysis_runs' / row['runId'] / 'manifest.json').read_text(encoding='utf-8'))
+    assert manifest['analysis_depth'] == 'deep' and manifest['workflow_deadline_seconds'] == 14400.0
+    assert manifest['commit_margin_seconds'] == 120.0 and manifest['watchdog_seconds'] == 14520.0
+    assert calls[0][2]['analysisDepth'] == 'deep'
+
+
+def test_an_unknown_analysis_depth_is_a_422_and_creates_no_run(client):
+    http, calls, _, tmp_path = client
+    assert post_auto(http, {'datasetId': 'DS', 'analysisDepth': 'turbo'}).status_code == 422
+    assert calls == [] and not (tmp_path / 'analysis_runs').exists()
+
+
+def test_cancel_endpoint_marks_a_running_run_and_refuses_a_finished_one(client):
+    http, calls, _, tmp_path = client
+    row = post_auto(http, {'datasetId': 'DS', 'analysisDepth': 'deep'}).json()
+    run_dir = tmp_path / 'analysis_runs' / row['runId']
+    cancelled = http.post(f"/api/analysis/{row['runId']}/cancel")
+    assert cancelled.status_code == 202 and cancelled.json()['cancelRequested'] is True
+    assert (run_dir / 'cancel.requested').is_file()
+    assert http.post('/api/analysis/' + 'f' * 32 + '/cancel').status_code == 404
+    (run_dir / 'result.json').write_text('{}', encoding='utf-8')
+    api.AUTO_PROCS.clear()
+    assert http.post(f"/api/analysis/{row['runId']}/cancel").status_code == 409

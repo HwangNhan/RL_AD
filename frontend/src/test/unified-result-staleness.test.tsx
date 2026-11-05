@@ -18,7 +18,7 @@ function result(runId:string,datasetId:string,overrides:Record<string,unknown> =
     dataset:{dataset_id:datasetId,entry:'U',entry_name:`ENTRY_${datasetId}`,target:'G',
              target_name:`TARGET_${datasetId}`,goal_mode:'OBJECT_CONTROL',horizon:8},
     integrity:{risk_frozen:true,q_frozen:true},graph_summary:{nodes:2,edges:1},
-    routes:[{method:'bfs',hops:1,steps:[{action_id:'a1',type:'CONTROL_OBJECT',capability:'GenericAll',
+    routes:[{method:'shortest_hops',hops:1,steps:[{action_id:'a1',type:'CONTROL_OBJECT',capability:'GenericAll',
       source_id:'U',source_name:'U',target_id:'G',target_name:'G'}]}],
     adaptive_gate:{pass:false,reasons:['fewer_than_2_route_groups'],uses_q_table_or_outcomes:false},
     methods:{},choke_points:[],limitations:['x'],artifact_manifest:{result_path:'p'},
@@ -103,9 +103,9 @@ it('names the method behind the primary route and prefers Q-learning when presen
     adaptive_gate:{pass:true,reasons:[],uses_q_table_or_outcomes:false},
     methods:{q_learning:{role:'learner',objective:'maximize_discounted_state_dependent_return',
       expected_return:30,replay_valid:true}},
-    win_tie_loss:{bfs:{win:5,tie:0,loss:0,seeds:5}},
+    win_tie_loss:{},
     routes:[
-      {method:'bfs',hops:1,steps:[{action_id:'b',type:'T',source_id:'U',source_name:'U',target_id:'G',target_name:'G'}]},
+      {method:'shortest_hops',hops:1,steps:[{action_id:'b',type:'T',source_id:'U',source_name:'U',target_id:'G',target_name:'G'}]},
       {method:'q_learning',hops:2,steps:[{action_id:'q',type:'T',source_id:'U',source_name:'U',target_id:'G',target_name:'G'}]},
     ],
   })

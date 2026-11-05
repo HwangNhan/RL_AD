@@ -73,24 +73,23 @@ def analyze(env, seeds=(42,43,44,45,46), episodes=500, cost_config=None,
             max_states=2000, max_seconds=2, max_paths=25, training_seconds=20,
             remediation_limit=3, alpha=.1, gamma=.9, epsilon_start=1,
             epsilon_min=.05, epsilon_decay=.995,
-            path_methods=('survey','bfs','dijkstra','untrained','random','trained'), model_sink=None,
+            path_methods=('survey','dijkstra','untrained','random','trained'), model_sink=None,
             exploration_strategy=None, reverse_episode_replay=None):
     if not seeds or len(set(seeds))!=len(seeds) or episodes<1 or training_seconds<=0:
         raise ValueError('Distinct nonempty seeds, positive episodes and training budget required')
     costs=checked_costs(env,cost_config);clock=perf_counter()
-    if not path_methods or set(path_methods)-{'survey','bfs','dijkstra','untrained','random','trained'}:
+    if not path_methods or set(path_methods)-{'survey','dijkstra','untrained','random','trained'}:
         raise ValueError('Unknown or empty path sampling methods')
     def make_env(graph=None, actions=None):
         return env.clone(graph, actions) if hasattr(env, 'clone') else AttackPathEnv(
             graph or env.G, actions or env.actions_dict, env.entry_node, env.target_node, env.max_steps, env.goal_mode,
             goal_spec=getattr(env, 'goal_spec', None), action_model_version=getattr(env, 'action_model_version', None)
         )
-    bfs=plan(env,'bfs',cost_config,max_states,max_seconds)
     dijkstra=plan(env,'dijkstra',cost_config,max_states,max_seconds)
     trainability=survey(env,max_states,max_seconds,max_paths)
     trainability.update(graph_nodes=env.G.number_of_nodes(),graph_edges=env.G.number_of_edges(),
-                        action_candidates=len(env.actions_dict),bfs=bfs)
-    for result in (bfs,dijkstra):
+                        action_candidates=len(env.actions_dict),dijkstra=dijkstra)
+    for result in (dijkstra,):
         if result['reachable'] is True:result['score']=score_path(env,result['path'],cost_config,gamma)
     records=[];agents={}
     state_record=lambda state:state.to_canonical() if hasattr(state,'to_canonical') else sorted(state)
@@ -170,7 +169,7 @@ def analyze(env, seeds=(42,43,44,45,46), episodes=500, cost_config=None,
             row['status']='failed';row['error']={'type':type(exc).__name__,'message':str(exc)}
     trainability.update(seeds_evaluated=len(records),records=records)
     paths=list(trainability['paths']) if 'survey' in path_methods else []
-    for method,result in [('bfs',bfs),('dijkstra',dijkstra)]:
+    for method,result in [('dijkstra',dijkstra)]:
         if method in path_methods and result['reachable'] is True:paths.append(result['path'])
     for record in records:
         for method in ('random','untrained','trained'):
@@ -204,14 +203,13 @@ def analyze(env, seeds=(42,43,44,45,46), episodes=500, cost_config=None,
         sim_costs={'version':(cost_config or {}).get('version','unit-action-v1'),
                    'units':(cost_config or {}).get('units','modeled action'),
                    'by_action':{aid:costs[aid] for aid in sim_actions if aid in costs}}
-        after_bfs=plan(sim_env,'bfs',sim_costs,max_states,max_seconds)
         after_dijkstra=plan(sim_env,'dijkstra',sim_costs,max_states,max_seconds)
-        for result in (after_bfs,after_dijkstra):
+        for result in (after_dijkstra,):
             if result['reachable'] is True:result['score']=score_path(sim_env,result['path'],sim_costs,gamma)
-        if after_bfs['reachable'] is None:conclusion='inconclusive'
-        elif after_bfs['reachable'] is True:conclusion='alternative_found'
-        elif bfs['reachable'] is True:conclusion='blocked_within_horizon'
-        elif bfs['reachable'] is False:conclusion='already_unreachable'
+        if after_dijkstra['reachable'] is None:conclusion='inconclusive'
+        elif after_dijkstra['reachable'] is True:conclusion='alternative_found'
+        elif dijkstra['reachable'] is True:conclusion='blocked_within_horizon'
+        elif dijkstra['reachable'] is False:conclusion='already_unreachable'
         else:conclusion='before_inconclusive'
         survived=0
         for path in ranking['validated_paths']:
@@ -229,7 +227,7 @@ def analyze(env, seeds=(42,43,44,45,46), episodes=500, cost_config=None,
         simulations.append({'candidate':candidate,'candidate_id':candidate['id'],'kind':candidate['kind'],
                             'scope':scope,'simulation_only':True,'change':intervention['change'],
                             'equivalent_candidate_ids':intervention['aliases'],
-                            'before_bfs':bfs,'before_dijkstra':dijkstra,'after_bfs':after_bfs,'bfs_after':after_bfs,
+                            'before_dijkstra':dijkstra,
                             'after_dijkstra':after_dijkstra,'conclusion':conclusion,
                             'sample_replay':{'total':ranking['unique_paths'],'survived':survived,
                                              'invalidated':ranking['unique_paths']-survived},
@@ -280,7 +278,7 @@ def analyze(env, seeds=(42,43,44,45,46), episodes=500, cost_config=None,
                 'reverse_episode_replay':rev_replay,'reverse_replay_enabled':rev_replay,
                 'reverse_replay_passes':1 if rev_replay else 0,'replay_mode':'reverse_episode' if rev_replay else 'none',
             },
-            'objective_note':'BFS minimizes action count; Dijkstra additive cost; Q-learning discounted R1. Compare objectives explicitly.',
+            'objective_note':'Dijkstra additive cost; Q-learning discounted R1. Compare objectives explicitly.',
             'comparison_protocol':{'shared_scope':scope,'gamma':gamma,
                 'rewards':{'goal':env.GOAL_REWARD,'step':env.STEP_PENALTY,
                            'dead_end':env.DEAD_END_PENALTY,'invalid_action':env.INVALID_ACTION_PENALTY},
@@ -288,10 +286,10 @@ def analyze(env, seeds=(42,43,44,45,46), episodes=500, cost_config=None,
                 'compute_budget_note':'Planner state/time caps and RL episode/training-time caps are separate; no equal-compute or superiority claim'},
             'comparison':{
                 'valid': False,
-                'reason': 'BFS/Dijkstra tối ưu số bước/chi phí tĩnh; Q-learning tối ưu discounted return; chưa cùng evaluation contract.'
+                'reason': 'Dijkstra tối ưu chi phí tĩnh; Q-learning tối ưu discounted return; chưa cùng evaluation contract.'
             },
             'representative_policy_selection': rep_sel,
-            'modeled_detection_risk':None,'bfs':bfs,'dijkstra':dijkstra,'trainability':trainability,
+            'modeled_detection_risk':None,'dijkstra':dijkstra,'trainability':trainability,
             'runs':records,'summary':summaries,'security_choke_points':ranking,'remediation':simulations,
             'independent_interventions_simulated':len(simulations),
             'episodes_to_convergence':None,'analysis_seconds':perf_counter()-clock,

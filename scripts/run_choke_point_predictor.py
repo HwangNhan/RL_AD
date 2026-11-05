@@ -34,12 +34,12 @@ SOURCE_FILES = ('src/rladpath/evaluation/choke_point_predictor.py', 'src/rladpat
                 'src/rladpath/evaluation/choke_point_ground_truth.py', 'src/rladpath/agents/qlearning.py',
                 'src/rladpath/rewards.py', 'src/rladpath/actions/action_model.py',
                 'src/rladpath/env/attack_path_env.py', 'src/rladpath/planning.py', 'scripts/run_choke_point_predictor.py')
-MAIN_METHODS = ('q_learning', 'bfs', 'dijkstra')
-VARIANTS = ('bfs_k3', 'dijkstra_k3')
+MAIN_METHODS = ('q_learning', 'dijkstra')
+VARIANTS = ('dijkstra_k3',)
 DIJKSTRA_RATIONALE = ('type-weighted-v1 is a modeled static cost, not a measurement: session-credential and roasting '
                       'actions are weighted above direct control and access actions because they need an existing '
                       'session or a cracking step. The project has no measured risk (unit-action-v1 is its only canonical '
-                      'cost, and it makes Dijkstra equal BFS). Sensitivity is run on train/development only.')
+                      'cost, and it makes hop count and cost coincide). Sensitivity is run on train/development only.')
 SENSITIVITY = {
     'unit-action-v1': {'version': 'unit-action-v1', 'units': 'modeled action', 'by_type': {}},
     'type-weighted-v1': pr.DIJKSTRA_COSTS,
@@ -98,7 +98,7 @@ def train_agent(env, seed, settings):
 def predict_task(env, task, config, with_sensitivity):
     q, planners = config['q_learning'], config['planners']
     main, diagnostics, sensitivity = [], [], []
-    for algorithm in ('bfs', 'dijkstra'):
+    for algorithm in ('dijkstra',):
         main.append(pr.planner_prediction(env, task['task_id'], algorithm, config['weights'],
                                           planners['max_states'], planners['max_seconds']))
         diagnostics.append(pr.planner_k_diverse_prediction(env, task['task_id'], algorithm, planners['k_paths'],

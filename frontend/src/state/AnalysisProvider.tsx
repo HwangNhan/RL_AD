@@ -10,7 +10,7 @@ function restored():Selection {
     const raw:unknown=JSON.parse(localStorage.getItem('rl-adpath-selection-v2')??'null')
     if(raw&&typeof raw==='object') {
       const v=raw as Record<string,unknown>
-      return {...blank,...Object.fromEntries(Object.entries(v).filter(([k,val])=>k in blank&&typeof val==='string')),algorithm:['qlearning','bfs','dijkstra'].includes(String(v.algorithm))?v.algorithm as Selection['algorithm']:'qlearning'}
+      return {...blank,...Object.fromEntries(Object.entries(v).filter(([k,val])=>k in blank&&typeof val==='string')),algorithm:['qlearning','dijkstra'].includes(String(v.algorithm))?v.algorithm as Selection['algorithm']:'qlearning'}
     }
   } catch { /* Corrupt or unavailable storage uses explicit defaults. */ }
   return blank

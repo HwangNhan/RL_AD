@@ -4,7 +4,7 @@ test_split_labels_generated: false
 purpose: Independent labels for predicted choke points. Evidence for prediction quality, never remediation.
 
 independence:
-  forbidden_label_sources: [bfs, dijkstra, q_learning]
+  forbidden_label_sources: [dijkstra, q_learning]
   label_source: exact_action_state_enumeration
   environment: original AttackPathEnv, original action model, declared horizon
   graph_mutation: never; every counterfactual dependency validation runs on a clone
@@ -17,7 +17,7 @@ candidate_identity:
   optional: [capability, qualifier.object_type, qualifier.property_guid]
   stable_object_identifiers: true
   normalized: true
-  same_normalizer_for: [q_learning, bfs, dijkstra]
+  same_normalizer_for: [q_learning, dijkstra]
   subtype_meaning:
     permission_dependency: source permission or relation consumed by an action (ACL right, AdminTo, HasSession, DCSync)
     observed_relation: graph MemberOf edge used as a membership witness
@@ -93,7 +93,7 @@ metrics:
     seed_stability: 0.90
 
 comparison_scorer:
-  methods: [q_learning, bfs, dijkstra]
+  methods: [q_learning, dijkstra]
   shared: [graph, entry, target, horizon, action_model, top_k, ground_truth, max_paths, replay_contract, candidate_normalizer]
   features: [coverage, visit_frequency, centrality]
   initial_weights: {coverage: 0.60, visit_frequency: 0.25, centrality: 0.15}

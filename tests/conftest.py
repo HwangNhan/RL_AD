@@ -1,4 +1,6 @@
 """Explicit current-workspace profile; historical assertions remain in their original files."""
+import os
+import tempfile
 import sys
 from pathlib import Path
 
@@ -11,6 +13,13 @@ HISTORICAL_MODULES={
     'test_package_modes.py','test_experiment_readiness.py',
 }
 HISTORICAL_CASES={'tests/test_snapshot_importer.py::test_existing_a1_zip_is_read_only_and_loader_compatible'}
+# The final grounded-v2 path only. Run with: python scripts/run_grounded_release_tests.py
+GROUNDED_RELEASE_MODULES={
+    'test_grounded_release_integrity.py','test_grounded_release_portability.py','test_grounded_release_flow.py','test_grounded_release_line_endings.py',
+    'test_grounded_v2_integration.py','test_reward_grounded_v2.py','test_grounded_transition_v2.py',
+    'test_grounded_policy_fairness_v2.py','test_grounded_telemetry_v2.py','test_traditional_baselines_v1.py',
+    'test_choke_ranking_v1.py','test_choke_ranking_advantage_v1.py',
+}
 
 
 def pytest_addoption(parser):
@@ -19,6 +28,10 @@ def pytest_addoption(parser):
 
 
 def pytest_configure(config):
+    # Derived data-quality reports must not land in the real outputs tree while tests read dataset summaries.
+    os.environ.setdefault('RLADPATH_DATA_QUALITY_DIR',tempfile.mkdtemp(prefix='rladpath-data-quality-'))
+    os.environ.setdefault('RLADPATH_RECOVER_ON_STARTUP','0')  # app startup must not rewrite real run directories
+    config.addinivalue_line('markers','grounded_release: active grounded-v2 release path (scripts/run_grounded_release_tests.py)')
     (ROOT/'.runtime').mkdir(exist_ok=True)
     sys.pycache_prefix=str(ROOT/'.runtime/pycache')
 
@@ -28,6 +41,9 @@ def pytest_ignore_collect(collection_path,config):
 
 
 def pytest_collection_modifyitems(config,items):
+    import pytest
+    for item in items:
+        if item.path.name in GROUNDED_RELEASE_MODULES:item.add_marker(pytest.mark.grounded_release)
     if config.getoption('--profile')!='workspace':return
     legacy=[item for item in items if item.nodeid in HISTORICAL_CASES]
     if legacy:

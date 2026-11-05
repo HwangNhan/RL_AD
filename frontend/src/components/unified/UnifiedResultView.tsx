@@ -2,14 +2,15 @@ import {lazy,Suspense,useState} from 'react'
 import {AlertTriangle,CheckCircle2,HelpCircle,Info,ShieldCheck} from 'lucide-react'
 import {useDisplayMode} from '@/state/display-mode'
 import {
-  analysisLevelLabel,diagnosticCandidateOf,formatGateReason,gateText,hasSelectedTask,NO_TASK_MESSAGE,taskStatusOf,methodObjectiveLabel,num,NO_DATA,pct,roleLabel,shortHash,UNIFIED_CONTRACT,
-  type Route,type UnifiedResult,
+  analysisLevelLabel,chokeKnown,diagnosticCandidateOf,evidenceLevelOf,evidenceLevelText,formatGateReason,gateText,hasSelectedTask,NO_TASK_MESSAGE,taskStatusOf,methodObjectiveLabel,num,NO_DATA,pct,roleLabel,shortHash,UNIFIED_CONTRACT,
+  type ResultCoverage,type Route,type UnifiedResult,
 } from '@/services/unified-analysis'
 import ChokePointList from './ChokePointList'
+import {coverageHeadline,coverageSentence,legacyCoverageSentence,routeCountText,type RouteCountInfo} from '@/services/survey-language'
 // Cytoscape is heavy: keep it in its own chunk so the result page does not pay for it until the graph tab opens.
 const UnifiedResultGraph = lazy(() => import('./UnifiedResultGraph'))
 
-const METHOD_ORDER = ['q_learning','bfs','dijkstra','replanning_dijkstra','exact_dp']
+const METHOD_ORDER = ['q_learning','dijkstra','replanning_dijkstra','exact_dp']
 const DASH = '—'
 
 type Tab = 'overview'|'graph'|'training'|'choke'|'comparison'|'risk'|'remediation'|'evidence'
@@ -39,6 +40,9 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
   const focusChoke = (key:string) => { setFocus(key);setTab('graph') }
 
   return <div className="space-y-4" data-testid="unified-result">
+    {research&&<p className="notice text-xs text-neutral" data-testid="v23-research-note">
+      V2.3 capacity-scaled training được bảo lưu dưới dạng thử nghiệm và chưa được promote vì confirmation gate chưa đạt.
+    </p>}
     <div className="result-header">
       <h2 className="text-lg font-semibold">{LEVEL_HEADLINE[result.analysis_level] ?? result.analysis_level}</h2>
       {hasSelectedTask(result) ? <p className="text-sm mt-1">
@@ -96,13 +100,78 @@ function SurveySummary({result}:{result:UnifiedResult}) {
   const receipt = result.task_selection
   if (!receipt) return null
   const count = (value:number|undefined) => typeof value === 'number' ? value.toLocaleString('vi-VN') : DASH
-  return <dl className="locked-fields" data-testid="survey-summary" aria-label="Tóm tắt khảo sát">
-    <div><dt>Đã xét</dt><dd>{count(receipt.candidate_pairs_considered)}</dd></div>
-    <div><dt>Hoàn tất</dt><dd>{count(receipt.complete_pairs)}</dd></div>
-    <div><dt>Có đường</dt><dd>{count(receipt.reachable_pairs)}</dd></div>
-    <div><dt>Chưa kết luận</dt><dd>{count(receipt.inconclusive_pairs)}</dd></div>
-    <div><dt>Chưa xét</dt><dd>{count(receipt.unvisited_pairs)}</dd></div>
-  </dl>
+  const partial = receipt.selection_scope === 'partial' || (receipt.selection_scope === undefined &&
+    ((receipt.inconclusive_pairs ?? 0) > 0 || (receipt.unvisited_pairs ?? 0) > 0))
+  const exhaustive = receipt.coverage?.exhaustive
+  // The sentence follows what is actually left: a legacy shortlist receipt and an exhaustive one are worded from their own counters.
+  const surveySentence = exhaustive ? coverageSentence(exhaustive,{taskSelected:taskStatusOf(result) !== 'not_selected'})
+    : legacyCoverageSentence(partial ? 'partial' : 'complete',receipt.unvisited_pairs,receipt.inconclusive_pairs,receipt.not_evaluated_pairs)
+  return <div className="space-y-2" data-testid="survey-summary">
+    <p className={partial ? 'notice warning' : 'notice'} data-testid="selection-coverage">
+      {surveySentence}
+    </p>
+    <dl className="locked-fields" aria-label="Tóm tắt khảo sát">
+      <div><dt>Đã xét</dt><dd>{count(receipt.candidate_pairs_considered)}</dd></div>
+      <div><dt>Hoàn tất</dt><dd>{count(receipt.complete_pairs)}</dd></div>
+      <div><dt>Có đường</dt><dd>{count(receipt.reachable_pairs)}</dd></div>
+      <div><dt>Chưa kết luận</dt><dd>{count(receipt.inconclusive_pairs)}</dd></div>
+      <div><dt>Chưa xét</dt><dd>{count(receipt.unvisited_pairs)}</dd></div>
+      <div><dt>Chưa đánh giá trong pool</dt><dd>{count(receipt.not_evaluated_pairs)}</dd></div>
+      <div><dt>Timeout</dt><dd>{count(receipt.timeout_pairs)}</dd></div>
+      <div><dt>Giới hạn state</dt><dd>{count(receipt.state_limit_pairs)}</dd></div>
+    </dl>
+  </div>
+}
+
+function CoverageTiers({result}:{result:UnifiedResult}) {
+  const receipt = result.task_selection
+  const coverage:ResultCoverage = result.coverage ?? {}
+  // Legacy artifacts carry the shortlist numbers on the receipt itself; the universe is simply unknown for them.
+  const shortlist = coverage.shortlist ?? {shortlisted:receipt?.shortlisted_pairs,considered:receipt?.candidate_pairs_considered}
+  const universe = coverage.universe ?? {pairs_generated:receipt?.pairs_generated}
+  const count = (value:number|undefined|null) => typeof value === 'number' ? value.toLocaleString('vi-VN') : DASH
+  const level = evidenceLevelOf(result)
+  const selectedText = taskStatusOf(result) === 'not_selected'
+    ? (level === 'verified_path_partial' ? evidenceLevelText.verified_path_partial : evidenceLevelText.scalable_summary)
+    : level === 'exact' ? 'Task được chọn đã hoàn tất exact.' : evidenceLevelText[level]
+  const exhaustive = receipt?.coverage?.exhaustive
+  if (exhaustive) return <div className="space-y-1 text-sm" data-testid="coverage-tiers">
+    <p data-testid="coverage-selected"><strong>Task được chọn:</strong> {selectedText}</p>
+    <p data-testid="coverage-universe"><strong>Vũ trụ ứng viên:</strong> {coverageHeadline(exhaustive)} — {count(exhaustive.exact_checked)}/{count(exhaustive.universe_pairs)} cặp đã được kiểm tra exact;
+      {' '}{count(exhaustive.complete_reachable)} có đường, {count(exhaustive.complete_unreachable)} không có đường (hoàn tất), {count(exhaustive.ladder_exhausted)} hết thang vẫn chưa kết luận.</p>
+    <p data-testid="coverage-retry"><strong>Thử lại:</strong> {count(exhaustive.retry_attempts)} lượt thử lại{receipt?.selected_is_best_so_far ? ' · kết quả hiện tại mới là best_so_far' : ''}.</p>
+  </div>
+  return <div className="space-y-1 text-sm" data-testid="coverage-tiers">
+    <p data-testid="coverage-selected"><strong>Task được chọn:</strong> {selectedText}</p>
+    <p data-testid="coverage-shortlist"><strong>Shortlist:</strong> {count(shortlist.considered)}/{count(shortlist.shortlisted)} ứng viên shortlist đã được khảo sát.</p>
+    <p data-testid="coverage-universe"><strong>Toàn bộ ứng viên:</strong> {typeof universe.pairs_generated === 'number'
+      ? `Shortlist đại diện cho ${count(shortlist.considered)}/${count(universe.pairs_generated)} cặp ứng viên đã sinh.`
+      : DASH}</p>
+  </div>
+}
+
+function RetryNote({result}:{result:UnifiedResult}) {
+  const receipt = result.task_selection
+  const pending = receipt?.retry_pending_count ?? 0
+  if (!receipt || (pending <= 0 && receipt.selection_final !== false)) return null
+  return <div className="notice warning text-sm space-y-1" data-testid="retry-pending">
+    {receipt.selection_final === false && <p>Lựa chọn task chưa cuối cùng: còn ứng viên có dấu hiệu thích ứng đang chờ kiểm tra sâu hơn.</p>}
+    {pending > 0 && <p>{pending.toLocaleString('vi-VN')} ứng viên chưa kết luận cần kiểm tra sâu hơn
+      {receipt.retry_policy?.deep_execution === false ? ' (kiểm tra sâu chưa chạy trong profile hiện tại)' : ''}.
+      Chưa kết luận không đồng nghĩa với việc không tồn tại đường hoặc cơ hội thích ứng.</p>}
+  </div>
+}
+
+function VerifiedRoutePanel({result}:{result:UnifiedResult}) {
+  const route = result.verified_route
+  if (!route) return null
+  return <div data-testid="verified-route" className="space-y-1">
+    <h3 className="font-semibold text-sm">Đường đã xác minh bằng replay</h3>
+    <p className="text-xs text-neutral">{route.entry_name ?? route.entry ?? NO_DATA} → {route.target_name ?? route.target ?? NO_DATA}.
+      {' '}Route đã replay thành công trong môi trường mô phỏng nhưng chưa chứng minh là đường ngắn nhất hay tối thiểu,
+      vì chưa liệt kê hết các đường.</p>
+    <RouteSteps route={{method:'replay đã xác minh',hops:route.hops,steps:route.steps}}/>
+  </div>
 }
 
 function LevelNotice({result}:{result:UnifiedResult}) {
@@ -130,8 +199,13 @@ function Overview({result,research,onFocus}:{result:UnifiedResult;research:boole
   const top = hard[0]
   const q = result.methods.q_learning
   const level = result.analysis_level
-  const selected = result.task_selection?.selected as {route_count?: number} | undefined
-  const routeCount = typeof selected?.route_count === 'number' ? selected.route_count : undefined
+  const selected = result.task_selection?.selected as RouteCountInfo | undefined
+  // The auto selector records the exact route count in its receipt; an explicit task has no selector, so the analyzer's own
+  // exact count (successful minimal paths of the selected task) is used, and only when the ground truth is complete.
+  const analyzerCount = result.ground_truth_status === 'complete' ? result.remediation_analysis?.baseline_paths : undefined
+  const routeCount = typeof selected?.route_count === 'number' ? selected.route_count
+    : typeof analyzerCount === 'number' ? analyzerCount : undefined
+  const routeText = routeCountText(selected)
   const primary = primaryRoute(result)
   return <section className="detail-card space-y-3"
     data-testid={level === 'adaptive_comparison' ? 'level-adaptive-comparison'
@@ -142,14 +216,24 @@ function Overview({result,research,onFocus}:{result:UnifiedResult;research:boole
       {/* routes[] holds one entry per METHOD, so its length is not the number of attack paths. The real count
           is the minimal-route count the selected task was verified with. */}
       <div><dt>Đường tấn công</dt><dd data-testid="route-count">
-        {typeof routeCount === 'number' ? `${routeCount} tuyến` : NO_DATA}</dd></div>
-      <div><dt>Nút thắt đã kiểm chứng</dt><dd>{taskStatusOf(result) === 'not_selected' || (level === 'inconclusive' && hard.length === 0) ? 'Chưa kết luận' : hard.length}</dd></div>
+        {typeof selected?.route_count === 'number' && routeText.label ? routeText.label
+          : typeof routeCount === 'number' ? `${routeCount} tuyến`
+          : result.verified_route ? '1 đường đã xác minh (chưa liệt kê đủ)' : NO_DATA}
+        {routeText.note && <small className="text-xs text-neutral block" data-testid="route-count-note">{routeText.note}</small>}</dd></div>
+      <div><dt>Nút thắt đã kiểm chứng</dt><dd>{chokeKnown(result) && !(level === 'inconclusive' && hard.length === 0) ? hard.length : 'Chưa kết luận'}</dd></div>
       <div><dt>Cơ hội thích ứng</dt><dd>{gateText(result)}</dd></div>
       {level === 'adaptive_comparison' && <div><dt>Q/DP</dt><dd>{num(q?.qOverDp)}</dd></div>}
       {level === 'adaptive_comparison' && <div><dt>Replay</dt>
         <dd>{q?.replay_valid === undefined ? NO_DATA : q.replay_valid ? 'Hợp lệ' : 'Không hợp lệ'}</dd></div>}
     </dl>
-    {taskStatusOf(result) === 'not_selected' && <SurveySummary result={result}/>}
+    <p className={evidenceLevelOf(result) === 'exact' ? 'notice' : 'notice warning'} data-testid="evidence-level">
+      {evidenceLevelText[evidenceLevelOf(result)]}</p>
+    <p className="text-xs text-neutral" data-testid="graph-stats">Graph: {result.graph_summary?.nodes?.toLocaleString('vi-VN') ?? DASH} node
+      {' · '}{result.graph_summary?.edges?.toLocaleString('vi-VN') ?? DASH} cạnh</p>
+    <VerifiedRoutePanel result={result}/>
+    <CoverageTiers result={result}/>
+    <RetryNote result={result}/>
+    {result.task_selection && <SurveySummary result={result}/>}
     {top && <p className="text-sm">Nút thắt quan trọng nhất:{' '}
       <strong>{top.identity.source_name ?? top.identity.source} → {top.identity.target_name ?? top.identity.target}</strong>
       {' '}({top.identity.capability || top.identity.relation}){' '}
@@ -171,7 +255,7 @@ function Overview({result,research,onFocus}:{result:UnifiedResult;research:boole
 }
 
 /** Which route to show first: the learned policy when there is one, then the planners, then whatever exists. */
-const PRIMARY_ROUTE_ORDER = ['q_learning','replanning_dijkstra','dijkstra','bfs']
+const PRIMARY_ROUTE_ORDER = ['q_learning','replanning_dijkstra','dijkstra']
 
 function primaryRoute(result:UnifiedResult):Route|undefined {
   for (const method of PRIMARY_ROUTE_ORDER) {
@@ -235,7 +319,7 @@ function Comparison({result}:{result:UnifiedResult}) {
       Q-learning và baseline đã được chạy để cung cấp bằng chứng đồ án, nhưng adaptive gate không đạt; kết quả này
       chỉ mang tính thăm dò và không được dùng để tuyên bố Q-learning ưu việt.</p>}
     <p className="notice" data-testid="objective-notice"><Info size={14} className="inline mr-1"/>
-      Các phương pháp sử dụng cùng môi trường đánh giá nhưng tối ưu mục tiêu khác nhau: BFS tối thiểu số bước,
+      Các phương pháp sử dụng cùng môi trường đánh giá nhưng tối ưu mục tiêu khác nhau:
       Dijkstra tối thiểu chi phí tĩnh, Q-learning tối đa expected return phụ thuộc trạng thái. DP chỉ được sử dụng
       làm oracle.</p>
     <div className="overflow-x-auto max-w-full"><table className="w-full text-sm" aria-label="So sánh phương pháp">
@@ -449,6 +533,10 @@ function EvidenceView({result}:{result:UnifiedResult}) {
         <div><dt>Selector</dt><dd>{selection.selector_version}</dd></div>
         <div><dt>Đọc Q-table/kết quả học</dt><dd>{selection.uses_q_table_or_outcomes ? 'Có' : 'Không'}</dd></div>
         <div><dt>Kết quả chọn</dt><dd>{selection.outcome}</dd></div>
+        <div><dt>Phân loại</dt><dd>{selection.selection_classification ?? NO_DATA}</dd></div>
+        <div><dt>Mục đích</dt><dd>{selection.selection_purpose ?? NO_DATA}</dd></div>
+        <div><dt>Phạm vi khảo sát</dt><dd>{selection.selection_scope ?? NO_DATA}</dd></div>
+        <div><dt>Lý do dừng</dt><dd>{(selection as {stop_reason?:string}).stop_reason ?? NO_DATA}</dd></div>
         <div><dt>Cặp đã xét</dt><dd>{selection.candidate_pairs_considered ?? NO_DATA}</dd></div>
         <div><dt>Cặp reachable</dt><dd>{selection.reachable_pairs ?? NO_DATA}</dd></div>
         <div><dt>Cặp đạt gate</dt><dd>{selection.adaptive_pairs ?? NO_DATA}</dd></div>

@@ -5,7 +5,6 @@ from rladpath.domain.security_state import SecurityAwareState
 from rladpath.env.security_aware_env import SecurityAwareEnv
 from rladpath.benchmark.security_aware_benchmark import create_security_aware_benchmark_graph
 from rladpath.policies.baseline_policies import (
-    BFSHopPolicy,
     DijkstraEffortPolicy,
     DijkstraRiskStaticPolicy,
     RandomLegalPolicy,
@@ -101,14 +100,6 @@ def test_invalid_action_does_not_grant_privileges(benchmark_env):
     assert info.get('status') == 'invalid_action'
     assert 'T_TARGET' not in next_s.controlled_principals
     assert reward < 0
-
-
-def test_bfs_hop_optimizes_step_count(benchmark_env):
-    policy = BFSHopPolicy()
-    state = benchmark_env.initial_state()
-    # Path A is 2 hops, Path B is 3 hops: BFS-hop must pick Path A
-    action = policy.select_action(state, benchmark_env)
-    assert action == 'ACT_A1_NOISY', "BFS-hop must select shortest hop path (Path A)"
 
 
 def test_dijkstra_effort_optimizes_effort(benchmark_env):

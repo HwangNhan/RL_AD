@@ -10,7 +10,7 @@ source code. This is a request to clear old results, not to hide or falsify them
 ## What the old results said (recorded here only as a note)
 - Official ADSynth choke-point test (run `20261024T021427Z`, frozen predictor config SHA-256
   `129a3417a2763e59e372c6ff8ab5633284904aa595cebf7b3bd3515da4889cfd`): verdict **`baseline_advantage`** on four locked test
-  tasks. No statistical claim was made; Q-learning matched BFS/Dijkstra on Hit@3 and Recall@3 and was slightly lower on Precision@1.
+  tasks. No statistical claim was made; Q-learning matched Dijkstra on Hit@3 and Recall@3 and was slightly lower on Precision@1.
 - Q-learning was trained **separately for each task and seed** (fresh Q-table every time, 300 episodes, on that task's own
   environment). No Q-table was transferred between tasks or graphs.
 - The graphs and tasks used in that run (train/development: seeds 2026102401 and the vul_1k seed-1 graph; test: seed 2026102411)

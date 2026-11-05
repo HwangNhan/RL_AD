@@ -31,8 +31,8 @@ def shared_choke():
 
 
 def evidence_for(env):
-    result = pr.plan(env, 'bfs')
-    other = pr.planner_k_diverse_prediction(env, 'x', 'bfs', 3)
+    result = pr.plan(env, 'dijkstra')
+    other = pr.planner_k_diverse_prediction(env, 'x', 'dijkstra', 3)
     return result, other
 
 
@@ -42,7 +42,7 @@ class FrozenAgent:
 
 
 def test_planner_prediction_has_the_shared_schema():
-    prediction = pr.planner_prediction(pr.task_env(shared_choke()), 'task-1', 'bfs')
+    prediction = pr.planner_prediction(pr.task_env(shared_choke()), 'task-1', 'dijkstra')
     assert SCHEMA_KEYS <= set(prediction) and prediction['evidence_scope'] == 'single_path'
     assert prediction['replay_validity'] == 1.0 and prediction['successful_path_count'] == 1
     assert prediction['candidates'] and CANDIDATE_KEYS <= set(prediction['candidates'][0])
@@ -51,7 +51,7 @@ def test_planner_prediction_has_the_shared_schema():
 
 
 def test_inconclusive_planner_stays_inconclusive_and_ranks_nothing():
-    prediction = pr.planner_prediction(shared_choke(), 'task-1', 'bfs', max_states=1)
+    prediction = pr.planner_prediction(shared_choke(), 'task-1', 'dijkstra', max_states=1)
     assert prediction['outcome'] == 'inconclusive' and prediction['candidates'] == []
     assert prediction['replay_validity'] is None
 
@@ -79,14 +79,14 @@ def test_fallback_actions_are_counted_apart_from_learned_actions():
 
 def test_ranking_is_deterministic_and_independent_of_evidence_order():
     env = pr.task_env(shared_choke())
-    prediction = pr.planner_k_diverse_prediction(env, 't', 'bfs', 3)
+    prediction = pr.planner_k_diverse_prediction(env, 't', 'dijkstra', 3)
     evidence = [{'actions': p['actions'], 'weight': 1} for p in [
         {'actions': a} for a in _all_paths(env)]]
     first, _ = pr.rank_candidates(env, evidence)
     second, _ = pr.rank_candidates(env, list(reversed(evidence)))
     assert [c['key'] for c in first] == [c['key'] for c in second]
     assert [c['rank'] for c in first] == sorted(c['rank'] for c in first)
-    assert prediction['candidates'] == pr.planner_k_diverse_prediction(env, 't', 'bfs', 3)['candidates']
+    assert prediction['candidates'] == pr.planner_k_diverse_prediction(env, 't', 'dijkstra', 3)['candidates']
 
 
 def _all_paths(env):
@@ -149,7 +149,7 @@ def test_sources_contain_no_task_identity_and_tuning_runner_never_labels_the_tes
 
 
 def test_short_lists_are_not_padded_and_precision_still_divides_by_k():
-    prediction = pr.planner_prediction(pr.task_env(shared_choke()), 't', 'bfs')
+    prediction = pr.planner_prediction(pr.task_env(shared_choke()), 't', 'dijkstra')
     assert prediction['returned_candidate_count'] == len(prediction['candidates']) < prediction['top_k']
     assert prediction['no_evidence_padding'] is True and prediction['candidate_shortfall_reason']
     only = prediction['extended_ranking_keys'][0]
@@ -159,7 +159,7 @@ def test_short_lists_are_not_padded_and_precision_still_divides_by_k():
 
 
 def test_no_candidate_prediction_reports_a_shortfall_reason():
-    prediction = pr.planner_prediction(shared_choke(), 't', 'bfs', max_states=1)
+    prediction = pr.planner_prediction(shared_choke(), 't', 'dijkstra', max_states=1)
     assert prediction['returned_candidate_count'] == 0
     assert prediction['candidate_shortfall_reason'] == 'planner_inconclusive'
 
@@ -202,8 +202,8 @@ def test_baselines_are_counted_once_not_once_per_training_seed():
              'precision_at_1': 1.0, 'precision_at_3': 1 / 3, 'precision_at_3_ceiling': 1 / 3, 'recall_at_3': 1.0,
              'hit_at_1': 1.0, 'hit_at_3': 1.0, 'replay_validity': 1.0, 'returned_candidate_count': 1,
              'ranked_candidates': 1, 'first_positive_rank': 1}
-            for m, seeds in (('bfs', [None]), ('q_learning', [1, 2, 3])) for s in seeds]
+            for m, seeds in (('dijkstra', [None]), ('q_learning', [1, 2, 3])) for s in seeds]
     levels = {r['method']: r for r in task_level(rows)}
-    assert levels['bfs']['samples'] == 1 and levels['bfs']['aggregation_level'] == 'single_deterministic_run'
+    assert levels['dijkstra']['samples'] == 1 and levels['dijkstra']['aggregation_level'] == 'single_deterministic_run'
     assert levels['q_learning']['samples'] == 3 and levels['q_learning']['aggregation_level'] == 'task_mean_over_training_seeds'
-    assert len([r for r in task_level(rows) if r['method'] == 'bfs']) == 1
+    assert len([r for r in task_level(rows) if r['method'] == 'dijkstra']) == 1

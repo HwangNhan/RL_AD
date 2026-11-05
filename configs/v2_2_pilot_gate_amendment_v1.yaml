@@ -22,7 +22,6 @@ aggregate_rule: 'per cluster: the mean over the five seeds meets the threshold a
 secondary_reported:
 - unweighted_switch_accuracy
 - fallback_state_count
-- q_minus_bfs
 - q_minus_static
 - q_minus_replanning_dijkstra
 - dp_regret

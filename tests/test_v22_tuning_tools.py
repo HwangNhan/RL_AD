@@ -12,7 +12,7 @@ AMENDMENT = {'gate': {'min_seeds_passing': 4, 'min_q_over_dp': 0.95, 'min_weight
 
 def seed(**over):
     base = {'nominal_replay': {'valid': True, 'goal': True}, 'goal_probability_q': 0.9, 'q_over_dp': 0.97, 'q_minus_static': 5.0,
-            'q_minus_bfs': 5.0, 'q_minus_replan': 2.0, 'dp_regret': 2.0, 'switch_accuracy_weighted': 0.97,
+            'q_minus_replan': 2.0, 'dp_regret': 2.0, 'switch_accuracy_weighted': 0.97,
             'switch_accuracy_unweighted': 0.6, 'max_wrong_switch_occupancy': 0.01, 'invalid_actions': 0,
             'fallback_occupancy_mass': 0.005, 'fallback_state_count': 40, 'fallback_impact_over_abs_dp': 0.001}
     return {**base, **over}

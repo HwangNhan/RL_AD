@@ -38,7 +38,7 @@ SHARED = [('E', 'C'), ('C', 'A'), ('C', 'B'), ('A', 'T'), ('B', 'T')]
 
 def test_contract_declares_independent_exact_labels_and_no_mutation():
     assert CONTRACT['contract_version'] == gt.CONTRACT_VERSION
-    assert set(CONTRACT['independence']['forbidden_label_sources']) == {'bfs', 'dijkstra', 'q_learning'}
+    assert set(CONTRACT['independence']['forbidden_label_sources']) == {'dijkstra', 'q_learning'}
     assert CONTRACT['independence']['graph_mutation'].startswith('never')
     assert CONTRACT['successful_path_set']['must_be_complete'] is True
 

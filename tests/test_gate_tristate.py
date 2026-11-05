@@ -137,8 +137,13 @@ def test_an_unfinished_candidate_never_outranks_a_completed_adaptive_one():
     complete_adaptive = {**base, 'adaptive_gate_pass': True}
     unknown = {**base, 'adaptive_gate_pass': None}
     completed_negative = {**base, 'adaptive_gate_pass': False}
+    # Final-result ranking (selector v3): a gate that passed > a gate that completed negative > a gate that never
+    # finished. null is not false, and an unfinished gate is never equal to, or above, a completed verdict.
+    assert sel._rank(complete_adaptive) > sel._rank(completed_negative) > sel._rank(unknown)
     assert sel._rank(complete_adaptive) > sel._rank(unknown)
-    assert sel._rank(unknown) == sel._rank(completed_negative)  # ranking itself is unchanged
+    assert sel._rank(unknown) != sel._rank(completed_negative)
+    unfinished_search = {**base, 'search_complete': False, 'reachable': None, 'adaptive_gate_pass': None}
+    assert sel._rank(completed_negative) > sel._rank(unfinished_search)
 
 
 def test_an_unfinished_gate_is_counted_apart_and_never_trained():

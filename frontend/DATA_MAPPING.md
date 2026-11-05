@@ -58,7 +58,7 @@ Nằm trong `run.path`.
 | `total_reward` | `number` | `totalReward` | Tổng reward Q-learning | |
 | `entry_name` | `string` | `sourceName` | Điểm bắt đầu | |
 | `target_name` | `string` | `targetName` | Mục tiêu | |
-| `bfs_length` | `number` | `bfsHopCount` | Độ dài BFS tham chiếu | N/A nếu BFS không tới |
+| `shortest_path_length` | `number` | `shortestPathHopCount` | Độ dài đường ngắn nhất tham chiếu | N/A nếu không tới |
 | `actions[].source` / `source_name` | `string` | `sourceId` / `sourceName` | Node nguồn trong bước | IDs drive matching/highlighting |
 | `actions[].target` / `target_name` | `string` | `targetId` / `targetName` | Node đích trong bước | Names are display only |
 | `actions[].id` / `action_id` | `string` | `actionId` | Stable modeled action ID | Required by runtime validation |
@@ -76,7 +76,7 @@ experimental` and `comparison_validity: limited`. `provenance.role` carries
 `Dataset.trainingMetrics` derives recorded episode count, training success rate,
 mean episode return and last episode return from validated `history` entries.
 Seed and configured episode count come from metadata. This training success rate
-includes exploration and is distinct from greedy learned-path success and BFS
+includes exploration and is distinct from greedy learned-path success and path
 reachability. Convergence episode is not measured. No missing metric is invented.
 
 KAP export selection additionally requires metadata scenario ID

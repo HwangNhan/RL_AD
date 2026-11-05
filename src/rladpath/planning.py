@@ -22,8 +22,8 @@ def checked_costs(env, config=None):
     return {aid:float(by_action.get(aid,by_type.get(a['type'],1))) for aid,a in env.actions_dict.items()}
 
 
-def plan(env, algorithm='bfs', cost_config=None, max_states=5000, max_seconds=2):
-    if algorithm not in ('bfs','dijkstra') or max_states<1 or max_seconds<=0:
+def plan(env, algorithm='dijkstra', cost_config=None, max_states=5000, max_seconds=2):
+    if algorithm!='dijkstra' or max_states<1 or max_seconds<=0:
         raise ValueError('Invalid planner algorithm/resource budget')
     costs=checked_costs(env,cost_config)
     clock=perf_counter();counter=itertools.count()
@@ -55,7 +55,7 @@ def plan(env, algorithm='bfs', cost_config=None, max_states=5000, max_seconds=2)
             transitions+=1
             nxt,_,terminated,truncated,info=env.transition(state,aid,depth)
             if (terminated or truncated) and not info['reached_target']:continue
-            candidate=score+(1 if algorithm=='bfs' else costs[aid]);key=(nxt,depth+1)
+            candidate=score+costs[aid];key=(nxt,depth+1)
             if candidate<best.get(key,float('inf')):
                 best[key]=candidate
                 heapq.heappush(queue,(candidate,next(counter),nxt,path+[aid],depth+1))

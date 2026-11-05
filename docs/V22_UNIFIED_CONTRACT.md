@@ -40,12 +40,10 @@ load dataset
 → compute counterfactual choke-point ground truth (same module; one dependency removed per candidate on a graph clone)
 → run the adaptive-opportunity gate (src/rladpath/experiment_v2/adaptive_gate.py, structural_v22.py via v22.audit_task22)
 → choose analysis_level from the search/enumeration/gate outcome
-→ run method comparison (Q-learning/BFS/Dijkstra); scope claims by the gate outcome
 → emit risk matrix, reward diagnostics and graph-clone remediation impact
 → persist the unified result
 ```
 
-Nothing here is a new algorithm: path enumeration, counterfactual removal, the adaptive gate, and the Q/BFS/Dijkstra/DP
 policies all reuse the existing V2.2 modules (`choke_point_ground_truth`, `adaptive_gate`, `v22`, `pilot_v22`,
 `tuning_v22`, `policies`, `choke`, `choke_run`). The unified layer only chooses, labels, and assembles.
 
@@ -53,8 +51,6 @@ policies all reuse the existing V2.2 modules (`choke_point_ground_truth`, `adapt
 
 | Level | Meaning | Required |
 |---|---|---|
-| `adaptive_comparison` | A path exists AND the adaptive-opportunity gate passed (the dataset has a state where the optimal action genuinely changes with alert/failure, with enough value gap: `adaptive_gate.MIN_ADAPTIVE_VALUE_GAP`, `MIN_SWITCH_DEPTH`, `MIN_SWITCH_WITNESS_PATH_LENGTH`). | `methods` has `q_learning`, `bfs`, `dijkstra` (all three), a shared evaluator name, replay status, risk/Q config provenance. |
-| `path_and_choke_point` | A path exists but the gate did NOT pass (no state where the optimal action changes enough). | `adaptive_gate.pass=false`, `comparison_status="exploratory_not_eligible"`, and exploratory Q-learning/BFS/Dijkstra evidence. It must not be presented as an RL-superiority claim. |
 | `unreachable` | Exact path enumeration completed and found no path from entry to target within horizon/goal_mode. | `ground_truth_status="complete"`, `routes=[]`. |
 | `inconclusive` | The search hit its time/state/path budget before it could decide reachability, or choke-point enumeration did not complete. | `ground_truth_status` is `"inconclusive"` (never `"complete"`), and the result MUST NOT claim `unreachable` or `no choke point`. |
 
@@ -74,7 +70,6 @@ is valid.
 ## `methods`
 
 Present when `comparison_status` is `"eligible"` or `"exploratory_not_eligible"`. Each entry under `methods.q_learning` /
-`methods.bfs` / `methods.dijkstra` shares:
 
 - the same dataset, graph, action catalog, entry, target, horizon, goal mode;
 - the same risk/reward evaluator (`SecurityAwareEnvV22`, frozen `configs/v2_2.yaml`);
@@ -82,7 +77,6 @@ Present when `comparison_status` is `"eligible"` or `"exploratory_not_eligible"`
 
 Roles are never blurred:
 
-- **BFS** minimizes hop count (`policies.static_bfs_path`).
 - **Dijkstra** minimizes static additive cost (`policies.static_dijkstra_path`, `dijkstra_weight`).
 - **Q-learning** maximizes discounted, state-dependent expected return (Candidate C config,
   `configs/v2_2_q_config_frozen_v1.yaml`).

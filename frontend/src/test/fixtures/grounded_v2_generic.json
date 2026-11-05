@@ -1,0 +1,660 @@
+{
+ "contract_version": "grounded-v2-analysis-v1",
+ "methods": {
+  "q_learning": {
+   "expected_return": 81.77608372758161,
+   "p_goal": 0.8482155027537983,
+   "p_detected": 0.022531541909902454,
+   "expected_actions": 1.9188894523030864,
+   "identity_error": 1.4210854715202004e-14,
+   "cold_latency_s": 0.00033650011755526066,
+   "warm_latency_s": 5.5998874207337695e-06,
+   "serving_ram_bytes": 3120,
+   "q_states": 24,
+   "q_cache_bytes": 2805,
+   "training_seconds": 2.070358500117436,
+   "route": {
+    "steps": [
+     {
+      "actionId": "851278b99c036cc2242238444087a4273c526674",
+      "type": "SESSION_CREDENTIAL_ACCESS",
+      "source": "S-1-5-21-883232822-274137685-4173207997-1512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-1053",
+      "sourceName": "WS-00000@TESTLAB.LOCALE",
+      "targetName": "MSCHMIG00043@TESTLAB.LOCALE",
+      "edgeKey": "2bb01ffa335f176acc021dea54bcc16d2115d0988f0db171952443d8227f6137"
+     },
+     {
+      "actionId": "a87bfa70021cca65c0b75341569b20771f873556",
+      "type": "CONTROL_OBJECT",
+      "source": "TESTLAB.LOCALE-S-1-5-32-544",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "ADMINISTRATORS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "b5f09c2061e7671eb7a7902ef518f8c37c9c3b4361384f65025e4aa75ba8bcc7"
+     }
+    ],
+    "reaches_goal": true
+   },
+   "seed": 1605710635,
+   "episodes": 50000,
+   "cache": {
+    "key": "f8373b7b4defca224796336eb5066f5a36bbe11dc9bbcbcd095b1171a2ecde98",
+    "status": "miss",
+    "corrupt_reason": null,
+    "training_seconds": 2.070358500117436,
+    "states": 24,
+    "created": "2026-11-05T09:24:25+0700"
+   },
+   "key": "q_learning",
+   "variant": "goal_aware_filtered_q_c5",
+   "label": "Q-learning — học từ trải nghiệm",
+   "description": "Goal-aware filtered Q-learning, cấu hình C5 đã freeze (50.000 episode, không tuning). Học từ outcome mô phỏng; không đọc ps/pf/pd trực tiếp.",
+   "reads": [
+    "topology (qua filter khả năng tới goal)",
+    "goal",
+    "action hợp lệ",
+    "mẫu reward/outcome khi train"
+   ]
+  },
+  "dijkstra": {
+   "expected_return": 56.297484865817815,
+   "p_goal": 0.6645827799831185,
+   "p_detected": 0.16607710918333596,
+   "expected_actions": 1.856937673327238,
+   "identity_error": 7.105427357601002e-15,
+   "cold_latency_s": 0.0001846000086516142,
+   "warm_latency_s": 3.7935003638267516e-08,
+   "serving_ram_bytes": 8205,
+   "stored_path_bytes": 102,
+   "training_seconds": 0.0,
+   "route": {
+    "steps": [
+     {
+      "actionId": "851278b99c036cc2242238444087a4273c526674",
+      "type": "SESSION_CREDENTIAL_ACCESS",
+      "source": "S-1-5-21-883232822-274137685-4173207997-1512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-1053",
+      "sourceName": "WS-00000@TESTLAB.LOCALE",
+      "targetName": "MSCHMIG00043@TESTLAB.LOCALE",
+      "edgeKey": "2bb01ffa335f176acc021dea54bcc16d2115d0988f0db171952443d8227f6137"
+     },
+     {
+      "actionId": "2986a54bfd70798e4912f2db7a97ffd62e14678b",
+      "type": "CONTROL_OBJECT",
+      "source": "TESTLAB.LOCALE-S-1-5-32-544",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "ADMINISTRATORS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "1555e082e928537cf5e84af495c5a0f3dec472a3cfe073c073e9bcf371f06ab0"
+     }
+    ],
+    "reaches_goal": true
+   },
+   "execution": "static_abort",
+   "key": "dijkstra",
+   "variant": "static_fewest_hop_abort",
+   "label": "Dijkstra — đường ít bước nhất",
+   "description": "Dijkstra truyền thống: mỗi edge cost = 1, lập đường một lần, dừng khi một bước thất bại (static-abort). Không đọc ps/pf/pd.",
+   "reads": [
+    "topology",
+    "start",
+    "goal"
+   ]
+  },
+  "greedy": {
+   "expected_return": 58.6198014350863,
+   "p_goal": 0.6919708422133802,
+   "p_detected": 0.17355707850193428,
+   "expected_actions": 1.8994288611550068,
+   "identity_error": 7.105427357601002e-15,
+   "cold_latency_s": 3.0299881473183632e-05,
+   "warm_latency_s": 3.3500061059991516e-05,
+   "serving_ram_bytes": 3391,
+   "training_seconds": 0.0,
+   "route": {
+    "steps": [
+     {
+      "actionId": "851278b99c036cc2242238444087a4273c526674",
+      "type": "SESSION_CREDENTIAL_ACCESS",
+      "source": "S-1-5-21-883232822-274137685-4173207997-1512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-1053",
+      "sourceName": "WS-00000@TESTLAB.LOCALE",
+      "targetName": "MSCHMIG00043@TESTLAB.LOCALE",
+      "edgeKey": "2bb01ffa335f176acc021dea54bcc16d2115d0988f0db171952443d8227f6137"
+     },
+     {
+      "actionId": "2986a54bfd70798e4912f2db7a97ffd62e14678b",
+      "type": "CONTROL_OBJECT",
+      "source": "TESTLAB.LOCALE-S-1-5-32-544",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "ADMINISTRATORS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "1555e082e928537cf5e84af495c5a0f3dec472a3cfe073c073e9bcf371f06ab0"
+     }
+    ],
+    "reaches_goal": true
+   },
+   "key": "greedy",
+   "variant": "topology_only_hop_greedy",
+   "label": "Greedy — bước gần mục tiêu nhất",
+   "description": "Greedy truyền thống: chọn action hợp lệ có successor gần goal nhất theo số hop; chọn lại sau failure. Không đọc xác suất, reward, Q hay DP.",
+   "reads": [
+    "topology",
+    "goal",
+    "action hợp lệ"
+   ]
+  }
+ },
+ "comparison": {
+  "scope": "single_task_descriptive",
+  "rows": [
+   {
+    "metric": "expected_return",
+    "label": "Expected return",
+    "direction": "higher",
+    "values": {
+     "q_learning": 81.77608372758161,
+     "dijkstra": 56.297484865817815,
+     "greedy": 58.6198014350863
+    },
+    "best": [
+     "q_learning"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": 25.478598861763793,
+      "outcome": "q_better"
+     },
+     "greedy": {
+      "favour_q": 23.156282292495305,
+      "outcome": "q_better"
+     }
+    }
+   },
+   {
+    "metric": "p_goal",
+    "label": "P(goal)",
+    "direction": "higher",
+    "values": {
+     "q_learning": 0.8482155027537983,
+     "dijkstra": 0.6645827799831185,
+     "greedy": 0.6919708422133802
+    },
+    "best": [
+     "q_learning"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": 0.18363272277067977,
+      "outcome": "q_better"
+     },
+     "greedy": {
+      "favour_q": 0.15624466054041808,
+      "outcome": "q_better"
+     }
+    }
+   },
+   {
+    "metric": "p_detected",
+    "label": "P(detected)",
+    "direction": "lower",
+    "values": {
+     "q_learning": 0.022531541909902454,
+     "dijkstra": 0.16607710918333596,
+     "greedy": 0.17355707850193428
+    },
+    "best": [
+     "q_learning"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": 0.1435455672734335,
+      "outcome": "q_better"
+     },
+     "greedy": {
+      "favour_q": 0.15102553659203183,
+      "outcome": "q_better"
+     }
+    }
+   },
+   {
+    "metric": "expected_actions",
+    "label": "Số action kỳ vọng",
+    "direction": "lower",
+    "values": {
+     "q_learning": 1.9188894523030864,
+     "dijkstra": 1.856937673327238,
+     "greedy": 1.8994288611550068
+    },
+    "best": [
+     "dijkstra"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": -0.06195177897584836,
+      "outcome": "q_worse"
+     },
+     "greedy": {
+      "favour_q": -0.01946059114807963,
+      "outcome": "q_worse"
+     }
+    }
+   },
+   {
+    "metric": "cold_latency_s",
+    "label": "Cold latency (s)",
+    "direction": "lower",
+    "values": {
+     "q_learning": 0.00033650011755526066,
+     "dijkstra": 0.0001846000086516142,
+     "greedy": 3.0299881473183632e-05
+    },
+    "best": [
+     "greedy"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": -0.00015190010890364647,
+      "outcome": "q_worse"
+     },
+     "greedy": {
+      "favour_q": -0.000306200236082077,
+      "outcome": "q_worse"
+     }
+    }
+   },
+   {
+    "metric": "warm_latency_s",
+    "label": "Warm latency (s/quyết định)",
+    "direction": "lower",
+    "values": {
+     "q_learning": 5.5998874207337695e-06,
+     "dijkstra": 3.7935003638267516e-08,
+     "greedy": 3.3500061059991516e-05
+    },
+    "best": [
+     "dijkstra"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": -5.561952417095502e-06,
+      "outcome": "q_worse"
+     },
+     "greedy": {
+      "favour_q": 2.7900173639257748e-05,
+      "outcome": "q_better"
+     }
+    }
+   },
+   {
+    "metric": "serving_ram_bytes",
+    "label": "RAM phục vụ (byte)",
+    "direction": "lower",
+    "values": {
+     "q_learning": 3120,
+     "dijkstra": 8205,
+     "greedy": 3391
+    },
+    "best": [
+     "q_learning"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": 5085,
+      "outcome": "q_better"
+     },
+     "greedy": {
+      "favour_q": 271,
+      "outcome": "q_better"
+     }
+    }
+   },
+   {
+    "metric": "training_seconds",
+    "label": "Thời gian train (s)",
+    "direction": "lower",
+    "values": {
+     "q_learning": 2.070358500117436,
+     "dijkstra": 0.0,
+     "greedy": 0.0
+    },
+    "best": [
+     "dijkstra",
+     "greedy"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": -2.070358500117436,
+      "outcome": "q_worse"
+     },
+     "greedy": {
+      "favour_q": -2.070358500117436,
+      "outcome": "q_worse"
+     }
+    }
+   },
+   {
+    "metric": "choke_delta_V",
+    "label": "Choke top-3 ΔV",
+    "direction": "higher",
+    "values": {
+     "q_learning": 81.77608372758161,
+     "dijkstra": 81.77608372758161,
+     "greedy": 81.77608372758161
+    },
+    "best": [
+     "dijkstra",
+     "greedy",
+     "q_learning"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": 0.0,
+      "outcome": "tie"
+     },
+     "greedy": {
+      "favour_q": 0.0,
+      "outcome": "tie"
+     }
+    }
+   },
+   {
+    "metric": "choke_delta_P_goal",
+    "label": "Choke top-3 ΔP(goal)",
+    "direction": "higher",
+    "values": {
+     "q_learning": 0.8482155027537983,
+     "dijkstra": 0.8482155027537983,
+     "greedy": 0.8482155027537983
+    },
+    "best": [
+     "dijkstra",
+     "greedy",
+     "q_learning"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": 0.0,
+      "outcome": "tie"
+     },
+     "greedy": {
+      "favour_q": 0.0,
+      "outcome": "tie"
+     }
+    }
+   },
+   {
+    "metric": "choke_coverage",
+    "label": "Alternative-edge coverage",
+    "direction": "higher",
+    "values": {
+     "q_learning": 1.0,
+     "dijkstra": 0.52113476302649,
+     "greedy": 0.52113476302649
+    },
+    "best": [
+     "q_learning"
+    ],
+    "q_vs": {
+     "dijkstra": {
+      "favour_q": 0.47886523697351,
+      "outcome": "q_better"
+     },
+     "greedy": {
+      "favour_q": 0.47886523697351,
+      "outcome": "q_better"
+     }
+    }
+   }
+  ],
+  "strengths": [
+   "Expected return: Q tốt hơn cả Dijkstra và Greedy trên task này",
+   "P(goal): Q tốt hơn cả Dijkstra và Greedy trên task này",
+   "P(detected): Q tốt hơn cả Dijkstra và Greedy trên task này",
+   "RAM phục vụ (byte): Q tốt hơn cả Dijkstra và Greedy trên task này",
+   "Alternative-edge coverage: Q tốt hơn cả Dijkstra và Greedy trên task này"
+  ],
+  "limitations": [
+   "Số action kỳ vọng: Q kém hơn Dijkstra, Greedy trên task này",
+   "Cold latency (s): Q kém hơn Dijkstra, Greedy trên task này",
+   "Warm latency (s/quyết định): Q kém hơn Dijkstra trên task này",
+   "Thời gian train (s): Q kém hơn Dijkstra, Greedy trên task này",
+   "Kết quả của MỘT task, không có khoảng tin cậy; không phải bằng chứng luận văn. Kết luận thống kê xem GET /api/research/rl-final-results (holdout 41 entry)."
+  ]
+ },
+ "choke_points": {
+  "k": 3,
+  "scope": "counterfactual_on_graph_clone",
+  "note": "Gỡ edge trên bản sao graph và đo lại attacker tối ưu bằng DP chính xác (chỉ dùng làm bộ đánh giá). Không thực hiện hay khuyến nghị thay đổi trên Active Directory thật.",
+  "paddingNote": "Edge padding (occupancy = 0) chỉ để đủ 3 edge theo giao thức; không phải choke point của policy.",
+  "methods": {
+   "q_learning": {
+    "top3": [
+     {
+      "actionId": "851278b99c036cc2242238444087a4273c526674",
+      "type": "SESSION_CREDENTIAL_ACCESS",
+      "source": "S-1-5-21-883232822-274137685-4173207997-1512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-1053",
+      "sourceName": "WS-00000@TESTLAB.LOCALE",
+      "targetName": "MSCHMIG00043@TESTLAB.LOCALE",
+      "edgeKey": "2bb01ffa335f176acc021dea54bcc16d2115d0988f0db171952443d8227f6137",
+      "padding": false
+     },
+     {
+      "actionId": "a87bfa70021cca65c0b75341569b20771f873556",
+      "type": "CONTROL_OBJECT",
+      "source": "TESTLAB.LOCALE-S-1-5-32-544",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "ADMINISTRATORS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "b5f09c2061e7671eb7a7902ef518f8c37c9c3b4361384f65025e4aa75ba8bcc7",
+      "padding": false
+     },
+     {
+      "actionId": "006319ef7d0816c64e74a3667888e296713829bd",
+      "type": "CONTROL_OBJECT",
+      "source": "S-1-5-21-883232822-274137685-4173207997-512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "c3ed7525191dd111c284f34aeb803a1ef640755475f8063d0feb75c26eb4288e",
+      "padding": false
+     }
+    ],
+    "padded": 0,
+    "delta_V": 81.77608372758161,
+    "delta_P_goal": 0.8482155027537983,
+    "delta_P_detected": -0.022531541909902454,
+    "alternative_edge_coverage": 1.0,
+    "goal_unreachable_after": true
+   },
+   "dijkstra": {
+    "top3": [
+     {
+      "actionId": "851278b99c036cc2242238444087a4273c526674",
+      "type": "SESSION_CREDENTIAL_ACCESS",
+      "source": "S-1-5-21-883232822-274137685-4173207997-1512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-1053",
+      "sourceName": "WS-00000@TESTLAB.LOCALE",
+      "targetName": "MSCHMIG00043@TESTLAB.LOCALE",
+      "edgeKey": "2bb01ffa335f176acc021dea54bcc16d2115d0988f0db171952443d8227f6137",
+      "padding": false
+     },
+     {
+      "actionId": "2986a54bfd70798e4912f2db7a97ffd62e14678b",
+      "type": "CONTROL_OBJECT",
+      "source": "TESTLAB.LOCALE-S-1-5-32-544",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "ADMINISTRATORS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "1555e082e928537cf5e84af495c5a0f3dec472a3cfe073c073e9bcf371f06ab0",
+      "padding": false
+     },
+     {
+      "actionId": "e7d157f23043e83a7cf8cba6ad84925ef0267ecf",
+      "type": "SESSION_CREDENTIAL_ACCESS",
+      "source": "S-1-5-21-883232822-274137685-4173207997-1593",
+      "target": "S-1-5-21-883232822-274137685-4173207997-1029",
+      "sourceName": "S-00015@TESTLAB.LOCALE",
+      "targetName": "AHERSHKOP00019@TESTLAB.LOCALE",
+      "edgeKey": "04a6de5db214dd489ca3010252c5bda11f7d07adfb38c35d8585538efa5e3501",
+      "padding": true
+     }
+    ],
+    "padded": 1,
+    "delta_V": 81.77608372758161,
+    "delta_P_goal": 0.8482155027537983,
+    "delta_P_detected": -0.022531541909902454,
+    "alternative_edge_coverage": 0.52113476302649,
+    "goal_unreachable_after": true
+   },
+   "greedy": {
+    "top3": [
+     {
+      "actionId": "851278b99c036cc2242238444087a4273c526674",
+      "type": "SESSION_CREDENTIAL_ACCESS",
+      "source": "S-1-5-21-883232822-274137685-4173207997-1512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-1053",
+      "sourceName": "WS-00000@TESTLAB.LOCALE",
+      "targetName": "MSCHMIG00043@TESTLAB.LOCALE",
+      "edgeKey": "2bb01ffa335f176acc021dea54bcc16d2115d0988f0db171952443d8227f6137",
+      "padding": false
+     },
+     {
+      "actionId": "2986a54bfd70798e4912f2db7a97ffd62e14678b",
+      "type": "CONTROL_OBJECT",
+      "source": "TESTLAB.LOCALE-S-1-5-32-544",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "ADMINISTRATORS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "1555e082e928537cf5e84af495c5a0f3dec472a3cfe073c073e9bcf371f06ab0",
+      "padding": false
+     },
+     {
+      "actionId": "9b39ad3ea20f134284a36c8eb4a789a7c13d920f",
+      "type": "CONTROL_OBJECT",
+      "source": "S-1-5-21-883232822-274137685-4173207997-512",
+      "target": "S-1-5-21-883232822-274137685-4173207997-519",
+      "sourceName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+      "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+      "edgeKey": "410ad5e5dbfdef640a0a4bddf2af3a5d5d3f4671866045a1f9808bb66fefdd61",
+      "padding": false
+     }
+    ],
+    "padded": 0,
+    "delta_V": 81.77608372758161,
+    "delta_P_goal": 0.8482155027537983,
+    "delta_P_detected": -0.022531541909902454,
+    "alternative_edge_coverage": 0.52113476302649,
+    "goal_unreachable_after": true
+   }
+  },
+  "status": "complete"
+ },
+ "metadata": {
+  "analysisVersion": "grounded-analysis-v1",
+  "datasetId": "UP_d321fac8edd7423f",
+  "datasetSha256": "59ab15a7280810ff3a72bc6b8dc6f14d87ea4787de3a54b08164549fea3aee2c",
+  "task": {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1512",
+   "target": "S-1-5-21-883232822-274137685-4173207997-519",
+   "goal_mode": "OBJECT_CONTROL",
+   "entryName": "WS-00000@TESTLAB.LOCALE",
+   "targetName": "ENTERPRISE ADMINS@TESTLAB.LOCALE",
+   "dStar": 2,
+   "horizon": 3
+  },
+  "manifest": {
+   "seed": 646643195,
+   "sha256": "a51010798ccdcdf6058406f4393a6b8cf72b9695dab36db09f86ba54b4001f8c",
+   "edgeCount": 86,
+   "distribution": "pf, pd ~ U(0; 0,2) mỗi edge, lấy một lần theo dataset (Goel và cộng sự, GECCO 2022)"
+  },
+  "reward": {
+   "profile": "reward_profile_rigaki_goel_v1",
+   "step": -1,
+   "goal": 100,
+   "detection": -50,
+   "source": "Rigaki và cộng sự, ICAART 2024"
+  },
+  "config": {
+   "sha256": "5926285d1ebb6b9f829bc2cfe9fe9771ed6f7b93ceff5fa631705831ad84509a",
+   "files": {
+    "outputs/reward_reference_v2_grounded/final_evaluation_v1/plan.yaml": "578ceb28db2994e03c16aab3ed55bc52ec35fd3ab9da1bf9657cb6c77fa04b7a",
+    "configs/grounded_v2_c5_freeze.yaml": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+    "configs/reward_profile_rigaki_goel_v1.yaml": "2f12852b7e67d85270b4381e054a3db96cb18a9f2805e8febb646c3b6d5c8e85"
+   },
+   "hyperParameters": {
+    "alpha": 0.5,
+    "alpha_schedule": "visit",
+    "gamma": 1.0,
+    "epsilon_start": 1.0,
+    "epsilon_min": 0.4,
+    "epsilon_decay": 0.9999389158169231,
+    "reverse_episode_replay": true,
+    "reverse_replay_passes": 1,
+    "exploration": "count_based"
+   },
+   "episodes": 50000
+  },
+  "graph": {
+   "nodes": 1154,
+   "edges": 5602,
+   "actions": 23414,
+   "sliceActions": 86
+  },
+  "seed": 1605710635,
+  "seedSource": "derived",
+  "thesisEvidence": false,
+  "holdoutIncluded": false,
+  "researchSupplementary": null,
+  "timings": {
+   "build_env": 0.051,
+   "q_train_or_load": 2.133,
+   "choke": 0.002
+  },
+  "wallSeconds": 2.259,
+  "analysisId": "d0be674b83b84d3e94e9782e90487064",
+  "datasetName": "v22_dev_2026102602.zip",
+  "createdAt": "2026-11-05T02:24:22.997237+00:00",
+  "stageHistory": [
+   {
+    "stage": "loading_dataset",
+    "at": "2026-11-05T09:24:23+0700"
+   },
+   {
+    "stage": "checking_config",
+    "at": "2026-11-05T09:24:23+0700"
+   },
+   {
+    "stage": "building_env",
+    "at": "2026-11-05T09:24:23+0700"
+   },
+   {
+    "stage": "cache_load",
+    "at": "2026-11-05T09:24:23+0700"
+   },
+   {
+    "stage": "training_q",
+    "at": "2026-11-05T09:24:23+0700"
+   },
+   {
+    "stage": "evaluating",
+    "at": "2026-11-05T09:24:25+0700"
+   },
+   {
+    "stage": "ranking_choke",
+    "at": "2026-11-05T09:24:25+0700"
+   },
+   {
+    "stage": "finalizing",
+    "at": "2026-11-05T09:24:25+0700"
+   },
+   {
+    "stage": "completed",
+    "at": "2026-11-05T09:24:25+0700"
+   }
+  ]
+ }
+}

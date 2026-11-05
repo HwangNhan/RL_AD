@@ -1,10 +1,15 @@
-# RL-ADPath – current A3 workspace
+# RL-ADPath – research prototype
 
-The active registry contains four independent A3 SharpHound snapshots: baseline,
-ACL abuse, Kerberoast and restored, plus standalone snapshots admitted by upload.
-Original A3 ZIP/JSON bytes are unchanged.
-Integrity verification is separate from collection/ground-truth review, which
-remains pending. No modeled action executes against AD.
+RL-ADPath is a research prototype for analysing attack paths and ranking choke points
+on simulated Active Directory graphs. It is not a production system, and no modeled
+action executes against AD.
+
+- **Final method:** goal-aware filtered Q-learning, frozen configuration C5.
+- **Main baselines:** traditional static fewest-hop Dijkstra and traditional topology-only Greedy.
+- **Main pages:** `/grounded` (one-task analysis of an uploaded ZIP) and `/rl-final-results` (locked holdout evidence).
+- **Status:** `READY_WITH_KNOWN_LIMITATIONS`. The final UAT used ADSynth data; there has been no UAT on real SharpHound data outside A3.
+- **A3:** historical evidence only, not part of the current demo. Original A3 ZIP/JSON bytes are unchanged.
+- **Start here:** `outputs/review3/final_submission_v1/FINAL_HANDOFF.md`.
 
 ## Open the application
 
@@ -15,8 +20,14 @@ remains pending. No modeled action executes against AD.
     python run_app.py --check
     python run_app.py --open
 
-Use existing installed dependencies when available. UI: http://127.0.0.1:5173/overview;
+Use existing installed dependencies when available. UI: http://127.0.0.1:5173/grounded;
 local API: port 8000. Ctrl+C stops the processes owned by the launcher.
+Demo steps: `outputs/review3/rl_final_integration_v1/release_uat_v1/DEMO_RUNBOOK.md`.
+
+## Legacy A3 and V2.2 workflows (historical)
+
+Everything below documents earlier stages and is kept for reference.
+
 Saved A3 results come from frontend/public/data/dataset_results.json, exported from
 pinned fresh runs. The Data sources page also provides the live ZIP upload, task,
 graph and analysis workflow described below. ACL is the saved-preview default. Current A3 defaults:
@@ -89,7 +100,7 @@ Open **Nguồn dữ liệu** (`/data-sources`) and use **Upload ZIP → task →
 2. Review the new dataset ID, SHA-256, validation, provenance and live graph.
 3. Search objects by name/ID, select entry and target, goal and goal specification,
    and horizon; click **Tạo task phân tích**. No expected outcome is required.
-4. Select the saved task, episodes and seed; click **Chạy BFS / RL và remediation**.
+4. Select the saved task, episodes and seed; click **Chạy Dijkstra / RL và remediation**.
 5. Inspect the job run ID, paths/replay, training/evaluation time, coverage and
    before/after remediation, then download the report and fresh Q-table.
 

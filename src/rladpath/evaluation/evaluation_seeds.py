@@ -1,6 +1,6 @@
 """Locked evaluation seed protocol for fair cross-policy comparison.
 
-All policies (Q-learning trained, Q-learning untrained, Random, BFS, Dijkstra-effort,
+All policies (Q-learning trained, Q-learning untrained, Random, Dijkstra-effort,
 Dijkstra-risk) MUST use the same set of evaluation seeds.  Seeds are deterministically
 derived from a locked base to ensure independence from training seeds.
 """

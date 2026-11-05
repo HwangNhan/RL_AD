@@ -50,7 +50,6 @@ export default function VerifiedResearchPage() {
   const artifact = (path: string) => `/api/research/verified/${encodeURIComponent(summary.run_id)}/artifact?path=${encodeURIComponent(path)}`
 
   const getMethodDisplay = (method: string) => {
-    if (method === 'bfs') return {name: 'BFS (Breadth-First Search)', badge: 'Thuật toán chủ đạo', desc: 'Tối ưu số bước nhảy · Mù rủi ro bảo mật', isCore: true}
     if (method === 'dijkstra_risk') return {name: 'Dijkstra-risk', badge: 'Thuật toán chủ đạo', desc: 'Tối ưu chi phí rủi ro tĩnh', isCore: true}
     if (method === 'dijkstra_effort') return {name: 'Dijkstra-effort', badge: 'Thuật toán chủ đạo', desc: 'Tối ưu công sức tĩnh', isCore: true}
     if (method === 'trained_random' || method === 'trained') return {name: 'Q-Learning (Tabular RL)', badge: 'Thuật toán chủ đạo', desc: 'Chính sách vòng lặp kín · Né bẫy & thích nghi', isCore: true}
@@ -62,10 +61,10 @@ export default function VerifiedResearchPage() {
     return {name: method, badge: 'Phương pháp', desc: '', isCore: false}
   }
 
-  // Sort: core methods (BFS, Dijkstra, Q-learning) first, then others
+  // Sort: core methods (Dijkstra, Q-learning) first, then others
   const selectedQ = summary.metrics.some(row => row.method === 'trained_random') ? 'trained_random' : 'trained'
-  const sortedMetrics = summary.metrics.filter(row => ['bfs','dijkstra_risk',selectedQ].includes(row.method)).sort((a, b) => {
-    const order: Record<string, number> = {'bfs': 1, 'dijkstra_risk': 2, 'dijkstra_effort': 3, 'trained_random': 4, 'trained': 4}
+  const sortedMetrics = summary.metrics.filter(row => ['dijkstra_risk',selectedQ].includes(row.method)).sort((a, b) => {
+    const order: Record<string, number> = {'dijkstra_risk': 2, 'dijkstra_effort': 3, 'trained_random': 4, 'trained': 4}
     const scoreA = order[a.method] ?? 10
     const scoreB = order[b.method] ?? 10
     return scoreA - scoreB
@@ -112,7 +111,7 @@ export default function VerifiedResearchPage() {
         {/* Bảng so sánh phương pháp tối ưu tập trung vào 3 thuật toán chủ đạo */}
         <div className="detail-card border border-primary/20 p-4 rounded-lg bg-surface/40">
           <h2 className="text-lg font-semibold mb-1">So sánh thuật toán tìm đường</h2>
-          <p className="text-xs text-neutral mb-3">Cấu hình hiển thị: BFS, Dijkstra-risk chi phí tĩnh và Q-learning với random fallback. Biến thể kiểm chứng chỉ lưu trong artifact nội bộ.</p>
+          <p className="text-xs text-neutral mb-3">Cấu hình hiển thị: Dijkstra-risk chi phí tĩnh và Q-learning với random fallback. Biến thể kiểm chứng chỉ lưu trong artifact nội bộ.</p>
           <div className="overflow-auto">
             <table>
               <thead>
@@ -163,7 +162,7 @@ export default function VerifiedResearchPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {Object.entries(summary.choke_point_comparison.methods).filter(([name]) => ['rl_derived','bfs_single_path','dijkstra_single_path'].includes(name)).map(([name, data]) => (
+                  {Object.entries(summary.choke_point_comparison.methods).filter(([name]) => ['rl_derived','dijkstra_single_path'].includes(name)).map(([name, data]) => (
                     <tr key={name} className={name === 'rl_derived' ? 'font-semibold text-emerald-500 bg-emerald-500/5' : ''}>
                       <td><code>{name}</code></td>
                       <td>{data.candidates_selected} / {data.candidates_applied}</td>

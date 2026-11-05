@@ -54,11 +54,9 @@ Definitions: get_dataset_config, model, scenarios, health_check, risk_profiles, 
 
 Imports: concurrent.futures, datetime, fastapi, fastapi.middleware.cors, fastapi.responses, pathlib, pydantic, rladpath.actions.action_model, rladpath.agents.qlearning, rladpath.analysis, rladpath.data.dataset_loader, rladpath.data.manifest, rladpath.data.quality, rladpath.env.attack_path_env, rladpath.graph.capability_graph, rladpath.planning, rladpath.readiness, rladpath.scenarios, threading, typing.
 
-### src/rladpath/baselines/bfs.py
 
 Reference shortest action-count search, respecting env.max_steps.
 
-Definitions: check_reachability_bfs.
 
 Imports: collections.
 
@@ -132,7 +130,6 @@ A1 command orchestration and truthful, isolated output artifacts.
 
 Definitions: read_yaml, artifact_id, config_for, save_json, commit_for, describe_action, run.
 
-Imports: collections, datetime, pathlib, rladpath.actions.action_model, rladpath.agents.qlearning, rladpath.analysis, rladpath.baselines.bfs, rladpath.data.dataset_loader, rladpath.data.manifest, rladpath.data.quality, rladpath.data.semantic_diff, rladpath.data.validator, rladpath.env.attack_path_env, rladpath.graph.capability_graph, rladpath.neo4j_bridge, rladpath.planning, rladpath.reporting, rladpath.risk, rladpath.risk_analysis, rladpath.scenarios, time.
 
 ### src/rladpath/planning.py
 
@@ -225,7 +222,6 @@ Import KAP by verified byte copies; source collections are always read-only.
 
 Definitions: sha, canonical_inventory, compare_inventory, source_records, inventory, members, source_candidates, check_duplicates, decoded, plan, import_dataset, main.
 
-Imports: pathlib, rladpath.actions.action_model, rladpath.baselines.bfs, rladpath.data.dataset_loader, rladpath.data.validator, rladpath.env.attack_path_env, rladpath.graph.capability_graph, rladpath.scenarios.
 
 ### scripts/neo4j_bridge.py
 
@@ -360,13 +356,10 @@ Definitions: canonical_hash, load_baseline_spec, test_golden_baseline_checksums.
 
 Imports: pathlib.
 
-### tests/test_bfs_agent.py
 
 Responsibility evidenced by the definitions below.
 
-Definitions: toy_env, test_bfs_branches_limits_and_environment_preserved, test_pure_transition_and_invalid_action_timeout, test_known_but_unavailable_action_is_invalid, test_goal_is_termination_and_dead_end_recorded, test_membership_is_transitive_propagation_only, test_production_q_update_terminal_and_bootstrap, test_initial_goal_and_dead_end_are_in_training_history, test_evaluation_limit_and_loop_detection.
 
-Imports: copy, rladpath.agents.qlearning, rladpath.baselines.bfs, rladpath.env.attack_path_env.
 
 ### tests/test_cli_integration.py
 
@@ -388,9 +381,7 @@ Imports: pathlib, rladpath.data.dataset_loader, rladpath.data.manifest, rladpath
 
 Regression tests for Enterprise dataset integration, HasSession graph edges, and SESSION_CREDENTIAL_ACCESS actions.
 
-Definitions: test_session_edge_creation_and_deduplication, test_session_credential_access_action_model, test_enterprise_scenario_end_to_end_bfs.
 
-Imports: pathlib, rladpath.actions.action_model, rladpath.baselines.bfs, rladpath.data.dataset_loader, rladpath.env.attack_path_env, rladpath.graph.capability_graph, rladpath.scenarios.
 
 ### tests/test_experiment_readiness.py
 
@@ -404,9 +395,7 @@ Imports: pathlib, rladpath, rladpath.neo4j_bridge, rladpath.readiness.
 
 Responsibility evidenced by the definitions below.
 
-Definitions: membership_graph, test_membership_goal_at_reset_is_shared_by_bfs_training_evaluation, test_object_control_does_not_accept_membership, test_transition_reaches_inherited_privilege_only_in_privilege_mode, test_unknown_goal_mode_rejected.
 
-Imports: rladpath.actions.action_model, rladpath.agents.qlearning, rladpath.baselines.bfs, rladpath.env.attack_path_env.
 
 ### tests/test_graph_semantic_diff.py
 
@@ -436,9 +425,7 @@ Imports: scripts.import_kap_dataset.
 
 KAP source immutability, binary import and modeled integration regressions.
 
-Definitions: model, test_source_before_after_inventories_are_identical, test_binary_import_is_idempotent_and_verify_only_writes_nothing, test_import_refuses_to_overwrite_conflicting_or_extra_data, test_nine_types_recognized_and_all_copies_match_original_bytes, test_duplicate_source_copies_are_retained_and_conflicts_stop, test_zip_traversal_is_rejected_without_extraction, test_manifest_has_actual_provenance_and_experimental_limits, test_graph_and_action_counts_are_recomputed_from_loader, test_required_findings_derive_from_actual_properties_and_relations, test_bfs_and_training_use_exact_two_action_win02_scenario, test_semantic_diff_retains_all_deltas_but_excludes_unmatched_machine_edges, test_old_sources_and_other_stages_preserved_and_no_dataset_training_outputs, test_cli_verify_only_changes_no_normalized_or_audit_files, test_multiseed_summary_distinguishes_failed_and_successful_rollouts.
 
-Imports: collections, pathlib, rladpath.actions.action_model, rladpath.agents.qlearning, rladpath.baselines.bfs, rladpath.data.dataset_loader, rladpath.data.manifest, rladpath.data.semantic_diff, rladpath.env.attack_path_env, rladpath.graph.capability_graph, rladpath.scenarios, scripts.import_kap_dataset, scripts.run_multiseed.
 
 ### tests/test_package_modes.py
 
@@ -470,7 +457,6 @@ Exercise production training/evaluation rather than duplicating the Q-update.
 
 Definitions: test_rl_metrics.
 
-Imports: copy, pathlib, rladpath.actions.action_model, rladpath.agents.qlearning, rladpath.baselines.bfs, rladpath.data.dataset_loader, rladpath.env.attack_path_env, rladpath.graph.capability_graph.
 
 ### tests/test_scenario_contract.py
 
@@ -492,9 +478,7 @@ Imports: rladpath.env.attack_path_env, rladpath.scenarios, test_scenario_contrac
 
 R1 finite-horizon contract; no reward, catalog or Q-key migration.
 
-Definitions: environment, action, snapshot, test_production_q_update_distinguishes_continuation_from_all_episode_endings, test_all_episode_endings_reject_further_steps_without_side_effects, test_reset_completed_states_have_compatible_returns_and_no_q_updates, test_boundary_precedence_preserves_r1_without_an_extra_timeout_penalty, test_invalid_actions_consume_budget_without_changing_the_control_state, test_production_trainer_preserves_the_valid_action_state_time_invariant, test_valid_histories_with_same_control_set_have_same_time_and_future_actions, test_training_greedy_and_bfs_agree_on_the_same_finite_horizon, test_reported_return_is_undiscounted_and_evaluation_override_is_a_shorter_observation.
 
-Imports: copy, rladpath.actions.action_model, rladpath.agents.qlearning, rladpath.baselines.bfs, rladpath.env.attack_path_env.
 
 ### tests/test_ui_export.py
 
@@ -509,7 +493,6 @@ Imports: pathlib, rladpath.data.manifest, scripts.export_ui_results.
 - pipeline.py combines config loading, orchestration, serialization and execution. Extract configuration first, retain aliases.
 - data/semantic_diff.py imports analysis.collection_equivalence inside a function: upward layer dependency, not proof of a circular import crash.
 - API service builds models and launches CLI subprocesses; a single application service is a later migration, not achieved in Phase 1.
-- BFS exists in baselines/bfs.py and planning.plan. Different budget/result contracts require parity tests before consolidation; neither is dead.
 - risk.py mixes profile validation, augmented environment and scoring. Split in later phases with behavior tests.
 - KAP inventory helper normalizes ordering/separators, but test_source_before_after_inventories_are_identical still compares raw lists.
 - configs/datasets/a1_enterprise.yaml is public/primary/ui_export=true and its scenario uses the collector entry. Historical baseline only; not an approved future default.

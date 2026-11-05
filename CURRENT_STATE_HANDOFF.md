@@ -117,7 +117,7 @@ No train/development/test role is assigned here beyond what a current config exp
 | Dataset loading | `src/rladpath/data/loader.py` via `dataset_loader.py:2-4` | normalized JSON + manifest → typed loaded dataset | graph builder |
 | NetworkX graph | `src/rladpath/graph/capability_graph.py:5` | loaded objects/relations → `MultiDiGraph` | action builder/environment |
 | Action catalog | `src/rladpath/actions/action_model.py:15-179` | graph evidence → stable action IDs and modeled actions | environment/planners/RL |
-| Environment | `src/rladpath/env/attack_path_env.py:8-520` | graph, actions, entry, target, goal, horizon → finite state MDP | BFS/Dijkstra/Q-learning/replay |
+| Environment | `src/rladpath/env/attack_path_env.py:8-520` | graph, actions, entry, target, goal, horizon → finite state MDP | Dijkstra/Q-learning/replay |
 | Q-learning | `src/rladpath/agents/qlearning.py:11-238` | task environment + hyperparameters → in-memory Q-table/history | evaluation/checkpoint |
 | Checkpoint | `src/rladpath/pipeline.py:51-198`, `src/rladpath/domain/state.py:40-100` | canonical ADState/Q entries + immutable context → JSON model | collect-paths/evaluation |
 | Inference/replay | `QLearningAgent.evaluate` at `qlearning.py:198-238`; `planning.replay` at `planning.py:68-92` | greedy policy or action IDs → terminal/status/reward/path | comparison/choke evidence |
@@ -144,13 +144,13 @@ The importer/graph/environment/pipeline path is implemented. It is not currently
 - **Fallback:** the main `QLearningAgent.evaluate` has no fallback. Separate research policies and amortized/fallback benchmarks exist in `policies/baseline_policies.py` and scripts; they are not invoked by the live job path unless a dedicated research runner is called.
 - **Stochasticity:** `AttackPathEnv` transitions are deterministic. `SecurityAwareEnv` has modeled success/detection sampling and risk/alert state; that is separate from baseline R1. The API explicitly rejects legacy `RISK_UTILITY_V1` on A3 (`api/service.py:605-613`) and allows `R3_SECURITY_AWARE_V1` only for A3 analysis after readiness checks (`api/service.py:614-624`). R3 weights/probabilities are implemented assumptions and marked uncalibrated (`rewards.py:58-101,117-172`); they are not empirical event-derived probabilities.
 
-## 5. BFS and Dijkstra
+## 5. Dijkstra planner
 
 - `planning.plan` searches the **environment state graph**, not the raw NetworkX object graph. Successors come from `env.get_available_actions(state)` and `env.transition`, so prerequisites, goal semantics, and horizon match Q-learning.
-- BFS uses queue order and minimizes number of actions. Dijkstra uses accumulated nonnegative action cost. With no explicit cost config, `checked_costs` supplies the versioned unit-action cost, making its objective equal to hop count; an optional modeled cost file can change weights (`planning.py:8-67,95-151`).
-- Neither baseline dynamically replans during one call. `analysis` reruns a planner after remediation on a cloned graph; that is counterfactual validation, not a dynamic baseline policy.
+- Dijkstra uses accumulated nonnegative action cost. With no explicit cost config, `checked_costs` supplies the versioned unit-action cost, making its objective equal to hop count; an optional modeled cost file can change weights (`planning.py:8-67,95-151`).
+- The baseline does not dynamically replan during one call. `analysis` reruns a planner after remediation on a cloned graph; that is counterfactual validation, not a dynamic baseline policy.
 - The main planner does not use the choke ground-truth dependency slice. The ground-truth enumerator uses its own target-derived slice (`evaluation/choke_point_ground_truth.py:142-165`).
-- Planner results distinguish `found`, `unreachable`, and `inconclusive`; resource exhaustion is inconclusive. A found path is replayed before use by analysis. Single BFS/Dijkstra paths are explicitly named single-path rankings in `choke_point_benchmarks.py:198-203`.
+- Planner results distinguish `found`, `unreachable`, and `inconclusive`; resource exhaustion is inconclusive. A found path is replayed before use by analysis. Single Dijkstra paths are explicitly named single-path rankings in `choke_point_benchmarks.py:198-203`.
 
 ## 6. Choke-point implementation
 
@@ -212,7 +212,7 @@ No test was run for this handoff.
 
 ### A. Definitely implemented
 
-- ZIP validation/staging import, dataset YAML discovery, NetworkX MultiDiGraph build, A3 action catalog, ADState environment, tabular Q-learning, canonical checkpoint serialization, BFS/Dijkstra state-space planning, replay, choke ranking, semantic clone remediation, persistent job/history API, and React UI routes all exist in code.
+- ZIP validation/staging import, dataset YAML discovery, NetworkX MultiDiGraph build, A3 action catalog, ADState environment, tabular Q-learning, canonical checkpoint serialization, Dijkstra state-space planning, replay, choke ranking, semantic clone remediation, persistent job/history API, and React UI routes all exist in code.
 - Baseline R1 and optional modeled R2/R3 reward contracts are implemented and distinguish designed assumptions from calibration.
 - Raw ADSynth 14-13 and 14-14 bytes and the retained A3 source/evidence bundle are present with the hashes recorded above.
 

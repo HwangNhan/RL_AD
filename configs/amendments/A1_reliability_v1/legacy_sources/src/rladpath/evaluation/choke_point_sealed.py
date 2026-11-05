@@ -13,7 +13,7 @@ from statistics import mean
 FROZEN_STATUS = 'frozen_before_test'
 VERDICTS = ('rl_advantage', 'mixed_result', 'equivalent_on_locked_tasks', 'baseline_advantage',
             'insufficient_evidence', 'invalid_run')
-MAIN_METHODS = ('q_learning', 'bfs', 'dijkstra')
+MAIN_METHODS = ('q_learning', 'dijkstra')
 REQUIRED_FIELDS = ('status', 'created_at', 'freeze_reason', 'q_learning', 'weights', 'planners', 'top_k',
                    'dependency_slice_sha256', 'hashes', 'source_fingerprints', 'locked_test_task_ids',
                    'comparison', 'config_sha256')

@@ -83,7 +83,7 @@ def verify_lock(run_id):
 
 
 def preflight(config_path, holdout):
-    """Structure-only measurement of a staged graph; no RL, BFS or Dijkstra output."""
+    """Structure-only measurement of a staged graph; no RL or Dijkstra output."""
     config, graph, actions = disc.load_model(config_path)
     highvalue = disc.source_highvalue_map(config)
     acted = {a['target'] for a in actions.values()}

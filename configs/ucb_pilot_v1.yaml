@@ -1,0 +1,128 @@
+# UCB pilot v1: locked BEFORE any U1 / U2 return was computed. Do not edit after the first pilot run; results are appended to
+# outputs/review3/R3_OVERNIGHT_RESULTS.md (section 27+), never here.
+plan_version: ucb-pilot-v1
+created: 2026-11-04 (Asia/Ho_Chi_Minh)
+purpose: >
+  Test whether UCB exploration DURING TRAINING ONLY closes the gap of C5 at decision states with ~2,000+ actions, where C5
+  under-values the DP-optimal action and takes a detour (R3_OVERNIGHT_RESULTS.md, "Chẩn đoán vì sao Q dùng đủ 4 action").
+  Pilot only: 2 tasks x 3 seeds x 2 configs = 12 new runs. No 15x5, no 41 report entries, no final freeze.
+
+dataset:
+  path: datasets/ad_r3.jsonl
+  sha256: bc93fb0573651e6b1f9aad45d98e9be7cc7ea716a65d2a361d4a1be028d14aed
+environment:
+  reward: reward_reference_v1, profile base (goal +100, -1 per action; unchanged)
+  horizon: H = d* + 1 (unchanged)
+  env_config: {path: configs/v2_2.yaml, sha256: 117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b}
+  risk_table: {path: configs/r3_action_risk.yaml, sha256: 8f19facfd76f87206c4c621ef40f1a6e0882492eb2dd212ab0eca85253bdcbf2}
+  training_env: FastTrainEnv (goal-reachability filter == GoalFilteredEnv), same as C5
+  unchanged: reward, MDP, transitions, success probabilities, retry and terminal semantics, goal filter, state representation
+r3_plan: {path: outputs/review3/training/tuning_plan_v2.yaml, sha256: fd8c1de5c7c8e9933f752507c45469bc36d183f3ca88cd3ba061063956fdba19}
+
+tasks:
+  - {entry_tail: '1026', entry: S-1-5-21-883232822-274137685-4173207997-1026, target: S-1-5-21-883232822-274137685-4173207997-512,
+     goal_mode: OBJECT_CONTROL, d_star: 3, horizon: 4, group: 1}
+  - {entry_tail: '1039', entry: S-1-5-21-883232822-274137685-4173207997-1039, target: S-1-5-21-883232822-274137685-4173207997-512,
+     goal_mode: OBJECT_CONTROL, d_star: 3, horizon: 4, group: 2}
+entries: ['1026', '1039']
+seeds: [1, 2, 3]
+report_entries_used: false  # the 41 report entries are never read
+report_seeds_101_105_used: false
+
+control:
+  name: C5 (bản cấu hình C5 hiện còn, r5_final_freeze.yaml; not described as the intact original freeze)
+  source: outputs/reward_reference_v1/tuning_r5_20261102T104745Z/runs/C5/results.jsonl (stored runs, NOT retrained)
+  rows_sha256: 18a5c750a4417da30036896b77bf2f4c40fdde1df2db016f6fb9bebd0fca86cb
+  c5_config_file_sha256_now: b78bd059951d8512905f7b666f0f0e53ea22c37a7dd786dcf62a558753fd35fd
+  stored_returns: {'1026': {1: 82.445, 2: 82.445, 3: 82.5674}, '1039': {1: 82.5674, 2: 82.5674, 3: 82.5674}}
+  training_time_reference: stored r5 training_seconds of the same entry and seed
+
+shared_hyper_parameters:  # identical to C5 except the training action choice
+  alpha: 0.5
+  alpha_schedule: visit   # alpha / sqrt(Q updates of the pair, online + replay), as C5
+  gamma: 1.0
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+  q_init: 0.0
+  state_representation: decision-v3
+  rng_protocol: split-v1
+configs:
+  U1: {beta: 0.10, episodes: 50000}
+  U2: {beta: 0.25, episodes: 50000}
+training_exploration_policy: >
+  UCB is the whole exploration policy of training (no epsilon, no count_based rule):
+  score(s,a) = Q(s,a)/100 + beta * sqrt(ln(1 + N(s)) / (1 + N(s,a))); N(s) = real decisions at s, N(s,a) = real sampled
+  transitions of (s,a), both before the current choice and never raised by replay; highest score wins; ties -> split-v1
+  selection stream. 100 = locked value scale of the base reward profile. The bonus is never stored in Q, never in the TD
+  target, never in the policy artifact. No DP, Dijkstra, graph or goal distance is read during training.
+
+evaluation:
+  policy: argmax_a Q(s,a), deterministic tie-break by smallest action id, fallback smallest legal id (pilot_v22.q_chooser)
+  evaluator: reward_reference_exact.evaluate on the UNFILTERED environment (as C5)
+  timeout_seconds: 900          # exact evaluation; a timeout -> run inconclusive
+  worker_timeout_seconds: 1800  # whole worker (train + evaluation + diagnostic); killed -> no row -> inconclusive, never retried
+  parallel_workers: 6
+  q_tables_written: none        # hashed in memory only
+  diagnostic_after_training: >
+    DP_filtered (r4 artifact) is read only after training and evaluation. Bottleneck state = the decision state with the most
+    DP_filtered actions on the DP-optimal nominal path (all actions succeed; earliest on ties). Reported: whether the final
+    greedy-Q choice there is DP-optimal (DP value within 1e-9 of the best), trials of the DP-best / optimal actions, Q estimate of
+    the DP-best action, true DP value of the chosen action. The same diagnostic is computed for the stored C5 tables.
+dp_artifacts:
+  dp_filtered_1026: bebbfbd7285fe525de7d55519f75638126078c3fe9a79bcfa89a95ab0e4d32cd
+  dp_filtered_1039: a026a23162dce58dcfa5360ac39aecf037c4b4943034b9f64ef90f4d398daf13
+  r4_results_sha256: 22734552370c0554154e146f3cc8b4e0bea6c5b207c06c2b01d2da38cf187f0f
+
+invariants:
+  - 'no run with return > DP_full + 1e-9'
+  - 'return == 100 * P(goal) - expected_actions within 1e-9'
+  - 'environment_steps == action_trials_total == state_visits_total'
+  - 'total_q_updates == online_q_updates + replay_q_updates; replay_q_updates == environment_steps (one pass)'
+  - 'episodes_completed == episodes'
+  - 'plan, trainer source and dataset sha256 equal the locked values (checked by every worker)'
+
+selection:  # a config passes only if ALL hold (C5 = stored run of the same task and seed)
+  rules:
+    - 1. 6/6 runs complete
+    - 2. no run Q > DP_full beyond 1e-9
+    - 3. mean return (6 runs) - mean C5 return (same 6) >= 1.0
+    - 4. no task whose seed-mean return is below C5's seed-mean by more than 1.0
+    - 5. final policy picks a DP-optimal action at the bottleneck state in >= 4/6 runs
+    - 6. mean expected actions < 4.0
+    - 7. mean DP_full gap (DP_full - return) lower than C5's
+    - 8. mean training time <= 3 x mean stored C5 training time
+    - 9. no invariant or provenance violation
+    - 10. evaluated as greedy Q without bonus
+  min_mean_gain: 1.0
+  max_task_loss: 1.0
+  min_optimal_runs: 4
+  max_mean_expected_actions: 4.0
+  max_train_time_ratio: 3.0
+  return_tie: 0.5
+  tie_break: >
+    both pass -> higher mean return; if the returns differ by <= 0.5 -> lower mean DP gap; then lower seed deviation (mean over
+    tasks of the sample standard deviation over the 3 seeds); then lower mean training time
+  implementation: scripts/overnight_rr_benchmark.py ucb_selection (tests/test_rr_benchmark_corpus.py)
+decisions: [PILOT_PASS_U1, PILOT_PASS_U2, PILOT_FAIL_BOTH]
+stop_rule: >
+  Stop after the 12 runs and the summary whatever the outcome. If both fail: conclude the UCB pilot is insufficient; no U3, no
+  other beta, no more episodes, no 15x5. If one passes: report only; a 15x5 run needs the owner's approval. Never open the 41
+  report entries, never use seeds 101-105, never create a final freeze in this pilot.
+
+locked_files:
+  src/rladpath/training/q_trainer_ucb.py: 8eb21ab331dc8a3df642cb1545d3ab3d719d36867f3282a7726526a47112c9c5
+  src/rladpath/training/q_trainer_counted.py: 32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd
+  src/rladpath/training/q_trainer.py: f1df7f133e0653fdeeea79748faba025c429b350881992fad39b8f05a07cf1e9
+  src/rladpath/training/state_keys.py: dbfc3045ee187d6f1abd64b4398edb1af768e06432e39ebd6c7902f4db4f35c1
+  src/rladpath/env/reward_reference.py: 47a28f6570b19cccad205fee1f771ffa8c3fbbfa4af9f57e729ddaad66c00035
+  src/rladpath/env/reward_reference_exact.py: a0472dba6a5bcd31de4c1ed30b3a0dec0d0b7b87c43872608289299a4c9fb719
+  src/rladpath/env/reward_reference_fast_train.py: 62517aca82e416c120466058ce5091c52d107132a06312c0b758412783fbc1e1
+  src/rladpath/env/reward_reference_fast_eval.py: 14965b9a02d09155cfc194e818066b1d926e00ff89ffd3e924f81df82f3b9697
+  src/rladpath/env/legal_cache.py: 778af8c1a8464b4d3d2ee248080db6cda977413e604df3014c7ee3842326e9cc
+  src/rladpath/env/membership_index.py: 06c18e2aa18c989a1539b029d5ce2eb07c9dfb666793aad396de20cf614337e2
+  src/rladpath/experiment_v2/pilot_v22.py: 01f1fad80c3d0928b7667aeafd48a886ab83fc169e7709c9976faba4284ace8c
+  src/rladpath/experiment_v2/static_baselines.py: a8b9803fd89ad59af79f0ab218c838b0b5cd41745b22c8d8c1ba08f7f8b03452
+  src/rladpath/experiment_v2/rr_pipeline.py: 3f0d23e10ef1b7a5bb7c70bfb66e842e67120c2793db3bf260a7de45540d16ce
+  scripts/overnight_rr_benchmark.py: 48117156aa93e5095045e782bbf85a066550a62516be2d39f254941ad421a103
+  scripts/r3_tuning.py: ef771b3b97a40129788807cc0410307a801fabe1c673ae995b9961a1c4bd0495
+  scripts/r3_build_graph.py: ff0c642abbee2de2a588ea3428c7863e94ace2c3c0ad6806eb71a585c43f5acc

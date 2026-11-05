@@ -75,7 +75,7 @@ def run(source,output,entry=None,target=None):
             report=result['artifacts']['analysis_report.json']
             assert report['dataset_id']==dataset_id and report['task_id']==task['id']
             record.update(dataset_id=dataset_id,task_id=task['id'],job_id=job['run_id'],
-                          bfs_status=report['bfs']['status'],rl=report['runs'],remediation=report['remediation'])
+                          search_status=report['dijkstra']['status'],rl=report['runs'],remediation=report['remediation'])
             process.terminate();process.wait(timeout=10);process=None
             process=start_server(log)
             assert request('GET',f'/api/datasets/{dataset_id}')[1]['sha256']==record['sha256']
@@ -104,7 +104,7 @@ def run(source,output,entry=None,target=None):
         if process is not None:
             process.terminate();process.wait(timeout=10)
         (output/'http_acceptance.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
-    print(json.dumps({key:record[key] for key in ('status','dataset_id','task_id','job_id','bfs_status','restart_verified','artifact_directory')},indent=2))
+    print(json.dumps({key:record[key] for key in ('status','dataset_id','task_id','job_id','search_status','restart_verified','artifact_directory')},indent=2))
 
 
 if __name__=='__main__':

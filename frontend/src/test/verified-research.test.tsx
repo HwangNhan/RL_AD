@@ -26,7 +26,7 @@ it('does not display preview metrics when the API fails', async () => {
 it('keeps inconclusive intervention unknown and hides internal comparison variants', async () => {
   vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async () => ({
     run_id:'p0',dataset_id:'synthetic',task_id:'pair',source_type:'synthetic',reward_version:'r1',result_status:'verified',
-    metrics:['bfs','dijkstra_risk','trained_random','empty_random','dijkstra_effort'].map(method=>({method,mean_return:1,q_table_hit_rate:0,fallback_rate:0})),
+    metrics:['dijkstra_risk','trained_random','empty_random','dijkstra_effort'].map(method=>({method,mean_return:1,q_table_hit_rate:0,fallback_rate:0})),
     reward_components:[],conclusion:{relation_to_dijkstra_risk:'tie',research_hypothesis_result:'unknown',operational_evidence_status:'synthetic',limitations:[]},
     choke_point_comparison:{schema_version:2,candidate_budget_k:2,intervention_mode:'cumulative_top_k',scope:{max_steps:6},oracle_limits:{max_states:2000,max_seconds:1},methods:{
       rl_derived:{candidates_selected:2,candidates_applied:1,reachable_after:null,reachable_pairs_after:null,reachability_reduction:null,after:{status:'inconclusive'},analysis_time_display:'0.1234'},

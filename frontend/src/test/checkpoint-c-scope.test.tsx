@@ -17,7 +17,7 @@ const mockCheckpointCData = {
     superiority_claim_allowed: true,
     reason_codes: [
       'CONTRACT_OK: shared dataset, seeds, reward, env confirmed',
-      'PRIMARY_COMPARISON_OK: all statistical gates passed vs BFS and Dijkstra',
+      'PRIMARY_COMPARISON_OK: all statistical gates passed vs Dijkstra',
     ],
     shared_setup: {
       dataset_id: 'checkpoint_c_multi_path_v1',
@@ -28,8 +28,8 @@ const mockCheckpointCData = {
       rng_protocol: 'action-indexed-v1',
     },
     claims_scope: {
-      claim: 'Q-learning vượt BFS và Dijkstra trên benchmark đa đường đã khóa (checkpoint_c_multi_path_v1).',
-      primary_comparison: ['q_learning', 'bfs', 'dijkstra'],
+      claim: 'Q-learning vượt Dijkstra trên benchmark đa đường đã khóa (checkpoint_c_multi_path_v1).',
+      primary_comparison: ['q_learning', 'dijkstra'],
       internal_validation: ['oracle', 'random', 'untrained_q_learning', 'estimating_replanning_dijkstra'],
       general_superiority_claim_allowed: false,
       a3_empirical_claim_allowed: false,
@@ -48,17 +48,6 @@ const mockCheckpointCData = {
       sampled_mean_return: 88.6825,
       detection_rate: 0.3083,
       mean_path_length: 3.3433,
-      replay_validity: 1.0,
-    },
-    {
-      method: 'bfs',
-      display_name: 'BFS',
-      category: 'static_baseline',
-      status: 'Baseline đối chuẩn',
-      success_rate: 1.0,
-      sampled_mean_return: 77.7833,
-      detection_rate: 0.6333,
-      mean_path_length: 3.7333,
       replay_validity: 1.0,
     },
     {
@@ -131,14 +120,6 @@ const mockCheckpointCData = {
       min: 80.45,
       max: 91.5833,
       vs_baselines: {
-        bfs: {
-          baseline_mean: 77.7833,
-          wins: 20,
-          ties: 0,
-          losses: 0,
-          win_rate: 1.0,
-          passed_80pct_gate: true,
-        },
         dijkstra: {
           baseline_mean: 77.7833,
           wins: 20,
@@ -148,13 +129,6 @@ const mockCheckpointCData = {
           passed_80pct_gate: true,
         },
       },
-    },
-    hierarchical_bootstrap_vs_bfs: {
-      observed_mean_diff: 10.8992,
-      ci95_lower: 8.9967,
-      ci95_upper: 12.5208,
-      ci95_positive: true,
-      n_bootstrap: 2000,
     },
     hierarchical_bootstrap_vs_dijkstra: {
       observed_mean_diff: 10.8992,
@@ -173,8 +147,6 @@ const mockCheckpointCData = {
       failure_rate: 0.0,
       replay_validity: 1.0,
       fallback_rate: 0.0,
-      diff_vs_bfs: 12.4167,
-      win_vs_bfs: true,
       diff_vs_dijkstra: 12.4167,
       win_vs_dijkstra: true,
     },
@@ -205,15 +177,14 @@ describe('CheckpointCSection: Project Scope Streamlining', () => {
     )
   })
 
-  it('renders strictly 3 algorithms in the primary comparison table', async () => {
+  it('renders strictly 2 algorithms in the primary comparison table', async () => {
     renderWithMode(false) // Demo mode
     await waitFor(() => {
-      expect(screen.getByText('So Sánh Hiệu Năng: Q-learning vs BFS vs Dijkstra')).toBeInTheDocument()
+      expect(screen.getByText('So Sánh Hiệu Năng: Q-learning vs Dijkstra')).toBeInTheDocument()
     })
 
-    // Exactly 3 primary rows in the main table
+    // Exactly 2 primary rows in the main table
     expect(screen.getByText('Q-learning')).toBeInTheDocument()
-    expect(screen.getByText('BFS')).toBeInTheDocument()
     expect(screen.getByText('Dijkstra (chi phí/rủi ro tĩnh)')).toBeInTheDocument()
 
     // Internal validation methods must NOT exist in Demo mode
@@ -223,20 +194,20 @@ describe('CheckpointCSection: Project Scope Streamlining', () => {
     expect(screen.queryByText('Replanning Dijkstra')).not.toBeInTheDocument()
   })
 
-  it('displays top statistical metrics vs BFS and vs Dijkstra', async () => {
+  it('displays top statistical metrics vs Dijkstra', async () => {
     renderWithMode(false)
     await waitFor(() => {
-      expect(screen.getByText('So Sánh Hiệu Năng: Q-learning vs BFS vs Dijkstra')).toBeInTheDocument()
+      expect(screen.getByText('So Sánh Hiệu Năng: Q-learning vs Dijkstra')).toBeInTheDocument()
     })
 
-    // Wins vs BFS & Dijkstra
-    expect(screen.getAllByText('Thắng 20/20 (100.00%)')).toHaveLength(2)
+    // Wins vs Dijkstra
+    expect(screen.getAllByText('Thắng 20/20 (100.00%)')).toHaveLength(1)
 
     // Diffs
-    expect(screen.getAllByText('+10.8992')).toHaveLength(2)
+    expect(screen.getAllByText('+10.8992')).toHaveLength(1)
 
     // CI95 bounds
-    expect(screen.getAllByText('[8.9967, 12.5208]')).toHaveLength(2)
+    expect(screen.getAllByText('[8.9967, 12.5208]')).toHaveLength(1)
   })
 
   it('renders collapsible internal validation section in Research Mode with scope notice', async () => {
@@ -260,7 +231,7 @@ describe('CheckpointCSection: Project Scope Streamlining', () => {
   it('hides all internal validation methods in Demo Mode', async () => {
     renderWithMode(false) // Demo mode
     await waitFor(() => {
-      expect(screen.getByText('So Sánh Hiệu Năng: Q-learning vs BFS vs Dijkstra')).toBeInTheDocument()
+      expect(screen.getByText('So Sánh Hiệu Năng: Q-learning vs Dijkstra')).toBeInTheDocument()
     })
 
     // Collapsible internal validation section is completely absent in Demo mode
@@ -280,7 +251,6 @@ describe('CheckpointCSection: Project Scope Streamlining', () => {
     expect(screen.getByText('contract_valid: false').closest('strong')).toHaveClass('text-rose-400')
     expect(screen.getByText('outcomes_comparable: false').closest('strong')).toHaveClass('text-rose-400')
     fireEvent.click(screen.getByRole('button', {name: /Training Seed/}))
-    expect(screen.getByText('Δ vs BFS')).toBeInTheDocument()
     expect(screen.getByText('Δ vs Dijkstra')).toBeInTheDocument()
   })
 })

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" role="img" aria-label="Số action kỳ vọng (thấp hơn là tốt)">
+<rect width="900" height="540" fill="#fcfcfb"/>
+<text x="24" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#0b0b0b">Số action kỳ vọng (thấp hơn là tốt)</text>
+<rect x="24" y="53" width="14" height="14" rx="3" fill="#2a78d6"/>
+<text x="44" y="65" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#52514e">Q-learning (C5)</text>
+<rect x="234" y="53" width="14" height="14" rx="3" fill="#eb6834"/>
+<text x="254" y="65" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#52514e">Dijkstra ít hop</text>
+<rect x="444" y="53" width="14" height="14" rx="3" fill="#1baf7a"/>
+<text x="464" y="65" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#52514e">Greedy topology</text>
+<text x="110" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#0b0b0b">Expected actions ↓</text>
+<line x1="110" y1="440.0" x2="830" y2="440.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="102" y="444.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#898781" text-anchor="end">0,00</text>
+<line x1="110" y1="369.0" x2="830" y2="369.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="102" y="373.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#898781" text-anchor="end">1,00</text>
+<line x1="110" y1="297.9" x2="830" y2="297.9" stroke="#e1e0d9" stroke-width="1"/>
+<text x="102" y="301.9" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#898781" text-anchor="end">2,00</text>
+<line x1="110" y1="226.9" x2="830" y2="226.9" stroke="#e1e0d9" stroke-width="1"/>
+<text x="102" y="230.9" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#898781" text-anchor="end">3,00</text>
+<line x1="110" y1="155.8" x2="830" y2="155.8" stroke="#e1e0d9" stroke-width="1"/>
+<text x="102" y="159.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#898781" text-anchor="end">4,00</text>
+<line x1="110" y1="440" x2="830" y2="440" stroke="#898781" stroke-width="1"/>
+<path d="M195.0,440 V193.0 Q195.0,189.0 199.0,189.0 H261.0 Q265.0,189.0 265.0,193.0 V440 Z" fill="#2a78d6"><title>Q-learning (C5): 3,53</title></path>
+<line x1="230.0" y1="209.2" x2="230.0" y2="168.8" stroke="#0b0b0b" stroke-width="2"/>
+<line x1="223.0" y1="209.2" x2="237.0" y2="209.2" stroke="#0b0b0b" stroke-width="2"/>
+<line x1="223.0" y1="168.8" x2="237.0" y2="168.8" stroke="#0b0b0b" stroke-width="2"/>
+<text x="230.0" y="160.8" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="middle">3,53</text>
+<text x="230.0" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#52514e" text-anchor="middle">Q-learning</text>
+<path d="M435.0,440 V272.0 Q435.0,268.0 439.0,268.0 H501.0 Q505.0,268.0 505.0,272.0 V440 Z" fill="#eb6834"><title>Dijkstra ít hop: 2,42</title></path>
+<line x1="470.0" y1="273.6" x2="470.0" y2="262.4" stroke="#0b0b0b" stroke-width="2"/>
+<line x1="463.0" y1="273.6" x2="477.0" y2="273.6" stroke="#0b0b0b" stroke-width="2"/>
+<line x1="463.0" y1="262.4" x2="477.0" y2="262.4" stroke="#0b0b0b" stroke-width="2"/>
+<text x="470.0" y="254.4" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="middle">2,42</text>
+<text x="470.0" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#52514e" text-anchor="middle">Dijkstra ít hop</text>
+<path d="M675.0,440 V243.6 Q675.0,239.6 679.0,239.6 H741.0 Q745.0,239.6 745.0,243.6 V440 Z" fill="#1baf7a"><title>Greedy topology: 2,82</title></path>
+<line x1="710.0" y1="250.2" x2="710.0" y2="228.9" stroke="#0b0b0b" stroke-width="2"/>
+<line x1="703.0" y1="250.2" x2="717.0" y2="250.2" stroke="#0b0b0b" stroke-width="2"/>
+<line x1="703.0" y1="228.9" x2="717.0" y2="228.9" stroke="#0b0b0b" stroke-width="2"/>
+<text x="710.0" y="220.9" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#0b0b0b" text-anchor="middle">2,82</text>
+<text x="710.0" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#52514e" text-anchor="middle">Greedy topology</text>
+<text x="110" y="482" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#898781">Thanh lỗi: KTC 95% của trung bình 10 nhóm (t-interval, từ traditional_group_summary.csv).</text>
+</svg>

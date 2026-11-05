@@ -4,7 +4,7 @@ import {apiJson} from '@/services/research-report'
 export const RL_DEVELOPMENT_CONTRACT='RL_DEVELOPMENT_V1'
 
 export interface WinTieLoss {win:number;tie:number;loss:number;seeds:number}
-export type Baseline='bfs'|'static_dijkstra'|'replanning_dijkstra'
+export type Baseline='static_dijkstra'|'replanning_dijkstra'
 export interface ClusterRow {
   cluster:string|null;task_id?:string|null;seeds:(number|null)[];episodes:number|null;gate_pass:boolean|null
   mean_q_over_dp:number|null;min_q_over_dp:number|null;q_over_dp_per_seed?:number[]
@@ -12,7 +12,7 @@ export interface ClusterRow {
   replay_valid_all:boolean|null;invalid_actions_total:number|null;q_table_size_mean:number|null
   first_success_episode_max:number|null;training_success_rate_mean:number|null
   exact_values?:Record<string,number>|null;adaptive_gate_pass?:boolean|null
-  choke_ranking?:{ground_truth_status?:string;q_learning?:Record<string,unknown>|null;bfs?:Record<string,unknown>|null}|null
+  choke_ranking?:{ground_truth_status?:string;q_learning?:Record<string,unknown>|null}|null
 }
 export type StageOutcome='negative_control'|'frozen'|'failed'|'selected'|'passed'|'partial'|'final'|'diagnostic'|'not_promoted'
 export interface DevelopmentStage {

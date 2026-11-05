@@ -63,7 +63,6 @@ class Reference:
         self.dp_choose = pilot.dp_chooser(env, dp)
         self.v_dp, self.g_dp = pilot.exact_policy_value(env, self.dp_choose)
         self.v_static, _ = pilot.static_value(env)
-        self.v_bfs, _ = pilot.bfs_value(env)
         self.v_replan, _ = pilot.replan_value(env)
         self.switches = pilot.switch_states(env, dp)
         self.total_mass = sum(self.switches.values())
@@ -100,7 +99,7 @@ def evaluate_seed(ref: Reference, q_table, training: dict, seed: int) -> dict:
     unweighted = sum(correct.values()) / len(correct) if correct else 0.0
     wrong_mass = [ref.switches[k] for k, ok in correct.items() if not ok]
     return {'seed': seed, 'exact_q_value': v_q, 'q_over_dp': v_q / ref.v_dp, 'dp_regret': ref.v_dp - v_q,
-            'q_minus_static': v_q - ref.v_static, 'q_minus_bfs': v_q - ref.v_bfs, 'q_minus_replan': v_q - ref.v_replan,
+            'q_minus_static': v_q - ref.v_static, 'q_minus_replan': v_q - ref.v_replan,
             'goal_probability_q': g_q, 'nominal_replay': replay,
             'switch_accuracy_weighted': weighted, 'switch_accuracy_unweighted': unweighted,
             'switch_states_checked': len(correct), 'max_wrong_switch_occupancy': max(wrong_mass, default=0.0),
@@ -128,7 +127,7 @@ def cluster_gate(seeds: list, amendment: dict) -> dict:
         'fallback_occupancy_mass': all(s['fallback_occupancy_mass'] <= g['max_fallback_occupancy_mass'] for s in seeds),
         'fallback_value_impact': all(s['fallback_impact_over_abs_dp'] <= g['max_fallback_value_impact_ratio'] for s in seeds)}
     return {'checks': checks, 'pass': all(checks.values()),
-            'means': {k: mean(k) for k in ('q_over_dp', 'q_minus_static', 'q_minus_bfs', 'q_minus_replan', 'dp_regret',
+            'means': {k: mean(k) for k in ('q_over_dp', 'q_minus_static', 'q_minus_replan', 'dp_regret',
                                           'switch_accuracy_weighted', 'switch_accuracy_unweighted', 'fallback_occupancy_mass',
                                           'fallback_state_count')},
             'worst_q_over_dp': min(s['q_over_dp'] for s in seeds)}

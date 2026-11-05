@@ -1,4 +1,4 @@
-"""POST /api/v2/analyze: train in place on an uploaded SharpHound ZIP, compare with BFS/Dijkstra/DP, rank choke points."""
+"""POST /api/v2/analyze: train in place on an uploaded SharpHound ZIP, compare with Dijkstra/DP, rank choke points."""
 import json
 import time
 from pathlib import Path
@@ -58,7 +58,7 @@ def test_end_to_end_on_an_uploaded_zip(client, dataset):
     record = wait(client, started.json()['jobId'])
     assert record['status'] == 'completed', record
     result = record['result']
-    assert set(result['methods']) == {'bfs', 'dijkstra', 'dijkstra_replan', 'exact_dp', 'q_learning'}
+    assert set(result['methods']) == {'dijkstra', 'dijkstra_replan', 'exact_dp', 'q_learning'}
     q = result['methods']['q_learning']
     assert [step['type'] for step in q['route']] == ['ADD_MEMBER'] and q['route'][0]['capability'] == 'AddMember'
     assert q['routeAgreement'] == {'seedsWithThisRoute': 1, 'seeds': 1} and q['training'][0]['seed'] == 5001
@@ -184,7 +184,7 @@ def test_two_hop_task_ranks_the_internal_dependency_first_with_exact_ground_trut
     assert top['rank'] == 1 and top['capability'] == 'AdminTo' and top['sourceName'] == 'E' and top['targetName'] == 'A'
     assert top['groundTruth']['label'] == 'hard_internal_choke_point' and result['groundTruth']['status'] == 'complete'
     assert result['chokePointNote'] is None
-    assert [s['type'] for s in result['methods']['bfs']['route']] == ['ADMIN_ACCESS', 'ADMIN_ACCESS']
+    assert [s['type'] for s in result['methods']['dijkstra']['route']] == ['ADMIN_ACCESS', 'ADMIN_ACCESS']
     assert result['methods']['q_learning']['route'] == result['methods']['dijkstra']['route']
     assert result['totalSeconds'] < 60
 

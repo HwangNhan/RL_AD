@@ -47,8 +47,8 @@ def main(argv=None):
     parser.add_argument('--training-seconds', type=float, default=20)
     parser.add_argument('--max-paths', type=int, default=25)
     parser.add_argument('--remediation-limit',type=int,default=3)
-    parser.add_argument('--path-methods',nargs='+',choices=['survey','bfs','dijkstra','untrained','random','trained'],
-                        default=['survey','bfs','dijkstra','untrained','random','trained'])
+    parser.add_argument('--path-methods',nargs='+',choices=['survey','dijkstra','untrained','random','trained'],
+                        default=['survey','dijkstra','untrained','random','trained'])
     parser.add_argument('--exploration-strategy', choices=['type_balanced', 'epsilon_greedy', 'count_based'], default='type_balanced')
     parser.add_argument('--reverse-episode-replay', action=argparse.BooleanOptionalAction, default=True)
     args = parser.parse_args(argv)

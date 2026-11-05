@@ -12,7 +12,7 @@ from rladpath.experiment_v2 import policies as pol
 from rladpath.experiment_v2.action_table import load_table
 from rladpath.experiment_v2.context import ROOT, build_env, prepared, read_config
 
-RANKINGS = ('q_learning', 'dp_policy', 'bfs', 'dijkstra', 'betweenness_entry_target', 'betweenness_global',
+RANKINGS = ('q_learning', 'dp_policy', 'dijkstra', 'betweenness_entry_target', 'betweenness_global',
             'min_cut', 'ground_truth', 'random')
 
 
@@ -34,8 +34,6 @@ def posture(cfg, table, graph, actions, task, seeds, hp, q_seeds):
     env = build_env(cfg, table, graph, actions, task)
     bl = cfg['baselines']
     rates = {}
-    bfs = pol.static_bfs_path(env, bl['planner_max_states'], bl['planner_max_seconds'])
-    rates['bfs'] = pol.evaluate(env, pol.StaticPath(env, bfs.get('path'), 'bfs'), seeds)['goal_rate']
     dj = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'], bl['planner_max_states'],
                                   bl['planner_max_seconds'])
     rates['dijkstra'] = pol.evaluate(env, pol.StaticPath(env, dj.get('path'), 'dijkstra'), seeds)['goal_rate']
@@ -49,7 +47,7 @@ def posture(cfg, table, graph, actions, task, seeds, hp, q_seeds):
         qrates.append(pol.evaluate(env, pol.QPolicy(env, table_q), seeds)['goal_rate'])
     rates['q_learning'] = statistics.fmean(qrates)
     return {'best': max(rates.values()), 'best_method': max(rates, key=rates.get), 'rates': rates,
-            'reachable_by_bfs_plan': bfs['status']}
+            'reachable_by_static_plan': dj['status']}
 
 
 def analyze_task(task, overrides=None):
@@ -80,9 +78,8 @@ def analyze_task(task, overrides=None):
     dp = pol.exact_dp(env, cfg['exact_dp']['max_states'])
     rankings['dp_policy'] = ck.ranking_from_evidence(env.base_env, ck.rollout_evidence(env, pol.TablePolicy(env, dp['table']),
                                                                                        seeds))
-    for name, path in (('bfs', pol.static_bfs_path(env, bl['planner_max_states'], bl['planner_max_seconds']).get('path')),
-                       ('dijkstra', pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'],
-                                                             bl['planner_max_states'], bl['planner_max_seconds']).get('path'))):
+    for name, path in (('dijkstra', pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'],
+                                                             bl['planner_max_states'], bl['planner_max_seconds']).get('path')),):
         rankings[name] = ck.ranking_from_evidence(env.base_env, [{'actions': path, 'weight': 1}] if path else [])
 
     dg = ck.dependency_graph(graph, env.actions_dict)

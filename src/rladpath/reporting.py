@@ -19,7 +19,7 @@ def write_research_tables(directory,report):
                               'status':row['status'],**(value or {}),'evaluated':value is not None})
         training.extend({'seed':row['seed'],**h} for h in row.get('training_history',[]))
         checkpoints.extend({'seed':row['seed'],'episode':c['episode'],'recent_training_mean_return':c['recent_training_mean_return'],**c['evaluation']} for c in row.get('checkpoints',[]))
-    for method in ['bfs','dijkstra']:
+    for method in ['dijkstra']:
         value=report[method];benchmark.append({'seed':None,'method':method,'status':value['status'],'evaluated':value.get('reachable') is not None,
                                               **(value.get('score') or {'success':value.get('reachable'),'path_length':value.get('path_length'),'total_cost':value.get('total_cost')})})
     fields=['seed','method','status','evaluated','success','path_length','total_reward','discounted_return','gamma','total_cost','effort','cumulative_detection_probability',
@@ -29,10 +29,10 @@ def write_research_tables(directory,report):
     write_csv(directory/'risk_training_history.csv',training,['seed','episode','episode_return','episode_length','success','epsilon','termination_reason'])
     write_csv(directory/'evaluation_checkpoints.csv',checkpoints,['seed','episode','recent_training_mean_return','success','path_length','total_reward','path_value','cumulative_detection_probability'])
     remediation=[{'candidate_id':r['candidate']['id'],**(r.get('posture') or {}),
-                  'before_search':r.get('before_bfs',report['bfs'])['status'],
-                  'before_reachable':r.get('before_bfs',report['bfs']).get('reachable'),
-                  'after_search':r['after_bfs']['status'],'after_reachable':r['after_bfs'].get('reachable'),
-                  'alternative_path':r['after_bfs'].get('path'),'alternative_path_length':r['after_bfs'].get('path_length'),
+                  'before_search':r.get('before_dijkstra',report['dijkstra'])['status'],
+                  'before_reachable':r.get('before_dijkstra',report['dijkstra']).get('reachable'),
+                  'after_search':r['after_dijkstra']['status'],'after_reachable':r['after_dijkstra'].get('reachable'),
+                  'alternative_path':r['after_dijkstra'].get('path'),'alternative_path_length':r['after_dijkstra'].get('path_length'),
                   'conclusion':r.get('conclusion'),'sample_replay':r.get('sample_replay'),
                   'scope':r.get('scope',(r.get('posture') or {}).get('scope'))} for r in report['remediation']]
     write_csv(directory/'remediation.csv',remediation,['candidate_id','before_search','before_reachable','after_search',

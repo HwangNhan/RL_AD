@@ -8,7 +8,6 @@ unchanged:
 - reward
 - transition
 - ground truth
-- BFS
 - static Dijkstra
 - replanning Dijkstra
 - exact DP
@@ -111,7 +110,6 @@ selection_order:
 - minimum mean fallback occupancy
 - minimum total training episodes
 selection_forbidden_inputs:
-- win counts against BFS
 - win counts against static or replanning Dijkstra
 selection_tolerance: none
 all_candidates_reported: true

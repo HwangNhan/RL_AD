@@ -88,15 +88,13 @@ it('POSTs only datasetId and taskId, then shows the exact policy table with the 
   const table=await screen.findByRole('table',{name:'So sánh chính sách V2.2'})
   const post=calls.find(c=>c.url==='/api/v2-2/analyze')!
   expect(JSON.parse(String(post.init?.body))).toEqual({datasetId:'UP_C',taskId:'t5_late_branch'})
-  for(const label of ['BFS (ít hop nhất)','Dijkstra tĩnh','Dijkstra lập lại kế hoạch'])expect(within(table).getByText(label)).toBeInTheDocument()
+  for(const label of ['Dijkstra tĩnh','Dijkstra lập lại kế hoạch'])expect(within(table).getByText(label)).toBeInTheDocument()
   const oracle=within(table).getByText('DP chính xác — oracle / cận trên').closest('tr')!
   expect(oracle).toHaveClass('row-oracle')
   const q=within(table).getByText(/Q-learning \(TB 5 seed\)/).closest('tr')!
   expect(q).toHaveClass('row-highlight')
   expect(q).toHaveTextContent((t5.methods.q_learning.expectedReturn as number).toLocaleString('vi-VN',{maximumFractionDigits:2}))
-  const wtl=screen.getByRole('table',{name:'Thắng/Hòa/Thua của Q-learning'})
-  expect(within(wtl).getByText('BFS').closest('tr')).toHaveTextContent('5/5')
-  expect(screen.getByText(/Q-learning thắng cả ba baseline ở 5\/5 seed/)).toBeInTheDocument()
+  expect(screen.getByText(/Q-learning thắng cả hai baseline ở 5\/5 seed/)).toBeInTheDocument()
   expect(screen.getByText(/DP là cận trên tham chiếu, không phải đối thủ/)).toBeInTheDocument()
   expect(screen.getByTestId('v22-result')).toHaveTextContent('V2.2 Controlled')
   expect(screen.getByTestId('v22-result')).toHaveTextContent('Integrity PASS')
@@ -118,7 +116,6 @@ it('presents t6 as a choke-point task: policy is diagnostic only, the failure is
   fireEvent.click(screen.getByRole('tab',{name:'Nút thắt'}))
   const choke=await screen.findByRole('table',{name:'So sánh xếp hạng choke point'})
   expect(within(choke).getByText('Q-learning').closest('tr')).toHaveTextContent('#1')
-  expect(within(choke).getByText('BFS').closest('tr')).toHaveTextContent('#5')
   expect(within(choke).getByText('Dijkstra tĩnh').closest('tr')).toHaveTextContent('#5')
   expect(within(choke).getByText('Q-learning').closest('tr')).toHaveTextContent('100%')
   expect(screen.getByText(/khi loại bỏ bằng counterfactual trên graph clone/)).toBeInTheDocument()

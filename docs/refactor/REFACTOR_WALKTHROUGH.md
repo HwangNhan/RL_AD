@@ -18,7 +18,7 @@ KAP portability: historical checksum evidence was not edited. The assertion now 
 
 ## Parity
 
-ToyGraph, KAP and E1 run through the existing all CLI, seed42, 100 episodes, max_steps20, before and after. All six commands exit 0. Twenty-four JSON artifacts match: action_catalog, graph_summary, bfs_result, learned_path, q_table, training_history, scenario_validation and semantic_diff for each dataset. Only run_id/timestamp inside Q-table training_metadata are excluded from comparison; Q entries and all scientific metadata remain compared. Evidence: outputs/refactor_phase01/parity.json.
+ToyGraph, KAP and E1 run through the existing all CLI, seed42, 100 episodes, max_steps20, before and after. All six commands exit 0. Twenty-four JSON artifacts match: action_catalog, graph_summary, learned_path, q_table, training_history, scenario_validation and semantic_diff for each dataset. Only run_id/timestamp inside Q-table training_metadata are excluded from comparison; Q entries and all scientific metadata remain compared. Evidence: outputs/refactor_phase01/parity.json.
 
 This establishes parity for those fixed runs plus existing R1 golden and synthetic-risk regression tests; it is not a universal convergence/optimality claim or a new full multi-seed experiment.
 

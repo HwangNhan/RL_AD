@@ -20,7 +20,7 @@ from rladpath.data.semantic_diff import compare_snapshots
 from rladpath.graph.capability_graph import build_multigraph
 from rladpath.actions.action_model import build_action_candidates
 from rladpath.env.attack_path_env import AttackPathEnv
-from rladpath.baselines.bfs import check_reachability_bfs
+from rladpath.reachability import shortest_action_path
 from rladpath.agents.qlearning import QLearningAgent
 from rladpath.scenarios import validate_scenario, validate_returned_path, resolve_node
 
@@ -152,14 +152,14 @@ def test_required_findings_derive_from_actual_properties_and_relations(model):
         assert any(edge['relation']=='MemberOf' for edge in graph.get_edge_data(pth,target).values())
 
 
-def test_bfs_and_training_use_exact_two_action_win02_scenario(model):
+def test_planner_and_training_use_exact_two_action_win02_scenario(model):
     _,graph,actions=model
     scenario=yaml.safe_load((ROOT/'configs/scenarios/kap_combined_win02.yaml').read_text())
     entry,target=validate_scenario(scenario,'A1_KAP_DEMO_01',graph,actions)
     assert entry=='AUTHENTICATED_ATTACKER_SID'
     assert graph.nodes[target]['name']=='RLAD-WIN02.AD.RLADPATH.COM'
     env=AttackPathEnv(graph,actions,entry,target,goal_mode=scenario['goal_mode'])
-    reachable,path=check_reachability_bfs(env)
+    reachable,path=shortest_action_path(env)
     assert reachable and [actions[k]['type'] for k in path]==['KERBEROAST','ADMIN_ACCESS']
     assert validate_returned_path(scenario,env,path)
     agent=QLearningAgent(env,seed=42);agent.train(500);result=agent.evaluate()

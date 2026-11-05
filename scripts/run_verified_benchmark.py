@@ -18,7 +18,6 @@ import networkx as nx
 from rladpath.benchmark.security_aware_benchmark import create_security_aware_benchmark_graph
 from rladpath.env.security_aware_env import SecurityAwareEnv
 from rladpath.policies.baseline_policies import (
-    BFSHopPolicy,
     DijkstraEffortPolicy,
     DijkstraRiskStaticPolicy,
     RandomLegalPolicy,
@@ -118,9 +117,8 @@ def run_verified_benchmark():
     with (models_dir / 'q_table.json').open('w', encoding='utf-8') as f:
         json.dump(model_record, f, indent=2)
 
-    # 3. Evaluate All 6 Policies on Final-Test Seeds
+    # 3. Evaluate All 5 Policies on Final-Test Seeds
     policies = [
-        BFSHopPolicy(allow_fallback=True),
         DijkstraEffortPolicy(allow_fallback=True),
         DijkstraRiskStaticPolicy(allow_fallback=True),
         RandomLegalPolicy(),
@@ -139,7 +137,7 @@ def run_verified_benchmark():
         json.dump(eval_results, f, indent=2)
 
     # 4. Statistical Analysis & Comparison
-    classical_names = ['BFS-hop', 'Dijkstra-effort', 'Dijkstra-risk-static']
+    classical_names = ['Dijkstra-effort', 'Dijkstra-risk-static']
     best_classical_name = max(classical_names, key=lambda n: eval_results[n]['mean_return'])
     best_baseline = eval_results[best_classical_name]
     ql_eval = eval_results[trained_policy.name]

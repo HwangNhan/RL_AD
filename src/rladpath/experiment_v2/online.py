@@ -1,4 +1,4 @@
-"""On-the-spot analysis for the web demo: build -> train Q-learning in place -> compare with BFS/Dijkstra/DP -> choke points.
+"""On-the-spot analysis for the web demo: build -> train Q-learning in place -> compare with Dijkstra/DP -> choke points.
 
 The Q-table is keyed by the SIDs of the uploaded graph, so it is trained here for that graph (nothing is loaded from a frozen
 checkpoint). Parameters come from the locked configs/v2.yaml. Everything is a modeled assumption; nothing here touches a
@@ -202,17 +202,16 @@ def analyze(request: dict, graph, actions, progress=lambda phase, fraction: None
     eval_seeds = [cfg['evaluation']['seed_base'] + 60_000_000 + i for i in range(sim_n)]
     timings = {}
 
-    progress('BFS và Dijkstra', 0.08)
+    progress('Dijkstra', 0.08)
     t0 = perf_counter()
-    bfs = pol.static_bfs_path(env, bl['planner_max_states'], min(bl['planner_max_seconds'], 20))
     dijkstra = pol.static_dijkstra_path(env, bl['dijkstra_lambda'], bl['dijkstra_effort_weight'], bl['planner_max_states'],
                                         min(bl['planner_max_seconds'], 20))
     timings['planners'] = perf_counter() - t0
-    if bfs['status'] == 'unreachable':
-        raise AnalysisError('goal_unreachable', f'Goal không tới được từ entry trong horizon {horizon} (BFS đã duyệt hết, '
+    if dijkstra['status'] == 'unreachable':
+        raise AnalysisError('goal_unreachable', f'Goal không tới được từ entry trong horizon {horizon} (tìm kiếm đã duyệt hết, '
                             f'{len(sliced)} action liên quan).')
-    if bfs['status'] != 'found':
-        raise AnalysisError('planner_inconclusive', 'BFS hết ngân sách trước khi kết luận; không coi là không tới được.')
+    if dijkstra['status'] != 'found':
+        raise AnalysisError('planner_inconclusive', 'Tìm kiếm hết ngân sách trước khi kết luận; không coi là không tới được.')
     check('planner')
 
     progress('Quy hoạch động chính xác', 0.15)
@@ -246,8 +245,6 @@ def analyze(request: dict, graph, actions, progress=lambda phase, fraction: None
     progress('Mô phỏng và so sánh', 0.55)
     t0 = perf_counter()
     methods = {}
-    methods['bfs'] = {'label': 'BFS (ít hop nhất)', 'route': [step_view(graph, env, table, a) for a in bfs['path']],
-                      'metrics': metrics(pol.evaluate(env, pol.StaticPath(env, bfs['path'], 'bfs'), eval_seeds))}
     methods['dijkstra'] = {'label': 'Dijkstra (chi phí rủi ro tĩnh)',
                            'route': [step_view(graph, env, table, a) for a in (dijkstra.get('path') or [])],
                            'metrics': metrics(pol.evaluate(env, pol.StaticPath(env, dijkstra.get('path'), 'dijkstra'), eval_seeds))}

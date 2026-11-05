@@ -185,8 +185,8 @@ def test_r3_planner_resource_exhaustion_remains_inconclusive(tmp_path):
         epsilon_start=1, epsilon_min=.05, epsilon_decay=.995,
         max_states=1, planner_seconds=2,
     )
-    assert report['bfs']['status'] == 'inconclusive'
-    assert report['bfs']['reachable'] is None
+    assert report['dijkstra']['status'] == 'inconclusive'
+    assert report['dijkstra']['reachable'] is None
 
 
 def test_real_a3_registration_is_retained_while_rl_training_is_paused():

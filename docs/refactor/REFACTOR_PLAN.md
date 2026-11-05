@@ -12,7 +12,6 @@ Later sequence: graph/environment parity; algorithms consolidation; experiment/a
 
 Delete/archive in Phase 1: none. Deprecate old module locations in documentation only; retain imports without warning spam.
 
-Tests: first fail new-import/identity/isolation/root-resolution tests; then full Python and frontend suites; KAP/E1/Toy all command, seed42, 100 episodes, horizon20 before and after; exact canonical comparison of graph/actions/BFS/Q-table/learned path artifacts. Existing golden tests cover historical R1. Investigate KAP list-order failure without editing recorded data.
 
 Risk: old monkeypatch targets, class module paths, changed exception text, CWD behavior, timing-dependent output fields. Preserve signatures and errors, test aliases, compare scientific payload separately from timing/run IDs. No claim of universal parity beyond exercised scenarios.
 

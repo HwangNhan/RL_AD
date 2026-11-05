@@ -102,10 +102,8 @@ def test_common_random_numbers_do_not_depend_on_the_policy():
     assert first[:3] == second[:3]
 
 
-def test_bfs_takes_the_fewest_hops_and_dijkstra_weights_are_nonnegative():
+def test_dijkstra_weights_are_nonnegative():
     env, ids = two_routes()
-    bfs = pol.static_bfs_path(env)
-    assert bfs['status'] == 'found' and len(bfs['path']) == 1
     for action in env.action_ids:
         assert pol.dijkstra_weight(env, action) >= 0 and math.isfinite(pol.dijkstra_weight(env, action))
     dijkstra = pol.static_dijkstra_path(env, lam=3.0)
@@ -154,10 +152,9 @@ def test_exact_dp_is_not_beaten_by_the_baselines_in_simulation():
     optimum = pol.exact_dp(env)
     seeds = list(range(3000, 3600))
     exact = pol.evaluate(env, pol.TablePolicy(env, optimum['table']), seeds)
-    bfs = pol.evaluate(env, pol.StaticPath(env, pol.static_bfs_path(env)['path'], 'bfs'), seeds)
     dijkstra = pol.evaluate(env, pol.StaticPath(env, pol.static_dijkstra_path(env, lam=3.0)['path'], 'dj'), seeds)
     replan = pol.evaluate(env, pol.ReplanDijkstra(env, lam=3.0), seeds)
-    assert exact['mean_return'] >= max(bfs['mean_return'], dijkstra['mean_return'], replan['mean_return']) - 2.0
+    assert exact['mean_return'] >= max(dijkstra['mean_return'], replan['mean_return']) - 2.0
     assert abs(exact['mean_return'] - optimum['value']) < 6.0
 
 

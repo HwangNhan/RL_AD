@@ -36,7 +36,7 @@ export interface V22Result {
   task:{taskId:string;entry:string;entryName:string;target:string;targetName:string;goalMode:string;horizon:number;demoRole:string;headline:string}
   sizes:{sliceActions:number;catalogActions:number;decisionStates:number}
   training:{algorithm:string;episodesPerSeed:number;seeds:number[];exploration:string;candidate:string;configFrozen:boolean}
-  methods:Record<'bfs'|'static_dijkstra'|'replanning_dijkstra'|'exact_dp'|'q_learning',MethodResult>
+  methods:Record<'static_dijkstra'|'replanning_dijkstra'|'exact_dp'|'q_learning',MethodResult>
   policyComparison:{evaluator:string;oracle:string;winTieLoss:Record<string,WinTieLoss>;qOverDpMean:number|null;qOverDpWorstSeed:number|null
     exactValues:Record<string,number|null>}
   chokePointComparison:ChokeComparison|null
@@ -77,6 +77,6 @@ export const errorTitle:Record<string,string> = {
 export function isCompleteV22(result:unknown):result is V22Result {
   const r = result as Partial<V22Result>|null|undefined
   return Boolean(r && r.evaluationContract===V22_CONTRACT && r.contractCompatible===true && r.methods && r.methods.q_learning && r.methods.exact_dp
-    && r.methods.bfs && r.methods.static_dijkstra && r.methods.replanning_dijkstra && r.policyComparison?.winTieLoss && r.qualityGate && r.claimScope
+    && r.methods.static_dijkstra && r.methods.replanning_dijkstra && r.policyComparison?.winTieLoss && r.qualityGate && r.claimScope
     && r.training && r.task && r.datasetClassification && Array.isArray(r.limitations))
 }

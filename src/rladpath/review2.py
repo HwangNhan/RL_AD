@@ -38,18 +38,17 @@ def explain_actions(env, *, directory=None, manifest=None, inventory=None):
 
 
 def survey_task(env, *, max_states=2000,max_seconds=1,max_paths=25):
-    bfs=plan(env,'bfs',max_states=max_states,max_seconds=max_seconds)
     dijkstra=plan(env,'dijkstra',max_states=max_states,max_seconds=max_seconds)
     sampled=survey(env,max_states,max_seconds,max_paths)
     paths=sampled['paths'];ranking=rank_choke_points(env,paths)
     choices=len(env.get_available_actions(env.initial_state()))
     lengths={len(p) for p in paths}
-    if bfs['status']=='inconclusive' or sampled['status']=='inconclusive':classification='inconclusive'
-    elif bfs['reachable'] is False:classification='unreachable'
+    if dijkstra['status']=='inconclusive' or sampled['status']=='inconclusive':classification='inconclusive'
+    elif dijkstra['reachable'] is False:classification='unreachable'
     elif choices>=2 and (len(lengths)>1 or sampled.get('dead_end_observations') or sampled.get('budget_cutoff_observations')):
         classification='learning_candidate'
     else:classification='validation_only'
-    return {'scope':analysis_scope(env),'initial_legal_action_count':choices,'bfs':bfs,'dijkstra':dijkstra,
+    return {'scope':analysis_scope(env),'initial_legal_action_count':choices,'dijkstra':dijkstra,
             'survey':sampled,'survey_status':sampled['status'],'classification':classification,
             'unique_successful_paths':len(paths),'alternative_path_count':max(0,len(paths)-1),
             'shared_dependencies':[r for r in ranking['ranking'] if r['kind']=='permission'],

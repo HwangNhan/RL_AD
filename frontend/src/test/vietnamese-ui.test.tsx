@@ -42,12 +42,9 @@ it('avoids duplicate capability arrows in focus mode while retaining membership 
   expect(buildGraphElements(graph,path,'full').elements.map(e=>e.data.id)).toContain('cap')
 })
 
-it('compares actual BFS and Dijkstra evidence and keeps missing greedy measurements unavailable',()=>{
-  const report=parseResearchReport({analysis_schema_version:1,source_id:'s',target_id:'t',goal_mode:'OBJECT_CONTROL',goal_interpretation:'test',max_steps:3,action_model_version:'v2',objective_note:'test',risk_model:{status:'synthetic_fixture'},risk_matrix:[],bfs:{reachable:true,path_length:2,score:{total_reward:21.2,cumulative_detection_probability:.64}},dijkstra:{reachable:true,path_length:3,score:{total_reward:93.43588,cumulative_detection_probability:.029701}},trainability:{},summary:{trained:{attempted:2,evaluated:2,successes:1,success_rate:.5,successful_path_length:{mean:3},observed_return:{mean:-5}}},runs:[{training_history:[{success:true},{success:false}],q_table_entries:7,trained:{success:false}}],security_choke_points:{},remediation:[],limitations:[]})
+it('compares actual Dijkstra evidence and keeps missing greedy measurements unavailable',()=>{
+  const report=parseResearchReport({analysis_schema_version:1,source_id:'s',target_id:'t',goal_mode:'OBJECT_CONTROL',goal_interpretation:'test',max_steps:3,action_model_version:'v2',objective_note:'test',risk_model:{status:'synthetic_fixture'},risk_matrix:[],dijkstra:{reachable:true,path_length:3,score:{total_reward:93.43588,cumulative_detection_probability:.029701}},trainability:{},summary:{trained:{attempted:2,evaluated:2,successes:1,success_rate:.5,successful_path_length:{mean:3},observed_return:{mean:-5}}},runs:[{training_history:[{success:true},{success:false}],q_table_entries:7,trained:{success:false}}],security_choke_points:{},remediation:[],limitations:[]})
   render(<AlgorithmComparison report={report}/>)
-  const bfs=screen.getByRole('cell',{name:'BFS'}).closest('tr')!
-  expect(bfs).toHaveTextContent('21.2000')
-  expect(bfs).toHaveTextContent('64.0000%')
   const dijkstra=screen.getByRole('cell',{name:'Dijkstra có trọng số'}).closest('tr')!
   expect(dijkstra).toHaveTextContent('93.4358')
   expect(dijkstra).toHaveTextContent('2.9701%')

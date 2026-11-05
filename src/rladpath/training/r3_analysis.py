@@ -92,8 +92,7 @@ def _planner_result(env, algorithm: str, max_states: int, max_seconds: float, ga
         max_states=max_states, max_seconds=max_seconds,
     )
     result['objective'] = (
-        'minimum action count' if algorithm == 'bfs'
-        else 'minimum declared additive effort cost'
+        'minimum declared additive effort cost'
     )
     result['limits'] = {'max_states': max_states, 'max_seconds': max_seconds}
     result['replay'] = None
@@ -178,7 +177,6 @@ def run_r3_analysis(
         'state_representation': 'full-v1', 'alpha_schedule': 'fixed',
     }
     rng_protocol = 'split-v1'
-    bfs = _planner_result(env, 'bfs', max_states, planner_seconds, gamma)
     dijkstra = _planner_result(env, 'dijkstra', max_states, planner_seconds, gamma)
 
     EVALUATION_SEED_COUNT = 20
@@ -408,18 +406,18 @@ def run_r3_analysis(
                 reward_config=env.reward_config,
                 semantics_version=env.semantics_version,
             )
-            after_bfs = _planner_result(sim_env, 'bfs', max_states, planner_seconds, gamma)
+            after_dijkstra = _planner_result(sim_env, 'dijkstra', max_states, planner_seconds, gamma)
             survived = 0
             for path in validated_paths:
                 try:
                     survived += bool(replay(sim_env.base_env, path)['success'])
                 except ValueError:
                     pass
-            if after_bfs['status'] == 'inconclusive':
+            if after_dijkstra['status'] == 'inconclusive':
                 conclusion = 'inconclusive'
-            elif after_bfs['status'] == 'found':
+            elif after_dijkstra['status'] == 'found':
                 conclusion = 'alternative_found'
-            elif bfs['status'] == 'found':
+            elif dijkstra['status'] == 'found':
                 conclusion = 'blocked_within_horizon'
             else:
                 conclusion = 'before_not_confirmed_found'
@@ -439,8 +437,8 @@ def run_r3_analysis(
                 'scope': analysis_scope(env.base_env),
                 'simulation_only': True,
                 'change': change,
-                'before_bfs': bfs,
-                'after_bfs': after_bfs,
+                'before_dijkstra': dijkstra,
+                'after_dijkstra': after_dijkstra,
                 'conclusion': conclusion,
                 'sample_replay': {
                     'total': len(validated_paths),
@@ -463,7 +461,7 @@ def run_r3_analysis(
         representative_score = _score_expected_path(
             env, rep_selection['representative_successful_path']['successful_action_ids'], gamma
         )
-    planner_results = {'bfs': bfs, 'dijkstra': dijkstra}
+    planner_results = {'dijkstra': dijkstra}
     planners_comparable = all(
         result.get('status') == 'found'
         and result.get('replay', {}).get('success') is True
@@ -496,7 +494,6 @@ def run_r3_analysis(
         },
         'objective_alignment': {
             'aligned': False,
-            'bfs': 'minimum action count',
             'dijkstra': 'minimum declared additive effort cost',
             'q_learning': 'maximum expected discounted R3 return',
         },
@@ -521,9 +518,9 @@ def run_r3_analysis(
     }
     demo_conditions = {
         'at_least_two_replay_validated_paths': len(validated_paths) >= 2,
-        'shortest_path_has_lower_security_aware_return': bool(
-            representative_score and bfs.get('score')
-            and representative_score['discounted_return'] > bfs['score']['discounted_return']
+        'static_path_has_lower_security_aware_return': bool(
+            representative_score and dijkstra.get('score')
+            and representative_score['discounted_return'] > dijkstra['score']['discounted_return']
         ),
         'representative_rl_path_replay_passed': bool(rep_selection['representative_successful_path']),
         'uses_unverified_honeypot_claim': False,
@@ -531,13 +528,13 @@ def run_r3_analysis(
     }
     demo_eligible = (
         demo_conditions['at_least_two_replay_validated_paths']
-        and demo_conditions['shortest_path_has_lower_security_aware_return']
+        and demo_conditions['static_path_has_lower_security_aware_return']
         and demo_conditions['representative_rl_path_replay_passed']
         and not demo_conditions['uses_unverified_honeypot_claim']
     )
     task_role = (
         'smoke_integration'
-        if bfs.get('status') == 'found' and bfs.get('path_length') == 1
+        if dijkstra.get('status') == 'found' and dijkstra.get('path_length') == 1
         else 'locked_demo_candidate' if demo_eligible else 'scoped_analysis'
     )
 
@@ -562,10 +559,8 @@ def run_r3_analysis(
         'hyperparameters': hyperparameters,
         'rng_protocol': {'training': rng_protocol, 'evaluation': rng_protocol,
                          'evaluation_seed_derivation': 'training_seed + 1000003 + 17*i (i=0..19)'},
-        'bfs': bfs,
         'dijkstra': dijkstra,
         'planner_objectives': {
-            'bfs': 'minimum action count',
             'dijkstra': 'minimum declared additive cost',
             'q_learning': 'maximum expected R3 return',
         },

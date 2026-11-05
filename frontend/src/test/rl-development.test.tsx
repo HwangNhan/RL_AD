@@ -88,12 +88,12 @@ it('null metrics render as "Chưa có dữ liệu", never as 0',async()=>{
   const body=clone()
   const confirmation=body.stages.find(s=>s.id==='v2_2_confirmation')!
   const row=(confirmation.data as {clusters:Record<string,unknown>[]}).clusters[0]
-  Object.assign(row,{mean_q_over_dp:null,win_tie_loss:{bfs:null,static_dijkstra:null,replanning_dijkstra:null}})
+  Object.assign(row,{mean_q_over_dp:null,win_tie_loss:{static_dijkstra:null,replanning_dijkstra:null}})
   vi.spyOn(globalThis,'fetch').mockResolvedValue(respond(body))
   page()
   const table=await screen.findByRole('table',{name:'Xác nhận t1–t3'})
   const t1=within(table).getByText('t1_admin_vs_acl').closest('tr')!
-  expect(within(t1).getAllByText(NA).length).toBe(4)
+  expect(within(t1).getAllByText(NA).length).toBe(3)
   expect(t1.textContent).not.toMatch(/\b0\/0\/0\b|0,0000/)
 })
 
@@ -106,6 +106,7 @@ it('an unavailable endpoint shows a recoverable "no data" state instead of break
 })
 
 it('the URL alone opens the page inside the app and marks its navigation entry current',async()=>{
+  localStorage.setItem('rladpath-display-mode','research')   // legacy page: its navigation entry exists in Research / Archive Mode
   vi.spyOn(globalThis,'fetch').mockImplementation(async input=>{
     const url=String(input)
     if(url==='/api/rl-development/current')return respond(real)

@@ -22,7 +22,7 @@ _COMMON_TAIL = (
     ('validating_choke_points', 'Kiểm chứng nút thắt bằng phản thực tế', 0.52),
     ('checking_adaptive_gate', 'Kiểm tra cơ hội thích ứng', 0.60),
     ('training', 'Huấn luyện Q-learning', 0.70),
-    ('evaluating_baselines', 'Đánh giá BFS/Dijkstra/DP', 0.88),
+    ('evaluating_baselines', 'Đánh giá Dijkstra/DP', 0.88),
     ('replaying', 'Replay và kiểm tra tính hợp lệ', 0.94),
     ('committing_evidence', 'Khóa bằng chứng', 0.98),
     ('completed', 'Hoàn tất', 1.0),

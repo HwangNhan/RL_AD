@@ -47,23 +47,23 @@ def preflight(config_path,scenario_paths,root,risk_config=None,max_states=2000,m
             goal_spec=resolve_and_validate_goal_spec(scenario,graph,source,target)
             env=AttackPathEnv(graph,actions,source,target,max_steps,scenario.get('goal_mode','OBJECT_CONTROL'),
                               goal_spec=goal_spec,action_model_version=config.get('action_model_version'))
-            bfs=plan(env,max_states=max_states,max_seconds=max_seconds)
+            search=plan(env,max_states=max_states,max_seconds=max_seconds)
             record.update(configuration_valid=True,scenario_id=scenario['name'],source_id=source,target_id=target,
-                          goal_mode=env.goal_mode,goal_spec=env.goal_spec,bfs=bfs,expected_reachable=scenario['expected_reachable'],
+                          goal_mode=env.goal_mode,goal_spec=env.goal_spec,dijkstra=search,expected_reachable=scenario['expected_reachable'],
                           horizon=max_steps,survey=survey(env,max_states,max_seconds,25))
-            if bfs['reachable'] is None:
+            if search['reachable'] is None:
                 record.update(status='inconclusive',expectation_met=None)
-            elif bfs['reachable'] != scenario['expected_reachable']:
+            elif search['reachable'] != scenario['expected_reachable']:
                 record.update(status='expectation_mismatch',expectation_met=False)
             else:
                 try:
-                    if bfs['reachable']:validate_returned_path(scenario,env,bfs['path'])
+                    if search['reachable']:validate_returned_path(scenario,env,search['path'])
                     record.update(status='expectation_met',expectation_met=True)
                 except ValueError as exc:record.update(status='expectation_mismatch',expectation_met=False,error=str(exc))
         except (ValueError,OSError,yaml.YAMLError) as exc:record.update(status='invalid',configuration_valid=False,expectation_met=False,error=str(exc))
     maturity=config.get('collection_status','synthetic_fixture' if config['stage']=='ToyGraph' else 'provisional_lab_extract')
     risk=risk_readiness(actions,config['dataset_id'],risk_config)
-    choices=any(r.get('expectation_met') is True and r.get('bfs',{}).get('reachable') is True and r.get('survey',{}).get('unique_paths_found',0)>=2 for r in scenarios)
+    choices=any(r.get('expectation_met') is True and r.get('dijkstra',{}).get('reachable') is True and r.get('survey',{}).get('unique_paths_found',0)>=2 for r in scenarios)
     reviewed=maturity in ('synthetic_fixture','reviewed_final')
     valid=bool(scenarios and all(r.get('configuration_valid') for r in scenarios))
     r1_ready=bool(valid and all(r.get('expectation_met') is True for r in scenarios))

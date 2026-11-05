@@ -26,7 +26,7 @@ const RESULT = {
   dataset:{dataset_id:'DS',entry:'E',entry_name:'ENTRY',target:TARGET,target_name:'DOMAIN ADMINS',
            goal_mode:'OBJECT_CONTROL',horizon:8},
   integrity:{risk_frozen:true,q_frozen:true},graph_summary:{nodes:3,edges:2},
-  routes:[{method:'bfs',hops:2,steps:[
+  routes:[{method:'shortest_hops',hops:2,steps:[
     {action_id:'a1',type:'CONTROL_OBJECT',capability:'GenericAll',source_id:SOURCE,source_name:'MID',
      target_id:TARGET,target_name:'DOMAIN ADMINS'},
     {action_id:'a2',type:'CONTROL_OBJECT',capability:'WriteOwner',source_id:SOURCE,source_name:'MID',
