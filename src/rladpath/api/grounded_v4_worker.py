@@ -1,0 +1,50 @@
+"""Single-task v4 worker; result is only complete after its digest is written."""
+import json
+import hashlib
+import os
+from pathlib import Path
+import sys
+import traceback
+
+import yaml
+from rladpath.env.goal_a_v4.analysis import analyze
+from rladpath.env.goal_a_v4.facts import facts_from_sharphound
+from rladpath.paths import CODE_ROOT
+from .grounded_v4_api import _object_digest, _write_json, _source_digest
+
+
+def execute(request, directory):
+    directory=Path(directory)
+    data=json.loads(Path(request['dataset_path']).read_text(encoding='utf8'))
+    if data['datasetSha256']!=request['dataset_id'] or data['loadedSha256']!=_object_digest(data['loaded']):
+        raise ValueError('uploaded dataset digest mismatch')
+    config_path=CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml'
+    if request.get('config_sha256') and hashlib.sha256(config_path.read_bytes()).hexdigest()!=request['config_sha256']:
+        raise ValueError('config digest changed')
+    if request.get('source_sha256') and _source_digest()!=request['source_sha256']:
+        raise ValueError('source digest changed')
+    config=yaml.safe_load(config_path.read_text(encoding='utf8'))
+    def progress(stage):_write_json(directory/'progress.json',{'stage':stage})
+    progress('parsing')
+    facts=facts_from_sharphound(data['loaded'])
+    result=analyze(facts,request['entry'],request['target'],manifest_seed=20261104,q_seed=1,
+                   hp=config['hyper_parameters'],episodes=config['episodes'],cap=8,progress=progress)
+    result.update(datasetSha256=request['dataset_id'],datasetSource='user_upload',cache_key=request['cache_key'])
+    _write_json(directory/'result.json',result)
+    _write_json(directory/'result.sha256.json',{'sha256':_object_digest(result)})
+    progress('complete')
+    return result
+
+
+def main():
+    request_path=Path(sys.argv[1]);directory=request_path.parent
+    try:
+        request=json.loads(request_path.read_text(encoding='utf8'))
+        execute(request,directory)
+    except Exception as error:
+        traceback.print_exc()
+        _write_json(directory/'error.json',{'code':'worker_exception','error_type':type(error).__name__,'message':str(error)})
+        raise
+
+
+if __name__=='__main__':main()

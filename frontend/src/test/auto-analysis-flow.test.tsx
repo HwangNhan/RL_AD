@@ -191,15 +191,6 @@ it('a missing optional metric reads "Chưa có dữ liệu" and never 0',() => {
 // ------------------------------------------------------------------------------------------------ demo vs research
 
 
-it('demo mode hides the long assumption warnings, hashes and legacy notes',() => {
-  renderResult(adaptiveResult())
-  expect(screen.queryByText(/calibrated = false/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/ab{10}/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/Candidate C/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/V2\.3/)).not.toBeInTheDocument()
-  expect(screen.queryByTestId('integrity-details')).not.toBeInTheDocument()
-})
-
 it('research mode still exposes limitations, hashes, provenance and the selected task',() => {
   renderResult(adaptiveResult(),true)
   fireEvent.click(screen.getByRole('tab',{name:'Bằng chứng'}))

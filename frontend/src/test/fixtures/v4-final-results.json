@@ -1,0 +1,923 @@
+{
+ "status": "FINAL_RESULTS_READY",
+ "integrity": "verified",
+ "a3_used": false,
+ "resultVersion": "goal-a-v4-correction-1",
+ "analysisStatus": "POST_HOC_CORRECTION (results were viewed before this analysis; not pre-registered)",
+ "metric": "expected_return",
+ "metricDefinition": "Expected return under the exact finite-horizon evaluator (reward units); not a probability. P(goal) is shown separately.",
+ "datasetSha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+ "dataset": "datasets/ad_final_adsynth_v2.jsonl",
+ "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+ "modelSha256": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+ "planSha256": "c6024a4b4a852dab1c13f9786db28aa88a327a3099600f04d7e820b113bf9211",
+ "fullPlanSha256": "9ce534c8468e82eefbfd5b2b324a8348bc4b2b9455a0648506607aa6f572f3ae",
+ "sourceLockSha256": "faa1940a15f4d72c140cdc10e81340f2affdf2d13f214bd5156468858d6cfc14",
+ "configSha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+ "horizon": 8,
+ "episodes": 50000,
+ "manifestSeeds": [
+  20261104,
+  20261105,
+  20261106
+ ],
+ "qSeeds": [
+  101,
+  102,
+  103,
+  104,
+  105
+ ],
+ "runs": 615,
+ "jobs": 123,
+ "tasks": 41,
+ "sliceClaim": "REGISTERED_EXPERIMENT_SLICE",
+ "valueEquivalenceClaimed": false,
+ "profiles": [
+  "ACL_PROFILE",
+  "KERBEROS_PROFILE",
+  "GPO_PROFILE",
+  "MIXED_PROFILE",
+  "FULL_PROFILE"
+ ],
+ "perProfile": {
+  "ACL_PROFILE": {
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "return_mean": {
+    "q": 73.67416117707477,
+    "dp": 74.43206704663643,
+    "dijkstra": 63.04896634984331,
+    "greedy": 69.7480486399269
+   },
+   "p_goal_mean": {
+    "q": 0.8234374187294677,
+    "dp": 0.828557379949074,
+    "dijkstra": 0.7197558373636509,
+    "greedy": 0.7975459308305289
+   },
+   "p_detected_mean": {
+    "q": 0.12977948825844013,
+    "dp": 0.12709606897297873,
+    "dijkstra": 0.14231475064319915,
+    "greedy": 0.15919498597610493
+   },
+   "best_baseline_return_mean": 69.7480486399269,
+   "diff": {
+    "q_minus_best_baseline": 3.9261125371478585,
+    "q_minus_dijkstra": 10.625194827231454,
+    "q_minus_greedy": 3.9261125371478585,
+    "dp_minus_q": 0.757905869561668
+   },
+   "weighting": "equal weight per run; design is balanced (3 manifests x 5 Q seeds per task), so run-, job- and task-weighted means coincide"
+  },
+  "KERBEROS_PROFILE": {
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "return_mean": {
+    "q": 35.83429004252234,
+    "dp": 36.91044483356286,
+    "dijkstra": 36.91044483356286,
+    "greedy": 36.91044483356286
+   },
+   "p_goal_mean": {
+    "q": 0.5201078823714392,
+    "dp": 0.5256422329226228,
+    "dijkstra": 0.5256422329226228,
+    "greedy": 0.5256422329226228
+   },
+   "p_detected_mean": {
+    "q": 0.27189301823715134,
+    "dp": 0.264472412703983,
+    "dijkstra": 0.264472412703983,
+    "greedy": 0.264472412703983
+   },
+   "best_baseline_return_mean": 36.91044483356286,
+   "diff": {
+    "q_minus_best_baseline": -1.0761547910405227,
+    "q_minus_dijkstra": -1.0761547910405227,
+    "q_minus_greedy": -1.0761547910405227,
+    "dp_minus_q": 1.0761547910405227
+   },
+   "weighting": "equal weight per run; design is balanced (3 manifests x 5 Q seeds per task), so run-, job- and task-weighted means coincide"
+  },
+  "GPO_PROFILE": {
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "return_mean": {
+    "q": 5.755884720167786,
+    "dp": 6.798129028860908,
+    "dijkstra": 5.061011843271895,
+    "greedy": 5.061011843271895
+   },
+   "p_goal_mean": {
+    "q": 0.1809921446379329,
+    "dp": 0.20003710562668905,
+    "dijkstra": 0.25016681495513654,
+    "greedy": 0.25016681495513654
+   },
+   "p_detected_mean": {
+    "q": 0.1989159678129967,
+    "dp": 0.2146560885904888,
+    "dijkstra": 0.3272497760047814,
+    "greedy": 0.3272497760047814
+   },
+   "best_baseline_return_mean": 5.061011843271895,
+   "diff": {
+    "q_minus_best_baseline": 0.6948728768958912,
+    "q_minus_dijkstra": 0.6948728768958912,
+    "q_minus_greedy": 0.6948728768958912,
+    "dp_minus_q": 1.042244308693122
+   },
+   "weighting": "equal weight per run; design is balanced (3 manifests x 5 Q seeds per task), so run-, job- and task-weighted means coincide"
+  },
+  "MIXED_PROFILE": {
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "return_mean": {
+    "q": 72.64738065772727,
+    "dp": 74.27208010400483,
+    "dijkstra": 58.9153930061064,
+    "greedy": 68.51923839739139
+   },
+   "p_goal_mean": {
+    "q": 0.8291520498747725,
+    "dp": 0.8397285525564251,
+    "dijkstra": 0.6861675933654432,
+    "greedy": 0.8018004118179831
+   },
+   "p_detected_mean": {
+    "q": 0.15869927632543476,
+    "dp": 0.15118698757262866,
+    "dijkstra": 0.157424050150874,
+    "greedy": 0.19013397550313876
+   },
+   "best_baseline_return_mean": 68.51923839739139,
+   "diff": {
+    "q_minus_best_baseline": 4.128142260335878,
+    "q_minus_dijkstra": 13.73198765162087,
+    "q_minus_greedy": 4.128142260335878,
+    "dp_minus_q": 1.6246994462775604
+   },
+   "weighting": "equal weight per run; design is balanced (3 manifests x 5 Q seeds per task), so run-, job- and task-weighted means coincide"
+  },
+  "FULL_PROFILE": {
+   "n_tasks": 1,
+   "n_jobs": 3,
+   "n_runs": 15,
+   "return_mean": {
+    "q": 70.74934497777876,
+    "dp": 72.84535918186944,
+    "dijkstra": 55.33406169636991,
+    "greedy": 66.70931147525606
+   },
+   "p_goal_mean": {
+    "q": 0.8169807798729039,
+    "dp": 0.8306223665115302,
+    "dijkstra": 0.6609398123758314,
+    "greedy": 0.7901216148714341
+   },
+   "p_detected_mean": {
+    "q": 0.17115846487734043,
+    "dp": 0.16316807762769228,
+    "dijkstra": 0.17795039586079717,
+    "greedy": 0.20357536989759895
+   },
+   "best_baseline_return_mean": 66.70931147525606,
+   "diff": {
+    "q_minus_best_baseline": 4.040033502522704,
+    "q_minus_dijkstra": 15.415283281408854,
+    "q_minus_greedy": 4.040033502522704,
+    "dp_minus_q": 2.096014204090679
+   },
+   "weighting": "equal weight per run; design is balanced (3 manifests x 5 Q seeds per task), so run-, job- and task-weighted means coincide"
+  },
+  "ALL_PROFILES_SECONDARY": {
+   "n_tasks": 41,
+   "n_jobs": 123,
+   "n_runs": 615,
+   "return_mean": {
+    "q": 47.55771977933416,
+    "dp": 48.70664803201268,
+    "dijkstra": 41.333956634736936,
+    "greedy": 45.58772557601919
+   },
+   "p_goal_mean": {
+    "q": 0.5939969691709519,
+    "dp": 0.6041530506599913,
+    "dijkstra": 0.5482503560596187,
+    "greedy": 0.598577451710589
+   },
+   "p_detected_mean": {
+    "q": 0.1893667310053066,
+    "dp": 0.18871423551288988,
+    "dijkstra": 0.22176976319241887,
+    "greedy": 0.23448992370189461
+   },
+   "best_baseline_return_mean": 45.58772557601919,
+   "diff": {
+    "q_minus_best_baseline": 1.9699942033149682,
+    "q_minus_dijkstra": 6.223763144597221,
+    "q_minus_greedy": 1.9699942033149682,
+    "dp_minus_q": 1.1489282526785232
+   },
+   "weighting": "equal weight per run; design is balanced (3 manifests x 5 Q seeds per task), so run-, job- and task-weighted means coincide"
+  }
+ },
+ "statistics": {
+  "ACL_PROFILE": {
+   "unit": "task",
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "n_tasks_positive": 8,
+   "n_tasks_negative": 2,
+   "n_tasks_zero": 0,
+   "mean_diff": 3.926112537147868,
+   "median_diff": 1.5080637291068524,
+   "method": "exact two-sided sign-flip permutation test of mean task-level difference (scipy.stats.permutation_test, full enumeration)",
+   "p": 0.021484375,
+   "p_holm": 0.0859375,
+   "holm_family_size": 4,
+   "min_attainable_p": 0.001953125,
+   "ci95": [
+    0.47115969613878095,
+    7.381065378156954
+   ],
+   "ci_method": "t-interval on 10 task-level differences (df=9); approximate, assumes near-normal task differences",
+   "p_null_reason": null,
+   "sensitivity": {
+    "wilcoxon_task_p": 0.02734375,
+    "wilcoxon_job_level_p": 0.024082234105488317,
+    "job_level_note": "treats 3 manifests of the same task as independent: anti-conservative",
+    "legacy_seed_level_p": 1.1290792056691666e-10
+   }
+  },
+  "KERBEROS_PROFILE": {
+   "unit": "task",
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "n_tasks_positive": 0,
+   "n_tasks_negative": 4,
+   "n_tasks_zero": 6,
+   "mean_diff": -1.0761547910405205,
+   "median_diff": 0.0,
+   "method": "exact two-sided sign-flip permutation test of mean task-level difference (scipy.stats.permutation_test, full enumeration)",
+   "p": 0.125,
+   "p_holm": 0.25,
+   "holm_family_size": 4,
+   "min_attainable_p": 0.125,
+   "ci95": [
+    -2.363549259436849,
+    0.21123967735580762
+   ],
+   "ci_method": "t-interval on 10 task-level differences (df=9); approximate, assumes near-normal task differences",
+   "p_null_reason": null,
+   "sensitivity": {
+    "wilcoxon_task_p": 0.125,
+    "wilcoxon_job_level_p": 0.0028328585824019953,
+    "job_level_note": "treats 3 manifests of the same task as independent: anti-conservative",
+    "legacy_seed_level_p": 6.403348887188678e-05
+   }
+  },
+  "GPO_PROFILE": {
+   "unit": "task",
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "n_tasks_positive": 7,
+   "n_tasks_negative": 3,
+   "n_tasks_zero": 0,
+   "mean_diff": 0.6948728768958915,
+   "median_diff": 0.5959439578510526,
+   "method": "exact two-sided sign-flip permutation test of mean task-level difference (scipy.stats.permutation_test, full enumeration)",
+   "p": 0.259765625,
+   "p_holm": 0.259765625,
+   "holm_family_size": 4,
+   "min_attainable_p": 0.001953125,
+   "ci95": [
+    -0.5979199259545677,
+    1.9876656797463506
+   ],
+   "ci_method": "t-interval on 10 task-level differences (df=9); approximate, assumes near-normal task differences",
+   "p_null_reason": null,
+   "sensitivity": {
+    "wilcoxon_task_p": 0.375,
+    "wilcoxon_job_level_p": 0.7210874626674336,
+    "job_level_note": "treats 3 manifests of the same task as independent: anti-conservative",
+    "legacy_seed_level_p": 0.1022103609085941
+   }
+  },
+  "MIXED_PROFILE": {
+   "unit": "task",
+   "n_tasks": 10,
+   "n_jobs": 30,
+   "n_runs": 150,
+   "n_tasks_positive": 7,
+   "n_tasks_negative": 3,
+   "n_tasks_zero": 0,
+   "mean_diff": 4.128142260335864,
+   "median_diff": 4.580190000103278,
+   "method": "exact two-sided sign-flip permutation test of mean task-level difference (scipy.stats.permutation_test, full enumeration)",
+   "p": 0.03515625,
+   "p_holm": 0.10546875,
+   "holm_family_size": 4,
+   "min_attainable_p": 0.001953125,
+   "ci95": [
+    0.6905241258716512,
+    7.565760394800078
+   ],
+   "ci_method": "t-interval on 10 task-level differences (df=9); approximate, assumes near-normal task differences",
+   "p_null_reason": null,
+   "sensitivity": {
+    "wilcoxon_task_p": 0.064453125,
+    "wilcoxon_job_level_p": 0.22855282202363014,
+    "job_level_note": "treats 3 manifests of the same task as independent: anti-conservative",
+    "legacy_seed_level_p": 0.0010532004036074847
+   }
+  },
+  "FULL_PROFILE": {
+   "unit": "task",
+   "n_tasks": 1,
+   "n_jobs": 3,
+   "n_runs": 15,
+   "n_tasks_positive": 1,
+   "n_tasks_negative": 0,
+   "n_tasks_zero": 0,
+   "mean_diff": 4.040033502522699,
+   "median_diff": 4.040033502522699,
+   "method": null,
+   "p": null,
+   "p_holm": null,
+   "holm_family_size": null,
+   "min_attainable_p": null,
+   "ci95": null,
+   "ci_method": null,
+   "p_null_reason": "only 1 task: no between-task replication; descriptive only, no inference to a task population",
+   "sensitivity": {
+    "wilcoxon_task_p": null,
+    "wilcoxon_job_level_p": null,
+    "job_level_note": null,
+    "legacy_seed_level_p": 0.006979543813140599
+   }
+  }
+ },
+ "statEnvironment": {
+  "alpha": 0.05,
+  "numpy": "2.5.4",
+  "python": "3.14.8",
+  "scipy": "1.18.1",
+  "zero_tolerance": 1e-09
+ },
+ "invariants": {
+  "duplicates": {
+   "status": "VERIFIED",
+   "count": 0,
+   "scope": "unique (task_index, manifest_seed, q_seed) over 615 rows and exact plan grid",
+   "not_covered": null
+  },
+  "nan_inf": {
+   "status": "VERIFIED",
+   "count": 0,
+   "scope": "all metric and remediation numeric fields in 615 rows",
+   "not_covered": null
+  },
+  "q_over_dp": {
+   "status": "VERIFIED",
+   "count": 0,
+   "scope": "615 rows, expected return",
+   "not_covered": null
+  },
+  "stop_as_edge": {
+   "status": "VERIFIED",
+   "count": 0,
+   "scope": "stored action dict, witness, Dijkstra path and every method's removed edges in 615 rows",
+   "not_covered": "Q/DP/Greedy step-by-step policy trajectories are not stored in rows; their STOP choices are not edges by construction of the model but are NOT_VERIFIED from stored data"
+  },
+  "witness_replay": {
+   "status": "VERIFIED",
+   "count": null,
+   "scope": null,
+   "not_covered": null
+  }
+ },
+ "witnessReplay": {
+  "distinct": 41,
+  "ok": 41
+ },
+ "reproducibility": {
+  "runs_with_q_sha256": 615,
+  "distinct_q_sha256": 615,
+  "runs_of_615_repeated": 0,
+  "repeat_identities_matched": 1,
+  "statement": "Q SHA-256 present for every run is NOT a reproducibility check. The only executed repeats are for identity (task 0, manifest 20261104, q_seed 1, 50000 episodes), which is outside the 615-run grid (q_seeds 101-105); it matched. None of the 615 registered runs has been re-executed."
+ },
+ "remediation": {
+  "q": {
+   "n_runs": 615.0,
+   "delta_V_mean": 42.10702904072419,
+   "delta_P_goal_mean": 0.48087336674338155,
+   "delta_P_detected_mean": -0.09398013502382585,
+   "bounded_reachable_rate": 0.33983739837398375,
+   "alternative_edge_coverage_mean": 0.7954411633369946,
+   "removed_edges_mean": 3.0
+  },
+  "dp": {
+   "n_runs": 615.0,
+   "delta_V_mean": 42.75157186926775,
+   "delta_P_goal_mean": 0.4854387129072173,
+   "delta_P_detected_mean": -0.09143597521278937,
+   "bounded_reachable_rate": 0.34146341463414637,
+   "alternative_edge_coverage_mean": 0.833798112681794,
+   "removed_edges_mean": 3.0
+  },
+  "dijkstra": {
+   "n_runs": 615.0,
+   "delta_V_mean": 34.76705009536413,
+   "delta_P_goal_mean": 0.4083611600128557,
+   "delta_P_detected_mean": -0.09502211311724038,
+   "bounded_reachable_rate": 0.34146341463414637,
+   "alternative_edge_coverage_mean": 0.7357803693612834,
+   "removed_edges_mean": 3.0
+  },
+  "greedy": {
+   "n_runs": 615.0,
+   "delta_V_mean": 40.79595531587577,
+   "delta_P_goal_mean": 0.46584871963585905,
+   "delta_P_detected_mean": -0.09153631493699872,
+   "bounded_reachable_rate": 0.34146341463414637,
+   "alternative_edge_coverage_mean": 0.8069566662795145,
+   "removed_edges_mean": 3.0
+  }
+ },
+ "diagnostics": {
+  "episodes_per_run": 50000,
+  "episodes_total": 30750000,
+  "learning_curve_available": false,
+  "learning_curve_note": "rows store only final Q SHA and termination totals; no per-episode checkpoints were saved",
+  "runs_complete": 615,
+  "termination_totals": {
+   "dead_end": 0,
+   "goal": 7267657,
+   "horizon": 8956,
+   "terminal_failure": 23473387
+  }
+ },
+ "trainingConfig": {
+  "source": "configs/grounded_v2_c5_freeze.yaml",
+  "config_sha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "hyper_parameters": {
+   "alpha": 0.5,
+   "alpha_schedule": "visit",
+   "gamma": 1.0,
+   "epsilon_start": 1.0,
+   "epsilon_min": 0.4,
+   "epsilon_decay": 0.9999389158169231,
+   "exploration": "count_based",
+   "reverse_episode_replay": true,
+   "reverse_replay_passes": 1
+  }
+ },
+ "sources": {
+  "served": {
+   "dir": "outputs/review3/rl_goal_a_v4_correction_v1/corrected_results",
+   "manifestSha256": "fb7378db86e512dd0a2f0b2828f4d510b8e5ff59c427c3025a27815eaeb5bc98",
+   "resultVersion": "goal-a-v4-correction-1"
+  },
+  "historical": {
+   "dir": "outputs/review3/rl_goal_a_v4_completion_v1/results_v4",
+   "manifestSha256": "e3219c3c970f75cf2bbf53f311424c3683d8aa4b8a913ae2fd83caaa935f7c40",
+   "resultVersion": "goal-a-v4-original",
+   "note": "original aggregation, integrity-verified for traceability; its statistics are superseded by the served version"
+  }
+ },
+ "riskModel": "per-edge pf,pd ~ Uniform(0,0.2) simulation coefficients (NOT MITRE probabilities)",
+ "descriptiveTable": {
+  "unit": "task",
+  "zero_tolerance": 1e-09,
+  "return_unit": "reward points (expected return)",
+  "probability_unit": "probability",
+  "profiles": {
+   "ACL_PROFILE": {
+    "n_tasks": 10,
+    "n_jobs": 30,
+    "n_runs": 150,
+    "unit": "task (mean of its runs)",
+    "runs_per_task": [
+     15
+    ],
+    "return": {
+     "q": {
+      "mean": 73.67416117707477,
+      "median": 73.9868758160293,
+      "min": 63.82652753874798,
+      "max": 80.26680323342889
+     },
+     "dijkstra": {
+      "mean": 63.048966349843305,
+      "median": 65.1206552050597,
+      "min": 50.0451975184366,
+      "max": 76.4370570460653
+     },
+     "greedy": {
+      "mean": 69.7480486399269,
+      "median": 69.69411594876888,
+      "min": 56.25601433062407,
+      "max": 80.08516753891672
+     },
+     "dp": {
+      "mean": 74.43206704663643,
+      "median": 74.44328044381811,
+      "min": 64.64901730265917,
+      "max": 82.53062454897581
+     }
+    },
+    "p_goal": {
+     "q": {
+      "mean": 0.8234374187294679,
+      "median": 0.8204789451885904,
+      "min": 0.7539380910524434,
+      "max": 0.8799471601900222
+     },
+     "dijkstra": {
+      "mean": 0.7197558373636509,
+      "median": 0.7286401447298346,
+      "min": 0.6063350829839346,
+      "max": 0.8299165325979935
+     },
+     "greedy": {
+      "mean": 0.7975459308305289,
+      "median": 0.7921395248076889,
+      "min": 0.703735591173721,
+      "max": 0.8794106806144134
+     },
+     "dp": {
+      "mean": 0.828557379949074,
+      "median": 0.8233766558260283,
+      "min": 0.7592399075858459,
+      "max": 0.8954636428091387
+     }
+    },
+    "differences": {
+     "q_minus_dijkstra": {
+      "mean": 10.625194827231464,
+      "median": 10.38571076100807,
+      "min": 1.724154393748563,
+      "max": 28.098152129163914,
+      "tasks_positive": 10,
+      "tasks_zero": 0,
+      "tasks_negative": 0
+     },
+     "q_minus_greedy": {
+      "mean": 3.926112537147868,
+      "median": 1.5080637291068442,
+      "min": -1.0316985893875454,
+      "max": 13.038997208772301,
+      "tasks_positive": 8,
+      "tasks_zero": 0,
+      "tasks_negative": 2
+     }
+    }
+   },
+   "KERBEROS_PROFILE": {
+    "n_tasks": 10,
+    "n_jobs": 30,
+    "n_runs": 150,
+    "unit": "task (mean of its runs)",
+    "runs_per_task": [
+     15
+    ],
+    "return": {
+     "q": {
+      "mean": 35.83429004252234,
+      "median": 35.66606275434704,
+      "min": 29.531704320759705,
+      "max": 43.63696841654444
+     },
+     "dijkstra": {
+      "mean": 36.91044483356286,
+      "median": 36.613642095837164,
+      "min": 29.531704320759705,
+      "max": 43.63696841654444
+     },
+     "greedy": {
+      "mean": 36.91044483356286,
+      "median": 36.613642095837164,
+      "min": 29.531704320759705,
+      "max": 43.63696841654444
+     },
+     "dp": {
+      "mean": 36.91044483356286,
+      "median": 36.613642095837164,
+      "min": 29.531704320759705,
+      "max": 43.63696841654444
+     }
+    },
+    "p_goal": {
+     "q": {
+      "mean": 0.5201078823714391,
+      "median": 0.5256575145450746,
+      "min": 0.4642930373351502,
+      "max": 0.57577420236759
+     },
+     "dijkstra": {
+      "mean": 0.5256422329226228,
+      "median": 0.5301725980096064,
+      "min": 0.46973237398326345,
+      "max": 0.57577420236759
+     },
+     "greedy": {
+      "mean": 0.5256422329226228,
+      "median": 0.5301725980096064,
+      "min": 0.46973237398326345,
+      "max": 0.57577420236759
+     },
+     "dp": {
+      "mean": 0.5256422329226228,
+      "median": 0.5301725980096064,
+      "min": 0.46973237398326345,
+      "max": 0.57577420236759
+     }
+    },
+    "differences": {
+     "q_minus_dijkstra": {
+      "mean": -1.0761547910405205,
+      "median": 0.0,
+      "min": -5.003667816326612,
+      "max": 0.0,
+      "tasks_positive": 0,
+      "tasks_zero": 6,
+      "tasks_negative": 4
+     },
+     "q_minus_greedy": {
+      "mean": -1.0761547910405205,
+      "median": 0.0,
+      "min": -5.003667816326612,
+      "max": 0.0,
+      "tasks_positive": 0,
+      "tasks_zero": 6,
+      "tasks_negative": 4
+     }
+    }
+   },
+   "GPO_PROFILE": {
+    "n_tasks": 10,
+    "n_jobs": 30,
+    "n_runs": 150,
+    "unit": "task (mean of its runs)",
+    "runs_per_task": [
+     15
+    ],
+    "return": {
+     "q": {
+      "mean": 5.755884720167786,
+      "median": 5.595138082785294,
+      "min": 2.2821068621222245,
+      "max": 9.971809738572084
+     },
+     "dijkstra": {
+      "mean": 5.061011843271894,
+      "median": 4.237716193451725,
+      "min": 1.4717593148968098,
+      "max": 8.328112769306582
+     },
+     "greedy": {
+      "mean": 5.061011843271894,
+      "median": 4.237716193451725,
+      "min": 1.4717593148968098,
+      "max": 8.328112769306582
+     },
+     "dp": {
+      "mean": 6.798129028860908,
+      "median": 6.486148075472293,
+      "min": 4.555345678323599,
+      "max": 9.971809738572084
+     }
+    },
+    "p_goal": {
+     "q": {
+      "mean": 0.1809921446379329,
+      "median": 0.1938671657807235,
+      "min": 0.12195440091136958,
+      "max": 0.21793727947744138
+     },
+     "dijkstra": {
+      "mean": 0.2501668149551365,
+      "median": 0.2510256734904528,
+      "min": 0.23400376577509577,
+      "max": 0.2633069380141007
+     },
+     "greedy": {
+      "mean": 0.2501668149551365,
+      "median": 0.2510256734904528,
+      "min": 0.23400376577509577,
+      "max": 0.2633069380141007
+     },
+     "dp": {
+      "mean": 0.20003710562668903,
+      "median": 0.19939417228181255,
+      "min": 0.18502808259298067,
+      "max": 0.21793727947744138
+     }
+    },
+    "differences": {
+     "q_minus_dijkstra": {
+      "mean": 0.6948728768958914,
+      "median": 0.5959439578510524,
+      "min": -1.6245274394886855,
+      "max": 3.5717596483699623,
+      "tasks_positive": 7,
+      "tasks_zero": 0,
+      "tasks_negative": 3
+     },
+     "q_minus_greedy": {
+      "mean": 0.6948728768958914,
+      "median": 0.5959439578510524,
+      "min": -1.6245274394886855,
+      "max": 3.5717596483699623,
+      "tasks_positive": 7,
+      "tasks_zero": 0,
+      "tasks_negative": 3
+     }
+    }
+   },
+   "MIXED_PROFILE": {
+    "n_tasks": 10,
+    "n_jobs": 30,
+    "n_runs": 150,
+    "unit": "task (mean of its runs)",
+    "runs_per_task": [
+     15
+    ],
+    "return": {
+     "q": {
+      "mean": 72.64738065772727,
+      "median": 74.06009725076414,
+      "min": 60.338964557577356,
+      "max": 83.40753729912213
+     },
+     "dijkstra": {
+      "mean": 58.9153930061064,
+      "median": 56.27731796809516,
+      "min": 52.25520264320154,
+      "max": 73.15257273122755
+     },
+     "greedy": {
+      "mean": 68.5192383973914,
+      "median": 68.20218721840766,
+      "min": 60.04655632297393,
+      "max": 80.51625249761372
+     },
+     "dp": {
+      "mean": 74.27208010400483,
+      "median": 75.6822931360999,
+      "min": 61.61523530401431,
+      "max": 84.533755022144
+     }
+    },
+    "p_goal": {
+     "q": {
+      "mean": 0.8291520498747724,
+      "median": 0.8362587938768107,
+      "min": 0.7462600160228218,
+      "max": 0.9042410690278341
+     },
+     "dijkstra": {
+      "mean": 0.6861675933654431,
+      "median": 0.6733834721646833,
+      "min": 0.6289983704686154,
+      "max": 0.7973601436522672
+     },
+     "greedy": {
+      "mean": 0.8018004118179831,
+      "median": 0.7994792046378618,
+      "min": 0.7438592037050964,
+      "max": 0.8834346986327599
+     },
+     "dp": {
+      "mean": 0.8397285525564252,
+      "median": 0.8490149604525277,
+      "min": 0.7538750538707012,
+      "max": 0.9103313025871088
+     }
+    },
+    "differences": {
+     "q_minus_dijkstra": {
+      "mean": 13.731987651620864,
+      "median": 14.067388719063104,
+      "min": 4.4081784978518215,
+      "max": 24.202578761343567,
+      "tasks_positive": 10,
+      "tasks_zero": 0,
+      "tasks_negative": 0
+     },
+     "q_minus_greedy": {
+      "mean": 4.12814226033586,
+      "median": 4.580190000103272,
+      "min": -1.5717657006324188,
+      "max": 10.120284771649494,
+      "tasks_positive": 7,
+      "tasks_zero": 0,
+      "tasks_negative": 3
+     }
+    }
+   },
+   "FULL_PROFILE": {
+    "n_tasks": 1,
+    "n_jobs": 3,
+    "n_runs": 15,
+    "unit": "task (mean of its runs)",
+    "runs_per_task": [
+     15
+    ],
+    "return": {
+     "q": {
+      "mean": 70.74934497777876,
+      "median": 70.74934497777876,
+      "min": 70.74934497777876,
+      "max": 70.74934497777876
+     },
+     "dijkstra": {
+      "mean": 55.33406169636991,
+      "median": 55.33406169636991,
+      "min": 55.33406169636991,
+      "max": 55.33406169636991
+     },
+     "greedy": {
+      "mean": 66.70931147525606,
+      "median": 66.70931147525606,
+      "min": 66.70931147525606,
+      "max": 66.70931147525606
+     },
+     "dp": {
+      "mean": 72.84535918186944,
+      "median": 72.84535918186944,
+      "min": 72.84535918186944,
+      "max": 72.84535918186944
+     }
+    },
+    "p_goal": {
+     "q": {
+      "mean": 0.8169807798729039,
+      "median": 0.8169807798729039,
+      "min": 0.8169807798729039,
+      "max": 0.8169807798729039
+     },
+     "dijkstra": {
+      "mean": 0.6609398123758314,
+      "median": 0.6609398123758314,
+      "min": 0.6609398123758314,
+      "max": 0.6609398123758314
+     },
+     "greedy": {
+      "mean": 0.7901216148714341,
+      "median": 0.7901216148714341,
+      "min": 0.7901216148714341,
+      "max": 0.7901216148714341
+     },
+     "dp": {
+      "mean": 0.8306223665115302,
+      "median": 0.8306223665115302,
+      "min": 0.8306223665115302,
+      "max": 0.8306223665115302
+     }
+    },
+    "differences": {
+     "q_minus_dijkstra": {
+      "mean": 15.415283281408854,
+      "median": 15.415283281408854,
+      "min": 15.415283281408854,
+      "max": 15.415283281408854,
+      "tasks_positive": 1,
+      "tasks_zero": 0,
+      "tasks_negative": 0
+     },
+     "q_minus_greedy": {
+      "mean": 4.040033502522704,
+      "median": 4.040033502522704,
+      "min": 4.040033502522704,
+      "max": 4.040033502522704,
+      "tasks_positive": 1,
+      "tasks_zero": 0,
+      "tasks_negative": 0
+     }
+    }
+   }
+  },
+  "source": "RUN_TABLE.csv of the served release"
+ },
+ "limitations": [
+  "Expected return is in reward units from the exact evaluator; it is not a probability.",
+  "DP is exact only within the registered experiment slice; no full-graph value equivalence is claimed.",
+  "Synthetic controlled dataset derived from frozen ADSynth V2; not a real environment; real SharpHound data not tested.",
+  "Statistics are a post-hoc correction (results were viewed before this analysis); not pre-registered.",
+  "Unit of analysis is the task; FULL_PROFILE has 1 task(s), so it is descriptive only.",
+  "Q SHA-256 present for every run is NOT a reproducibility check. The only executed repeats are for identity (task 0, manifest 20261104, q_seed 1, 50000 episodes), which is outside the 615-run grid (q_seeds 101-105); it matched. None of the 615 registered runs has been re-executed.",
+  "rows store only final Q SHA and termination totals; no per-episode checkpoints were saved"
+ ]
+}

@@ -1,15 +1,21 @@
 # RL-ADPath – research prototype
 
-RL-ADPath is a research prototype for analysing attack paths and ranking choke points
-on simulated Active Directory graphs. It is not a production system, and no modeled
-action executes against AD.
+RL-ADPath analyses attack paths and ranks choke points on **simulated** Active Directory graphs.
+It is not a production system, and no modeled action executes against AD.
 
-- **Final method:** goal-aware filtered Q-learning, frozen configuration C5.
-- **Main baselines:** traditional static fewest-hop Dijkstra and traditional topology-only Greedy.
-- **Main pages:** `/grounded` (one-task analysis of an uploaded ZIP) and `/rl-final-results` (locked holdout evidence).
-- **Status:** `READY_WITH_KNOWN_LIMITATIONS`. The final UAT used ADSynth data; there has been no UAT on real SharpHound data outside A3.
-- **A3:** historical evidence only, not part of the current demo. Original A3 ZIP/JSON bytes are unchanged.
-- **Start here:** `outputs/review3/final_submission_v1/FINAL_HANDOFF.md`.
+- **Start here:** [`docs/PROJECT_MAP.md`](docs/PROJECT_MAP.md) — where the code, dataset, results and tests live, and how to run everything.
+- **Official results:** [`outputs/OFFICIAL_EVIDENCE_INDEX.md`](outputs/OFFICIAL_EVIDENCE_INDEX.md) and [`outputs/README.md`](outputs/README.md).
+- **Method:** goal-aware filtered Q-learning (frozen C5) vs static fewest-hop Dijkstra, topology Greedy, and exact DP (exact within the registered experiment slice).
+- **Main pages:** `/rl-final-results` (locked 615-run research results) and `/grounded` (one-task demo on an uploaded SharpHound-shaped ZIP).
+- **Status:**
+  - Bộ nghiên cứu Goal A V4 gồm 615 lượt trên 41 task.
+  - Kết quả hiện phục vụ là `goal-a-v4-correction-1`.
+  - Phân tích hậu nghiệm sử dụng đơn vị task và hiệu chỉnh Holm; FULL chỉ trình bày thống kê mô tả.
+  - The research dataset is ADSynth-derived and synthetic: `REAL_SHARPHOUND_EXTERNAL_NOT_TESTED`.
+  - Correction report: [`outputs/review3/rl_goal_a_v4_correction_v1/FINAL_HANDOFF.md`](outputs/review3/rl_goal_a_v4_correction_v1/FINAL_HANDOFF.md). Statistics addendum: [`outputs/review3/rl_goal_a_v4_final_fixes_v1/STATISTICAL_METHOD_ADDENDUM.md`](outputs/review3/rl_goal_a_v4_final_fixes_v1/STATISTICAL_METHOD_ADDENDUM.md).
+- **A3:** removed from the workspace (not used by V4; `a3_used: false`). The `"A3"` strings in code are dataset-stage labels, not that folder.
+
+The sections below are **historical** (earlier V1–V3 / A3 / V2.2 stages), kept for reference only.
 
 ## Open the application
 
@@ -19,6 +25,23 @@ action executes against AD.
     cd ..
     python run_app.py --check
     python run_app.py --open
+
+Tested with Python 3.14.8, Node 24.21.0 and npm 11.19.0 on Windows 11. Other versions have not been tried.
+
+The requirements are split into three files:
+- `requirements.txt` is the app runtime.
+- `requirements-dev.txt` adds the tests.
+- `requirements-analysis.txt` adds numpy and scipy. It is needed only to reproduce the correction-1 statistics; write the output to a new folder, never into `corrected_results/`.
+
+`--check` reports Ready only after these pass: Python packages, an isolated import of the API, the read-only V4 results integrity check, the frontend dependencies, and both ports.
+
+Windows notes:
+- In a `venv`, `python.exe` is a launcher that starts the real interpreter as a child process.
+  - The current gate supports both a base interpreter and a venv: `python scripts/run_rl_goal_a_v4_ops_release_tests.py`. It uses `rladpath.runtime.supervisor`, which tracks the whole process tree.
+  - The historical, locked gate `scripts/run_rl_goal_a_v4_release_tests.py` passes only on a base interpreter. In a venv, 6 of its worker-observability tests fail, because the locked V3 worker compares the launcher's PID.
+- Keep the repository path short (under about 100 characters) or enable long paths. The demo cache paths are about 155 characters below the repository root.
+
+Statistics wording: [`outputs/review3/rl_goal_a_v4_final_fixes_v1/STATISTICAL_METHOD_ADDENDUM.md`](outputs/review3/rl_goal_a_v4_final_fixes_v1/STATISTICAL_METHOD_ADDENDUM.md) explains what the correction-1 p-values do and do not show.
 
 Use existing installed dependencies when available. UI: http://127.0.0.1:5173/grounded;
 local API: port 8000. Ctrl+C stops the processes owned by the launcher.

@@ -1,4 +1,5 @@
 import {Download} from 'lucide-react'
+import ChokeSemanticsPanels from '@/components/choke/ChokeSemanticsPanels'
 import {
   exportUrl,METHOD_COLORS,METHOD_KEYS,METHOD_LABELS,METHOD_SHORT,TASK_OUTCOME_TEXT,bytes,metricValue,seconds,vn,
   type GroundedResult,type MethodKey,type RouteStep,
@@ -52,9 +53,21 @@ export default function GroundedResultView({result}:{result:GroundedResult}) {
       <p className="text-xs text-neutral mt-2">Goal {meta.task.goal_mode} · d* = {meta.task.dStar} · horizon {meta.task.horizon} ·
         graph {meta.graph.nodes} node / {meta.graph.actions} action (slice {meta.graph.sliceActions}) · manifest seed {meta.manifest.seed} ·
         Q seed {meta.seed} ({meta.seedSource === 'derived' ? 'tất định từ dataset/config' : 'người dùng đặt'}) · C5 {meta.config.episodes.toLocaleString('vi-VN')} episode</p>
+      <dl className="locked-fields mt-3 text-xs" data-testid="run-identity">
+        <div><dt>Engine</dt><dd>{meta.engine ?? 'Chưa ghi trong kết quả cũ'}</dd></div>
+        <div><dt>Schema</dt><dd>{result.contract_version}{meta.semanticsVersion ? ` · ${meta.semanticsVersion}` : ''}</dd></div>
+        <div><dt>Config</dt><dd title={meta.config.sha256}>{meta.config.sha256.slice(0,16)}…</dd></div>
+        <div><dt>Dataset</dt><dd title={meta.datasetSha256}>{meta.datasetId} · {meta.datasetSha256.slice(0,16)}…</dd></div>
+        <div><dt>Manifest</dt><dd title={meta.manifest.sha256}>{meta.manifest.seed} · {meta.manifest.sha256.slice(0,16)}…</dd></div>
+        <div><dt>Seed</dt><dd>{meta.seed}</dd></div>
+        <div><dt>Thời điểm chạy</dt><dd>{meta.finishedAt ?? 'Chưa ghi trong kết quả cũ'}</dd></div>
+      </dl>
+      {meta.goalMeaning && <p className="text-xs mt-2" data-testid="goal-meaning"><strong>Goal {meta.task.goal_mode}:</strong> {meta.goalMeaning}{meta.finalStateMeaning ? ` Trên đường witness: ${meta.finalStateMeaning.controls_target_object ? 'điều khiển đối tượng đích' : 'chưa điều khiển đối tượng đích'}, ${meta.finalStateMeaning.controlled_member_of_target ? 'có principal đang điều khiển là thành viên' : 'chưa có principal đang điều khiển nào là thành viên'}${Array.isArray(meta.finalStateMeaning.domain_admin_accounts) ? (meta.finalStateMeaning.domain_admin_accounts.length ? `, tài khoản có quyền Domain Admin: ${meta.finalStateMeaning.domain_admin_accounts.join(', ')}` : ', chưa kiểm soát tài khoản có quyền Domain Admin') : ''}.` : ''}</p>}
       <p className="notice mt-3">Kết quả một task trên dataset của bạn: mô tả, không có khoảng tin cậy, không phải bằng chứng luận văn và không
         thuộc holdout. Kết luận thống kê xem trang “Kết quả RL cuối”.</p>
     </section>
+
+    <ChokeSemanticsPanels input={{methods:choke.methods,semanticsVersion:choke.semantics_version,occupancyHorizon:choke.occupancy_horizon,requiredEdges:choke.required_edges,paddingNote:choke.paddingNote,status:choke.status,reason:choke.reason}}/>
 
     <section className="summary-cards" aria-label="Ba phương pháp">
       {METHOD_KEYS.map(k => <MethodCard key={k} result={result} method={k}/>)}
@@ -81,31 +94,11 @@ export default function GroundedResultView({result}:{result:GroundedResult}) {
       </div>)}</div>
     </section>
 
-    <section className="detail-card">
-      <h2 className="font-semibold">Choke point top-3 ({choke.status === 'complete' ? 'đã kiểm chứng phản thực tế' : 'chưa kết luận'})</h2>
-      <p className="text-xs text-neutral mt-1">{choke.note}</p>
-      {choke.status !== 'complete' && <p className="run-error mt-2">DP đánh giá vượt giới hạn ({choke.reason}); chỉ có xếp hạng, chưa có ΔV.</p>}
-      <div className="choke-card-grid mt-3">{METHOD_KEYS.map(k => {
-        const c = choke.methods[k]
-        return <article key={k} className="choke-card" data-testid={`choke-${k}`}>
-          <small><Swatch method={k}/>{METHOD_SHORT[k]}</small>
-          {c.delta_V !== undefined && <dl>
-            <div><dt>ΔV ↑</dt><dd>{vn(c.delta_V,2)}</dd></div>
-            <div><dt>ΔP(goal) ↑</dt><dd>{vn(c.delta_P_goal)}</dd></div>
-            <div><dt>Coverage ↑</dt><dd>{vn(c.alternative_edge_coverage)}</dd></div>
-          </dl>}
-          <ol className="text-xs space-y-1">{c.top3.map((e,i) => <li key={e.actionId}>{i+1}. {e.type}: {e.sourceName} → {e.targetName}
-            {e.padding && <span className="text-neutral" data-testid="padding-badge"> (padding, occupancy 0)</span>}</li>)}</ol>
-        </article>
-      })}</div>
-      {choke.paddingNote && <p className="text-[11px] text-neutral mt-2">{choke.paddingNote}</p>}
-    </section>
-
     <section className="detail-card grid gap-4 md:grid-cols-2">
       <div><h2 className="font-semibold">Điểm mạnh trên task này</h2>
         <ul className="text-sm list-disc ml-5 mt-2">{result.comparison.strengths.length ? result.comparison.strengths.map(s => <li key={s}>{s}</li>)
           : <li className="text-neutral">Không có chỉ số nào Q tốt hơn cả hai baseline trên task này.</li>}</ul></div>
-      <div><h2 className="font-semibold">Hạn chế</h2>
+      <div><h2 className="font-semibold">Hạn chế trên task này</h2>
         <ul className="text-sm list-disc ml-5 mt-2">{result.comparison.limitations.map(s => <li key={s}>{s}</li>)}</ul></div>
     </section>
 

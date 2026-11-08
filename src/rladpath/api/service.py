@@ -173,7 +173,11 @@ JOB_IO_LOCK=Lock()
 @asynccontextmanager
 async def _lifespan(_app):
     _recover_runs_on_startup()  # defined below; looked up when the app starts
-    yield
+    try:
+        yield
+    finally:
+        from rladpath.api.grounded_v4_api import stop_workers_on_shutdown
+        stop_workers_on_shutdown()
 
 
 app=FastAPI(title='RL-ADPath local research API',version='0.2.0',lifespan=_lifespan)
@@ -2731,3 +2735,9 @@ def get_paper_evidence_artifact(path: str):
 # rl_final_integration_v1: versioned grounded-v2 endpoints live in their own module; nothing above is changed.
 from rladpath.api import grounded_v2_api as _grounded_v2_api  # noqa: E402
 app.include_router(_grounded_v2_api.router)
+from rladpath.api import grounded_v4_api as _grounded_v4_api  # noqa: E402
+app.include_router(_grounded_v4_api.router)
+from rladpath.api import rl_training_evidence_api as _rl_training_evidence_api  # noqa: E402
+app.include_router(_rl_training_evidence_api.router)
+from rladpath.api import rl_final_completion_api as _rl_final_completion_api  # noqa: E402
+app.include_router(_rl_final_completion_api.router)

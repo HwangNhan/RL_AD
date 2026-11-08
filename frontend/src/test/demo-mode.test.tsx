@@ -1,9 +1,9 @@
-// grounded_release_hardening_v1: /grounded is the default page; Demo Mode shows only the two final pages; legacy pages stay
+// grounded_release_hardening_v1: /grounded is the default page; Demo Mode shows only the final pages; legacy pages stay
 // reachable in Research / Archive Mode. jsdom has no layout, so real overflow is measured by
 // scripts/r3_probes/grounded_hardening_browser.mjs; the checks here pin the rules that overflow behaviour depends on.
 import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
-import {fireEvent,render,screen,waitFor,within} from '@testing-library/react'
+import {render,screen,waitFor,within} from '@testing-library/react'
 import {MemoryRouter,useLocation} from 'react-router-dom'
 import {beforeEach,expect,it,vi} from 'vitest'
 import App from '@/App'
@@ -15,8 +15,8 @@ import generic from './fixtures/grounded_v2_generic.json'
 import evidence from './fixtures/rl_final_results.json'
 
 const json=(value:unknown)=>Promise.resolve(new Response(JSON.stringify(value),{status:200,headers:{'Content-Type':'application/json'}}))
-const DEMO_NAV=['Phân tích grounded-v2','Kết quả RL cuối']
-const LEGACY_NAV=['Tổng quan','Dữ liệu & phân tích','Kết quả','Lịch sử','Kết quả Review 2','Quá trình phát triển RL','Báo cáo']
+const FINAL_NAV=['Kết quả nghiên cứu','Phân tích ZIP / Demo','Bằng chứng huấn luyện RL']
+const LEGACY_NAV=['Tổng quan','Dữ liệu & phân tích','Kết quả','Lịch sử','Báo cáo']
 
 function Where(){return <output data-testid="where">{useLocation().pathname}</output>}
 function open(path:string){return render(<MemoryRouter initialEntries={[path]}><App/><Where/></MemoryRouter>)}
@@ -44,54 +44,37 @@ it('points the brand link at /grounded',async()=>{
   expect(await screen.findByRole('link',{name:'RL-ADPath · Trang chủ'})).toHaveAttribute('href','/grounded')
 })
 
-it('starts in Demo Mode and shows only the two final pages in the navigation',async()=>{
+it('has one mode: no mode picker, no archive notice, and every listed page in the menu',async()=>{
   open('/grounded')
-  await waitFor(()=>expect(navNames()).toEqual(DEMO_NAV))
-  expect(screen.getByLabelText('Chế độ hiển thị')).toHaveValue('demo')
-  for(const name of LEGACY_NAV)expect(screen.queryByRole('link',{name})).not.toBeInTheDocument()
+  await waitFor(()=>expect(navNames()).toEqual(expect.arrayContaining([...FINAL_NAV,...LEGACY_NAV])))
+  expect(screen.queryByLabelText('Chế độ hiển thị')).not.toBeInTheDocument()
+  expect(screen.queryByTestId('archive-notice')).not.toBeInTheDocument()
+  expect(document.body.textContent).not.toMatch(/Demo Mode|Research \/ Archive/)
 })
 
-it('marks the current page in the Demo Mode navigation',async()=>{
+it('marks the current page in the navigation',async()=>{
   open('/rl-final-results')
-  const link=await screen.findByRole('link',{name:'Kết quả RL cuối'})
+  const link=await screen.findByRole('link',{name:'Kết quả nghiên cứu'})
   expect(link).toHaveAttribute('aria-current','page')
-  expect(screen.getByRole('link',{name:'Phân tích grounded-v2'})).not.toHaveAttribute('aria-current')
+  expect(screen.getByRole('link',{name:'Phân tích ZIP / Demo'})).not.toHaveAttribute('aria-current')
 })
 
-it('shows the legacy pages again after switching to Research / Archive Mode',async()=>{
-  open('/grounded')
-  fireEvent.change(await screen.findByLabelText('Chế độ hiển thị'),{target:{value:'research'}})
-  await waitFor(()=>expect(navNames()).toEqual(expect.arrayContaining([...DEMO_NAV,...LEGACY_NAV])))
-  expect(localStorage.getItem('rladpath-display-mode')).toBe('research')
-  expect(screen.getByRole('option',{name:'Research / Archive Mode'})).toBeInTheDocument()
-})
-
-it('keeps a legacy route working in Research / Archive Mode, without the archive notice',async()=>{
-  localStorage.setItem('rladpath-display-mode','research')
+it('keeps an older page working by URL, without a notice',async()=>{
   open('/review2')
   await waitFor(()=>expect(screen.getByTestId('where')).toHaveTextContent('/review2'))
-  expect(screen.getByRole('link',{name:'Kết quả Review 2'})).toHaveAttribute('aria-current','page')
   expect(screen.queryByTestId('archive-notice')).not.toBeInTheDocument()
 })
 
-it('flags a legacy route opened directly in Demo Mode and offers the way out',async()=>{
-  open('/review2')
-  const notice=await screen.findByTestId('archive-notice')
-  expect(notice).toHaveTextContent('không thuộc demo')
-  expect(screen.getByTestId('where')).toHaveTextContent('/review2')
-  expect(within(notice).getByRole('link',{name:'Về Phân tích grounded-v2'})).toHaveAttribute('href','/grounded')
-  fireEvent.click(within(notice).getByRole('button',{name:'Bật Research / Archive Mode'}))
-  await waitFor(()=>expect(screen.queryByTestId('archive-notice')).not.toBeInTheDocument())
-  expect(localStorage.getItem('rladpath-display-mode')).toBe('research')
+it('ignores a saved Demo Mode choice from an earlier version',async()=>{
+  localStorage.setItem('rladpath-display-mode','demo')
+  open('/grounded')
+  await waitFor(()=>expect(navNames()).toEqual(expect.arrayContaining(LEGACY_NAV)))
 })
 
-it('shows no archive notice on the two final pages',async()=>{
-  for(const path of ['/grounded','/rl-final-results']){
-    const view=open(path)
-    await screen.findByRole('link',{name:'Kết quả RL cuối'})
-    expect(screen.queryByTestId('archive-notice')).not.toBeInTheDocument()
-    view.unmount()
-  }
+it('shows the choke points before the method comparison on a result',()=>{
+  render(<MemoryRouter><GroundedResultView result={generic as unknown as GroundedResult}/></MemoryRouter>)
+  const choke=screen.getByTestId('choke-q_learning'),table=screen.getByRole('table',{name:'Bảng chỉ số ba phương pháp'})
+  expect(choke.compareDocumentPosition(table)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })
 
 it('mentions no A3 data on the two active pages',async()=>{
@@ -103,7 +86,7 @@ it('mentions no A3 data on the two active pages',async()=>{
   expect(second.container.textContent).not.toMatch(/\bA3\b/i)
   second.unmount()
   const third=render(<MemoryRouter><RlFinalResultsPage/></MemoryRouter>)
-  await screen.findByTestId('evidence-strengths')
+  await screen.findByTestId('q-wins')
   expect(third.container.textContent).not.toMatch(/\bA3\b/i)
 })
 
@@ -113,8 +96,14 @@ it('wraps every wide table of the active pages in the scrolling container',async
   expect(tables.length).toBeGreaterThan(0)
   for(const table of tables)expect(table.closest('.comparison-table-wrap')).not.toBeNull()
   view.unmount()
+  const row={metric_key:'return',metric:'Expected return',family:'policy',direction:'higher',q_learning:50.5,baseline:'Dijkstra fewest hop',baseline_value:37.5,difference_favoring_q:13,ci95_low:4,ci95_high:21,groups_w_t_l:[10,0,0],tasks_w_t_l:[40,0,1],decision:'Q_ADVANTAGE',scope:'x',source:'x'}
+  const completion={runKind:'REPRODUCTION',scope:'x',winRule:'x',wins:[row],comparison:[row],run:{qRuns:615,baselineRows:123,sameQAsRegistered:615},source:'x',verifiedFiles:9}
+  const usual=vi.mocked(globalThis.fetch).getMockImplementation()!
+  vi.mocked(globalThis.fetch).mockImplementation((url,init)=>['/api/research/rl-final-completion','/api/research/proposal-alignment'].includes(String(url))?Promise.resolve(new Response(JSON.stringify(completion),{status:200,headers:{'Content-Type':'application/json'}})):usual(url,init))
   const page=render(<MemoryRouter><RlFinalResultsPage/></MemoryRouter>)
-  await screen.findByTestId('evidence-strengths')
+  await screen.findByRole('table',{name:'Các chỉ số RL có lợi thế đã được xác nhận'})
+  await screen.findByRole('table',{name:'Toàn bộ so sánh goal A'})
+  await screen.findByRole('table',{name:'Toàn bộ so sánh goal B (đợt tái lập)'})
   const pageTables=[...page.container.querySelectorAll('table')]
   expect(pageTables.length).toBeGreaterThan(0)
   for(const table of pageTables)expect(table.closest('.comparison-table-wrap')).not.toBeNull()

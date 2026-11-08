@@ -27,7 +27,7 @@ import sys
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from threading import Lock
+from threading import Lock, Thread
 from time import perf_counter, sleep
 from typing import Literal
 
@@ -37,21 +37,25 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from rladpath.api import process_identity
 from rladpath.experiment_v2 import grounded_release_lock as release_lock
-from rladpath.paths import CODE_ROOT, data_root
+from rladpath.paths import CODE_ROOT, data_root, q_cache_dir
 
 router = APIRouter()
 ROOT = data_root()
 ANALYSES_DIR = ROOT / 'outputs/grounded_v2/analyses'
-CACHE_DIR = ROOT / 'outputs/grounded_v2/q_cache'
+CACHE_DIR = q_cache_dir(ROOT)
 EVIDENCE_DIR = CODE_ROOT / 'outputs/review3/rl_final_integration_v1'
 EVIDENCE_MANIFEST = EVIDENCE_DIR / 'FINAL_EVIDENCE_MANIFEST.json'
 BA = 'outputs/reward_reference_v2_grounded/baseline_alignment_v1'
 ID_RE = re.compile(r'[0-9a-f]{32}')
 PROCS: dict = {}
 LOCK = Lock()
+RESERVED = {'slot': False}     # held from the busy check until the worker is registered, so two requests cannot both start one
+WATCHDOG = {'thread': None}
+WATCHDOG_SECONDS = 5
+TERMINAL_STATUS = {'timeout': 'timed_out', 'cancelled': 'cancelled'}
 TIMEOUT_SECONDS = 3 * 3600
 REAP_SECONDS = 5
-GOAL_MODES = Literal['OBJECT_CONTROL', 'PRIVILEGE_REACHED', 'REPLICATION_REACHED', 'MEMBERSHIP_REACHED', 'TGS_ACQUIRED', 'TICKET_OBTAINED']
+GOAL_MODES = Literal['DOMAIN_ADMIN_PRIVILEGE', 'OBJECT_CONTROL', 'PRIVILEGE_REACHED', 'REPLICATION_REACHED', 'MEMBERSHIP_REACHED', 'TGS_ACQUIRED', 'TICKET_OBTAINED']
 METHOD_KEYS = ('q_learning', 'dijkstra', 'greedy')
 
 
@@ -328,8 +332,34 @@ def start_analysis(req: GroundedRequest):
         raise _error(422, 'bad_endpoints', 'Start hoặc goal không thuộc graph của dataset này.')
     if req.entry == req.target:
         raise HTTPException(422, {'code': 'bad_endpoints', 'message': 'Start và goal phải khác nhau.'})
-    if _running():
-        raise HTTPException(429, {'code': 'busy', 'message': 'Đang có một phân tích grounded-v2 chạy; thử lại sau.'})
+    busy = _running()
+    with LOCK:
+        if busy or PROCS or RESERVED['slot']:
+            raise HTTPException(429, {'code': 'busy', 'message': 'Đang có một phân tích grounded-v2 chạy; thử lại sau.'})
+        RESERVED['slot'] = True
+    try:
+        return _launch(req, path, sha, name, graph)
+    finally:
+        with LOCK:
+            RESERVED['slot'] = False
+
+
+def _ensure_watchdog():
+    """The job limit holds even when no browser is polling."""
+    def loop():
+        while True:
+            sleep(WATCHDOG_SECONDS)
+            if not _running():
+                with LOCK:
+                    WATCHDOG['thread'] = None
+                return
+    with LOCK:
+        if WATCHDOG['thread'] is None:
+            WATCHDOG['thread'] = Thread(target=loop, daemon=True, name='grounded-v2-watchdog')
+            WATCHDOG['thread'].start()
+
+
+def _launch(req, path, sha, name, graph):
     analysis_id = uuid.uuid4().hex
     directory = ANALYSES_DIR / analysis_id
     directory.mkdir(parents=True)
@@ -352,10 +382,36 @@ def start_analysis(req: GroundedRequest):
     _write(directory / 'worker.json', {'pid': proc.pid, 'startToken': process_identity.wait_for_token(proc.pid, alive=lambda: proc.poll() is None)})
     with LOCK:
         PROCS[analysis_id] = (proc, perf_counter())
+    _ensure_watchdog()
     deadline = perf_counter() + req.waitSeconds
     while req.waitSeconds and perf_counter() < deadline and proc.poll() is None:
         sleep(0.05)
     return status(analysis_id)
+
+
+@router.post('/api/analysis/grounded-v2/{analysis_id}/cancel')
+def cancel(analysis_id: str):
+    """Stops the worker of this job only: a tracked process, or a recorded one whose start token still matches, so a reused PID is never killed."""
+    if not ID_RE.fullmatch(analysis_id):
+        raise _error(404, 'analysis_not_found', 'Không tìm thấy phân tích.')
+    directory = ANALYSES_DIR / analysis_id
+    if not directory.is_dir():
+        raise _error(404, 'analysis_not_found', 'Không tìm thấy phân tích.')
+    if (directory / 'result.json').exists() or (directory / 'error.json').exists():
+        return _status_of(directory)
+    with LOCK:
+        entry = PROCS.pop(analysis_id, None)
+    if entry is not None:
+        entry[0].kill()
+        entry[0].wait(10)
+    else:
+        worker = _read(directory / 'worker.json') or {}
+        if worker.get('startToken') is not None and process_identity.start_token(worker.get('pid')) == worker['startToken']:
+            import psutil
+            psutil.Process(worker['pid']).kill()
+    if not (directory / 'result.json').exists():
+        _write(directory / 'error.json', {'code': 'cancelled', 'message': 'Phân tích đã bị hủy theo yêu cầu.', 'status': 499})
+    return _status_of(directory)
 
 
 def _error_view(error):
@@ -391,7 +447,7 @@ def _status_of(directory):
     if result is not None:
         return {**base, 'status': 'completed', 'progress': {'phase': 'Hoàn tất', 'fraction': 1.0}, 'result': result}
     if error is not None:
-        return {**base, 'status': 'failed', 'error': _error_view(error)}
+        return {**base, 'status': TERMINAL_STATUS.get(error.get('code'), 'failed'), 'error': _error_view(error)}
     progress = _read(directory / 'progress.json') or {'phase': 'Đang khởi động', 'fraction': 0.0}
     with LOCK:
         entry = PROCS.get(analysis_id)
@@ -408,7 +464,7 @@ def _status_of(directory):
     if code is None and perf_counter() - began > TIMEOUT_SECONDS:
         _stop_timed_out(directory, proc, analysis_id)
         error = _read(directory / 'error.json') or {}
-        return {**base, 'status': 'failed', 'error': _error_view(error)}
+        return {**base, 'status': 'timed_out', 'error': _error_view(error)}
     if code is None:
         return {**base, 'status': 'running', 'progress': progress, 'elapsedSeconds': round(perf_counter() - began, 1)}
     with LOCK:
@@ -458,6 +514,12 @@ def _fmt(v):
     return str(v)
 
 
+def _text_cell(value):
+    """A text cell a spreadsheet would run as a formula gets a leading apostrophe. Numeric columns never pass through here."""
+    text = '' if value is None else str(value)
+    return "'" + text if text[:1] in ('=', '+', '-', '@', '\t', '\r') else text
+
+
 def export_csv(result):
     buf = io.StringIO()
     w = csv.writer(buf)
@@ -465,9 +527,15 @@ def export_csv(result):
     for r in result['comparison']['rows']:
         w.writerow([r['metric'], r['direction'], *(_fmt(r['values'].get(k)) for k in METHOD_KEYS), ' '.join(r['best'])])
     choke = result['choke_points']
+    w.writerow(['section', 'method', 'type', 'source', 'target', 'action_id', 'occupancy_expected_attempts_per_episode', 'occupancy_horizon'])
     for m in METHOD_KEYS:
         for i, e in enumerate(choke['methods'][m]['top3'], 1):
-            w.writerow([f'choke_top{i}', m, e['type'], e['sourceName'], e['targetName'], e['actionId'] + (' (padding)' if e.get('padding') else '')])
+            w.writerow([f'policy_usage_top{i}', m, _text_cell(e['type']), _text_cell(e['sourceName']), _text_cell(e['targetName']), _text_cell(e['actionId'] + (' (padding)' if e.get('padding') else '')), _fmt(e.get('occupancy')), choke.get('occupancy_horizon', 'NOT_VERIFIED_NEW_DEFINITION')])
+    w.writerow(['section', 'method', 'delta_V', 'delta_P_goal', 'dp_occupancy_share_on_removed_edges', 'dp_policy_goal_probability_zero', 'horizon', 'goal_reachability_after_removal'])
+    for m in METHOD_KEYS:
+        c = choke['methods'][m]
+        for row in c.get('goal_reachability_after_removal') or [{'horizon': '', 'structural': {'status': 'NOT_VERIFIED_NEW_DEFINITION'}}]:
+            w.writerow(['removal_impact', m, _fmt(c.get('delta_V')), _fmt(c.get('delta_P_goal')), _fmt(c.get('alternative_edge_coverage')), c.get('dp_policy_goal_probability_zero', ''), row['horizon'], row['structural']['status']])
     return buf.getvalue()
 
 
@@ -488,11 +556,21 @@ def export_md(row):
         steps = result['methods'][k]['route']['steps']
         lines.append(f"- **{result['methods'][k]['label']}:** " + (' → '.join(f"{s['sourceName']} —{s['type']}→ {s['targetName']}" for s in steps) or '—'))
     choke = result['choke_points']
-    lines += ['', f"## Choke point top-3 ({choke.get('status')})", '', choke['note'], '']
+    lines += ['', f"## Cạnh được chính sách sử dụng nhiều nhất (horizon {choke.get('occupancy_horizon', 'chưa ghi')})", '',
+              'Đơn vị: số lần thử kỳ vọng mỗi episode. Đây là mức sử dụng của chính sách, không bảo đảm là tập cạnh có tác động khắc phục lớn nhất.', '']
     for k in METHOD_KEYS:
         c = choke['methods'][k]
-        extra = f" — ΔV {_fmt(c.get('delta_V'))}, ΔP(goal) {_fmt(c.get('delta_P_goal'))}, coverage {_fmt(c.get('alternative_edge_coverage'))}" if 'delta_V' in c else ''
-        lines.append(f"- **{k}**{extra}: " + '; '.join(f"{e['type']} {e['sourceName']}→{e['targetName']}" + (' (padding)' if e.get('padding') else '') for e in c['top3']))
+        lines.append(f"- **{k}**: " + '; '.join(f"{e['type']} {e['sourceName']}→{e['targetName']}" + (f" (occupancy {_fmt(e['occupancy'])})" if 'occupancy' in e else '') + (' (padding)' if e.get('padding') else '') for e in c['top3']))
+    lines += ['', f"## Tác động khi loại bỏ cạnh ({choke.get('status')})", '', choke['note'], '']
+    for k in METHOD_KEYS:
+        c = choke['methods'][k]
+        impact = f"ΔV {_fmt(c.get('delta_V'))}, ΔP(goal) {_fmt(c.get('delta_P_goal'))}, tỷ trọng occupancy của attacker DP trên cạnh bị loại {_fmt(c.get('alternative_edge_coverage'))}" if 'delta_V' in c else 'chưa có ΔV'
+        checks = c.get('goal_reachability_after_removal')
+        reach = '; '.join(f"trong {row['horizon']} bước: {row['structural']['status']}" for row in checks) if checks else 'Chưa kiểm chứng theo định nghĩa mới'
+        lines.append(f"- **{k}** (loại bỏ top-3): {impact}. Khả năng tới mục tiêu trong H bước: {reach}.")
+    for row in choke.get('required_edges') or []:
+        names = '; '.join(f"{e['sourceName']}→{e['targetName']}" for e in row.get('views', [])) or 'không có'
+        lines.append(f"- Cạnh bắt buộc để tới mục tiêu trong phạm vi {row['horizon']} bước của mô hình này: {names}.")
     lines += ['', '## Điểm mạnh', ''] + [f'- {s}' for s in result['comparison']['strengths'] or ['(không có trên task này)']]
     lines += ['', '## Hạn chế', ''] + [f'- {s}' for s in result['comparison']['limitations']]
     return '\n'.join(lines) + '\n'

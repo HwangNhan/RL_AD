@@ -2,6 +2,7 @@
  * Exactly three methods exist in this contract: q_learning, dijkstra (traditional fewest-hop), greedy (topology-only).
  * Every number shown comes from the backend; the frontend never computes or invents a metric. */
 import {ApiError,apiJson} from './research-report'
+import type {ChokeEdge,ChokeMethodView,RemovalCheck,RequiredEdges} from './choke-semantics'
 
 export const METHOD_KEYS = ['q_learning','dijkstra','greedy'] as const
 export type MethodKey = typeof METHOD_KEYS[number]
@@ -13,7 +14,7 @@ export const METHOD_LABELS:Record<MethodKey,string> = {
 export const METHOD_SHORT:Record<MethodKey,string> = {q_learning:'Q-learning',dijkstra:'Dijkstra',greedy:'Greedy'}
 /** Same categorical palette as the thesis figures (validated light-mode slots 1–3). */
 export const METHOD_COLORS:Record<MethodKey,string> = {q_learning:'#2a78d6',dijkstra:'#eb6834',greedy:'#1baf7a'}
-export const GOAL_MODES = ['OBJECT_CONTROL','MEMBERSHIP_REACHED','REPLICATION_REACHED','TGS_ACQUIRED','PRIVILEGE_REACHED','TICKET_OBTAINED'] as const
+export const GOAL_MODES = ['DOMAIN_ADMIN_PRIVILEGE','OBJECT_CONTROL','MEMBERSHIP_REACHED','REPLICATION_REACHED','TGS_ACQUIRED','PRIVILEGE_REACHED','TICKET_OBTAINED'] as const
 export type GoalMode = typeof GOAL_MODES[number]
 
 export interface RouteStep {actionId:string;type:string;source:string;target:string;sourceName:string;targetName:string;edgeKey:string;padding?:boolean}
@@ -29,12 +30,12 @@ export interface ComparisonRow {
   metric:string;label:string;direction:'higher'|'lower';values:Partial<Record<MethodKey,number>>;best:MethodKey[]
   q_vs:Partial<Record<'dijkstra'|'greedy',{favour_q:number;outcome:'q_better'|'q_worse'|'tie'}>>
 }
-export interface ChokeMethod {top3:RouteStep[];padded:number;delta_V?:number;delta_P_goal?:number;alternative_edge_coverage?:number;goal_unreachable_after?:boolean}
+export type ChokeMethod = ChokeMethodView & {top3:(RouteStep & ChokeEdge)[];padded:number}
 export interface GroundedResult {
   contract_version:string
   methods:Record<MethodKey,MethodResult>
   comparison:{scope:string;rows:ComparisonRow[];strengths:string[];limitations:string[]}
-  choke_points:{k:number;scope:string;note:string;paddingNote?:string;status:'complete'|'inconclusive';reason?:string;methods:Record<MethodKey,ChokeMethod>}
+  choke_points:{k:number;scope:string;note:string;paddingNote?:string;status:'complete'|'inconclusive';reason?:string;methods:Record<MethodKey,ChokeMethod>;semantics_version?:string;occupancy_unit?:string;occupancy_horizon?:number;required_edges?:RequiredEdges[];removal_checks?:RemovalCheck[]}
   metadata:{
     analysisId?:string;datasetId:string;datasetName?:string;datasetSha256:string;seed:number;seedSource:string
     task:{entry:string;target:string;goal_mode:string;entryName:string;targetName:string;dStar:number;horizon:number}
@@ -42,10 +43,30 @@ export interface GroundedResult {
     config:{sha256:string;episodes:number}
     graph:{nodes:number;edges:number;actions:number;sliceActions:number}
     thesisEvidence:false;holdoutIncluded:false;researchSupplementary:unknown
+    engine?:string;semanticsVersion?:string;finishedAt?:string;goalMeaning?:string
+    finalStateMeaning?:{controls_target_object:boolean;controlled_member_of_target:boolean;domain_admin_accounts?:string[]|null}|null
   }
 }
+export const GOAL_MODE_MEANING:Record<GoalMode,string> = {
+  DOMAIN_ADMIN_PRIVILEGE:'Kiểm soát một tài khoản có quyền Domain Admin trong mô hình: tác tử kiểm soát một tài khoản (User hoặc Computer) là thành viên trực tiếp, lồng nhau hoặc vừa được thêm của nhóm Domain Admins đích (so theo SID). Điều khiển đối tượng nhóm không tính; điều khiển Domain Controller không bắt buộc.',
+  OBJECT_CONTROL:'Điều khiển chính đối tượng đích. Với nhóm Domain Admins: điều khiển đối tượng nhóm, chưa có nghĩa là một tài khoản đã thành thành viên, và chưa có nghĩa là điều khiển Domain Controller.',
+  PRIVILEGE_REACHED:'Đích nằm trong quyền hiệu lực: điều khiển đích, hoặc một principal đang điều khiển là thành viên của đích.',
+  MEMBERSHIP_REACHED:'Principal xuất phát trở thành thành viên trực tiếp của nhóm đích.',
+  REPLICATION_REACHED:'Điều khiển đích và đích có hành động sao chép thư mục. Chỉ áp dụng cho đích Domain.',
+  TGS_ACQUIRED:'Lấy được vé dịch vụ của đích (Kerberoast). Không tự cấp quyền điều khiển đích.',
+  TICKET_OBTAINED:'Lấy được vé của đích. Không tự cấp quyền điều khiển đích.',
+}
+/** Short labels of the goal selector. Goal A follows the registered proposal; B is kept for the earlier results. */
+export const GOAL_MODE_LABEL:Record<GoalMode,string> = {
+  DOMAIN_ADMIN_PRIVILEGE:'Kiểm soát một tài khoản có quyền Domain Admin trong mô hình (goal A, đề cương)',OBJECT_CONTROL:'Điều khiển đối tượng nhóm (goal B, chế độ lịch sử · historical/object-control comparison)',
+  MEMBERSHIP_REACHED:'Start thành thành viên trực tiếp',REPLICATION_REACHED:'Sao chép thư mục (đích Domain)',TGS_ACQUIRED:'Lấy vé dịch vụ',
+  PRIVILEGE_REACHED:'Đích nằm trong quyền hiệu lực',TICKET_OBTAINED:'Lấy vé',
+}
+/** Goal A applies to a Domain Admins group: a Group whose SID ends in -512. */
+export const isDomainAdminsSid = (sid:string) => /-512$/.test(sid)
+
 export interface AnalysisRow {
-  analysisId:string;status:'running'|'completed'|'failed'|'interrupted';datasetId?:string;datasetName?:string
+  analysisId:string;status:'queued'|'running'|'completed'|'failed'|'cancelled'|'timed_out'|'interrupted';datasetId?:string;datasetName?:string
   entry?:string;target?:string;entryName?:string;targetName?:string;goalMode?:string;startedAt?:string
   progress?:{phase:string;fraction:number;stage?:string|null};elapsedSeconds?:number;error?:{code:string;message:string}
   result?:GroundedResult;returns?:Partial<Record<MethodKey,number|null>>;cache?:string;chokeStatus?:string
@@ -130,3 +151,7 @@ export function metricValue(metric:string,value:number|null|undefined):string {
 }
 export const OUTCOME_TEXT = {q_wins:'✓ Q thắng',q_loses:'✗ Q thua',not_confirmed:'? Chưa xác nhận',not_applicable:'– Không áp dụng'} as const
 export const TASK_OUTCOME_TEXT = {q_better:'Q tốt hơn',q_worse:'Q kém hơn',tie:'Hòa'} as const
+
+export async function cancelAnalysis(analysisId:string):Promise<AnalysisRow> {
+  return apiJson(`/api/analysis/grounded-v2/${encodeURIComponent(analysisId)}/cancel`,{method:'POST'}) as Promise<AnalysisRow>
+}

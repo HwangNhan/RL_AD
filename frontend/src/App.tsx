@@ -19,7 +19,11 @@ import VerifiedResearchPage from '@/pages/VerifiedResearchPage'
 import Review2Page from '@/pages/Review2Page'
 import RlDevelopmentPage from '@/pages/RlDevelopmentPage'
 import GroundedAnalysisPage from '@/pages/GroundedAnalysisPage'
+import GroundedV4Page from '@/pages/GroundedV4Page'
 import RlFinalResultsPage from '@/pages/RlFinalResultsPage'
+import ResearchV4ResultsPage from '@/pages/ResearchV4ResultsPage'
+import PresentationV4Page from '@/pages/PresentationV4Page'
+import RlTrainingEvidencePage from '@/pages/RlTrainingEvidencePage'
 import LiveProvider from '@/state/LiveProvider'
 import AnalysisProvider from '@/state/AnalysisProvider'
 import DisplayModeProvider from '@/state/DisplayModeProvider'
@@ -40,9 +44,14 @@ function App() {
         <Route path="results-legacy" element={<ResultsPage />} />
         <Route path="review2" element={<Review2Page />} />
         <Route path="rl-development" element={<RlDevelopmentPage />} />
-        <Route path="grounded" element={<GroundedAnalysisPage />} />
-        <Route path="grounded/:analysisId" element={<GroundedAnalysisPage />} />
-        <Route path="rl-final-results" element={<RlFinalResultsPage />} />
+        <Route path="grounded" element={<GroundedV4Page />} />
+        <Route path="grounded/:analysisId" element={<GroundedV4Page />} />
+        <Route path="archive/grounded" element={<GroundedAnalysisPage />} />
+        <Route path="archive/grounded/:analysisId" element={<GroundedAnalysisPage />} />
+        <Route path="rl-final-results" element={<ResearchV4ResultsPage />} />
+        <Route path="rl-final-results/presentation" element={<PresentationV4Page />} />
+        <Route path="archive/rl-final-results" element={<RlFinalResultsPage />} />
+        <Route path="rl-training-evidence" element={<RlTrainingEvidencePage />} />
         <Route path="history" element={<AnalysisHistoryPage />} />
         <Route path="history-legacy" element={<LegacyAnalysisHistoryPage />} />
         <Route path="evidence" element={<EvidencePage />} />

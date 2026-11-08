@@ -1,0 +1,11 @@
+# Optional: only needed to REPRODUCE the post-hoc statistics of Goal A V4 correction-1
+# (scripts/r3_probes/v4_aggregate_correction_v1.py). The app and the tests do not import these.
+# Versions are the ones that produced outputs/review3/rl_goal_a_v4_correction_v1/corrected_results.
+#
+#   python -m pip install -r requirements-analysis.txt
+#   python scripts/r3_probes/v4_aggregate_correction_v1.py --out <NEW_FOLDER_OUTSIDE_corrected_results>
+#
+# Never point --out at corrected_results/ or results_v4/: the served release is SHA-pinned.
+-r requirements.txt
+numpy==2.5.4
+scipy==1.18.1

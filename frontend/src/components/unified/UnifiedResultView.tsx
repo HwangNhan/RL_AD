@@ -6,6 +6,8 @@ import {
   type ResultCoverage,type Route,type UnifiedResult,
 } from '@/services/unified-analysis'
 import ChokePointList from './ChokePointList'
+import ChokeSemanticsPanels from '@/components/choke/ChokeSemanticsPanels'
+import {NOT_VERIFIED_TEXT,removalSentence} from '@/services/choke-semantics'
 import {coverageHeadline,coverageSentence,legacyCoverageSentence,routeCountText,type RouteCountInfo} from '@/services/survey-language'
 // Cytoscape is heavy: keep it in its own chunk so the result page does not pay for it until the graph tab opens.
 const UnifiedResultGraph = lazy(() => import('./UnifiedResultGraph'))
@@ -58,6 +60,7 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
         run {result.run_id} · analysis_level <strong>{result.analysis_level}</strong> · ground truth{' '}
         <strong>{result.ground_truth_status}</strong> · {analysisLevelLabel[result.analysis_level]}
       </p>}
+      {research && result.engine && <p className="text-xs text-neutral mt-1" data-testid="engine-line">Schema là tên định dạng kết quả, không phải thuật toán đã chạy. Q-learning: {result.engine.q_learning ?? 'không chạy'}{result.engine.c5_horizon ? ` (horizon ${result.engine.c5_horizon})` : ''} · liệt kê đường và dependency: horizon {result.engine.enumeration_horizon}{result.grounded_c5?.seed !== undefined ? ` · seed ${result.grounded_c5.seed}` : ''}{result.grounded_c5?.manifest_sha256 ? ` · manifest ${result.grounded_c5.manifest_sha256.slice(0,12)}…` : ''} · goal {result.dataset.goal_mode}.</p>}
     </div>
 
     <nav className="result-tabs" role="tablist" aria-label="Kết quả phân tích">
@@ -65,6 +68,7 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
         onClick={() => setTab(key)}>{label}</button>)}
     </nav>
 
+    {tab === 'overview' && result.grounded_c5 && <C5Card c5={result.grounded_c5}/>}
     {tab === 'overview' && <Overview result={result} research={research} onFocus={focusChoke}/>}
     {tab === 'graph' && <section className="detail-card" data-testid="graph-view">
       <Suspense fallback={<p role="status">Đang tải mô-đun đồ thị…</p>}>
@@ -73,7 +77,8 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
     </section>}
     {tab === 'training' && <TrainingView result={result} research={research}/>}
     {tab === 'choke' && <section className="detail-card space-y-2" data-testid="choke-view">
-      <h3 className="font-semibold text-sm">Nút thắt đã kiểm chứng</h3>
+      {result.grounded_c5 && <C5Card c5={result.grounded_c5}/>}
+      <h3 className="font-semibold text-sm">Nút thắt đã kiểm chứng (phạm vi {result.dataset.horizon} bước)</h3>
       <ChokePointList chokePoints={result.choke_points} onFocus={focusChoke}/>
       {research && <p className="text-[11px] text-neutral">
         Ground truth được kiểm chứng bằng cách loại dependency trên graph clone và liệt kê lại đường; Q-learning
@@ -196,7 +201,6 @@ function LevelNotice({result}:{result:UnifiedResult}) {
 function Overview({result,research,onFocus}:{result:UnifiedResult;research:boolean;onFocus:(key:string)=>void}) {
   const hard = result.choke_points.filter(c => c.ground_truth_status === 'complete'
     && (c.label === 'hard_internal_choke_point' || c.label === 'hard_terminal_transition'))
-  const top = hard[0]
   const q = result.methods.q_learning
   const level = result.analysis_level
   const selected = result.task_selection?.selected as RouteCountInfo | undefined
@@ -234,12 +238,13 @@ function Overview({result,research,onFocus}:{result:UnifiedResult;research:boole
     <CoverageTiers result={result}/>
     <RetryNote result={result}/>
     {result.task_selection && <SurveySummary result={result}/>}
-    {top && <p className="text-sm">Nút thắt quan trọng nhất:{' '}
-      <strong>{top.identity.source_name ?? top.identity.source} → {top.identity.target_name ?? top.identity.target}</strong>
-      {' '}({top.identity.capability || top.identity.relation}){' '}
-      <button type="button" className="secondary-button" onClick={() => onFocus(`${top.identity.source}|${top.identity.target}`)}>
-        Xem trên đồ thị
-      </button></p>}
+    {hard.length > 0 && <div className="text-sm space-y-1" data-testid="verified-dependencies">
+      <p className="font-medium">Tác động khi loại bỏ dependency (phạm vi {result.dataset.horizon} bước):</p>
+      {hard.map(row => <p key={row.identity.key}>
+        <strong>{row.identity.source_name ?? row.identity.source} → {row.identity.target_name ?? row.identity.target}</strong>
+        {' '}({row.identity.capability || row.identity.relation}): {result.grounded_c5?.status === 'complete' ? removalSentence(result.grounded_c5.removal_checks?.find(c => c.key === row.identity.key),Number(result.dataset.horizon),result.grounded_c5.required_edges) : NOT_VERIFIED_TEXT}{' '}
+        <button type="button" className="secondary-button" onClick={() => onFocus(`${row.identity.source}|${row.identity.target}`)}>Xem trên đồ thị</button></p>)}
+    </div>}
     {result.adaptive_gate.pass !== true && result.adaptive_gate.reasons.length > 0 && <div className="text-xs text-neutral space-y-1">
       <p>Lý do chưa đủ cơ hội thích ứng:</p>
       <ul className="list-disc pl-5">{result.adaptive_gate.reasons.map((reason,index) =>
@@ -375,7 +380,18 @@ function Comparison({result}:{result:UnifiedResult}) {
   </section>
 }
 
+/** C5 on this task. A run from before the new definitions has only Q-learning's fields and shows them as not verified. */
+function C5Card({c5}:{c5:NonNullable<UnifiedResult['grounded_c5']>}) {
+  if (c5.status !== 'complete') return <section className="detail-card" data-testid="c5-card"><p className="notice warning">Q-learning C5 chưa chạy xong trên task này; phần liệt kê đường và kiểm chứng dependency bên dưới vẫn giữ nguyên.</p></section>
+  const methods = c5.choke_by_method ?? (c5.choke ? {q_learning:c5.choke} : {})
+  return <div data-testid="c5-card" className="space-y-2">
+    <p className="text-xs text-neutral">{c5.method} · {c5.episodes?.toLocaleString('vi-VN')} episode · horizon {c5.horizon} · Return {c5.expected_return?.toFixed(2)} · P(goal) của policy {c5.p_goal?.toFixed(3)}. Đường hiển thị của policy là nhánh mọi bước đều thành công, không phải toàn bộ policy.</p>
+    <ChokeSemanticsPanels input={{methods,semanticsVersion:c5.semantics_version,occupancyHorizon:c5.occupancy_horizon,requiredEdges:c5.required_edges,status:c5.choke?.status}}/>
+  </div>
+}
+
 function TrainingView({result,research}:{result:UnifiedResult;research:boolean}) {
+  if (result.grounded_c5) return <section data-testid="training-view"><C5Card c5={result.grounded_c5}/></section>
   const summary = result.training_summary
   const q = result.methods.q_learning
   if (!summary && !q) {

@@ -112,3 +112,65 @@ it('names the method behind the primary route and prefers Q-learning when presen
   render(<MemoryRouter><DisplayModeProvider><UnifiedResultView result={doc as never}/></DisplayModeProvider></MemoryRouter>)
   expect(screen.getByTestId('primary-route')).toHaveTextContent('q_learning')
 })
+
+it('a remembered run that no longer exists (404) is forgotten, including the legacy keys, and explained', async () => {
+  localStorage.clear()
+  const stale = 'c'.repeat(32)
+  localStorage.setItem('rladpath-live-selection-v2', JSON.stringify({datasetId:'ds1',taskId:'t1',runId:stale,seed:42,artifactStatus:'ready'}))
+  localStorage.setItem('rladpath-live-dataset','ds1')
+  localStorage.setItem('rladpath-live-task:ds1','t1')
+  localStorage.setItem('rladpath-live-run:t1', JSON.stringify({run_id:stale}))
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(json({detail:'Analysis not found'},404))
+  renderAt(stale)
+  expect(await screen.findByRole('alert')).toHaveTextContent('Không tìm thấy lượt phân tích này')
+  await waitFor(() => expect(JSON.parse(localStorage.getItem('rladpath-live-selection-v2') ?? '{}').runId).toBe(''))
+  expect(localStorage.getItem('rladpath-live-run:t1')).toBeNull()
+})
+
+it('a 404 for a run that is not the remembered one does not touch the saved selection', async () => {
+  localStorage.clear()
+  const kept = 'd'.repeat(32)
+  localStorage.setItem('rladpath-live-selection-v2', JSON.stringify({datasetId:'ds1',taskId:'t1',runId:kept,seed:42,artifactStatus:'ready'}))
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(json({detail:'Analysis not found'},404))
+  renderAt('e'.repeat(32))
+  expect(await screen.findByRole('alert')).toHaveTextContent('Không tìm thấy lượt phân tích này')
+  expect(JSON.parse(localStorage.getItem('rladpath-live-selection-v2') ?? '{}').runId).toBe(kept)
+})
+
+it('a run that is still running is explained as information with a link to its progress, not as an error', async () => {
+  localStorage.clear()
+  const run = 'f'.repeat(32)
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(json({detail:`Analysis ${run} is running, not completed`},409))
+  renderAt(run)
+  const notice = await screen.findByTestId('result-notice')
+  expect(notice).toHaveAttribute('role','status')
+  expect(notice).toHaveTextContent('Phân tích đang chạy — chưa có kết quả')
+  expect(notice).toHaveTextContent('đây không phải lỗi')
+  expect(screen.getByRole('link',{name:'Xem tiến độ'})).toHaveAttribute('href',`/analysis/${run}`)
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  expect(document.body.textContent).not.toMatch(/Không tải được/)
+})
+
+it.each([
+  ['failed','Phân tích đã dừng vì lỗi — không có kết quả'],
+  ['interrupted','Phân tích bị gián đoạn — không có kết quả'],
+  ['queued','Phân tích đang chờ chạy — chưa có kết quả'],
+  ['weird_state','Backend báo trạng thái “weird_state”'],
+])('409 with status %s gets its own explanation', async (status, text) => {
+  localStorage.clear()
+  const run = '1'.repeat(32)
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(json({detail:`Analysis ${run} is ${status}, not completed`},409))
+  renderAt(run)
+  expect(await screen.findByTestId('result-notice')).toHaveTextContent(text)
+  expect(screen.getByRole('link',{name:'Xem tiến độ'})).toBeInTheDocument()
+})
+
+it('a network failure says the backend could not be read, with the technical detail kept apart', async () => {
+  localStorage.clear()
+  vi.spyOn(globalThis,'fetch').mockRejectedValue(new TypeError('Failed to fetch'))
+  renderAt('2'.repeat(32))
+  const notice = await screen.findByRole('alert')
+  expect(notice).toHaveTextContent('Không tải được kết quả')
+  expect(notice).toHaveTextContent('Kiểm tra backend đang chạy')
+  expect(notice.querySelector('details')!.textContent).toContain('Failed to fetch')
+})

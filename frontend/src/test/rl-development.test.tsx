@@ -50,16 +50,6 @@ it('shows Q/DP and W/T/L from the artifact for the confirmed clusters',async()=>
   expect(screen.getByTestId('stage-v2_2_extension')).toHaveTextContent('1/3 cluster đạt: t5_late_branch')
 })
 
-it('demo mode is short: no source hashes, no per-seed diagnostics, no limitations list',async()=>{
-  vi.spyOn(globalThis,'fetch').mockResolvedValue(respond(real))
-  page()
-  await screen.findByRole('list',{name:'Dòng thời gian phát triển'})
-  expect(document.body.textContent).not.toContain('sha256')
-  expect(screen.queryByRole('columnheader',{name:'Kích thước Q-table'})).toBeNull()
-  expect(screen.queryByRole('table',{name:'Xác nhận V2.3'})).toBeNull()
-  expect(screen.queryByRole('region',{name:'Giới hạn'})).toBeNull()
-})
-
 it('research mode keeps sources, hashes, limitations and the failed V2.3 detail',async()=>{
   localStorage.setItem('rladpath-display-mode','research')
   vi.spyOn(globalThis,'fetch').mockResolvedValue(respond(real))
@@ -105,7 +95,7 @@ it('an unavailable endpoint shows a recoverable "no data" state instead of break
   expect(screen.getByRole('heading',{level:1,name:'Quá trình phát triển RL'})).toBeInTheDocument()
 })
 
-it('the URL alone opens the page inside the app and marks its navigation entry current',async()=>{
+it('the URL alone opens the page inside the app and keeps its breadcrumb, without a menu entry',async()=>{
   localStorage.setItem('rladpath-display-mode','research')   // legacy page: its navigation entry exists in Research / Archive Mode
   vi.spyOn(globalThis,'fetch').mockImplementation(async input=>{
     const url=String(input)
@@ -116,7 +106,7 @@ it('the URL alone opens the page inside the app and marks its navigation entry c
   render(<MemoryRouter initialEntries={['/rl-development']}><App/></MemoryRouter>)
   expect(await screen.findByTestId('rl-development-page')).toBeInTheDocument()
   const nav=screen.getByRole('navigation',{name:'Điều hướng chính'})
-  expect(within(nav).getByRole('link',{name:'Quá trình phát triển RL'})).toHaveAttribute('aria-current','page')
+  expect(within(nav).queryByRole('link',{name:'Quá trình phát triển RL'})).toBeNull()
   expect(screen.getByText('Quá trình phát triển RL',{selector:'.breadcrumbs strong'})).toBeInTheDocument()
 })
 
@@ -125,4 +115,21 @@ it('a payload that is not the development contract is refused',async()=>{
   page()
   expect(await screen.findByRole('alert')).toHaveTextContent('Chưa có dữ liệu')
   expect(screen.queryByRole('list',{name:'Dòng thời gian phát triển'})).toBeNull()
+})
+
+it('historical page: neutral counts instead of win/loss wording, verdict codes not shown, all numbers kept',async()=>{
+  localStorage.setItem('rladpath-display-mode','research')
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(respond(real))
+  page()
+  await screen.findByRole('list',{name:'Dòng thời gian phát triển'})
+  const text=document.body.textContent ?? ''
+  expect(text).not.toMatch(/thắng|thua|lợi thế|vượt trội|W\/T\/L/i)
+  expect(text).not.toMatch(/choke_point_ranking_advantage/)
+  expect(screen.getByTestId('historical-scope')).toHaveTextContent('Kết quả lịch sử')
+  expect(screen.getByTestId('stage-v2_2_pilot')).toHaveTextContent('Số phép so sánh seed–cluster có giá trị chính xác của Q cao hơn: Dijkstra tĩnh 15/15, Dijkstra lập lại kế hoạch 15/15')
+  expect(screen.getByTestId('stage-v2_2_pilot')).toHaveTextContent('không đạt gate chẩn đoán gốc')  // adverse outcome kept
+  const table=screen.getByRole('table',{name:'Xác nhận t1–t3'})
+  expect(within(table).getAllByRole('columnheader',{name:/Seed Q cao hơn\/bằng\/thấp hơn/}).length).toBe(2)
+  expect(within(table).getByText('t1_admin_vs_acl').closest('tr')).toHaveTextContent('5/0/0')
+  expect(within(screen.getByRole('table',{name:'Mở rộng t4–t6'})).getByText('t4_three_routes').closest('tr')).toHaveTextContent('Không đạt')
 })

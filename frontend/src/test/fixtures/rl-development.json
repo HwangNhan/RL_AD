@@ -1840,7 +1840,7 @@
   "Mọi số liệu được đọc từ artifact có sẵn; trang này không huấn luyện lại và không ghi artifact.",
   "Exact DP là oracle: Q/DP ≤ 1, Q-learning không vượt DP.",
   "Đồ thị là đồ thị tổng hợp/kiểm soát (ADSynth + overlay), không phải môi trường AD thật.",
-  "W/T/L lịch sử được đếm từ chênh lệch theo seed lưu trong artifact, cùng quy tắc với kết quả hợp nhất.",
+  "Số seed Q cao hơn / bằng / thấp hơn từng baseline (lịch sử) được đếm từ chênh lệch theo seed lưu trong artifact, dung sai 1e-9, cùng quy tắc với kết quả hợp nhất.",
   "V2.3 là thí nghiệm ablation đã thất bại khi xác nhận và không được dùng cho Review 2."
  ]
 }

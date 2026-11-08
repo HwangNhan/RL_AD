@@ -51,7 +51,7 @@ def request(**kw):
 def test_the_explicit_endpoints_reach_the_analysis_unchanged_and_the_selector_never_runs(stubbed):
     out, seen = stubbed
     result = auto_analysis.run_workflow(request(), out / 'run')
-    assert seen['request'] == {'datasetId': 'D', 'entry': ENTRY, 'target': WIN, 'goalMode': 'OBJECT_CONTROL', 'horizon': 8}
+    assert {k: v for k, v in seen['request'].items() if k != 'datasetSha256'} == {'datasetId': 'D', 'entry': ENTRY, 'target': WIN, 'goalMode': 'OBJECT_CONTROL', 'horizon': 8}
     assert result['task_selection']['selector_bypassed'] is True
     assert result['workflow']['task_selection_mode'] == 'user_selected_validated'
 

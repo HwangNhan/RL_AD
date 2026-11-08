@@ -103,9 +103,20 @@ def derive_seed(*parts):
     return value + 1000 if value in HOLDOUT_SEEDS else value
 
 
-def cache_key(dataset_sha256, config_sha256, task, seed, manifest_sha256):
-    return sha256_bytes(canonical({'dataset': dataset_sha256, 'config': config_sha256, 'task': task, 'seed': seed,
-                                   'manifest': manifest_sha256, 'version': ANALYSIS_VERSION}))
+# Every source that can change a learned Q-table. Editing one gives a new cache key, so an old table is never reused for it.
+Q_SOURCE_FILES = ('src/rladpath/env/goal_domain_admin_v1.py', 'src/rladpath/env/grounded_transition_v2.py', 'src/rladpath/env/reward_grounded_v2.py', 'src/rladpath/env/reward_reference_fast_eval.py',
+                  'src/rladpath/env/reward_reference_exact.py', 'src/rladpath/env/attack_path_env.py', 'src/rladpath/domain/state.py', 'src/rladpath/domain/capabilities.py',
+                  'src/rladpath/actions/action_model.py', 'src/rladpath/graph/capability_graph.py', 'src/rladpath/training/grounded_q_trainer_v2.py', 'src/rladpath/training/q_trainer_counted.py', 'src/rladpath/training/state_keys.py')
+
+
+def q_source_fingerprint(root=CODE_ROOT):
+    return sha256_bytes(canonical({rel: sha256_bytes((Path(root) / rel).read_bytes().replace(b'\r\n', b'\n')) for rel in Q_SOURCE_FILES}))
+
+
+def cache_key(dataset_sha256, config_sha256, task, seed, manifest_sha256, source_fingerprint=None):
+    from rladpath.experiment_v2 import grounded_q_cache_v1 as cache
+    return sha256_bytes(canonical({'dataset': dataset_sha256, 'config': config_sha256, 'task': task, 'seed': seed, 'manifest': manifest_sha256, 'version': ANALYSIS_VERSION,
+                                   'cache_schema': cache.SCHEMA, 'source': source_fingerprint or q_source_fingerprint()}))
 
 
 # ---- graph / env --------------------------------------------------------------------------------------------------------------
@@ -124,27 +135,32 @@ def load_graph(config_path, root):
 
 def build_env(graph, actions, entry, target, goal_mode, manifest_seed):
     """(env, manifest, sliced, d_star). d* = fewest-hop distance (cost 1) within MAX_DEPTH; H = d* + 1."""
+    from rladpath.env import goal_domain_admin_v1 as goal_a
     from rladpath.env import grounded_transition_v2 as gt2
     from rladpath.evaluation import choke_point_ground_truth as gt
     from rladpath.experiment_v2 import traditional_baselines_v1 as tb
     if entry not in graph or target not in graph or entry == target:
         raise AnalysisError('bad_endpoints', 'Start và goal phải là hai đối tượng khác nhau trong graph.')
+    if goal_mode == goal_a.GOAL_MODE and goal_a.check_target(graph, target):
+        raise AnalysisError('invalid_goal', f'{goal_a.GOAL_MODE} chỉ áp dụng cho nhóm Domain Admins (Group có SID kết thúc bằng -512): {goal_a.check_target(graph, target)}.')
     try:
-        sliced = gt.dependency_slice(graph, actions, target, goal_mode)
-        gt2.GroundedEnv(graph, {}, entry, target, MAX_DEPTH, gt2.build_manifest({}, manifest_seed), goal_mode)
+        # Goal A uses the OBJECT_CONTROL slice: the reverse slice is the same, and the KERBEROAST actions it drops cannot matter
+        # because no action reads tickets (proposal_alignment_final_v1/goal_audit.json).
+        sliced = gt.dependency_slice(graph, actions, target, 'OBJECT_CONTROL' if goal_mode == goal_a.GOAL_MODE else goal_mode)
+        goal_a.make_env(graph, {}, entry, target, MAX_DEPTH, gt2.build_manifest({}, manifest_seed), goal_mode)
     except ValueError as error:   # the environment refuses a goal mode the target type cannot satisfy
         raise AnalysisError('invalid_goal', f'Goal mode {goal_mode} không áp dụng được cho loại đối tượng của goal đã chọn.') from error
     if not sliced:
         raise AnalysisError('no_path', 'Không có action nào liên quan tới goal trong graph này.')
     manifest = gt2.build_manifest(sliced, manifest_seed, scope={'app': ANALYSIS_VERSION})
-    probe = gt2.GroundedEnv(graph, sliced, entry, target, MAX_DEPTH, manifest, goal_mode)
+    probe = goal_a.make_env(graph, sliced, entry, target, MAX_DEPTH, manifest, goal_mode)
     path = tb.fewest_hop_path(probe)
     if path is None:
         raise AnalysisError('no_path', f'Không có đường từ start tới goal trong {MAX_DEPTH} bước.')
     if not path:
         raise AnalysisError('already_goal', 'Start đã thỏa goal.')
     d_star = len(path)
-    env = gt2.GroundedEnv(graph, sliced, entry, target, d_star + 1, manifest, goal_mode)
+    env = goal_a.make_env(graph, sliced, entry, target, d_star + 1, manifest, goal_mode)
     return env, manifest, sliced, d_star
 
 
@@ -193,7 +209,7 @@ def q_chooser(env, q):
 
 
 def measure_q(env, q):
-    from rladpath.env import grounded_exact_eval_v2 as ev
+    from rladpath.env import grounded_eval_contract_v1 as ev
     from rladpath.experiment_v2 import grounded_q_cache_v1 as cache
     data = cache.encode(q, '0' * 64)
     t = time.perf_counter()
@@ -205,7 +221,7 @@ def measure_q(env, q):
                       expected_manifest_sha256=env.manifest_sha256)
     tracemalloc.start()
     q_chooser(env, q)(env.initial_state())
-    ram = tracemalloc.get_traced_memory()[1] + sys.getsizeof(q)
+    ram = tracemalloc.get_traced_memory()[1]   # first-decision allocations of the loaded table; the table itself is reported as q_cache_bytes
     tracemalloc.stop()
     return {**_metrics(res), 'cold_latency_s': cold, 'warm_latency_s': st.mean(warm) if warm else 0.0,
             'serving_ram_bytes': ram, 'q_states': len(q), 'q_cache_bytes': len(data)}
@@ -220,7 +236,7 @@ def train_or_load(env, cfg, key, seed, cache_dir, provenance, progress, root=COD
     progress('Kiểm tra cache Q-table', 0.15, 'cache_load')
     enforce_release_lock(root)
     try:
-        hit = cache.load(cache_dir, key)
+        hit = cache.load(cache_dir, key, expected_provenance=provenance)
     except cache.CacheCorrupt as error:
         hit, info['status'], info['corrupt_reason'] = None, 'corrupt', error.reason
     if hit is not None:
@@ -240,7 +256,8 @@ def train_or_load(env, cfg, key, seed, cache_dir, provenance, progress, root=COD
 
 def remediation(env, graph, actions, manifest, sets, deadline):
     """Exact DP (evaluator only) before / after removing each method's top-3 on a clone of the task graph."""
-    from rladpath.env import grounded_exact_eval_v2 as ev
+    from rladpath.env import grounded_eval_contract_v1 as ev
+    from rladpath.env import goal_domain_admin_v1 as goal_a
     from rladpath.experiment_v2 import choke_ranking_v1 as cr
     sha = manifest['sha256']
 
@@ -254,12 +271,13 @@ def remediation(env, graph, actions, manifest, sets, deadline):
     for name, removed in sets.items():
         key = frozenset(removed)
         if key not in cache:
-            cache[key] = measure(cr.remove_edges(env, graph, actions, removed, manifest))
+            cache[key] = measure(goal_a.remove_edges(env, graph, actions, removed, manifest))
         a = cache[key]
         out[name] = {'delta_V': before['value'] - a['value'], 'delta_P_goal': before['p_goal'] - a['p_goal'],
                      'delta_P_detected': a['p_detected'] - before['p_detected'],
                      'alternative_edge_coverage': sum(before['occupancy'].get(x, 0.0) for x in removed) / total if total else 0.0,
-                     'goal_unreachable_after': a['p_goal'] == 0.0}
+                     'dp_value_after': a['value'], 'dp_p_goal_after': a['p_goal'], 'dp_policy_goal_probability_zero': a['p_goal'] == 0.0,
+                     'goal_unreachable_after': a['p_goal'] == 0.0}   # deprecated: same value as dp_policy_goal_probability_zero; never a reachability verdict
     return out
 
 
@@ -268,7 +286,7 @@ DIRECTIONS = {'expected_return': 'higher', 'p_goal': 'higher', 'p_detected': 'lo
 METRIC_LABELS = {'expected_return': 'Expected return', 'p_goal': 'P(goal)', 'p_detected': 'P(detected)',
                  'expected_actions': 'Số action kỳ vọng', 'cold_latency_s': 'Cold latency (s)', 'warm_latency_s': 'Warm latency (s/quyết định)',
                  'serving_ram_bytes': 'RAM phục vụ (byte)', 'training_seconds': 'Thời gian train (s)',
-                 'choke_delta_V': 'Choke top-3 ΔV', 'choke_delta_P_goal': 'Choke top-3 ΔP(goal)', 'choke_coverage': 'Alternative-edge coverage'}
+                 'choke_delta_V': 'ΔV khi loại bỏ top-3', 'choke_delta_P_goal': 'ΔP(goal) khi loại bỏ top-3', 'choke_coverage': 'Tỷ trọng occupancy của attacker DP trên top-3 (alternative-edge coverage)'}
 QUALITY_TOL = 1e-9
 
 
@@ -307,10 +325,14 @@ def comparison(methods, choke):
 
 def analyze(graph, actions, request, *, cache_dir, root=CODE_ROOT, progress=lambda phase, fraction, stage=None: None):
     """`request`: entry, target, goalMode, datasetId, datasetSha256, seed (optional), researchSupplementary (bool)."""
-    from rladpath.env import grounded_exact_eval_v2 as ev
+    from rladpath.env import grounded_eval_contract_v1 as ev
     from rladpath.env import membership_index
     from rladpath.experiment_v2 import choke_ranking_v1 as cr
+    from rladpath.env.grounded_transition_v2 import GroundedState
+    from rladpath.experiment_v2 import choke_semantics_v1 as cs
+    from rladpath.experiment_v2 import goal_semantics_v1 as goal_semantics
     from rladpath.experiment_v2 import traditional_baselines_v1 as tb
+    from rladpath.env import goal_domain_admin_v1 as goal_a
     started, spans = time.perf_counter(), {}
     entry, target = request['entry'], request['target']
     goal_mode = request.get('goalMode') or 'OBJECT_CONTROL'
@@ -329,10 +351,11 @@ def analyze(graph, actions, request, *, cache_dir, root=CODE_ROOT, progress=lamb
         env, manifest, sliced, d_star = build_env(graph, actions, entry, target, goal_mode, manifest_seed)
         spans['build_env'] = time.perf_counter() - t
         sha = manifest['sha256']
-        key = cache_key(dataset_sha, cfg['config_sha256'], {**task, 'horizon': env.max_steps}, seed, sha)
+        source_fingerprint = q_source_fingerprint(root)
+        key = cache_key(dataset_sha, cfg['config_sha256'], {**task, 'horizon': env.max_steps}, seed, sha, source_fingerprint)
         q, cache_info = train_or_load(env, cfg, key, seed, cache_dir,
                                       {'datasetSha256': dataset_sha, 'configSha256': cfg['config_sha256'], 'task': task,
-                                       'seed': seed, 'manifestSha256': sha}, progress, root=root)
+                                       'seed': seed, 'manifestSha256': sha, 'sourceFingerprint': source_fingerprint}, progress, root=root)
         spans['q_train_or_load'] = time.perf_counter() - t - spans['build_env']
         progress('Đánh giá chính xác Q-learning', 0.6, 'evaluating')
         qm = measure_q(env, q)
@@ -344,12 +367,13 @@ def analyze(graph, actions, request, *, cache_dir, root=CODE_ROOT, progress=lamb
         tb.fewest_hop_path(env)
         d_ram = tracemalloc.get_traced_memory()[1]
         tracemalloc.stop()
-        stored = list(path or [])
-        t = time.perf_counter()
-        for _ in range(10000):
-            for i in range(len(stored)):
-                stored[i]
-        d_cached = (time.perf_counter() - t) / max(1, 10000 * len(stored))
+        # Same interface as the two other methods: legal actions, then a choice. Reading one element of a stored list would be another measurement.
+        def d_choose(state):
+            legal = set(env.legal_actions(state))
+            return next((a for a in path or [] if a in legal), None)
+        d_warm = []
+        ev.evaluate(env, _timed(d_choose, d_warm), deadline=time.perf_counter() + EVAL_SECONDS, expected_manifest_sha256=sha)
+        d_cached = st.mean(d_warm) if d_warm else 0.0
         d_eval = ev.static_path_evaluate(env, path, 'stop', deadline=time.perf_counter() + EVAL_SECONDS, expected_manifest_sha256=sha)
         t = time.perf_counter()
         tb.TopologyGreedy(env)(env.initial_state())
@@ -374,15 +398,34 @@ def analyze(graph, actions, request, *, cache_dir, root=CODE_ROOT, progress=lamb
         progress('Xếp hạng choke point top-3 và kiểm chứng phản thực tế', 0.8, 'ranking_choke')
         candidates = sorted(env.actions_dict)
         edge_key = lambda a: env.get_action_params(a).edge_key  # noqa: E731
-        ranks = {'q_learning': cr.rank_edges(cr.policy_occupancy(env, q_chooser(env, q)), candidates, K, edge_key),
-                 'dijkstra': cr.rank_edges(cr.static_path_occupancy(env, path), candidates, K, edge_key),
-                 'greedy': cr.rank_edges(cr.policy_occupancy(env, tb.TopologyGreedy(env)), candidates, K, edge_key)}
+        occupancies = {'q_learning': cr.policy_occupancy(env, q_chooser(env, q)), 'dijkstra': cr.static_path_occupancy(env, path),
+                       'greedy': cr.policy_occupancy(env, tb.TopologyGreedy(env))}
+        ranks = {m: cr.rank_edges(occupancy, candidates, K, edge_key) for m, occupancy in occupancies.items()}
+        # B for the two policies, from the exact outcome tree. A static-abort path attempts each edge at most once by construction.
+        attempts = {'q_learning': cs.edge_attempt_statistics(env, q_chooser(env, q)), 'greedy': cs.edge_attempt_statistics(env, tb.TopologyGreedy(env)),
+                    'dijkstra': {'status': 'complete', 'repeat_possible': False, 'edges': {a: {'expected_attempts': v, 'attempt_probability': v} for a, v in occupancies['dijkstra'].items()}}}
         choke = {'k': K, 'scope': 'counterfactual_on_graph_clone',
                  'note': 'Gỡ edge trên bản sao graph và đo lại attacker tối ưu bằng DP chính xác (chỉ dùng làm bộ đánh giá). '
                          'Không thực hiện hay khuyến nghị thay đổi trên Active Directory thật.',
                  'paddingNote': 'Edge padding (occupancy = 0) chỉ để đủ 3 edge theo giao thức; không phải choke point của policy.',
-                 'methods': {m: {'top3': [{**action_view(env, a, graph), 'padding': i >= len(r[0]) - r[1]} for i, a in enumerate(r[0])],
-                                 'padded': r[1]} for m, r in ranks.items()}}
+                 'semantics_version': cs.SEMANTICS_VERSION, 'occupancy_unit': cs.OCCUPANCY_UNIT, 'occupancy_horizon': env.max_steps,
+                 'deprecated_fields': {'goal_unreachable_after': 'Means the DP attacker has P(goal) = 0 after removal. Use goal_reachability_after_removal for path existence.'},
+                 'methods': {m: {'top3': [{**action_view(env, a, graph), 'padding': i >= len(r[0]) - r[1], 'occupancy': occupancies[m].get(a, 0.0),
+                                           'attempt_probability': attempts[m]['edges'].get(a, {}).get('attempt_probability', 0.0 if attempts[m]['status'] == 'complete' else None)} for i, a in enumerate(r[0])],
+                                 'padded': r[1], 'repeat_attempt_possible': attempts[m]['repeat_possible'],
+                                 'edge_usage': cs.edge_usage(env, occupancies[m], attempts[m], set(r[0]), lambda a: action_view(env, a, graph))} for m, r in ranks.items()}}
+        evidence_horizon = request.get('evidenceHorizon')
+        horizons = () if evidence_horizon is None else (int(evidence_horizon),)
+        for m, r in ranks.items():
+            choke['methods'][m]['goal_reachability_after_removal'] = cs.removal_semantics(env, graph, sliced, manifest, r[0], horizons)
+        choke['required_edges'] = [{**cs.required_edges(copy), 'views': []} for copy in [env, *(goal_a.with_horizon(env, graph, sliced, manifest, h) for h in horizons if h != env.max_steps)]]
+        for row in choke['required_edges']:
+            row['views'] = [action_view(env, a, graph) for a in row['required']]
+        checks = []
+        for group in request.get('verifyRemovals') or []:
+            removed = [a for a in group['action_ids'] if a in env.actions_dict]
+            checks.append({'key': group['key'], 'action_ids': removed, 'semantics': cs.removal_semantics(env, graph, sliced, manifest, removed, horizons)})
+        choke['removal_checks'] = checks
         t = time.perf_counter()
         try:
             rem = remediation(env, graph, sliced, manifest, {m: r[0] for m, r in ranks.items()}, time.perf_counter() + DP_SECONDS)
@@ -402,6 +445,13 @@ def analyze(graph, actions, request, *, cache_dir, root=CODE_ROOT, progress=lamb
                                                    'route': {'steps': [action_view(env, a, graph) for a in wpath or []]}},
                              'note': 'Chỉ dùng cho nghiên cứu; không thuộc ba phương pháp chính.'}
     progress('Tổng hợp kết quả', 0.97, 'finalizing')
+    witness = cs.goal_reachability(env)
+    final_state_meaning = None
+    if witness['status'] == cs.REACHABLE:
+        walk = env.initial_state().ad_state
+        for action in witness['witness_actions']:
+            walk = env.next_state(GroundedState(walk), action, 'success').ad_state
+        final_state_meaning = {**goal_semantics.classify(env.base_env, walk, target), 'domain_admin_accounts': goal_a.admin_accounts(env.base_env, walk, target) if goal_a.check_target(graph, target) is None else None}
     name = lambda n: graph.nodes[n].get('name', n)  # noqa: E731
     return {
         'contract_version': 'grounded-v2-analysis-v1',
@@ -416,6 +466,10 @@ def analyze(graph, actions, request, *, cache_dir, root=CODE_ROOT, progress=lamb
             'reward': {'profile': 'reward_profile_rigaki_goel_v1', 'step': -1, 'goal': 100, 'detection': -50,
                        'source': 'Rigaki và cộng sự, ICAART 2024'},
             'config': {'sha256': cfg['config_sha256'], 'files': cfg['files'], 'hyperParameters': cfg['hp'], 'episodes': cfg['episodes']},
+            'engine': 'Goal-aware filtered tabular Q-learning C5 + Dijkstra fewest-hop + topology Greedy', 'schemaVersion': 'grounded-v2-analysis-v1', 'semanticsVersion': cs.SEMANTICS_VERSION,
+            'qSourceFingerprint': source_fingerprint, 'goalMeaning': {**goal_semantics.GOAL_MODE_MEANING, goal_a.GOAL_MODE: goal_a.MEANING}.get(goal_mode),
+            'finishedAt': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
+            'finalStateMeaning': final_state_meaning,
             'graph': {'nodes': graph.number_of_nodes(), 'edges': graph.number_of_edges(), 'actions': len(actions), 'sliceActions': len(sliced)},
             'seed': seed, 'seedSource': 'request' if request.get('seed') is not None else 'derived',
             'thesisEvidence': False, 'holdoutIncluded': False,

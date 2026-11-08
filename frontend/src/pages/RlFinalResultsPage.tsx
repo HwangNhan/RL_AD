@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react'
 import {LoaderCircle} from 'lucide-react'
+import {ConfirmedAdvantages,FullCompletionComparison,GoalASummary} from '@/components/training-evidence/ConfirmedAdvantages'
 import {
   METHOD_COLORS,METHOD_KEYS,METHOD_LABELS,METHOD_SHORT,OUTCOME_TEXT,errorText,getFinalResults,metricValue,vn,
   type EvidenceComparison,type EvidenceFinding,type FinalResults,
@@ -17,7 +18,7 @@ const METRIC_VI:Record<string,string> = {
   expected_return:'Expected return',p_goal:'P(goal)',p_detected:'P(detected)',expected_actions:'Số action kỳ vọng',
   cold_latency_s:'Độ trễ khởi động lạnh',warm_latency_s:'Độ trễ warm / đường đã lưu (mỗi quyết định)',serving_ram_mib:'RAM phục vụ (lạnh)',
   training_seconds:'Thời gian train',choke_delta_V:'Choke top-3 ΔV',choke_delta_P_goal:'Choke top-3 ΔP(goal)',
-  choke_coverage:'Alternative-edge coverage',choke_goal_unreachable:'Tỷ lệ entry mất đường tới goal',
+  choke_coverage:'Tỷ trọng occupancy của attacker DP trên top-3',choke_goal_unreachable:'Tỷ lệ entry không còn đường tới goal trong H bước',
 }
 
 /** Vietnamese names of the metrics in rl_strengths_traditional.csv / limitations_traditional.csv. */
@@ -65,41 +66,47 @@ export default function RlFinalResultsPage() {
   return <div className="workspace space-y-6" data-testid="rl-final-results">
     <header className="page-heading"><div>
       <p className="eyebrow">BẰNG CHỨNG ĐÃ KHÓA · CHỈ ĐỌC</p>
-      <h1 className="text-2xl font-bold mt-2">Kết quả RL cuối (holdout)</h1>
-      <p className="text-sm text-neutral mt-2">{meta.holdout.entries} entry × {meta.holdout.manifests.length} manifest × {meta.holdout.q_seeds.length} seed
-        ({meta.holdout.q_runs} run Q), {meta.holdout.groups} nhóm cấu trúc. Khóa ngày {meta.freezeDate}. Mọi file được kiểm SHA-256 trước khi hiển thị.</p>
+      <h1 className="text-2xl font-bold mt-2">Kết quả RL cuối</h1>
+      <p className="text-sm text-neutral mt-2">Goal theo đề cương là goal A: kiểm soát một tài khoản có quyền Domain Admin trong mô hình. Kết quả goal B (điều khiển đối tượng nhóm) chỉ nằm trong phần chi tiết, có nhãn historical/object-control comparison, và không trộn số với goal A. Mọi file được kiểm SHA-256 trước khi hiển thị; file thiếu hoặc sai SHA thì trang báo lỗi, không hiển thị số.</p>
     </div></header>
 
-    <section className="summary-cards" aria-label="Ba phương pháp">{METHOD_KEYS.map(k => <article key={k} style={{borderTop:`3px solid ${METHOD_COLORS[k]}`}}>
-      <small>{METHOD_LABELS[k]}</small>
-      <strong>Return {vn(data.methods[k].values.expected_return,2)}</strong>
-      <p className="text-xs text-neutral mt-2">P(goal) {vn(data.methods[k].values.p_goal)} · P(detected) {vn(data.methods[k].values.p_detected)}</p>
-    </article>)}</section>
+    <GoalASummary/>
+    <ConfirmedAdvantages/>
 
-    <section className="detail-card"><h2 className="font-semibold">Bảng chính</h2>
-      <p className="text-xs text-neutral mt-1">Luật thắng (khóa trước kết quả): {meta.winRule}</p>
-      <div className="mt-3"><Table rows={data.comparison} label="Bảng chính holdout"/></div></section>
-
-    <section className="detail-card"><h2 className="font-semibold">Choke point top-3 (phản thực tế trên bản sao graph)</h2>
+    <section className="detail-card" data-testid="full-comparison"><h2 className="font-semibold">Chi tiết: toàn bộ kết quả</h2>
+      <FullCompletionComparison goal="A"/>
+      <h3 className="font-semibold mt-6" data-testid="goal-b-section">Goal B · historical/object-control comparison</h3>
+      <p className="text-xs text-neutral mt-1">Mọi số và hình từ đây trở xuống là của goal B (điều khiển đối tượng nhóm Domain Admins, H = 4), không phải goal của đề cương. Không lấy chênh lệch giữa goal A và goal B làm "cải thiện".</p>
+      <FullCompletionComparison goal="B"/>
+      <h3 className="font-semibold mt-4" data-testid="goal-b-registered">Goal B (điều khiển đối tượng nhóm), bản đăng ký: {meta.holdout.entries} entry × {meta.holdout.manifests.length} manifest × {meta.holdout.q_seeds.length} seed ({meta.holdout.q_runs} run Q), khóa ngày {meta.freezeDate}</h3>
+      <section className="summary-cards mt-3" aria-label="Ba phương pháp, goal B">{METHOD_KEYS.map(k => <article key={k} style={{borderTop:`3px solid ${METHOD_COLORS[k]}`}}>
+        <small>{METHOD_LABELS[k]} · goal B</small>
+        <strong>Return {vn(data.methods[k].values.expected_return,2)}</strong>
+        <p className="text-xs text-neutral mt-2">P(goal) {vn(data.methods[k].values.p_goal)} · P(detected) {vn(data.methods[k].values.p_detected)}</p>
+      </article>)}</section>
+      <h3 className="font-semibold mt-4">Bản đã đăng ký trước giao thức đo mới</h3>
+      <p className="text-xs text-neutral mt-1">Giữ nguyên để truy vết. Return, P(goal), P(detected) và tác động top-3 trùng đợt tái lập. Độ trễ và RAM ở bảng này đo theo cách cũ, gồm cả điểm thắng về độ trễ khởi động lạnh, nên không dùng làm điểm mạnh.</p>
+      <div className="mt-3"><Table rows={data.comparison} label="Bảng chính holdout"/></div>
+      <h3 className="font-semibold mt-4">Tác động khi loại bỏ top-3 theo occupancy</h3>
       <div className="mt-3"><Table rows={data.choke_points.rows} label="Choke point holdout"/></div>
-      <p className="text-xs text-neutral mt-2">{data.choke_points.note}</p></section>
-
-    <section className="detail-card grid gap-4 md:grid-cols-2" aria-label="Điểm mạnh và hạn chế">
-      <div data-testid="evidence-strengths"><h2 className="font-semibold">Q thắng thật (theo luật đã khóa)</h2>
-        <ul className="text-sm list-disc ml-5 mt-2">{meta.strengths.map(r => <Finding key={r.metric+r.opponent} row={r}/>)}</ul></div>
-      <div data-testid="evidence-limitations"><h2 className="font-semibold">Q thua hoặc chưa xác nhận</h2>
-        <ul className="text-sm list-disc ml-5 mt-2">{meta.limitations.map(r => <Finding key={r.metric+r.opponent} row={r} limitation/>)}</ul></div>
+      <p className="text-xs text-neutral mt-2">{data.choke_points.note}</p>
+      <div className="grid gap-4 md:grid-cols-2 mt-4" aria-label="Điểm mạnh và hạn chế">
+        <div data-testid="evidence-strengths"><h3 className="font-semibold">Bản đã đăng ký: Q thắng theo luật đã khóa</h3>
+          <ul className="text-sm list-disc ml-5 mt-2">{meta.strengths.map(r => <Finding key={r.metric+r.opponent} row={r}/>)}</ul></div>
+        <div data-testid="evidence-limitations"><h3 className="font-semibold">Bản đã đăng ký: Q thua hoặc chưa xác nhận</h3>
+          <ul className="text-sm list-disc ml-5 mt-2">{meta.limitations.map(r => <Finding key={r.metric+r.opponent} row={r} limitation/>)}</ul></div>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2 mt-4" data-testid="goal-b-figures">{meta.figures.map(f => <figure key={f}>
+        <img src={`/api/research/rl-final-results/figures/${f}`} alt={`Goal B: ${FIGURE_TITLES[f] ?? f}`} loading="lazy" className="w-full rounded border border-border"/>
+        <figcaption className="text-xs text-neutral mt-1">Goal B (historical/object-control comparison): {FIGURE_TITLES[f] ?? f}</figcaption></figure>)}</div>
+      <div className="notice space-y-1 mt-4">
+        <p><strong>Đối chứng mạnh:</strong> {meta.strongComparatorNote}</p>
+        <p><strong>Không được viết:</strong> {meta.forbiddenClaims.join('; ')}.</p>
+      </div>
     </section>
-
-    <section className="detail-card"><h2 className="font-semibold">Hình</h2>
-      <div className="grid gap-4 md:grid-cols-2 mt-3">{meta.figures.map(f => <figure key={f}>
-        <img src={`/api/research/rl-final-results/figures/${f}`} alt={FIGURE_TITLES[f] ?? f} className="w-full rounded border border-border"/>
-        <figcaption className="text-xs text-neutral mt-1">{FIGURE_TITLES[f] ?? f}</figcaption></figure>)}</div></section>
 
     <section className="notice space-y-1">
       <p><strong>Amendment:</strong> {meta.amendment.name} — lập sau holdout ({meta.amendment.reason}); Q không train lại.</p>
-      <p><strong>Đối chứng mạnh:</strong> {meta.strongComparatorNote}</p>
-      <p><strong>Không được viết:</strong> {meta.forbiddenClaims.join('; ')}.</p>
     </section>
   </div>
 }

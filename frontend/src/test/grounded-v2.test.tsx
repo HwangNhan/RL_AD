@@ -4,7 +4,7 @@ import {afterEach,expect,test,vi} from 'vitest'
 import GroundedResultView from '@/components/grounded/GroundedResultView'
 import GroundedAnalysisPage from '@/pages/GroundedAnalysisPage'
 import RlFinalResultsPage from '@/pages/RlFinalResultsPage'
-import {METHOD_LABELS,errorText,seconds,uploadZip,type FinalResults,type GroundedResult} from '@/services/grounded-v2'
+import {METHOD_LABELS,errorText,seconds,uploadZip,type GroundedResult} from '@/services/grounded-v2'
 import {ApiError} from '@/services/research-report'
 import generic from './fixtures/grounded_v2_generic.json'
 import evidence from './fixtures/rl_final_results.json'
@@ -45,21 +45,28 @@ test('result view renders routes, choke top-3 with padding, cache status and exp
   expect(screen.getAllByText(/không phải bằng chứng luận văn/).length).toBeGreaterThan(0)
 })
 
+const completionRow = (metric_key:string,baseline:string,decision:string,q:number,other:number) => ({metric_key,metric:metric_key,family:'policy',direction:'higher',q_learning:q,baseline,baseline_value:other,difference_favoring_q:q-other,ci95_low:.5,ci95_high:1.5,groups_w_t_l:[9,0,1],tasks_w_t_l:[30,0,11],decision,scope:'mock scope',source:'mock source'})
+const completion = {runKind:'REPRODUCTION',scope:'mock fixed set',winRule:'mock rule',run:{qRuns:615,baselineRows:123,sameQAsRegistered:615},source:'mock/FULL_COMPARISON.csv',verifiedFiles:9,
+  wins:[completionRow('return','Dijkstra fewest hop','Q_ADVANTAGE',50.5,37.5)],
+  comparison:[completionRow('return','Dijkstra fewest hop','Q_ADVANTAGE',50.5,37.5),completionRow('return','Topology Greedy','RULE_NOT_MET',50.5,42.5)]}
+const evidenceFetch = async (input:unknown) => String(input)==='/api/research/rl-final-results'?json(evidence):['/api/research/rl-final-completion','/api/research/proposal-alignment'].includes(String(input))?json(completion):json({},404)
+
 test('evidence page shows the frozen holdout numbers and the locked outcomes',async()=>{
-  vi.spyOn(globalThis,'fetch').mockImplementation(async input=>String(input)==='/api/research/rl-final-results'?json(evidence):json({},404))
+  vi.spyOn(globalThis,'fetch').mockImplementation(evidenceFetch as typeof fetch)
   render(<MemoryRouter><RlFinalResultsPage/></MemoryRouter>)
   await screen.findByTestId('rl-final-results')
   expect(screen.getByText('Return 50,56')).toBeInTheDocument()
   expect(screen.getByText('Return 37,79')).toBeInTheDocument()
   expect(screen.getByText('Return 42,81')).toBeInTheDocument()
-  const main = screen.getByRole('table',{name:'Bảng chính holdout'})
-  expect(Array.from(main.querySelectorAll('thead th')).map(h=>h.textContent)).toEqual(['Chỉ số','Q-learning','Dijkstra','Greedy','Q so với Dijkstra','Q so với Greedy'])
-  const ret = within(main).getByText('Expected return ↑').closest('tr')!
-  expect(main).toHaveTextContent('Độ trễ khởi động lạnh')
-  const cells = within(ret).getAllByRole('cell')
-  expect(cells[3]).toHaveAttribute('data-outcome','q_wins')
-  expect(cells[4]).toHaveAttribute('data-outcome','not_confirmed')     // never "Q thắng Greedy về return"
-  expect(screen.getAllByRole('img').length).toBe((evidence as unknown as FinalResults).metadata.figures.length)
+  expect(screen.getByTestId('goal-b-registered')).toHaveTextContent('Goal B (điều khiển đối tượng nhóm), bản đăng ký')
+  const goalA = await screen.findByTestId('goal-a-summary')
+  expect(goalA).toHaveTextContent('Goal A: kiểm soát một tài khoản có quyền Domain Admin trong mô hình')
+  expect(await within(goalA).findByText('Return 50,50')).toBeInTheDocument()
+  expect(within(goalA).getByText('Return 42,50')).toBeInTheDocument()
+  const wins = await screen.findByRole('table',{name:'Các chỉ số RL có lợi thế đã được xác nhận'})
+  expect(wins).toHaveTextContent('Expected return')
+  expect(wins).not.toHaveTextContent('Độ trễ khởi động lạnh')
+  expect(screen.getAllByRole('img').length).toBe((evidence as {metadata:{figures:string[]}}).metadata.figures.length)
 })
 
 test('analysis page uploads, selects start/goal and posts only the task (no method list)',async()=>{
@@ -95,14 +102,17 @@ test('a duplicate ZIP reuses the registered dataset instead of failing',async()=
   await expect(uploadZip(new File(['PK'],'same.zip'))).resolves.toBe('UP_OLD')
 })
 
-test('evidence page lists the locked strengths and limitations, and a CI holding 0 is not called a loss',async()=>{
-  vi.spyOn(globalThis,'fetch').mockImplementation(async input=>String(input)==='/api/research/rl-final-results'?json(evidence):json({},404))
+test('evidence page: a metric that misses the rule is not among the confirmed advantages and stays in the details',async()=>{
+  vi.spyOn(globalThis,'fetch').mockImplementation(evidenceFetch as typeof fetch)
   render(<MemoryRouter><RlFinalResultsPage/></MemoryRouter>)
-  const strengths = await screen.findByTestId('evidence-strengths')
-  expect(within(strengths).getAllByRole('listitem')).toHaveLength((evidence as unknown as FinalResults).metadata.strengths.length)
+  const wins = await screen.findByRole('table',{name:'Các chỉ số RL có lợi thế đã được xác nhận'})
+  const rows = within(wins).getAllByRole('row').map(r=>r.textContent!)
+  expect(rows.some(t=>t.startsWith('Expected return') && t.includes('Greedy'))).toBe(false)
+  expect(rows.some(t=>t.startsWith('Expected return') && t.includes('Dijkstra'))).toBe(true)
+  const full = await screen.findByRole('table',{name:'Toàn bộ so sánh goal A'})
+  expect(within(full).getAllByRole('row').some(r=>r.textContent!.includes('Greedy topology') && r.textContent!.includes('Chưa đạt luật'))).toBe(true)
   const limits = within(screen.getByTestId('evidence-limitations')).getAllByRole('listitem').map(li=>li.textContent!)
   expect(limits.find(t=>t.startsWith('Expected return') && t.includes('Greedy'))).toContain('Chưa xác nhận')
-  expect(limits.find(t=>t.startsWith('Số action kỳ vọng') && t.includes('Dijkstra'))).toContain('Q thua')
 })
 
 test('failures show the stable message and code, never a raw dump, and the page does not hang',async()=>{

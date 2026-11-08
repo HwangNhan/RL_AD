@@ -47,6 +47,7 @@ STAGE_LABEL = stages.STAGE_LABELS
 
 # `unified_v22.analyze` reports Vietnamese phases; map them onto this workflow's stage ids without changing it.
 PHASE_TO_STAGE = {
+    'Huấn luyện Q-learning C5': 'training',
     'Kiểm tra cấu hình đã khóa': 'validating_zip',
     'Liệt kê đường thành công chính xác': 'enumerating_paths',
     'Kiểm chứng choke point phản thực tế': 'validating_choke_points',
@@ -370,6 +371,11 @@ def training_summary(result, qf, seeds):
     """Only what the run actually produced. A metric the contract does not define stays absent, never a zero."""
     method = (result.get('methods') or {}).get('q_learning')
     hyper = qf['q_learning']
+    c5 = result.get('grounded_c5') or {}
+    if c5.get('status') == 'complete':
+        return {'trained': True, 'candidate': qf['candidate'], 'method': c5['method'], 'episodes_per_seed': c5['episodes'], 'exploration': hyper['exploration'],
+                'alpha': hyper['alpha'], 'gamma': hyper['gamma'], 'alpha_schedule': hyper.get('alpha_schedule'), 'reverse_episode_replay': hyper.get('reverse_episode_replay'),
+                'seeds': [c5['seed']], 'seed_count': 1, 'completed_seeds': 1, 'config_frozen': True, 'expected_return': c5['expected_return'], 'goal_probability': c5['p_goal']}
     summary = {'trained': method is not None, 'candidate': qf['candidate'],
                'episodes_per_seed': hyper['episodes'], 'exploration': hyper['exploration'],
                'alpha': hyper['alpha'], 'gamma': hyper['gamma'], 'alpha_schedule': hyper.get('alpha_schedule'),
@@ -678,12 +684,12 @@ def run_workflow(request, out_dir, *, clock=perf_counter):
             if receipt['outcome'] == 'no_eligible_target' else 'Không chọn được bài toán phân tích nào.', 422)
 
     analysis_request = {'datasetId': dataset_id, 'entry': task['entry'], 'target': task['target'],
-                        'goalMode': task['goal_mode'], 'horizon': task['horizon']}
+                        'goalMode': task['goal_mode'], 'horizon': task['horizon'], 'datasetSha256': request.get('sourceZipSha256')}
 
     def analyze_progress(phase, fraction):
         stage = PHASE_TO_STAGE.get(phase, 'enumerating_paths')
         detail = {'phase': phase}
-        if stage == 'training' and fraction and fraction > 0.5:
+        if stage == 'training' and fraction and fraction > 0.5 and seeds:
             # unified_v22 reports 0.5 + 0.35 * done/total while training; recover the seed index honestly
             done = max(1, min(len(seeds), round((fraction - 0.5) / 0.35 * len(seeds))))
             detail.update({'seed_index': done, 'seed_total': len(seeds), 'seed': seeds[done - 1]})

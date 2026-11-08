@@ -16,6 +16,7 @@ const LEVEL: Record<string,string> = {
   unreachable:'Không có đường tới mục tiêu', inconclusive:'Chưa thể kết luận',
 }
 
+import {NOT_VERIFIED_TEXT,reachabilityText,type ReachabilityStatus} from '@/services/choke-semantics'
 export function reportFilename(result:Row):string {
   const runId = text(result.run_id).slice(0,12)
   const dataset = text(rec(result.dataset).dataset_id)
@@ -119,6 +120,37 @@ export function buildAnalysisReport(result:Row):string {
         + `| ${text(identity.capability ?? identity.relation)} | ${text(rec(row).label)} |`)
     }
   }
+  put()
+  const c5 = rec(result.grounded_c5)
+  put(`### Cạnh được chính sách sử dụng nhiều nhất · Top edges by policy occupancy (choke-point candidates)`)
+  put()
+  put(`Đơn vị: số lần thử kỳ vọng mỗi episode, phạm vi ${text(c5.occupancy_horizon)} bước. Đây là mức sử dụng của chính sách, không bảo đảm là tập cạnh có tác động khắc phục lớn nhất.`)
+  put()
+  const byMethod = rec(c5.choke_by_method)
+  if (Object.keys(byMethod).length) {
+    put(`| Phương pháp | Cạnh | Occupancy |`)
+    put(`|---|---|---|`)
+    for (const [method,value] of Object.entries(byMethod)) {
+      for (const edge of (rec(value).top3 as unknown[] ?? [])) {
+        const row = rec(edge)
+        put(`| ${method} | ${text(row.sourceName)} → ${text(row.targetName)} | ${text(row.occupancy)} |`)
+      }
+    }
+  } else put(NOT_VERIFIED_TEXT)
+  put()
+  put(`### Tác động khi loại bỏ cạnh · Counterfactual validation`)
+  put()
+  if (Object.keys(byMethod).length) {
+    put(`| Phương pháp (loại bỏ top-3) | ΔV của attacker DP | ΔP(goal) của attacker DP | Khả năng tới mục tiêu trong H bước |`)
+    put(`|---|---|---|---|`)
+    for (const [method,value] of Object.entries(byMethod)) {
+      const row = rec(value)
+      const checks = (row.goal_reachability_after_removal ?? []) as {horizon:number;structural:{status:ReachabilityStatus}}[]
+      put(`| ${method} | ${text(row.delta_V)} | ${text(row.delta_P_goal)} | ${checks.length ? checks.map(c => reachabilityText(c.structural.status,c.horizon,true,'các cạnh này')).join(' ') : NOT_VERIFIED_TEXT} |`)
+    }
+  } else put(NOT_VERIFIED_TEXT)
+  put()
+  put(`Đây là phép kiểm chứng trên graph mô phỏng, không phải thao tác sửa AD thật.`)
   put()
 
   put(`## 7. Huấn luyện`)

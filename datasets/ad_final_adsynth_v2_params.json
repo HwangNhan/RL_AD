@@ -1,0 +1,174 @@
+{
+  "a3_used": false,
+  "augmentation_seed": 20261107,
+  "builder_version": "adsynth-controlled-v2",
+  "raw_config": {
+    "ACLs": {
+      "ACLPrincipalsPercentage": 30,
+      "ACLsProbability": {
+        "AddMember": 30,
+        "AllExtendedRights": 10,
+        "ForceChangePassword": 15,
+        "GenericAll": 10,
+        "GenericWrite": 15,
+        "WriteDacl": 15,
+        "WriteOwner": 15
+      }
+    },
+    "Admin": {
+      "Admin_Percentage": 30,
+      "service_account": 15
+    },
+    "Computer": {
+      "computerProbability": {
+        "PAW": 20,
+        "Server": 20,
+        "Workstation": 60
+      },
+      "creddump": 40,
+      "enabled": 80,
+      "exploitable": 40,
+      "haslaps": 10,
+      "nComputers": 60,
+      "osProbability": {
+        "Windows 10 Enterprise": 40,
+        "Windows 10 Pro": 30,
+        "Windows 7 Enterprise Service Pack 1": 15,
+        "Windows 7 Professional Service Pack 1": 7,
+        "Windows 7 Ultimate Service Pack 1": 5,
+        "Windows XP Professional Service Pack 3": 3
+      },
+      "privesc": 30,
+      "unconstraineddelegation": 10
+    },
+    "DC": {
+      "enabled": 90,
+      "haslaps": 10,
+      "osProbability": {
+        "Windows Server 2003 Enterprise Edition": 1,
+        "Windows Server 2008 Datacenter": 1,
+        "Windows Server 2008 Enterprise": 1,
+        "Windows Server 2008 R2 Datacenter": 3,
+        "Windows Server 2008 R2 Enterprise": 3,
+        "Windows Server 2008 R2 Standard": 2,
+        "Windows Server 2008 Standard": 1,
+        "Windows Server 2012 Datacenter": 4,
+        "Windows Server 2012 R2 Datacenter": 10,
+        "Windows Server 2012 R2 Standard": 10,
+        "Windows Server 2012 Standard": 4,
+        "Windows Server 2016 Datacenter": 25,
+        "Windows Server 2016 Standard": 35
+      }
+    },
+    "Domain": {
+      "functionalLevelProbability": {
+        "2008": 4,
+        "2008 R2": 5,
+        "2012": 10,
+        "2012 R2": 30,
+        "2016": 50,
+        "Unknown": 1
+      }
+    },
+    "GPO": {
+      "exploitable": 30,
+      "nGPOs": 8
+    },
+    "Group": {
+      "departmentProbability": {
+        "BUSINESS": 25,
+        "HR": 25,
+        "IT": 25,
+        "R&D": 25
+      },
+      "nGroupsPerUsers": [
+        3,
+        5
+      ],
+      "nLocalAdminsPerDepartment": [
+        3,
+        5
+      ],
+      "nOUsPerLocalAdmins": [
+        3,
+        5
+      ],
+      "nResourcesThresholds": [
+        3,
+        4
+      ],
+      "nestingGroupProbability": 30
+    },
+    "Tier_1_Servers": {
+      "extraServers": []
+    },
+    "User": {
+      "Kerberoastable": [
+        3,
+        5
+      ],
+      "dontreqpreauth": 5,
+      "enabled": 95,
+      "hasspn": 10,
+      "nUsers": 120,
+      "passwordnotreqd": 5,
+      "perc_special_roles": 10,
+      "priority_session_weight": 1,
+      "pwdneverexpires": 50,
+      "savedcredentials": 40,
+      "sessionsPercentages": [
+        2,
+        2,
+        2
+      ],
+      "sidhistory": 10,
+      "unconstraineddelegation": 20
+    },
+    "convert_to_directed_graphs": 0,
+    "misconfig_group": {
+      "acl_ratio": 50,
+      "admin_ratio": 30,
+      "priority_paws_weight": 3
+    },
+    "misconfig_permissions_to_tier_0": {
+      "allow": 1,
+      "limit": 1
+    },
+    "nLocations": 2,
+    "nTiers": 3,
+    "nodeMisconfig": {
+      "admin_regular": 0,
+      "user_comp": 0
+    },
+    "nonACLs": {
+      "nonACLsPercentage": 10,
+      "nonACLsProbability": {
+        "AllowedToDelegate": 25,
+        "CanRDP": 25,
+        "ExecuteDCOM": 25,
+        "ReadLAPSPassword": 25
+      }
+    },
+    "perc_misconfig_nesting_groups": {
+      "Customized": 0,
+      "High": 20,
+      "Low": 0
+    },
+    "perc_misconfig_permissions": {
+      "Customized": 2,
+      "High": 5,
+      "Low": 2
+    },
+    "perc_misconfig_permissions_on_groups": {
+      "Customized": 0,
+      "High": 100,
+      "Low": 0
+    },
+    "perc_misconfig_sessions": {
+      "Customized": 4,
+      "High": 5,
+      "Low": 4
+    },
+    "seed": 20261107
+  }
+}

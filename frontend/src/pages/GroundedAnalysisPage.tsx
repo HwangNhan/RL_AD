@@ -3,7 +3,7 @@ import {Link,useNavigate,useParams} from 'react-router-dom'
 import {LoaderCircle,Play,RefreshCw,Upload} from 'lucide-react'
 import GroundedResultView from '@/components/grounded/GroundedResultView'
 import {
-  GOAL_MODES,METHOD_KEYS,METHOD_SHORT,errorText,getAnalysis,getEndpoints,getHistory,startAnalysis,uploadZip,vn,
+  GOAL_MODES,GOAL_MODE_LABEL,GOAL_MODE_MEANING,isDomainAdminsSid,METHOD_KEYS,METHOD_SHORT,cancelAnalysis,errorText,getAnalysis,getEndpoints,getHistory,startAnalysis,uploadZip,vn,
   type AnalysisRow,type EndpointNode,type Endpoints,type GoalMode,
 } from '@/services/grounded-v2'
 
@@ -18,7 +18,7 @@ function History({rows,onOpen}:{rows:AnalysisRow[];onOpen:(id:string)=>void}) {
       <td>{r.startedAt ? new Date(r.startedAt).toLocaleString('vi-VN') : '—'}</td>
       <td>{r.datasetName ?? r.datasetId}</td>
       <td>{r.entryName ?? r.entry} → {r.targetName ?? r.target}</td>
-      <td>{r.status === 'completed' ? 'Hoàn tất' : r.status === 'running' ? 'Đang chạy' : r.status === 'failed' ? 'Lỗi' : 'Gián đoạn'}</td>
+      <td>{r.status === 'completed' ? 'Hoàn tất' : r.status === 'running' ? 'Đang chạy' : r.status === 'failed' ? 'Lỗi' : r.status === 'cancelled' ? 'Đã hủy' : r.status === 'timed_out' ? 'Quá thời hạn' : r.status === 'queued' ? 'Đang chờ' : 'Gián đoạn'}</td>
       {METHOD_KEYS.map(k => <td key={k}>{vn(r.returns?.[k] ?? null,2)}</td>)}
       <td>{r.cache ?? '—'}</td>
       <td><button type="button" className="secondary-button" disabled={r.status !== 'completed' && r.status !== 'running'}
@@ -35,9 +35,10 @@ export default function GroundedAnalysisPage() {
   const [query,setQuery] = useState('')
   const [entry,setEntry] = useState('')
   const [target,setTarget] = useState('')
-  const [goalMode,setGoalMode] = useState<GoalMode>('OBJECT_CONTROL')
+  const [goalMode,setGoalMode] = useState<GoalMode>('DOMAIN_ADMIN_PRIVILEGE')
   const [picked,setPicked] = useState<Record<string,EndpointNode>>({})   // chosen nodes stay selectable when a new search filters them out
   const searchSeq = useRef(0)
+  const uploadSeq = useRef(0)
   const [fetched,setRow] = useState<AnalysisRow|null>(null)
   const [history,setHistory] = useState<AnalysisRow[]>([])
   const [busy,setBusy] = useState('')
@@ -66,19 +67,23 @@ export default function GroundedAnalysisPage() {
     if (!file) return
     // The previous dataset's form goes away at once: nothing can be chosen from it while the new ZIP is on its way.
     searchSeq.current += 1
+    const generation = ++uploadSeq.current   // a later upload makes every answer of this one stale
     setError('');setBusy('Đang kiểm tra và nhập ZIP…')
     setDatasetId('');setEndpoints(null);setEntry('');setTarget('');setPicked({});setQuery('')
     try {
       const id = await uploadZip(file)
+      if (generation !== uploadSeq.current) return
+      const listed = await getEndpoints(id)
+      if (generation !== uploadSeq.current) return
       setDatasetId(id)
-      setEndpoints(await getEndpoints(id))
-    } catch (e) { setError(errorText(e)) } finally { setBusy('') }
+      setEndpoints(listed)
+    } catch (e) { if (generation === uploadSeq.current) setError(errorText(e)) } finally { if (generation === uploadSeq.current) setBusy('') }
   }
 
   async function search(q:string) {
     setQuery(q)
     const seq = ++searchSeq.current
-    if (datasetId) getEndpoints(datasetId,q).then(next => { if (seq === searchSeq.current) setEndpoints(next) }).catch(e => setError(errorText(e)))
+    if (datasetId) getEndpoints(datasetId,q).then(next => { if (seq === searchSeq.current) setEndpoints(next) }).catch(e => { if (seq === searchSeq.current) setError(errorText(e)) })
   }
 
   async function run() {
@@ -119,17 +124,18 @@ export default function GroundedAnalysisPage() {
       {endpoints && <>
         {endpoints.suggestions.length > 0 && <div className="inline-actions" aria-label="Gợi ý start/goal">
           {endpoints.suggestions.map(s => <button key={s.sourceId+s.targetId} type="button" className="secondary-button"
-            onClick={() => { setEntry(s.sourceId); setTarget(s.targetId); if (s.goalMode) setGoalMode(s.goalMode as GoalMode)
+            onClick={() => { setEntry(s.sourceId); setTarget(s.targetId); setGoalMode(isDomainAdminsSid(s.targetId) ? 'DOMAIN_ADMIN_PRIVILEGE' : (s.goalMode as GoalMode) ?? 'OBJECT_CONTROL')
               setPicked(current => ({...current,[s.sourceId]:{id:s.sourceId,name:s.sourceName},[s.targetId]:{id:s.targetId,name:s.targetName}})) }}>
             {s.sourceName} → {s.targetName}</button>)}
         </div>}
         <div className="scenario-grid">
           <label>Tìm đối tượng<input value={query} onChange={e => void search(e.target.value)} placeholder="tên hoặc SID"/></label>
           <label>Goal mode<select aria-label="Goal mode" value={goalMode} onChange={e => setGoalMode(e.target.value as GoalMode)}>
-            {GOAL_MODES.map(g => <option key={g}>{g}</option>)}</select></label>
+            {GOAL_MODES.map(g => <option key={g} value={g}>{GOAL_MODE_LABEL[g]}</option>)}</select>
+            <small className="text-neutral block mt-1" data-testid="goal-mode-meaning">{GOAL_MODE_MEANING[goalMode]}</small></label>
           <label>Start<select aria-label="Start" value={entry} onChange={e => pick(setEntry,e.target.value)}>
             <option value="">— chọn —</option>{nodes.map(n => <option key={n.id} value={n.id}>{n.name} ({n.type ?? '?'})</option>)}</select></label>
-          <label>Goal<select aria-label="Goal" value={target} onChange={e => pick(setTarget,e.target.value)}>
+          <label>Goal<select aria-label="Goal" value={target} onChange={e => { pick(setTarget,e.target.value); if (goalMode === 'DOMAIN_ADMIN_PRIVILEGE' && e.target.value && !isDomainAdminsSid(e.target.value)) setGoalMode('OBJECT_CONTROL') }}>
             <option value="">— chọn —</option>{nodes.map(n => <option key={n.id} value={n.id}>{n.name} ({n.type ?? '?'})</option>)}</select></label>
         </div>
         <button type="button" className="primary-button" disabled={!entry || !target || entry === target || !!busy} onClick={() => void run()}>
@@ -143,8 +149,9 @@ export default function GroundedAnalysisPage() {
       <div className="coverage-bar" style={{maxWidth:420}}><i style={{width:`${Math.round((row.progress?.fraction ?? 0)*100)}%`}}/></div>
       <p className="text-xs text-neutral mt-2">{row.elapsedSeconds !== undefined ? `${vn(row.elapsedSeconds,1)} s` : ''} · Trainer C5 không báo
         tiến độ theo episode; thanh tiến độ theo giai đoạn.</p>
+      <button type="button" className="secondary-button mt-2" onClick={() => void cancelAnalysis(row.analysisId).then(setRow).catch(e => setError(errorText(e)))}>Hủy phân tích</button>
     </section>}
-    {analysisId && row && (row.status === 'failed' || row.status === 'interrupted') && <div className="run-error" role="alert">
+    {analysisId && row && ['failed','interrupted','cancelled','timed_out'].includes(row.status) && <div className="run-error" role="alert">
       <p>{row.error?.message} (mã lỗi: {row.error?.code})</p></div>}
     {analysisId && row?.status === 'completed' && row.result && <GroundedResultView result={{...row.result,
       metadata:{...row.result.metadata,analysisId:row.analysisId}}}/>}

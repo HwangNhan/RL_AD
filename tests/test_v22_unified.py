@@ -46,13 +46,12 @@ def test_single_route_task_is_path_and_choke_point_with_no_winner_and_a_verified
     validate(result)
     assert result['contract_version'] == 'RL_ADPATH_V2_2_UNIFIED'
     assert result['analysis_level'] == 'path_and_choke_point'
-    # The gate did not pass, so nothing may be trained and no method comparison may exist: the route and the
-    # choke-point evidence are still produced, because neither needs training.
+    # The gate is information now: C5 still trains, no method comparison exists, and the route and choke-point evidence stay.
     assert result['comparison_status'] == 'not_eligible'
     assert result['adaptive_gate']['pass'] is False and result['adaptive_gate']['uses_q_table_or_outcomes'] is False
     assert result['methods'] == {}
     assert 'win_tie_loss' not in result
-    assert result['training_summary'] == {'trained': False, 'not_trained_reason': 'adaptive_gate_not_passed'}
+    assert result['training_summary'] == {'trained': True} and result['grounded_c5']['status'] == 'complete'
     assert result['routes'] and {route['method'] for route in result['routes']} == {'shortest_hops'}
     assert result['risk_matrix'] and result['remediation_analysis']['top_candidates']
     assert result['ground_truth_status'] == 'complete'
@@ -90,25 +89,17 @@ def test_an_exhausted_search_budget_is_inconclusive_never_unreachable(monkeypatc
     assert result['choke_points'] == []  # never guessed "no choke point" from an incomplete search
 
 
-def test_two_routes_with_a_policy_switch_is_adaptive_comparison_with_all_three_methods_and_a_win_table():
+def test_two_routes_with_a_policy_switch_runs_c5_and_keeps_the_gate_as_information():
     fixture = alert_switch()
     result = u.analyze(request(entry=fixture['entry'], target=fixture['target'], horizon=fixture['horizon']),
                        fixture['graph'], fixture['actions'], {'dataset_id': 'fixture'})
     validate(result)
-    assert result['analysis_level'] == 'adaptive_comparison'
-    assert result['comparison_status'] == 'eligible'
-    assert result['adaptive_gate']['pass'] is True
-    assert result['adaptive_gate']['uses_q_table_or_outcomes'] is False
-    assert set(result['methods']) >= {'q_learning', 'dijkstra'}
-    assert result['methods']['exact_dp']['role'] == 'oracle'
-    assert result['methods']['q_learning']['role'] == 'learner'
-    assert result['methods']['dijkstra']['objective'] == 'minimize_static_additive_cost'
-    assert result['methods']['exact_dp']['objective'] == 'upper_bound_not_a_baseline'
-    for method in ('dijkstra', 'q_learning', 'exact_dp'):
-        assert result['methods'][method]['replay_valid'] is True
-        assert result['methods'][method]['evaluator'] == 'exact_expectation_same_environment'
-    assert all(row['win'] == row['seeds'] for row in result['win_tie_loss'].values())
-    assert result['methods']['q_learning']['qOverDp'] >= 0.95
+    assert result['analysis_level'] == 'path_and_choke_point' and result['comparison_status'] == 'not_eligible'
+    assert result['adaptive_gate']['pass'] is True and result['adaptive_gate']['uses_q_table_or_outcomes'] is False
+    assert result['methods'] == {}
+    c5 = result['grounded_c5']
+    assert c5['status'] == 'complete' and c5['episodes'] == 50000 and result['training_summary']['trained'] is True
+    assert set(c5['choke_by_method']) == {'q_learning', 'dijkstra', 'greedy'} and c5['semantics_version'] == 'choke-semantics-v1'
 
 
 def test_a3_acl_task_verifies_a_real_internal_choke_point_and_does_not_claim_a_winner_with_one_route():
@@ -173,12 +164,13 @@ def test_bad_goal_mode_and_same_entry_target_are_rejected_before_any_search():
 
 def test_frozen_configuration_is_verified_and_a_tampered_freeze_is_refused(monkeypatch):
     integrity, qf, seeds = u.verify_frozen()
-    assert integrity['risk_frozen'] is True and integrity['q_frozen'] is True
-    assert seeds and qf['candidate'] == 'C'
+    assert integrity['risk_frozen'] is True and integrity['q_frozen'] is True and integrity['lock'] == 'grounded_v2_c5'
+    assert qf['candidate'] == 'C5' and qf['q_learning']['episodes'] == 50000 and seeds == []
 
-    def tampered():
-        raise ValueError('V2.2 risk freeze violated: risk_table')
-    monkeypatch.setattr(u.freeze_v22, 'verify_freeze', tampered)
+    def tampered(root=None):
+        raise ValueError('C5 release lock mismatch')
+    from rladpath.experiment_v2 import grounded_analysis_v1 as grounded
+    monkeypatch.setattr(grounded, 'enforce_release_lock', tampered)
     with pytest.raises(AnalysisError) as error:
         u.verify_frozen()
     assert error.value.code == 'frozen_config_violated' and error.value.http == 409

@@ -52,6 +52,7 @@ MANUAL_PHASES = {
 GOAL_MODES = ('OBJECT_CONTROL', 'PRIVILEGE_REACHED', 'REPLICATION_REACHED', 'MEMBERSHIP_REACHED', 'TGS_ACQUIRED')
 SEED_SOURCE = {'plan': 'configs/v2_2_tuning_plan_v1.yaml', 'key': 'confirmation_training_seeds'}
 LIMITATIONS = [
+    'Q-learning trong luồng này là cấu hình C5 của grounded-v2. Liệt kê đường và kiểm chứng choke point dùng môi trường V2.2 hiện tại, đã sửa ngày 03/11/2026 sau khi khóa.',
     'Xác suất thành công/phát hiện là giả định thiết kế của V2.2 (calibrated = false), không đo từ một SOC thật.',
     'Adaptive-opportunity gate chỉ dùng exact enumeration, exact DP và exact occupancy; không đọc Q-table hay kết quả Q-learning.',
     'DP chính xác là oracle (cận trên), không phải đối thủ mà Q-learning phải thắng.',
@@ -75,16 +76,54 @@ def load_graph(config_path, root=ROOT):
 
 
 def verify_frozen():
-    """Fail closed: risk freeze, Q freeze, the tuning plan that names the locked training seeds."""
+    """Fail closed on the frozen C5 release, the Q-learning this flow runs (owner decision 2026-11-05: C5 replaces V2.2 Candidate C
+    here). The V2.2 freeze records are not rewritten; they no longer gate this flow because their Q configuration is not used."""
+    from rladpath.experiment_v2 import grounded_analysis_v1 as grounded
+    from rladpath.experiment_v2 import grounded_release_lock as release_lock
     try:
-        freeze = freeze_v22.verify_freeze()
-        qf = qfreeze_v22.verify_q_freeze()
-        plan = tu.load_locked(ROOT / SEED_SOURCE['plan'])
-    except (ValueError, OSError, KeyError) as error:
-        raise AnalysisError('frozen_config_violated', f'Cấu hình V2.2 đã khóa không còn nguyên vẹn: {error}', 409) from error
-    seeds = [int(s) for s in plan[SEED_SOURCE['key']]]
-    return {'risk_frozen': True, 'q_frozen': True, 'risk_freeze_sha256': freeze['freeze_sha256'],
-            'q_freeze_sha256': qf['sha256']}, qf, seeds
+        grounded.enforce_release_lock()
+        c5 = grounded.frozen_config()
+    except Exception as error:  # noqa: BLE001 - any lock or config failure stops the run
+        raise AnalysisError('frozen_config_violated', f'Cấu hình C5 đã khóa không còn nguyên vẹn: {error}', 409) from error
+    qf = {'candidate': 'C5', 'q_learning': {**c5['hp'], 'episodes': c5['episodes']}, 'sha256': c5['config_sha256']}
+    return {'risk_frozen': True, 'q_frozen': True, 'lock': 'grounded_v2_c5',
+            'risk_freeze_sha256': release_lock.EXPECTED_CONFIG['configs/reward_profile_rigaki_goel_v1.yaml'],
+            'q_freeze_sha256': release_lock.EXPECTED_CONFIG['configs/grounded_v2_c5_freeze.yaml']}, qf, []
+
+
+def removal_groups(choke_points, actions):
+    """The exact catalog actions behind each reported dependency: same source, target and capability, so a parallel edge is not taken with it."""
+    groups = []
+    for row in choke_points:
+        identity = row['identity']
+        if identity.get('kind') != 'transition_dependency' or not str(row.get('label', '')).startswith('hard_'):
+            continue
+        ids = sorted(a for a, v in actions.items() if v.get('source') == identity['source'] and v.get('target') == identity['target'] and v.get('capability') == identity.get('capability'))
+        groups.append({'key': identity['key'], 'action_ids': ids})
+    return groups
+
+
+def run_c5(request, graph, actions, config, progress, verify=None):
+    """Frozen C5 on this task through the grounded-v2 analysis. Only Q-learning's own results are kept.
+    A failure here never removes the verified choke points of the main flow."""
+    from rladpath.experiment_v2 import grounded_analysis_v1 as grounded
+    from rladpath.paths import data_root, q_cache_dir
+    payload = {'entry': request['entry'], 'target': request['target'], 'goalMode': request.get('goalMode', 'OBJECT_CONTROL'),
+               'datasetId': request.get('datasetId', config.get('dataset_id', 'unknown')), 'researchSupplementary': False,
+               'datasetSha256': request.get('datasetSha256') or grounded.sha256_bytes(str(request.get('datasetId', 'unknown')).encode()),
+               'evidenceHorizon': request.get('horizon'), 'verifyRemovals': verify or []}
+    progress('Huấn luyện Q-learning C5', 0.6)
+    try:
+        result = grounded.analyze(graph, actions, payload, cache_dir=q_cache_dir(data_root()))
+    except Exception as error:  # noqa: BLE001 - reported on the result
+        return {'status': 'failed', 'reason': f'{type(error).__name__}: {str(error)[:300]}'}
+    q, choke, meta = result['methods']['q_learning'], result['choke_points'], result['metadata']
+    return {'status': 'complete', 'method': 'Goal-aware filtered tabular Q-learning C5', 'episodes': meta['config']['episodes'], 'seed': meta['seed'],
+            'horizon': meta['task']['horizon'], 'expected_return': q['expected_return'], 'p_goal': q['p_goal'], 'p_detected': q['p_detected'],
+            'expected_actions': q['expected_actions'], 'training_seconds': q['training_seconds'], 'route': q['route'], 'cache': q.get('cache'),
+            'choke': {'status': choke['status'], 'note': choke['note'], 'scope': choke['scope'], **choke['methods']['q_learning']},
+            'choke_by_method': choke['methods'], 'semantics_version': choke['semantics_version'], 'occupancy_unit': choke['occupancy_unit'], 'occupancy_horizon': choke['occupancy_horizon'],
+            'required_edges': choke['required_edges'], 'removal_checks': choke['removal_checks'], 'deprecated_fields': choke['deprecated_fields'], 'manifest_sha256': meta['manifest']['sha256'], 'd_star': meta['task']['dStar']}
 
 
 def training_policy(config, actions):
@@ -421,28 +460,21 @@ def analyze(request, graph, actions, config, progress=lambda phase, fraction: No
     capstone = {'risk_matrix': capstone_evidence.risk_matrix(actions, table),
                 'remediation_analysis': capstone_evidence.remediation_evidence(label, choke_points)}
 
-    # The two gates that must both open before any Q-learning runs: the dataset policy (A3 and empty catalogs are
-    # never trained in the unified flow) and the exact adaptive-opportunity gate.
-    if not (policy['may_train'] and gate_pass):
-        progress('Hoàn tất', 1.0)
-        return {**base, 'analysis_level': 'path_and_choke_point', 'ground_truth_status': 'complete',
-                'comparison_status': 'not_eligible', 'routes': reachability_route, 'adaptive_gate': gate,
-                'methods': {}, 'choke_points': choke_points,
-                'training_summary': {'trained': False,
-                                     'not_trained_reason': policy['not_trained_reason'] or 'adaptive_gate_not_passed'},
-                **capstone}
-
-    if _expired(deadline):
-        return out_of_time('method_comparison', base, [c for c in choke_points if c.get('ground_truth_status') == 'complete'])
-    progress('So sánh phương pháp (Q-learning, Dijkstra)', 0.5)
-    t0 = perf_counter()
-    methods, wtl = run_methods(cfg, env, qf, seeds, progress, deadline=deadline)
-    spans['methods_and_training'] = round(perf_counter() - t0, 3)
+    # Only the dataset policy decides training now (A3 and empty catalogs are never trained). C5 runs for every other reachable
+    # task; the adaptive gate stays in the result as information.
+    c5 = None
+    if policy['may_train'] and not _expired(deadline):
+        t0 = perf_counter()
+        c5 = run_c5({**request, 'datasetId': dataset_id, 'goalMode': goal_mode}, graph, actions, config, progress, removal_groups(choke_points, actions))
+        spans['c5_training_and_evaluation'] = round(perf_counter() - t0, 3)
+    trained = bool(c5 and c5['status'] == 'complete')
+    reason = None if trained else policy['not_trained_reason'] or ('c5_failed' if c5 else 'workflow_deadline_reached')
     progress('Hoàn tất', 1.0)
-    return {**base, 'analysis_level': 'adaptive_comparison', 'ground_truth_status': 'complete',
-            'comparison_status': 'eligible', 'routes': route_entries(graph, env, methods),
-            'adaptive_gate': gate, 'methods': methods, 'win_tie_loss': wtl,
-            'choke_points': choke_points, 'training_summary': {'trained': True}, **capstone}
+    return {**base, 'analysis_level': 'path_and_choke_point', 'ground_truth_status': 'complete',
+            'comparison_status': 'not_eligible', 'routes': reachability_route, 'adaptive_gate': gate,
+            'methods': {}, 'choke_points': choke_points, 'grounded_c5': c5,
+            'engine': {'schema_name_is_not_the_engine': True, 'q_learning': 'grounded-v2 C5' if trained else None, 'path_and_dependency_enumeration': 'choke_point_ground_truth.label_task', 'enumeration_horizon': horizon, 'c5_horizon': c5.get('horizon') if trained else None},
+            'training_summary': {'trained': True} if trained else {'trained': False, 'not_trained_reason': reason}, **capstone}
 
 
 def main(argv=None):

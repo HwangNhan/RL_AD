@@ -171,7 +171,7 @@ def test_config_changed_after_the_first_check_still_blocks_cache_and_training(tr
 
 
 def test_config_changed_between_cache_miss_and_training_blocks_training(tree, tmp_path, monkeypatch):
-    def miss_then_tamper(_cache_dir, _key):
+    def miss_then_tamper(_cache_dir, _key, expected_provenance=None):
         add_comment(tree / ga.C5_FREEZE)
         return None
     monkeypatch.setattr(qcache, 'load', miss_then_tamper)

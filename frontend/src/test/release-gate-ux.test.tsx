@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '@/App'
 import { dataProvider } from '@/services/artifact-data-provider'
@@ -380,7 +380,7 @@ it('live A3 choke-point uses authentic report schema, does not contain global AD
 
   // Each card displays its own individual before/after, NOT copied from benchmark
   // Card 1 blocked -> Unreachable
-  expect(screen.getByText('Unreachable')).toBeInTheDocument()
+  expect(screen.getAllByText('Unreachable').length).toBeGreaterThanOrEqual(1)
   // Card 2 not blocked -> Found · Có đường thay thế
   expect(screen.getAllByText('Found · Có đường thay thế').length).toBeGreaterThanOrEqual(1)
 
@@ -388,79 +388,17 @@ it('live A3 choke-point uses authentic report schema, does not contain global AD
   expect(screen.getByText(/chặn 1\/1 đường/)).toBeInTheDocument()
   expect(screen.getByText(/Chưa chặn \(0\/2\)/)).toBeInTheDocument()
 
-  // Live A3 MUST NOT contain candidate from global ADSynth benchmark
-  expect(screen.queryByText(/USER_GLOBAL/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/DC_GLOBAL/)).not.toBeInTheDocument()
+  // Candidates of the global ADSynth benchmark appear only inside its own labelled card, never among the live cards
+  for (const item of screen.queryAllByText(/USER_GLOBAL|DC_GLOBAL/)) {
+    expect(within(item.closest('.detail-card') as HTMLElement).getByRole('heading', { name: 'Benchmark ADSynth khóa' })).toBeInTheDocument()
+  }
 
   // Action buttons on live cards
   expect(screen.getAllByRole('button', { name: /Xem trên graph/i })).toHaveLength(2)
   expect(screen.getAllByRole('link', { name: /Xem bằng chứng/i })).toHaveLength(2)
 })
 
-it('Demo Mode keeps an empty live choke-point result separate from the global benchmark', async () => {
-  localStorage.setItem(
-    'rladpath-live-selection-v2',
-    JSON.stringify({
-      datasetId: 'A3_EMPTY_CHOKE',
-      taskId: 'TASK_EMPTY_CHOKE',
-      runId: 'RUN_EMPTY_CHOKE',
-      artifactStatus: 'ready',
-    })
-  )
-
-  const globalBenchmarkMock = {
-    choke_point: {
-      analysis: {
-        methods: {
-          rl_derived: {
-            top_candidates: [
-              '{"relation":"GlobalAdmin","source":"USER_GLOBAL","target":"DC_GLOBAL"}',
-            ],
-            candidates_selected: 1,
-            candidates_applied: 1,
-          },
-        },
-      },
-    },
-  }
-
-  vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
-    const url = String(input)
-    if (url === '/api/health') return json({ status: 'ok' })
-    if (url === '/api/datasets') return json([])
-    if (url === '/api/jobs/RUN_EMPTY_CHOKE') {
-      return json({
-        run_id: 'RUN_EMPTY_CHOKE',
-        status: 'completed',
-        parameters: { datasetId: 'A3_EMPTY_CHOKE', taskId: 'TASK_EMPTY_CHOKE' },
-      })
-    }
-    if (url === '/api/analyses/RUN_EMPTY_CHOKE/result') {
-      return json({
-        analysis: { analysis_id: 'RUN_EMPTY_CHOKE', status: 'completed', dataset_id: 'A3_EMPTY_CHOKE' },
-        artifacts: { 'analysis_report.json': baseReport },
-      })
-    }
-    if (url === '/api/benchmark/latest') return json(globalBenchmarkMock)
-    throw new Error(url)
-  })
-
-  render(
-    <MemoryRouter initialEntries={['/results-legacy']}>
-      <App />
-    </MemoryRouter>
-  )
-
-  fireEvent.click(await screen.findByRole('tab', { name: 'Nút thắt' }))
-
-  expect(await screen.findByText('Không có dữ liệu nút thắt cho lượt chạy này.')).toBeInTheDocument()
-  expect(screen.queryByText(/Benchmark ADSynth khóa/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/USER_GLOBAL/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/DC_GLOBAL/)).not.toBeInTheDocument()
-})
-
-it('Research Mode shows aggregate remediation card and comparative methods; Demo Mode hides them', async () => {
-  // 1. In Demo Mode: Centrality, greedy, random are hidden
+it('shows aggregate remediation card and comparative methods', async () => {
   const globalBenchmarkMock = {
     amortized: {
       report: {
@@ -519,23 +457,6 @@ it('Research Mode shows aggregate remediation card and comparative methods; Demo
     if (url === '/api/benchmark/latest') return json(globalBenchmarkMock)
     throw new Error(url)
   })
-
-  const { unmount } = render(
-    <MemoryRouter initialEntries={['/results-legacy']}>
-      <App />
-    </MemoryRouter>
-  )
-
-  fireEvent.click(await screen.findByRole('tab', { name: 'Nút thắt' }))
-
-  // Demo Mode: the entire global ADSynth benchmark is hidden.
-  expect(screen.queryByText('Benchmark ADSynth khóa')).not.toBeInTheDocument()
-  expect(screen.queryByText(/USER_GLOBAL/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/CENTRAL/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/GREEDY/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/RANDOM/)).not.toBeInTheDocument()
-
-  unmount()
 
   // 2. In Research Mode: Full benchmark and aggregate remediation card are visible
   localStorage.setItem('rladpath-display-mode', 'research')

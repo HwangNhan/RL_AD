@@ -1,6 +1,7 @@
 /** Types, API client and safe formatters for the RL_ADPATH_V2_2_UNIFIED contract (/api/analysis/*).
  * Mirrors schemas/v22_unified_result.schema.json exactly; see docs/V22_UNIFIED_CONTRACT.md.
  * Every number/label shown comes from this backend result — the frontend never invents a metric. */
+import type {ChokeMethodView,RemovalCheck,RequiredEdges} from './choke-semantics'
 import {apiJson} from './research-report'
 import type {SearchProgress,SurveyCoverage} from './survey-language'
 
@@ -150,7 +151,19 @@ export interface EvidenceSummarySection {
   replay_evidence_present?:boolean|null;limitations?:string[]|null
 }
 
+export interface GroundedC5Step {actionId:string;type:string;sourceName:string;targetName:string;padding?:boolean}
+export interface GroundedC5 {
+  status:'complete'|'failed';reason?:string;method?:string;episodes?:number;seed?:number;horizon?:number
+  expected_return?:number;p_goal?:number;p_detected?:number;expected_actions?:number;training_seconds?:number
+  route?:{steps:GroundedC5Step[];reaches_goal:boolean}
+  choke?:ChokeMethodView & {status:string;note:string;scope:string}
+  choke_by_method?:Record<string,ChokeMethodView>;semantics_version?:string;occupancy_unit?:string;occupancy_horizon?:number
+  required_edges?:RequiredEdges[];removal_checks?:RemovalCheck[];manifest_sha256?:string
+}
+export interface ResultEngine {schema_name_is_not_the_engine:boolean;q_learning:string|null;path_and_dependency_enumeration:string;enumeration_horizon:number;c5_horizon:number|null}
 export interface UnifiedResult {
+  grounded_c5?:GroundedC5|null
+  engine?:ResultEngine
   contract_version:'RL_ADPATH_V2_2_UNIFIED';run_id:string;analysis_level:AnalysisLevel
   ground_truth_status:GroundTruthStatus;comparison_status:ComparisonStatus
   dataset:UnifiedDataset;task_status?:TaskStatus;evidence_level?:EvidenceLevel;verified_route?:VerifiedRoute|null;coverage?:ResultCoverage;diagnostic_candidate?:DiagnosticCandidate|null;integrity:UnifiedIntegrity;graph_summary:GraphSummary

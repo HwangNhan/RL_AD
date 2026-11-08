@@ -1,0 +1,44 @@
+"""Worker preserves no-path outcomes and writes atomic result records."""
+import json
+import pytest
+from rladpath.api import grounded_v4_worker
+from rladpath.api.grounded_v4_api import _object_digest
+
+
+def test_worker_keeps_no_path_as_valid_status(tmp_path,monkeypatch):
+    loaded={'users':[]}; dataset=tmp_path/'dataset.json'
+    dataset.write_text(json.dumps({'datasetSha256':'a'*64,'loadedSha256':_object_digest(loaded),'loaded':loaded}))
+    request={'dataset_id':'a'*64,'dataset_path':str(dataset),'entry':'u','target':'g','cache_key':'b'*64}
+    monkeypatch.setattr(grounded_v4_worker,'facts_from_sharphound',lambda data:object())
+    monkeypatch.setattr(grounded_v4_worker,'analyze',lambda *a,**k:{'status':'no_path_within_horizon','task':{'horizon_limit':8}})
+    result=grounded_v4_worker.execute(request,tmp_path)
+    assert result['status']=='no_path_within_horizon'
+    assert json.loads((tmp_path/'result.json').read_text())['status']=='no_path_within_horizon'
+    assert not (tmp_path/'error.json').exists()
+
+
+def test_worker_rejects_changed_config_before_analysis(tmp_path,monkeypatch):
+    loaded={'users':[]}; dataset=tmp_path/'dataset.json'
+    dataset.write_text(json.dumps({'datasetSha256':'a'*64,'loadedSha256':_object_digest(loaded),'loaded':loaded}))
+    request={'dataset_id':'a'*64,'dataset_path':str(dataset),'entry':'u','target':'g','cache_key':'b'*64,'config_sha256':'0'*64}
+    monkeypatch.setattr(grounded_v4_worker,'analyze',lambda *a,**k:pytest.fail('analysis must not run'))
+    with pytest.raises(ValueError,match='config'):grounded_v4_worker.execute(request,tmp_path)
+
+
+def test_worker_executes_synthetic_model_with_short_fixture_budget(tmp_path,monkeypatch):
+    import yaml
+    from test_goal_a_v4_gpo import S,make_base
+    from rladpath.paths import CODE_ROOT
+    config=yaml.safe_load((CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml').read_text(encoding='utf8'))
+    config['episodes']=10
+    (tmp_path/'configs').mkdir()
+    (tmp_path/'configs/grounded_v2_c5_freeze.yaml').write_text(yaml.safe_dump(config))
+    loaded={'users':[]};dataset=tmp_path/'dataset.json'
+    dataset.write_text(json.dumps({'datasetSha256':'a'*64,'loadedSha256':_object_digest(loaded),'loaded':loaded}))
+    request={'dataset_id':'a'*64,'dataset_path':str(dataset),'entry':S['entry'],'target':S['target'],'cache_key':'b'*64}
+    monkeypatch.setattr(grounded_v4_worker,'CODE_ROOT',tmp_path)
+    monkeypatch.setattr(grounded_v4_worker,'facts_from_sharphound',lambda data:make_base().gpo_facts)
+    result=grounded_v4_worker.execute(request,tmp_path)
+    assert result['status']=='complete' and result['full_witness_replay'] is True
+    assert result['episodes']==10 and len(result['q_sha256'])==64
+    assert (tmp_path/'result.sha256.json').is_file()

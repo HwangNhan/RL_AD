@@ -1,6 +1,7 @@
 # Test-only dependencies. The runtime in requirements.txt does not import any of these.
 -r requirements.txt
 
+pytest==9.1.1
 # Contract tests validate unified results against schemas/v22_unified_result.schema.json.
 # Nothing under src/ imports jsonschema, so it stays out of the runtime requirements.
 jsonschema==4.26.0

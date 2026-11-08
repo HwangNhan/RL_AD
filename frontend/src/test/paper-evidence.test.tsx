@@ -4,7 +4,7 @@ import PaperEvidenceSection from '@/components/PaperEvidenceSection'
 import {DisplayModeContext} from '@/state/display-mode'
 
 afterEach(()=>vi.restoreAllMocks())
-const wrap=(research:boolean)=><DisplayModeContext.Provider value={{mode:research?'research':'demo',research,setMode:vi.fn()}}><PaperEvidenceSection/></DisplayModeContext.Provider>
+const wrap=(research:boolean)=><DisplayModeContext.Provider value={{research}}><PaperEvidenceSection/></DisplayModeContext.Provider>
 
 it('keeps Demo Mode concise and does not fetch paper artifacts',()=>{
   const fetch=vi.spyOn(globalThis,'fetch')

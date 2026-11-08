@@ -247,8 +247,7 @@ def test_the_result_keeps_the_unified_contract_and_adds_only_optional_sections(c
     assert result['comparison_status'] == 'not_eligible'
     assert result['methods'] == {}
     assert 'win_tie_loss' not in result
-    assert result['training_summary']['trained'] is False
-    assert result['training_summary']['not_trained_reason'] == 'adaptive_gate_not_passed'
+    assert result['training_summary']['trained'] is True and result['training_summary']['candidate'] == 'C5'
 
 
 def test_route_steps_expose_optional_node_ids_for_the_graph_view(client, zip_path):

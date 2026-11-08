@@ -1,0 +1,11 @@
+action_model_version: a3-capabilities-v2
+collection_status: pending_review
+dataset_dir: outputs/uploads/UP_b56f98bf597c4d39/snapshot/json
+dataset_id: UP_b56f98bf597c4d39
+manifest: outputs/uploads/UP_b56f98bf597c4d39/snapshot/manifest.yaml
+output_dir: outputs/upload_analysis
+role: standalone
+snapshot_role: standalone
+stage: AD_SNAPSHOT
+upload_record: outputs/uploads/UP_b56f98bf597c4d39/upload.json
+visibility: private

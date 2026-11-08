@@ -1,6 +1,6 @@
 /** /evidence reads this release's unified run, not the legacy job endpoint, and explains a genuinely absent group. */
 import {beforeEach,expect,it,vi} from 'vitest'
-import {render,screen,within} from '@testing-library/react'
+import {render,screen,waitFor,within} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import EvidencePage from '@/pages/EvidencePage'
 import LiveProvider from '@/state/LiveProvider'
@@ -85,24 +85,14 @@ it('shows the locked configuration, graph provenance and the unified result as r
   expect(within(result).getByRole('link',{name:/Tải artifact/})).toHaveAttribute('href',`/api/analysis/${RUN}/result`)
 })
 
-it('shows the real run start time, not a placeholder, and a short hash in Demo Mode',async () => {
+it('shows the real run start time, not a placeholder, and the full hash',async () => {
   mockApi()
   renderPage()
   await screen.findByRole('heading',{name:'Graph provenance'})
   const card = group('Graph provenance')
   expect(card).toHaveTextContent('2026-10-26T08:05:29+00:00')
   expect(card).not.toHaveTextContent('Theo run metadata')
-  // the fingerprint is the substance of provenance: visible (shortened) even in Demo Mode
-  expect(card).toHaveTextContent('9b9b9b9b9b9b9b9b…')
-  expect(card).not.toHaveTextContent('9b'.repeat(32))
-})
-
-it('hides the removed legacy groups in Demo Mode',async () => {
-  mockApi()
-  renderPage()
-  await screen.findByRole('heading',{name:'Kết quả hợp nhất'})
-  expect(screen.queryByRole('heading',{name:'Benchmark'})).toBeNull()
-  expect(screen.queryByRole('heading',{name:'Rollback'})).toBeNull()
+  expect(card).toHaveTextContent('9b'.repeat(32))
 })
 
 it('keeps them in Research Mode and says why they are empty, instead of blank cards',async () => {
@@ -123,7 +113,7 @@ it('falls back to the newest completed run of this dataset when the session has 
   render(<MemoryRouter><DisplayModeProvider><LiveProvider><EvidencePage/></LiveProvider></DisplayModeProvider></MemoryRouter>)
   // the run belonging to the current dataset wins, not simply the first row
   expect(await screen.findByRole('heading',{name:'Kết quả hợp nhất'})).toBeInTheDocument()
-  expect(group('Kết quả hợp nhất')).toHaveTextContent('Ground truth: complete')
+  await waitFor(()=>expect(group('Kết quả hợp nhất')).toHaveTextContent('Ground truth: complete'))
 })
 
 it('asks for an analysis when no completed run exists at all',async () => {

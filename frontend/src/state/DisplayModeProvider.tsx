@@ -1,12 +1,9 @@
-import {useMemo,useState,type ReactNode} from 'react'
-import {DisplayModeContext,type DisplayMode} from './display-mode'
+import {type ReactNode} from 'react'
+import {DisplayModeContext} from './display-mode'
 
+const ONE_MODE = {research:true}
+
+/** The app has one mode. Pages keep reading `research`, which is always true. */
 export default function DisplayModeProvider({children}:{children:ReactNode}) {
-  const [mode,setModeState] = useState<DisplayMode>(() => localStorage.getItem('rladpath-display-mode') === 'research' ? 'research' : 'demo')
-  const setMode = (next:DisplayMode) => {
-    localStorage.setItem('rladpath-display-mode',next)
-    setModeState(next)
-  }
-  const value = useMemo(() => ({mode,setMode,research:mode === 'research'}),[mode])
-  return <DisplayModeContext.Provider value={value}>{children}</DisplayModeContext.Provider>
+  return <DisplayModeContext.Provider value={ONE_MODE}>{children}</DisplayModeContext.Provider>
 }

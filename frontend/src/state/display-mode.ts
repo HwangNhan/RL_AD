@@ -1,10 +1,6 @@
 import {createContext,useContext} from 'react'
 
-export type DisplayMode = 'demo' | 'research'
-
 export interface DisplayModeState {
-  mode: DisplayMode
-  setMode: (mode: DisplayMode) => void
   research: boolean
 }
 

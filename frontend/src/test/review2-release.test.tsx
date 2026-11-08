@@ -33,7 +33,7 @@ const respond=(body:unknown,status=200)=>new Response(JSON.stringify(body),{stat
 const noBrokenValues=()=>{for(const bad of ['NaN','undefined','[object Object]'])expect(document.body.textContent).not.toContain(bad)}
 beforeEach(()=>{localStorage.clear();vi.restoreAllMocks()})
 
-it('demo mode shows the headline numbers concisely from the canonical release only',async()=>{
+it('shows the headline numbers from the canonical release only',async()=>{
   const fetcher=vi.spyOn(globalThis,'fetch').mockResolvedValue(respond(release))
   render(<DisplayModeProvider><Review2Page/></DisplayModeProvider>)
   const choke=await screen.findByRole('table',{name:'Chỉ số choke point'})
@@ -44,10 +44,6 @@ it('demo mode shows the headline numbers concisely from the canonical release on
   expect(screen.getByText(/Replay hợp lệ 100%, hành động không hợp lệ 0/)).toBeInTheDocument()
   expect(screen.getByText(/AddMember được Q-learning xếp hạng 1 ở 5\/5 seed/)).toBeInTheDocument()
   expect(screen.getByText(/không được chọn làm cấu hình final/)).toBeInTheDocument()
-  // research-only content stays hidden in demo mode
-  expect(screen.queryByRole('table',{name:'Giá trị chính sách theo cluster'})).not.toBeInTheDocument()
-  expect(screen.queryByText(/2\/6/)).not.toBeInTheDocument()
-  expect(screen.queryByText(/sha256 aaaaaaaa/)).not.toBeInTheDocument()
   expect(fetcher).toHaveBeenCalledTimes(1)
   expect(String(fetcher.mock.calls[0][0])).toBe('/api/review2/current')
   expect(screen.queryByText(/PowerShell/i)).not.toBeInTheDocument()
@@ -83,4 +79,27 @@ it('shows loading first and reports an incomplete release instead of crashing',a
   expect(screen.getByRole('status')).toHaveTextContent('Đang kiểm tra')
   expect(await screen.findByRole('alert')).toHaveTextContent('thiếu dữ liệu')
   noBrokenValues()
+})
+
+it('states comparisons as neutral counts, keeps every number, and labels the page as historical',async()=>{
+  localStorage.setItem('rladpath-display-mode','research')
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(respond(release))
+  render(<DisplayModeProvider><Review2Page/></DisplayModeProvider>)
+  await screen.findByRole('table',{name:'So sánh phương pháp chi tiết'})
+  const page=document.body.textContent ?? ''
+  expect(page).not.toMatch(/thắng|thua|lợi thế|vượt trội/i)
+  expect(screen.getByText(/Số phép so sánh seed–cluster có giá trị chính xác của Q cao hơn \(Q − baseline > 0\): Dijkstra tĩnh 20\/20 · Dijkstra lập lại kế hoạch 20\/20/)).toBeInTheDocument()
+  expect(screen.getByTestId('historical-scope')).toHaveTextContent('Kết quả lịch sử')
+  expect(screen.getByTestId('historical-scope')).toHaveTextContent('không phải số liệu của bộ Goal A V4 615 lượt')
+  const detail=screen.getByRole('table',{name:'So sánh phương pháp chi tiết'})
+  expect(within(detail).getByRole('columnheader',{name:'Seed có Q cao hơn'})).toBeInTheDocument()
+  expect(within(detail).getByText('t1_admin_vs_acl').closest('tr')).toHaveTextContent('55.66779.22215/5')  // values unchanged
+  expect(page).toContain('t4 và t6 chưa đạt gate chính sách')  // adverse result kept
+})
+
+it('a failed integrity check is shown as a verification failure, never as numbers',async()=>{
+  vi.spyOn(globalThis,'fetch').mockResolvedValue(respond({detail:'Review 2 release integrity check failed'},409))
+  render(<DisplayModeProvider><Review2Page/></DisplayModeProvider>)
+  expect(await screen.findByRole('alert')).toHaveTextContent('không vượt qua kiểm tra toàn vẹn; không hiển thị số liệu')
+  expect(document.body.textContent).not.toMatch(/\d+\/\d+ ·|Hit@1/)
 })

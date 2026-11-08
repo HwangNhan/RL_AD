@@ -82,3 +82,11 @@ def source_fingerprint():
            *sorted((CODE_ROOT/'configs').rglob('*.yaml'))]
     hashes={p.relative_to(CODE_ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     return {'sha256':hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest(),'files':hashes}
+
+
+def q_cache_dir(root=None):
+    """The app's Q-table cache: RLADPATH_Q_CACHE_DIR when set (tests use it), otherwise its folder in the data root. Tables of the old schema stay in outputs/grounded_v2/q_cache."""
+    configured = os.environ.get('RLADPATH_Q_CACHE_DIR')
+    if configured:
+        return Path(configured)
+    return Path(root or data_root()) / 'outputs/grounded_v2/q_cache_v2'

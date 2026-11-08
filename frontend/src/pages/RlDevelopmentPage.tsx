@@ -20,7 +20,7 @@ const BASELINES:[Baseline,string][]=[['static_dijkstra','Dijkstra tĩnh'],['repl
 const OUTCOME:Record<string,[string,'good'|'warn'|'neutral']>={
   negative_control:['Đối chứng âm','neutral'],frozen:['Đã khóa','good'],failed:['Không đạt gate gốc','warn'],
   selected:['Đã chọn Candidate C','good'],passed:['Đạt','good'],partial:['Đạt một phần','warn'],
-  final:['Kết luận cuối','good'],diagnostic:['Chẩn đoán','neutral'],not_promoted:['Không thăng hạng','warn'],
+  final:['Cấu hình cuối V2.2','good'],diagnostic:['Chẩn đoán','neutral'],not_promoted:['Không thăng hạng','warn'],
 }
 
 const Scroll=({children}:{children:ReactNode})=><div className="overflow-x-auto max-w-full">{children}</div>
@@ -30,7 +30,7 @@ function ClusterTable({rows,label,research,adaptive=false}:{rows:ClusterRow[];la
   if(!rows.length)return <p className="text-sm">{NA}</p>
   return <Scroll><table aria-label={label}><thead><tr>
     <th>Cluster</th><th>Gate chính sách</th>{adaptive&&<th>Gate thích ứng</th>}<th>Q/DP TB</th>
-    {research&&<th>Q/DP thấp nhất</th>}{BASELINES.map(([key,name])=><th key={key}>W/T/L vs {name}</th>)}
+    {research&&<th>Q/DP thấp nhất</th>}{BASELINES.map(([key,name])=><th key={key}>Seed Q cao hơn/bằng/thấp hơn {name}</th>)}
     {research&&<><th>Replay hợp lệ</th><th>Hành động không hợp lệ</th><th>Kích thước Q-table</th><th>Episode thành công đầu</th><th>Episodes</th><th>Seeds</th></>}
   </tr></thead><tbody>{rows.map(row=><tr key={row.cluster??''}>
     <td className="break-all">{text(row.cluster)}</td><td>{row.gate_pass==null?NA:row.gate_pass?'Đạt':'Không đạt'}</td>
@@ -47,7 +47,7 @@ function StageBody({stage,research}:{stage:DevelopmentStage;research:boolean}){
   switch(stage.id){
     case 'v2_1_negative_control':{
       const t=obj(d.totals)
-      return <><p className="text-sm">Kết luận: <strong>{d.conclusion==='insufficient_adaptive_tasks'?'ADSynth gốc không đủ task có cơ hội thích ứng trong vùng sàng lọc đã khóa':text(d.conclusion)}</strong>.
+      return <><p className="text-sm">Ghi nhận trong artifact: <strong>{d.conclusion==='insufficient_adaptive_tasks'?'ADSynth gốc không đủ task có cơ hội thích ứng trong vùng sàng lọc đã khóa':text(d.conclusion)}</strong>.
         Q-learning {d.q_learning_trained===false?'không được huấn luyện':d.q_learning_trained===true?'đã được huấn luyện':`huấn luyện: ${NA}`}.</p>
         <Facts items={[['Cặp đã xét',num(t.pairs_examined,0)],['Task nhiều tuyến',num(t.multi_route_tasks,0)],
           ['Task có chuyển chính sách',num(t.tasks_with_policy_switch,0)],['Khoảng giá trị thích ứng lớn nhất',num(t.max_adaptive_value_gap)]]}/>
@@ -59,14 +59,14 @@ function StageBody({stage,research}:{stage:DevelopmentStage;research:boolean}){
         {research&&<p className="text-xs text-neutral break-all">Công thức: {text(d.formula)} · freeze {text(d.declared_freeze_sha256)}</p>}</>
     case 'v2_2_pilot':{
       const c=obj(d.comparisons),range=Array.isArray(d.q_over_dp_range)?d.q_over_dp_range:[]
-      return <><p className="text-sm">Q-learning thắng Dijkstra tĩnh {num(c.q_beats_static_dijkstra,0)}/{num(c.total,0)}, Dijkstra lập lại kế hoạch {num(c.q_beats_replanning_dijkstra,0)}/{num(c.total,0)} so sánh seed–cluster;
-        kết luận pilot: <strong>{d.verdict==='failed_under_original_gate'?'không đạt gate chẩn đoán gốc':text(d.verdict)}</strong>{d.original_gate_unchanged===true?'; gate gốc không bị sửa':''}.</p>
+      return <><p className="text-sm">Số phép so sánh seed–cluster có giá trị chính xác của Q cao hơn: Dijkstra tĩnh {num(c.q_beats_static_dijkstra,0)}/{num(c.total,0)}, Dijkstra lập lại kế hoạch {num(c.q_beats_replanning_dijkstra,0)}/{num(c.total,0)};
+        trạng thái gate của pilot: <strong>{d.verdict==='failed_under_original_gate'?'không đạt gate chẩn đoán gốc':text(d.verdict)}</strong>{d.original_gate_unchanged===true?'; gate gốc không bị sửa':''}.</p>
         <Facts items={[['Q/DP',range.length===2?`${ratio(range[0])} – ${ratio(range[1])}`:NA],['Hành động không hợp lệ',num(d.invalid_actions,0)],['Replay hợp lệ',yes(d.replay_valid_all)]]}/>
         {research&&<p className="text-xs text-neutral">Điều kiện không đạt: {Array.isArray(d.failed_conditions)?d.failed_conditions.join(', '):NA}. {text(d.note)}</p>}</>
     }
     case 'v2_2_tuning':{
       const candidates=Array.isArray(d.candidates)?d.candidates as Record<string,unknown>[]:[]
-      return <><p className="text-sm">Bốn ứng viên A–D được so theo thứ tự tiêu chí khóa trước; chọn <strong>Candidate {text(d.selected)}</strong>. Số trận thắng và Q − baseline không được dùng để chọn.</p>
+      return <><p className="text-sm">Bốn ứng viên A–D được so theo thứ tự tiêu chí khóa trước; chọn <strong>Candidate {text(d.selected)}</strong>. Số phép so sánh có Q cao hơn baseline và Q − baseline không được dùng để chọn.</p>
         <Scroll><table aria-label="Ứng viên tuning"><thead><tr><th>Ứng viên</th><th>Mô tả</th><th>Episodes</th><th>Khám phá</th><th>Q/DP cluster thấp nhất</th>{research&&<th>Gate sửa đổi (tuning)</th>}<th>Chọn</th></tr></thead>
           <tbody>{candidates.map(c=>{const scores=Array.isArray(c.selection_scores)?c.selection_scores:[]
             return <tr key={text(c.candidate)} className={c.selected?'row-highlight':undefined}><td>{text(c.candidate)}</td><td>{text(c.description)}</td>
@@ -85,7 +85,7 @@ function StageBody({stage,research}:{stage:DevelopmentStage;research:boolean}){
     }
     case 'v2_2_final':{
       const policy=obj(d.policy_value),integrity=obj(d.artifact_integrity)
-      return <><p className="text-sm"><strong>V2.2 Candidate {text(obj(d.q_configuration).candidate)} là cấu hình cuối cùng</strong> và là bằng chứng chính của Review 2. Kết luận: {Array.isArray(d.verdicts)?d.verdicts.join(', '):NA}.</p>
+      return <><p className="text-sm"><strong>V2.2 Candidate {text(obj(d.q_configuration).candidate)} là cấu hình cuối cùng</strong> và là bằng chứng chính của Review 2. Nhãn kết luận gốc của V2.2 nằm trong artifact nguồn của giai đoạn này (Research Mode hiển thị đường dẫn và SHA); trang này chỉ trình bày số liệu.</p>
         <Scroll><table aria-label="Kết luận theo cluster"><thead><tr><th>Cluster</th><th>Nguồn</th><th>Gate</th><th>Q/DP TB</th></tr></thead><tbody>
           {Object.entries(policy).map(([name,v])=>{const r=obj(v);return <tr key={name}><td className="break-all">{name}</td><td>{text(r.source)}</td>
             <td>{r.gate_pass===true?'Đạt':r.gate_pass===false?'Không đạt':NA}</td><td>{ratio(r.mean_q_over_dp)}</td></tr>})}</tbody></table></Scroll>
@@ -124,7 +124,8 @@ export default function RlDevelopmentPage(){
     return()=>abort.abort()
   },[attempt])
   const heading=<header className="page-heading"><div><p className="eyebrow">NGHIÊN CỨU</p><h1 className="text-2xl font-bold mt-2">Quá trình phát triển RL</h1>
-    <p className="text-sm text-neutral mt-2">Từ đối chứng âm V2.1 đến cấu hình cuối V2.2; V2.3 là ablation không thăng hạng. Số liệu chỉ đọc từ artifact đã có.</p></div></header>
+    <p className="text-sm text-neutral mt-2">Từ đối chứng âm V2.1 đến cấu hình cuối V2.2; V2.3 là ablation không thăng hạng. Số liệu chỉ đọc từ artifact đã có.</p>
+    <p className="text-sm mt-1" data-testid="historical-scope"><strong>Kết quả lịch sử</strong> (V2.1–V2.3, Review 2), trên các cluster t1–t6 của giai đoạn đó; không phải số liệu của bộ Goal A V4 615 lượt.</p></div></header>
   if(error)return <section className="workspace space-y-4">{heading}
     <div className="run-error" role="alert"><p className="flex items-center gap-2"><AlertTriangle size={16}/>{error.status===404?'Chưa có dữ liệu phát triển RL trên backend này.':'Chưa có dữ liệu: không đọc được lịch sử phát triển RL.'}</p>
       <div className="inline-actions"><button className="secondary-button" onClick={()=>setAttempt(v=>v+1)}>Thử lại</button></div>
@@ -138,7 +139,7 @@ export default function RlDevelopmentPage(){
     <section className="detail-card space-y-2 min-w-0" aria-label="Tóm tắt">
       <Facts items={[['Cấu hình cuối',`${data.final_family} · Candidate ${data.final_candidate??NA}`],['V2.3','Ablation · không thăng hạng'],
         ['Exact DP','Oracle (cận trên) · Q/DP ≤ 1'],['Artifact đọc được',`${data.available_stages}/${data.stage_count}`]]}/>
-      <p className="text-xs text-neutral">Q-learning không được tuyên bố vượt exact DP. W/T/L là số seed Q-learning cao hơn / bằng / thấp hơn từng baseline.</p>
+      <p className="text-xs text-neutral">Q-learning không được tuyên bố vượt exact DP. Cột “Seed Q cao hơn/bằng/thấp hơn” đếm số seed có giá trị chính xác Q − baseline &gt; 1e-9 / |Q − baseline| ≤ 1e-9 / Q − baseline &lt; −1e-9 (dung sai của artifact).</p>
     </section>
     <section className="detail-card viz-grid-charts min-w-0" aria-label="Biểu đồ quá trình huấn luyện">
       <h2 className="font-semibold">Số liệu huấn luyện</h2>

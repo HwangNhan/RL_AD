@@ -198,8 +198,8 @@ it('translates adaptive-gate reasons in path_and_choke_point instead of showing 
   expect(translated).toHaveTextContent('thấp hơn ngưỡng yêu cầu')
   const bullets = within(translated).getByRole('list')
   expect(bullets).not.toHaveTextContent('fewer_than_2_route_groups')
-  // the raw token is still available, but only in Research Mode behind a collapsed technical-detail accordion
-  expect(within(translated).queryByText('Chi tiết kỹ thuật')).not.toBeInTheDocument()
+  // the raw token stays available behind a collapsed technical-detail accordion
+  expect(within(translated).getByText('Chi tiết kỹ thuật')).toBeInTheDocument()
 })
 
 it('shows the integrity block with a short hash by default and the full hash in a title/tooltip',async () => {
@@ -407,21 +407,16 @@ it('shows the V2.3 note only as an experimental preservation note in Research Mo
   expect(note).toHaveTextContent('chưa được promote')
 })
 
-it('keeps the unified analysis landing upload-free and exposes legacy only in Research Mode',() => {
+it('keeps the unified analysis landing upload-free and exposes legacy',() => {
   const page = (research:boolean) => {
     if (research) localStorage.setItem('rladpath-display-mode','research')
     localStorage.setItem('rladpath-live-selection-v2',JSON.stringify({datasetId:'DS',taskId:'',runId:'',artifactStatus:'empty'}))
     return render(<MemoryRouter><DisplayModeProvider><LiveProvider>
       <AnalysisWorkspacePage/></LiveProvider></DisplayModeProvider></MemoryRouter>)
   }
-  const demo = page(false)
+  page(true)
   expect(screen.getByText('Chưa có lượt phân tích đang chạy.')).toBeInTheDocument()
   expect(screen.queryByLabelText('ZIP SharpHound')).not.toBeInTheDocument()
-  expect(screen.queryByTestId('legacy-compat-section')).not.toBeInTheDocument()
-  expect(screen.queryByTestId('manual-analysis-section')).not.toBeInTheDocument()
-  demo.unmount()
-
-  page(true)
   const section = screen.getByTestId('legacy-compat-section')
   expect(within(section).getByText('Mở phân tích legacy →')).toBeInTheDocument()
   expect(section.tagName.toLowerCase()).toBe('details')

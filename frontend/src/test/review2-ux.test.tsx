@@ -24,14 +24,14 @@ it('exposes the Review 2 routes plus analysis history and keeps display mode pre
   render(<MemoryRouter initialEntries={['/overview']}><App/></MemoryRouter>)
   const nav=screen.getByRole('navigation',{name:'Điều hướng chính'})
   // rl_final_integration_v1 adds two entries: the grounded-v2 analysis and the frozen RL evidence page
-  expect(nav.querySelectorAll('a')).toHaveLength(9)
-  for(const name of ['Tổng quan','Dữ liệu & phân tích','Kết quả','Lịch sử','Phân tích grounded-v2','Kết quả RL cuối','Kết quả Review 2','Quá trình phát triển RL','Báo cáo'])expect(screen.getByRole('link',{name})).toBeInTheDocument()
-  expect(screen.getByRole('link',{name:'Phân tích grounded-v2'})).toHaveAttribute('href','/grounded')
-  expect(screen.getByRole('link',{name:'Kết quả RL cuối'})).toHaveAttribute('href','/rl-final-results')
+  // the RL Training Evidence Dashboard adds one more; Review 2 and RL development are no longer listed
+  expect(nav.querySelectorAll('a')).toHaveLength(8)
+  for(const name of ['Tổng quan','Dữ liệu & phân tích','Kết quả','Lịch sử','Phân tích ZIP / Demo','Kết quả nghiên cứu','Bằng chứng huấn luyện RL','Báo cáo'])expect(screen.getByRole('link',{name})).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:'Phân tích ZIP / Demo'})).toHaveAttribute('href','/grounded')
+  expect(screen.getByRole('link',{name:'Kết quả nghiên cứu'})).toHaveAttribute('href','/rl-final-results')
   expect(screen.getByRole('link',{name:'Báo cáo'})).toHaveAttribute('href','/evidence')
-  expect(screen.getByRole('link',{name:'Quá trình phát triển RL'})).toHaveAttribute('href','/rl-development')
-  fireEvent.change(screen.getByLabelText('Chế độ hiển thị'),{target:{value:'research'}})
-  expect(localStorage.getItem('rladpath-display-mode')).toBe('research')
+  for(const name of ['Kết quả Review 2','Quá trình phát triển RL'])expect(screen.queryByRole('link',{name})).toBeNull()
+  expect(screen.queryByLabelText('Chế độ hiển thị')).toBeNull()
   // The overview states the scientific framing only; it must not quote a result of its own. The previous fixed
   // sentence ("mean return 93.0000 · W/T/L 0/30/0") came from an older release and contradicted current runs.
   expect(screen.getByText(/Exact DP là oracle \(cận trên\)/)).toBeInTheDocument()
@@ -211,7 +211,7 @@ it('labels a historical initial-goal run as invalid instead of a learned path',a
     throw new Error(url)
   })
   render(<MemoryRouter initialEntries={['/results-legacy']}><App/></MemoryRouter>)
-  expect(await screen.findByRole('alert')).toHaveTextContent(/Entry và Target trùng nhau/)
+  expect(await screen.findByText(/Entry và Target trùng nhau/)).toBeInTheDocument()
   expect(screen.getByText('Goal đạt sẵn')).toBeInTheDocument()
   expect(screen.getAllByText('Không áp dụng').length).toBeGreaterThanOrEqual(2)
   expect(screen.queryByText('Thành công')).not.toBeInTheDocument()

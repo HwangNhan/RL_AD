@@ -13,6 +13,14 @@ def is_local_administrators(group_id, computer_id):
     return (isinstance(computer_id, str) and group_id == f'{computer_id}-544')         or group_id == 'S-1-5-32-544' or group_id.endswith('-S-1-5-32-544')
 
 
+def strict_flag(graph, object_id, properties, key):
+    raw = properties.get(key, False)
+    if type(raw) is bool:
+        return raw
+    graph.graph.setdefault('input_flag_issues', []).append({'object': object_id, 'flag': key, 'raw_type': type(raw).__name__})
+    return False
+
+
 def build_multigraph(loaded_data, action_model_version='a1-capabilities-v2'):
     """
     Builds a NetworkX MultiDiGraph from loaded JSON dataset.
@@ -37,9 +45,10 @@ def build_multigraph(loaded_data, action_model_version='a1-capabilities-v2'):
                     continue
                 props = obj.get('Properties', {})
                 name = props.get('name', 'UNKNOWN')
-                enabled = props.get('enabled', False)
-                dontreqpreauth = props.get('dontreqpreauth', False)
-                hasspn = props.get('hasspn', False)
+                # Only a real JSON boolean sets a flag that creates an action. A missing or wrongly typed flag is False, and it is counted.
+                enabled = strict_flag(G, obj_id, props, 'enabled')
+                dontreqpreauth = strict_flag(G, obj_id, props, 'dontreqpreauth')
+                hasspn = strict_flag(G, obj_id, props, 'hasspn')
                 serviceprincipalnames = props.get('serviceprincipalnames', [])
                 admincount = read_source_boolean(props, 'admincount')
                 pwdneverexpires = props.get('pwdneverexpires', False)

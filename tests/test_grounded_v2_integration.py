@@ -460,7 +460,7 @@ def test_job_over_the_limit_is_killed_and_recorded(tmp_path, monkeypatch):
     d = run_dir(tmp_path, aid)
     monkeypatch.setattr(gapi, 'PROCS', {aid: (proc, 0.0)})
     row = gapi.status(aid)
-    assert proc.killed and row['status'] == 'failed' and row['error']['code'] == 'timeout'
+    assert proc.killed and row['status'] == 'timed_out' and row['error']['code'] == 'timeout'
     assert not (d / 'result.json').exists()
     assert gapi.status(aid)['error']['code'] == 'timeout'       # terminal: stays failed, never completed
 

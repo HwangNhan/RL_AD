@@ -17,7 +17,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-FRONTEND_TESTS = ['src/test/grounded-v2.test.tsx', 'src/test/demo-mode.test.tsx']
+FRONTEND_TESTS = ['src/test/goal-a.test.tsx', 'src/test/grounded-v2.test.tsx', 'src/test/demo-mode.test.tsx', 'src/test/rl-training-evidence.test.tsx', 'src/test/choke-semantics.test.tsx']
 
 
 def modules():

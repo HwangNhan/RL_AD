@@ -1,5 +1,9 @@
+# Runtime: what the app (run_app.py -> uvicorn rladpath.api.main:app) imports.
+# Tests: requirements-dev.txt. Statistics reproduction: requirements-analysis.txt.
 networkx==3.7
 PyYAML==6.0.3
-pytest==9.1.1
 fastapi==0.128.8
 uvicorn==0.30.6
+# Imported directly by src/rladpath/api/grounded_v4_api.py and grounded_v2_api.py (worker liveness / stop)
+# and by scripts/rl_goal_a_v3_worker.py. Version = the one the V4 release was run with.
+psutil==7.2.2

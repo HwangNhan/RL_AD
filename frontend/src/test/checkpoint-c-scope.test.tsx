@@ -155,8 +155,6 @@ const mockCheckpointCData = {
 
 function renderWithMode(research: boolean) {
   const modeState: DisplayModeState = {
-    mode: research ? 'research' : 'demo',
-    setMode: vi.fn(),
     research,
   }
   return render(

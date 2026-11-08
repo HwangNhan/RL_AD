@@ -87,6 +87,7 @@ export default function Review2Page(){
     <header className="min-w-0"><h1>Kết quả Review 2</h1>
       <p className="text-sm text-neutral"><CheckCircle2 size={14} className="inline mr-1"/>Release <span className="break-all">{data.run_id}</span> đã được
         kiểm tra toàn vẹn (manifest, SHA256.csv và artifact nguồn). Bằng chứng chính: V2.2.</p>
+      <p className="text-sm" data-testid="historical-scope"><strong>Kết quả lịch sử</strong> (Review 2: V2.2, ablation V2.3, lab A3); không phải số liệu của bộ Goal A V4 615 lượt.</p>
       {research&&<small className="block break-all">manifest {text(data.manifest_sha256)} · SHA256.csv {text(data.sha256_csv_sha256)}</small>}</header>
 
     <section className="detail-card space-y-2 min-w-0" aria-label="Dự đoán choke point">
@@ -105,13 +106,13 @@ export default function Review2Page(){
 
     <section className="detail-card space-y-2 min-w-0" aria-label="So sánh chính sách">
       <h2 className="font-semibold">2. So sánh chính sách (t1, t2, t3, t5)</h2>
-      <p>Q-learning thắng {Object.entries(p.q_wins_against).map(([k,x])=>`${label[k]??k} ${text(x?.value)}`).join(' · ')} lượt so sánh seed–cluster.
+      <p>Số phép so sánh seed–cluster có giá trị chính xác của Q cao hơn (Q − baseline &gt; 0): {Object.entries(p.q_wins_against).map(([k,x])=>`${label[k]??k} ${text(x?.value)}`).join(' · ')}.
         Replay hợp lệ {pct(p.replay_validity.value)}, hành động không hợp lệ {num(p.invalid_actions.value,0)}.</p>
       <Source item={p.q_wins_against.static_dijkstra}/>
       {research&&<Scroll><table aria-label="Giá trị chính sách theo cluster"><thead><tr><th>Cluster</th><th>Q/DP trung bình</th><th>Q/DP thấp nhất</th></tr></thead><tbody>
         {Object.entries(p.per_cluster).map(([name,x])=><tr key={name}><td className="break-all">{name}</td><td>{pct(x?.mean_q_over_dp?.value)}</td><td>{pct(x?.min_q_over_dp?.value)}</td></tr>)}
       </tbody></table></Scroll>}
-      <p className="text-xs text-neutral">Exact DP là oracle (cận trên), không phải đối thủ. Không tuyên bố vượt trội trên mọi cấu trúc: t4 và t6 chưa đạt gate chính sách.</p>
+      <p className="text-xs text-neutral">Exact DP là oracle (cận trên), không phải đối thủ. Các số trên chỉ gồm t1, t2, t3, t5; t4 và t6 chưa đạt gate chính sách.</p>
     </section>
 
     <section className="detail-card space-y-2 min-w-0" aria-label="Bằng chứng A3">
@@ -128,14 +129,14 @@ export default function Review2Page(){
       <h2 className="font-semibold">4. Giới hạn</h2>
       <p className="text-sm">V2.3 là thử nghiệm mở rộng (ngân sách huấn luyện theo kích thước không gian trạng thái), <strong>không được chọn làm cấu hình final</strong>.</p>
       {research&&<p className="text-xs break-words">V2.3: trạng thái {text(v.status.value)}; gate đạt {text(v.strict_gate_clusters_passed?.value)} cluster;
-        t6 Q/DP {num(v.t6_mean_q_over_dp?.value)}; thắng Dijkstra tĩnh {text(v.q_beats_static?.value)}, thắng Dijkstra lập lại kế hoạch
-        {' '}{text(v.q_beats_replanning?.value)}; kết luận {text(v.conclusion)}.</p>}
+        t6 Q/DP {num(v.t6_mean_q_over_dp?.value)}; số seed có Q cao hơn Dijkstra tĩnh {text(v.q_beats_static?.value)}, cao hơn Dijkstra lập lại kế hoạch
+        {' '}{text(v.q_beats_replanning?.value)}; ghi chú trong artifact: {text(v.conclusion)}.</p>}
       <ul className="text-sm list-disc pl-5">{(research?items:items.slice(0,4).concat(items.slice(-1))).map(item=><li key={item}>{text(item)}</li>)}</ul>
     </section>
 
     {research&&<section className="detail-card space-y-2 min-w-0" aria-label="Bảng chi tiết">
       <h2 className="font-semibold">Chi tiết (Research Mode)</h2>
-      <Scroll><table aria-label="So sánh phương pháp chi tiết"><thead><tr><th>Cluster</th><th>Phương pháp</th><th>Giá trị chính xác</th><th>Q − phương pháp</th><th>Q thắng</th></tr></thead><tbody>
+      <Scroll><table aria-label="So sánh phương pháp chi tiết"><thead><tr><th>Cluster</th><th>Phương pháp</th><th>Giá trị chính xác</th><th>Q − phương pháp</th><th>Seed có Q cao hơn</th></tr></thead><tbody>
         {(data.method_comparison??[]).map(r=><tr key={r.cluster+r.method}><td className="break-all">{text(r.cluster)}</td><td>{text(r.method)}</td>
           <td>{text(r.exact_value)}</td><td>{text(r.q_minus_method)}</td><td>{text(r.q_wins_seeds)}</td></tr>)}
       </tbody></table></Scroll>
