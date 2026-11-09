@@ -170,10 +170,10 @@ it('shows the most promising group of recommendations first, with reasons, and n
   const list = await screen.findByTestId('recommendation-list')
   await waitFor(() => expect(within(list).getAllByRole('radio').length).toBe(2))             // very_high is the default group, 2 of 3 loaded
   expect(screen.getByLabelText('Lọc gợi ý theo mức')).toHaveValue('very_high')
-  expect(list).toHaveTextContent('Rất triển vọng');expect(list).toHaveTextContent('sàng lọc sơ bộ thấy đường')
+  expect(list).toHaveTextContent('Very High');expect(list).toHaveTextContent('path signal')
   expect(list).toHaveTextContent('chưa kiểm tra exact')
   expect(calls.filter(url => url.includes('task-recommendations')).every(url => !url.includes('task-validation'))).toBe(true)
-  expect(list.textContent ?? '').not.toMatch(/đã chứng minh|có nút thắt|có cơ hội thích ứng/i)
+  expect(list.textContent ?? '').not.toMatch(/đã chứng minh|có nút thắt|có cơ hội thích ứng|\bproven\b|has choke|has adaptive/i)
 })
 
 it('"Tải thêm" appends the next small batch and keeps the current selection',async () => {

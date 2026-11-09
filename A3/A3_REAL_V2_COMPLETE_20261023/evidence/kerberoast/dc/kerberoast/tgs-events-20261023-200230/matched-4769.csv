@@ -1,2 +1,0 @@
-﻿"TimeCreated","EventId","RecordId","MachineName","TargetUserName","TargetDomainName","ServiceName","ServiceSid","TicketOptions","TicketEncryptionType","IpAddress","IpPort","Status","LogonGuid"
-"2026-10-23T19:59:17.8824842+07:00","4769","17092280","rlad-dc-fsiu.ad.rladpath.com","nhan2.user@AD.RLADPATH.COM","AD.RLADPATH.COM","svc_sql","S-1-5-21-1466586123-1960960237-480500863-1116","0x40810000","0x12","::ffff:100.77.243.58","50430","0x0","{0a75b88c-0082-dc94-9176-c623c8fe4431}"

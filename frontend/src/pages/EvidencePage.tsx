@@ -90,7 +90,7 @@ export default function EvidencePage(){
   const datasetIntegrity = evaluateDatasetIntegrity(dataset)
   const integrity=record(acceptance?.integrity_verification)
   const amortized=record(record(benchmark?.amortized).report),choke=record(benchmark?.choke_point)
-  const NONE='Không có dữ liệu'
+  const NONE='No Data'
   // Unified run evidence (this release's contract).
   const runIntegrity=record(unified?.integrity),provenance=record(unified?.graph_provenance)
   const manifest=record(unified?.artifact_manifest),workflow=record(unified?.workflow)
@@ -106,86 +106,84 @@ export default function EvidencePage(){
       created:String(dataset.importTimestamp??dataset.createdAt??NONE),
       sha:String(dataset.sha256??NONE),
       validation:datasetIntegrity.reviewBadge ? `${datasetIntegrity.integrityBadge} · ${datasetIntegrity.reviewBadge}` : datasetIntegrity.integrityBadge
-    }]}:absent('Chưa chọn dataset nào. Mở trang Dữ liệu để chọn.'),
-    'Cấu hình đã khóa (risk / Q freeze)':unified?{rows:[
-      {name:'configs/v2_2_risk_freeze.yaml',kind:'Frozen risk model',created:runStarted||String(workflow.started_at??'Theo run metadata'),
+    }]}:absent('No dataset selected. Open the Data page to choose one.'),
+    'Locked Configuration':unified?{rows:[
+      {name:'configs/v2_2_risk_freeze.yaml',kind:'Frozen risk model',created:runStarted||String(workflow.started_at??'Per run metadata'),
        sha:String(runIntegrity.risk_freeze_sha256??NONE),
-       validation:runIntegrity.risk_frozen===true?'Đã xác minh trước khi chạy':NONE},
-      {name:'configs/v2_2_q_config_frozen_v1.yaml',kind:'Frozen Q configuration',created:runStarted||String(workflow.started_at??'Theo run metadata'),
+       validation:runIntegrity.risk_frozen===true?'Verified Before Execution':NONE},
+      {name:'configs/v2_2_q_config_frozen_v1.yaml',kind:'Frozen Q configuration',created:runStarted||String(workflow.started_at??'Per run metadata'),
        sha:String(runIntegrity.q_freeze_sha256??NONE),
-       validation:runIntegrity.q_frozen===true?'Đã xác minh trước khi chạy':NONE},
-    ]}:absent('Chưa có lượt phân tích nào được chọn.'),
+       validation:runIntegrity.q_frozen===true?'Verified Before Execution':NONE},
+    ]}:absent('No analysis has been selected.'),
     'Graph provenance':unified?{rows:[{
-      name:String(provenance.snapshot_id??graphSummary.nodes?`${graphSummary.nodes} node · ${graphSummary.edges} cạnh`:NONE),
-      kind:'Capability graph',created:runStarted||String(workflow.started_at??'Theo run metadata'),
+      name:String(provenance.snapshot_id??graphSummary.nodes?`${graphSummary.nodes} nodes · ${graphSummary.edges} edges`:NONE),
+      kind:'Capability graph',created:runStarted||String(workflow.started_at??'Per run metadata'),
       sha:String(provenance.graph_sha256??NONE),
       validation:provenance.bridge_roundtrip_verified===true
-        ?'Xuất và đọc lại khớp (không cần Neo4j)':String(provenance.neo4j_execution??NONE)}]}
-      :absent('Chưa có lượt phân tích nào được chọn.'),
-    'Kết quả hợp nhất':unified?{rows:[{
+        ?'Export and round-trip verified':String(provenance.neo4j_execution??NONE)}]}
+      :absent('No analysis has been selected.'),
+    'Unified Result':unified?{rows:[{
       name:String(manifest.result_path??`analysis_runs/${evidenceRunId}/result.json`),
       kind:`Unified result · ${String(unified.analysis_level??NONE)}`,
-      created:runStarted||String(workflow.started_at??'Theo run metadata'),
+      created:runStarted||String(workflow.started_at??'Per run metadata'),
       sha:String(workflow.source_zip_sha256??runIntegrity.source_zip_sha256??NONE),
-      validation:`Ground truth: ${String(unified.ground_truth_status??NONE)} · ${hardChoke.length} nút thắt đã kiểm chứng`
-        +(training.trained===true?` · đã huấn luyện ${Array.isArray(training.seeds)?training.seeds.length:0} seed`
-          :training.not_trained_reason?` · không huấn luyện (${String(training.not_trained_reason)})`:''),
+      validation:`Ground truth: ${String(unified.ground_truth_status??NONE)} · ${hardChoke.length} verified choke point${hardChoke.length===1?'':'s'}`
+        +(training.trained===true?` · ${Array.isArray(training.seeds)?training.seeds.length:0} trained seeds`
+          :training.not_trained_reason?` · not trained (${String(training.not_trained_reason)})`:''),
       href:`/api/analysis/${encodeURIComponent(evidenceRunId)}/result`}]}
-      :absent('Chưa có lượt phân tích nào được chọn.'),
+      :absent('No analysis has been selected.'),
     'Rollback':integrity.dual_layer_rollback_status
       ?{rows:[{name:'A3 dual-layer rollback',kind:'Snapshot comparison',created:String(acceptance?.acceptance_timestamp_utc??NONE),sha:String(integrity.upload_record_sha256??NONE),validation:String(integrity.dual_layer_rollback_status)}]}
-      :absent('Artifact rollback A3 thuộc release trước và đã bị gỡ trong đợt dọn dữ liệu 24/10; release này không tạo lại.'),
+      :absent('The A3 rollback artifact belonged to an earlier release and was removed in the 24/10 data clean-up; this release does not recreate it.'),
     'Benchmark':(record(benchmark?.amortized).run_id||choke.run_id)
       ?{rows:[
         {name:String(record(benchmark?.amortized).run_id??'Amortized unavailable'),kind:'Amortized benchmark',created:String(amortized.timestamp??NONE),sha:String(record(amortized.provenance).checkpoint_sha256??NONE),validation:String(amortized.comparison_status??NONE)},
         {name:String(choke.run_id??'Choke unavailable'),kind:'Choke-point benchmark',created:String(record(choke.protocol).created_utc??NONE),sha:String(record(choke.protocol).locked_config_sha256??NONE),validation:String(record(choke.report).comparison_claim??NONE)},
       ]}
-      :absent('Benchmark amortized và choke-point thuộc release trước và đã bị gỡ trong đợt dọn dữ liệu 24/10. Bằng chứng choke point của release này nằm ở nhóm “Kết quả hợp nhất” và trang Kết quả.'),
-    'Training / replay / choke point':resultManifest?{rows:Object.entries(record(resultManifest.files)).map(([name,value])=>({name,kind:name.includes('q_table')?'Checkpoint':name.includes('remediation')?'Choke point':'Run artifact',created:String(resultManifest.created_at??'Theo run metadata'),sha:String(record(value).sha256??NONE),validation:'SHA-256 đã kiểm tra khi mở lịch sử',href:`/api/jobs/${runId}/artifacts/${encodeURIComponent(name)}`}))}
-      :artifacts?{rows:Object.keys(artifacts).map(name=>({name,kind:'Run artifact',created:'Theo run metadata',sha:NONE,validation:'Không có result manifest',href:`/api/jobs/${runId}/artifacts/${encodeURIComponent(name)}`}))}
-      :absent('Luồng hợp nhất không tạo artifact rời; toàn bộ bằng chứng của lượt chạy nằm trong result.json ở nhóm “Kết quả hợp nhất”.'),
+      :absent('The amortized and choke-point benchmarks belonged to an earlier release and were removed in the 24/10 data clean-up. The choke-point evidence of this release is in the “Unified Result” group and on the Results page.'),
+    'Training / replay / choke point':resultManifest?{rows:Object.entries(record(resultManifest.files)).map(([name,value])=>({name,kind:name.includes('q_table')?'Checkpoint':name.includes('remediation')?'Choke point':'Run artifact',created:String(resultManifest.created_at??'Run metadata'),sha:String(record(value).sha256??NONE),validation:'SHA-256 verified when history was opened',href:`/api/jobs/${runId}/artifacts/${encodeURIComponent(name)}`}))}
+      :artifacts?{rows:Object.keys(artifacts).map(name=>({name,kind:'Run artifact',created:'Run metadata',sha:NONE,validation:'No result manifest',href:`/api/jobs/${runId}/artifacts/${encodeURIComponent(name)}`}))}
+      :absent('The unified workflow creates no separate artifacts; all evidence of the run is in result.json in the “Unified Result” group.'),
     // An honest statement that no independent operational evidence exists; it carries no number, so Demo Mode
     // drops it rather than showing a card of blanks.
     'Windows event evidence':research
-      ?{rows:[{name:'Operational event evidence',kind:'Windows event',created:'Không có dữ liệu độc lập',sha:NONE,validation:String(integrity.authentic_operational_evidence_status??'not_independently_verified')}]}
-      :absent('Không có bằng chứng sự kiện Windows độc lập; phạm vi đồ án là mô hình hóa offline.'),
+      ?{rows:[{name:'Operational event evidence',kind:'Windows event',created:'No independent data',sha:NONE,validation:String(integrity.authentic_operational_evidence_status??'not_independently_verified')}]}
+      :absent('No independent Windows event evidence is available; the project scope is offline modelling.'),
   }
   // Demo Mode hides the groups that belong to removed earlier releases; Research Mode keeps them with the reason.
   const items=Object.fromEntries(Object.entries(groups)
     .filter(([,group])=>research||group.rows.length>0)) as Record<string,{rows:EvidenceItem[];note?:string}>
   return <div className="workspace space-y-6">
     <header>
-      <p className="eyebrow">BƯỚC 4 · BÁO CÁO</p>
-      <h1 className="text-2xl font-bold mt-2">Báo cáo và tính toàn vẹn của lượt phân tích</h1>
-      <p className="text-sm text-neutral mt-2">Tải báo cáo đọc được và dữ liệu gốc của lượt chạy. Hash hiển thị
-        rút gọn; Research Mode hiện đầy đủ.</p>
+      <p className="eyebrow">REPORTS</p>
+      <h1 className="text-2xl font-bold mt-2">Analysis Reports and Integrity</h1>
     </header>
 
     {unified&&<section className="detail-card space-y-2" data-testid="report-download">
-      <h2 className="font-semibold">Tải báo cáo</h2>
-      <p className="text-sm text-neutral">Báo cáo được sinh từ chính <code>result.json</code> của lượt chạy
-        <code className="ml-1">{evidenceRunId.slice(0,12)}</code>: bài toán, đồ thị, adaptive gate, bảng so sánh
-        phương pháp, Win/Tie/Loss, nút thắt đã kiểm chứng, huấn luyện, hash toàn vẹn và giới hạn khoa học.</p>
+      <h2 className="font-semibold">Downloads</h2>
+      <p className="text-sm text-neutral">The report is generated from this run's own <code>result.json</code>
+        <code className="ml-1">{evidenceRunId.slice(0,12)}</code>: task, graph, adaptive gate, method comparison,
+        Win/Tie/Loss, verified choke points, training, integrity hashes and scientific limitations.</p>
       <div className="inline-actions">
         <button type="button" className="primary-button" onClick={downloadReport}>
-          <Download size={14}/> Tải báo cáo (.md)</button>
+          <Download size={14}/> Download Report (.md)</button>
         <a className="secondary-button" href={`/api/analysis/${encodeURIComponent(evidenceRunId)}/result`}>
-          <Download size={14}/> Tải dữ liệu gốc (result.json)</a>
+          <Download size={14}/> Download Raw Data (result.json)</a>
       </div>
     </section>}
 
     {isStaleRun && (
       <div className="empty-state">
-        <h2>Lượt chạy trước không còn khả dụng trong release này</h2>
-        <p>Không tìm thấy dữ liệu lượt chạy đã lưu trên hệ thống.</p>
-        <Link className="primary-button" to="/analysis">Chạy phân tích mới</Link>
+        <h2>The earlier run is no longer available in this release</h2>
+        <p>No saved data for this run was found on the system.</p>
+        <Link className="primary-button" to="/analysis">Start New Analysis</Link>
       </div>
     )}
 
     {error && !isStaleRun && (
       <div className="run-error">
-        <p role="alert">Bằng chứng unavailable. {error}</p>
-        <button onClick={()=>setAttempt(v=>v+1)}><RefreshCw size={14}/> Thử lại</button>
+        <p role="alert">Evidence Unavailable: {error}</p>
+        <button onClick={()=>setAttempt(v=>v+1)}><RefreshCw size={14}/> Retry</button>
       </div>
     )}
 
@@ -195,16 +193,16 @@ export default function EvidencePage(){
       <div>
         <small>Rollback A3</small>
         <strong>{String(integrity.dual_layer_rollback_status)}</strong>
-        <p>Global rollback verified: {integrity.global_rollback_claim===true?'Có':'Không'}. Trạng thái hiện hành chưa được xác minh toàn cục.</p>
+        <p>Global rollback verified: {integrity.global_rollback_claim===true?'Yes':'No'}. The current state has not been verified globally.</p>
       </div>
     </section>}
 
     {!evidenceRunId&&!isStaleRun&&<section className="empty-state">
-      <h2>Chưa có lượt phân tích nào để lấy bằng chứng</h2>
-      <p>Bằng chứng của một lượt chạy gồm hash cấu hình đã khóa, vân tay graph và kết quả hợp nhất. Hãy chạy một
-        phân tích hoặc mở lại một lượt trong Lịch sử.</p>
-      <div className="inline-actions"><Link className="primary-button" to="/data">Chọn dữ liệu</Link>
-        <Link className="secondary-button" to="/history">Mở lịch sử</Link></div>
+      <h2>No analysis to take evidence from yet</h2>
+      <p>A run's evidence is its locked-configuration hashes, graph fingerprint and unified result. Run an analysis
+        or reopen one from History.</p>
+      <div className="inline-actions"><Link className="primary-button" to="/data">Select Dataset</Link>
+        <Link className="secondary-button" to="/history">Open History</Link></div>
     </section>}
 
     {Object.entries(items).map(([group,{rows,note}])=><section key={group} className="space-y-3">
@@ -216,13 +214,13 @@ export default function EvidencePage(){
           <div><dt>Validation</dt><dd>{item.validation}</dd></div>
           {/* The fingerprint IS the substance of a provenance card, so a short form shows in every mode; the full
               value stays in Research Mode. */}
-          {item.sha&&item.sha!=='Không có dữ liệu'&&<div><dt>SHA-256</dt>
+          {item.sha&&item.sha!==NONE&&<div><dt>SHA-256</dt>
             <dd className="break-all" title={item.sha}>{research?item.sha:`${item.sha.slice(0,16)}…`}</dd></div>}
         </dl>
-        {item.href?<a className="secondary-button" href={item.href}><Download size={14}/> Tải artifact</a>:<span className="text-xs text-neutral">Không có file tải trực tiếp</span>}
-      </article>)}</div>:<p className="empty-state">{note ?? 'Chưa có artifact cho nhóm này.'}</p>}
+        {item.href?<a className="secondary-button" href={item.href}><Download size={14}/> Download Artifact</a>:<span className="text-xs text-neutral">No Direct Download</span>}
+      </article>)}</div>:<p className="empty-state">{note ?? 'No Artifacts'}</p>}
     </section>)}
 
-    {research&&<details className="detail-card"><summary>Provenance đầy đủ</summary><pre>{JSON.stringify({dataset,benchmark,acceptance},null,2)}</pre></details>}
+    {research&&<details className="detail-card"><summary>Full Provenance</summary><pre>{JSON.stringify({dataset,benchmark,acceptance},null,2)}</pre></details>}
   </div>
 }

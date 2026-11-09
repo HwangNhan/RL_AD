@@ -1,21 +1,31 @@
-import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
-import {Link,useNavigate,useParams} from 'react-router-dom'
-import {V4DemoGraph} from '@/components/grounded-v4/V4DemoGraph'
+import {useCallback,useEffect,useMemo,useRef,useState,type DragEvent} from 'react'
+import {Link,useParams} from 'react-router-dom'
+import {Database,FileArchive,Trash2,Undo2,UploadCloud} from 'lucide-react'
+import {V4ResultTabs,type V4Result} from '@/components/grounded-v4/V4ResultTabs'
 import {overlaysFor,type DemoGraph,type DemoTask} from '@/services/grounded-v4-demo'
 
 type NodeRow={id:string;name:string;type:string}
 type Endpoints={nodes:NodeRow[];entries:string[];targets:string[];counts:Record<string,number>}
-type Metrics={return:number;p_goal:number;p_detected:number;expected_real_actions:number}
-type Edge={type:string;source:string;target:string;capability:string;scope_path?:string[]}
-type Remediation={removed:string[];delta_V:number;delta_P_goal:number;delta_P_detected?:number;bounded_reachable?:boolean;alternative_edge_coverage?:number}
-type AnalysisResult={status:string;d_star?:number;horizon?:number;witness?:string[];actions?:Record<string,Edge>;
-  metrics?:Record<string,Metrics>;remediation?:Record<string,Remediation>;dijkstra_path?:string[];
-  q_sha256?:string;datasetSha256?:string;full_witness_replay?:boolean;model_version?:string}
-type Job={analysisId:string;status:string;cache?:string;task?:DemoTask;progress?:{stage?:string};result?:AnalysisResult;error?:{code?:string;message?:string}}
+type DatasetRow={datasetId:string;datasetSha256:string;sourceZipName?:string;counts:Record<string,number>;mode:'upload'}
+type SurveyCandidate={entry:string;entryName:string;target:string;targetName:string;profile:string;dStar:number;witness:string[];actionTypes:string[];features:string[];reason:string}
+/** One surveyed start→target pair (GET …/survey, surveySchema goal-a-v4-pair-survey-v2). Topology only. */
+type PairStatus='reachable'|'no_path_within_horizon'|'goal_already_satisfied'|'inconclusive'
+type SurveyPair={entry:string;entryName:string;target:string;targetName:string;status:PairStatus;horizon:number;dStar:number|null;
+  searchedStates:number|null;actionTypes:string[];features:string[];reasonCode:string}
+type Survey={selectorVersion:string;surveySchema?:string;usesQTableOrOutcomes:false;datasetSha256:string;horizon:number;
+  summary:{entries:number;targets:number;sameDomainPairs:number;eligiblePairs?:number;visitedPairs:number;reachablePairs:number;noPathPairs:number;
+    goalAtStartPairs:number;inconclusivePairs:number;notSurveyedPairs?:number;coverageComplete:boolean;
+    limits?:{maxPairs:number;maxStates:number;horizon:number};representativesByProfile:Record<string,number>};
+  topologyWarnings?:{code:string;objectIdentifier:string;parentIdentifier:string;parentType:string;objectName?:string|null}[];
+  recommended:SurveyCandidate|null;representatives:SurveyCandidate[];candidates:SurveyCandidate[];pairs?:SurveyPair[];
+  contract:{modelVersion:string;profile:string;horizon:number;reward:string;configSha256:string;episodes:number}}
+type AnalysisResult=V4Result
+type SelectionMode='auto'|'manual'
+type JobTask=DemoTask&{selectionMode?:SelectionMode;selectionProfile?:string;selectorVersion?:string;configSha256?:string;profile?:string;modelVersion?:string}
+type Job={analysisId:string;status:string;cache?:string;task?:JobTask;progress?:{stage?:string};result?:AnalysisResult;error?:{code?:string;message?:string}}
+type TrashedDataset={datasetId:string;transactionId:string;name:string}
 
 const api='/api/analysis/grounded-v4'
-const METHODS=['q','dijkstra','greedy','dp'] as const
-const METHOD_LABEL:Record<string,string>={q:'Q-learning',dijkstra:'Dijkstra',greedy:'Greedy',dp:'DP'}
 async function json<T>(path:string,init?:RequestInit):Promise<T>{
   const response=await fetch(path,init)
   if(!response.ok){
@@ -24,26 +34,73 @@ async function json<T>(path:string,init?:RequestInit):Promise<T>{
   }
   return await response.json() as T
 }
-const number=(value:number|undefined|null,digits=4)=>value===undefined||value===null?'—':value.toLocaleString('vi-VN',{maximumFractionDigits:digits})
 const short=(sha?:string|null)=>sha?sha.slice(0,12)+'…':'—'
-const when=(iso?:string|null)=>{if(!iso)return '—';const d=new Date(iso);return Number.isNaN(d.getTime())?iso:d.toLocaleString('vi-VN')}
+const sidDomain=(sid:string)=>sid.includes('-')?sid.slice(0,sid.lastIndexOf('-')):''
+const when=(iso?:string|null)=>{if(!iso)return '—';const d=new Date(iso);return Number.isNaN(d.getTime())?iso:d.toLocaleString('en-US')}
+const num=(value:number)=>value.toLocaleString('en-US')
+
+const PAGE_SIZE=25
+const TRAIN_LABEL='Train and Compare · Q-learning / Dijkstra / Greedy'
+const STATUS_LABEL:Record<PairStatus,string>={reachable:'Reachable',no_path_within_horizon:'No path within H=8',
+  goal_already_satisfied:'Goal already satisfied',inconclusive:'Inconclusive'}
+const STATUS_ACTION:Record<PairStatus,string>={reachable:'Train and Compare',no_path_within_horizon:'View Verification',
+  goal_already_satisfied:'View Goal Membership',inconclusive:'View Search Limit'}
+const FEATURES=[['ALL','All reachable pairs'],['ACL','ACL'],['KERBEROAST','Kerberoast'],['GPO','GPO'],['MIXED','Mixed (2+ techniques)']] as const
+const hasFeature=(row:SurveyPair,feature:string)=>feature==='ALL'||(feature==='MIXED'?row.features.length>=2:row.features.includes(feature))
+const pairKey=(row:{entry:string;target:string})=>`${row.entry}\u0000${row.target}`
+
+/** Read-only explanation of a surveyed pair that is not a path-learning task. Never calls an API. */
+function PairExplanation({pair,maxStates}:{pair:SurveyPair;maxStates?:number}){
+  const heading=pair.status==='no_path_within_horizon'?'Verification: no path within H=8':pair.status==='goal_already_satisfied'?'Goal membership':
+    pair.status==='inconclusive'?'Search limit reached':'Reachable pair'
+  return <section className="notice" data-testid="pair-explanation" aria-label={heading}>
+    <h3 className="font-semibold">{heading}</h3>
+    <div className="dataset-summary-grid mt-2">
+      <div><small>Start</small><strong className="break-all">{pair.entryName}</strong></div>
+      <div><small>Target</small><strong className="break-all">{pair.targetName}</strong></div>
+      <div><small>Horizon</small><strong>H={pair.horizon}</strong></div>
+      <div><small>Status</small><strong>{STATUS_LABEL[pair.status]}</strong></div>
+      <div><small>States searched</small><strong>{pair.searchedStates===null?'—':num(pair.searchedStates)}</strong></div>
+    </div>
+    {pair.status==='no_path_within_horizon'&&<p className="text-sm mt-2">The bounded search finished without finding a valid path from this start to Goal A within {pair.horizon} steps using the modelled techniques. Q-learning is not started for this pair. This result covers only the modelled techniques and the {pair.horizon}-step horizon; it does not establish that the environment is secure against other techniques or longer paths.</p>}
+    {pair.status==='goal_already_satisfied'&&<p className="text-sm mt-2">This start already satisfies Goal A in the initial state, before any step is taken. There is no path to learn, so Q-learning is not started.</p>}
+    {pair.status==='inconclusive'&&<p className="text-sm mt-2">{pair.reasonCode==='state_limit_exceeded'?`The search stopped at the state limit (${maxStates?num(maxStates):'configured'} states)`:'The bounded topology slice could not be built'} before it could decide whether a path exists within H={pair.horizon}. This is neither a path nor a no-path result, so Q-learning is not started.</p>}
+  </section>
+}
 
 export default function GroundedV4Page(){
   const {analysisId}=useParams()
-  const navigate=useNavigate()
   const [dataset,setDataset]=useState('');const [data,setData]=useState<Endpoints|null>(null)
+  const [datasets,setDatasets]=useState<DatasetRow[]>([]);const [file,setFile]=useState<File|null>(null)
   const [entry,setEntry]=useState('');const [target,setTarget]=useState('')
-  const [job,setJob]=useState<Job|null>(null);const [history,setHistory]=useState<Job[]>([])
+  const [selectionMode,setSelectionMode]=useState<SelectionMode>('auto')
+  const [survey,setSurvey]=useState<Survey|null>(null);const [surveyBusy,setSurveyBusy]=useState(false);const [surveyError,setSurveyError]=useState('')
+  const [autoCandidate,setAutoCandidate]=useState<SurveyCandidate|null>(null);const [pairQuery,setPairQuery]=useState('');const [featureFilter,setFeatureFilter]=useState('ALL')
+  const [pairTarget,setPairTarget]=useState('');const [statusFilter,setStatusFilter]=useState<'ALL'|PairStatus>('ALL');const [page,setPage]=useState(0)
+  const [explained,setExplained]=useState<SurveyPair|null>(null)
+  const [job,setJob]=useState<Job|null>(null);const [trashed,setTrashed]=useState<TrashedDataset|null>(null)
   const [graph,setGraph]=useState<DemoGraph|null>(null);const [graphError,setGraphError]=useState('')
   const [overlayKey,setOverlayKey]=useState('witness')
   const [busy,setBusy]=useState(false);const [error,setError]=useState('');const generation=useRef(0)
-  const refresh=useCallback(async()=>{
-    try{const result=await json<{analyses?:Job[]}>(`${api}/history/list`);setHistory(Array.isArray(result.analyses)?result.analyses:[])}catch{/* History can load later. */}
+  const refreshDatasets=useCallback(async()=>{
+    const result=await json<{datasets?:DatasetRow[]}>(`${api}/datasets`)
+    setDatasets(Array.isArray(result.datasets)?result.datasets:[])
+  },[])
+  const loadSurvey=useCallback(async(id:string,current:number)=>{
+    setSurvey(null);setAutoCandidate(null);setSurveyError('');setSurveyBusy(true)
+    setPairQuery('');setPairTarget('');setStatusFilter('ALL');setFeatureFilter('ALL');setPage(0);setExplained(null)
+    try{
+      const value=await json<Survey>(`${api}/datasets/${encodeURIComponent(id)}/survey`)
+      if(current===generation.current){setSurvey(value);setAutoCandidate(value.recommended)}
+    }catch(e){if(current===generation.current)setSurveyError(e instanceof Error?e.message:String(e))}
+    finally{if(current===generation.current)setSurveyBusy(false)}
   },[])
   useEffect(()=>{
     let alive=true
-    void json<{analyses?:Job[]}>(`${api}/history/list`).then(result=>{if(alive)setHistory(Array.isArray(result.analyses)?result.analyses:[])}).catch(()=>{})
-    return ()=>{alive=false}
+    void json<{datasets?:DatasetRow[]}>(`${api}/datasets`).then(result=>{
+      if(alive)setDatasets(Array.isArray(result.datasets)?result.datasets:[])
+    }).catch(()=>{})
+    return()=>{alive=false}
   },[])
   // Opening /grounded/:analysisId always fetches that exact analysis by id (works after a restart).
   useEffect(()=>{
@@ -60,11 +117,10 @@ export default function GroundedV4Page(){
       void json<Job>(`${api}/${encodeURIComponent(job.analysisId)}`).then(next=>{
         if(!alive)return
         setJob(next)
-        if(!['queued','running'].includes(next.status))void refresh()
       }).catch(e=>{if(alive)setError(String(e))})
     },1000)
     return ()=>{alive=false;window.clearInterval(timer)}
-  },[job,refresh])
+  },[job])
   const completedId=job?.status==='completed'?job.analysisId:''
   useEffect(()=>{
     if(!completedId)return
@@ -73,83 +129,207 @@ export default function GroundedV4Page(){
       .catch(e=>{if(alive){setGraph(null);setGraphError(e instanceof Error?e.message:String(e))}})
     return ()=>{alive=false}
   },[completedId])
-  const upload=async(file:File|undefined)=>{
+  const upload=async()=>{
     if(!file)return
     const current=++generation.current
     setDataset('');setData(null);setEntry('');setTarget('');setJob(null);setGraph(null);setError('');setBusy(true)
     try{
-      const admitted=await json<{datasetId:string}>(`${api}/upload`,{method:'POST',headers:{'Content-Type':'application/zip'},body:file})
+      const admitted=await json<{datasetId:string}>(`${api}/upload`,{method:'POST',headers:{'Content-Type':'application/zip','X-Upload-Filename':encodeURIComponent(file.name)},body:file})
       const endpoints=await json<Endpoints>(`${api}/datasets/${encodeURIComponent(admitted.datasetId)}/endpoints`)
       if(current!==generation.current)return
-      setDataset(admitted.datasetId);setData(endpoints)
+      setDataset(admitted.datasetId);setData(endpoints);setFile(null);void refreshDatasets().catch(()=>{});void loadSurvey(admitted.datasetId,current)
     }catch(e){if(current===generation.current)setError(e instanceof Error?e.message:String(e))}
     finally{if(current===generation.current)setBusy(false)}
   }
-  const start=async()=>{
+  const selectDataset=async(id:string)=>{
+    const current=++generation.current
+    setBusy(true);setError('');setJob(null);setGraph(null);setEntry('');setTarget('')
+    try{
+      const endpoints=await json<Endpoints>(`${api}/datasets/${encodeURIComponent(id)}/endpoints`)
+      if(current===generation.current){setDataset(id);setData(endpoints);void loadSurvey(id,current)}
+    }catch(e){if(current===generation.current)setError(e instanceof Error?e.message:String(e))}
+    finally{if(current===generation.current)setBusy(false)}
+  }
+  const deleteDataset=async(item:DatasetRow)=>{
+    const name=item.sourceZipName??`Dataset ${short(item.datasetId)}`
+    if(!window.confirm(`Move “${name}” to trash?\nCompleted analysis results will be preserved.`))return
     setBusy(true);setError('')
     try{
-      const result=await json<Job>(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({datasetId:dataset,entry,target})})
-      setGraph(null);setJob(result);void refresh()
+      const result=await json<{transactionId:string}>(`${api}/datasets/${encodeURIComponent(item.datasetId)}`,{method:'DELETE'})
+      setDatasets(current=>current.filter(row=>row.datasetId!==item.datasetId))
+      if(dataset===item.datasetId){setDataset('');setData(null);setSurvey(null);setAutoCandidate(null);setEntry('');setTarget('')}
+      setTrashed({datasetId:item.datasetId,transactionId:result.transactionId,name})
     }catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}
   }
-  const open=(id:string)=>{setGraph(null);setOverlayKey('witness');navigate(`/grounded/${id}`)}
+  const restoreDataset=async()=>{
+    if(!trashed)return
+    setBusy(true);setError('')
+    try{
+      await json(`${api}/datasets/trash/${encodeURIComponent(trashed.transactionId)}/restore`,{method:'POST'})
+      setTrashed(null);await refreshDatasets()
+    }catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}
+  }
+  const drop=(event:DragEvent<HTMLDivElement>)=>{event.preventDefault();const next=event.dataTransfer.files[0];if(next)setFile(next)}
+  /** Starts a deep analysis. Only ever called for a pair the survey reports as reachable; the backend re-checks and refuses
+   *  (409 task_not_trainable) any pair without a witness of length >= 1, so a wrong call never trains. */
+  const start=async(pair:{entry:string;target:string},mode:SelectionMode)=>{
+    if(!pair.entry||!pair.target)return
+    setBusy(true);setError('');setExplained(null)
+    try{
+      const result=await json<Job>(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({datasetId:dataset,entry:pair.entry,target:pair.target,selectionMode:mode,
+        selectionProfile:mode==='auto'?autoCandidate?.profile:(survey?.candidates.find(row=>row.entry===pair.entry&&row.target===pair.target)?.profile??null),selectorVersion:survey?.selectorVersion??null})})
+      setGraph(null);setJob(result)
+    }catch(e){
+      const message=e instanceof Error?e.message:String(e)
+      let refused:string|null=null
+      try{const detail=(JSON.parse(message) as {detail?:{code?:string;taskStatus?:PairStatus;horizon?:number}}).detail
+        if(detail?.code==='task_not_trainable'&&detail.taskStatus)refused=`Training not started: the backend reports this pair as “${STATUS_LABEL[detail.taskStatus]??detail.taskStatus}” (H=${detail.horizon??8}).`}catch{/* not JSON */}
+      setError(refused??message)
+    }finally{setBusy(false)}
+  }
+  const act=(pair:SurveyPair)=>{
+    if(pair.status==='reachable'){setEntry(pair.entry);setTarget(pair.target);void start(pair,'manual')}
+    else setExplained(pair)
+  }
   const label=(id:string)=>data?.nodes.find(n=>n.id===id)?.name ?? graph?.nodes.find(n=>n.id===id)?.name ?? id
   const result=job?.result
   const overlays=useMemo(()=>graph?overlaysFor(graph):[],[graph])
   const overlay=overlays.find(o=>o.key===overlayKey) ?? overlays[0]
-  return <main className="max-w-6xl mx-auto p-4 sm:p-6 space-y-5">
-    <div className="flex flex-wrap items-center gap-2">
-      <h1 className="text-2xl font-semibold">Phân tích ZIP với Goal A v4</h1>
-      <span data-testid="demo-badge" style={{padding:'3px 10px',borderRadius:999,fontSize:12,fontWeight:700,background:'#c2410c22',color:'#c2410c',border:'1px solid #ea580c55'}}>DEMO MODE · Kết quả từ dataset upload — không thuộc bộ 615 lượt</span>
-    </div>
-    <p>Uploaded dataset result · kết quả một task. Không nhập kết quả demo vào nghiên cứu. <Link to="/rl-final-results" className="underline">Xem kết quả nghiên cứu đã khóa</Link> · <Link to="/archive/grounded" className="underline">Grounded lịch sử</Link></p>
-    <label className="block">ZIP SharpHound <input aria-label="ZIP SharpHound" type="file" accept=".zip,application/zip" onChange={e=>void upload(e.target.files?.[0])}/></label>
-    {busy && <p role="status">Đang xử lý…</p>}
-    {error && <p role="alert" className="break-all">{error}</p>}
-    {dataset && <section className="space-y-2"><p className="break-all">Dataset SHA-256: {dataset}</p>
-      <p>Graph: {Object.entries(data?.counts??{}).map(([key,count])=>`${key}: ${count}`).join(' · ')}</p>
-      <label className="block">Start <select aria-label="Start" value={entry} onChange={e=>setEntry(e.target.value)}><option value="">Chọn start</option>{data?.entries.map(id=><option key={id} value={id}>{label(id)}</option>)}</select></label>
-      <label className="block">Domain Admins target <select aria-label="Domain Admins target" value={target} onChange={e=>setTarget(e.target.value)}><option value="">Chọn target</option>{data?.targets.map(id=><option key={id} value={id}>{label(id)}</option>)}</select></label>
-      <button type="button" disabled={busy || !entry || !target} onClick={()=>void start()}>Chạy phân tích</button>
-    </section>}
-    {job && <section className="space-y-3" data-testid="demo-result"><h2 className="text-xl font-semibold">Task {job.analysisId}</h2>
-      <p role="status">{job.status} {job.progress?.stage ? `· ${job.progress.stage}` : ''} {job.cache ? `· cache ${job.cache}` : ''}</p>
-      {job.task && <p className="text-sm break-all" data-testid="task-identity">Dataset {short(job.task.datasetSha256)} · {job.task.entryName ?? job.task.entry} → {job.task.targetName ?? job.task.target} · bắt đầu {when(job.task.started)}</p>}
-      {job.error && <p role="alert">{job.error.message??job.error.code}</p>}
-      {result?.status==='no_path_within_horizon' && <p>Không có đường trong horizon đã kiểm tra.</p>}
-      {result?.status==='goal_at_start' && <p>Goal đã đạt tại trạng thái đầu.</p>}
-      {result?.status==='complete' && <>
-        <p>d*: {result.d_star} · horizon: {result.horizon} · witness replay: {result.full_witness_replay?'đạt':'chưa đạt'} · model {result.model_version}</p>
-        <div className="overflow-x-auto"><table className="text-sm"><caption className="text-left text-xs">Expected return (đơn vị reward, không phải xác suất); P(goal), P(detected) là xác suất.</caption>
-          <thead><tr><th className="pr-3 text-left">Phương pháp</th><th className="pr-3">Expected return</th><th className="pr-3">P(goal)</th><th className="pr-3">P(detected)</th><th>Số hành động kỳ vọng</th></tr></thead>
-          <tbody>{METHODS.map(name=>{const m=result.metrics?.[name];return <tr key={name}><th className="pr-3 text-left">{METHOD_LABEL[name]}</th><td className="pr-3">{number(m?.return)}</td><td className="pr-3">{number(m?.p_goal)}</td><td className="pr-3">{number(m?.p_detected)}</td><td>{number(m?.expected_real_actions)}</td></tr>})}</tbody></table></div>
-
-        <h3 className="font-semibold">Đồ thị task</h3>
-        {graphError && <p role="alert" className="text-sm break-all">Không tải được đồ thị: {graphError}</p>}
-        {graph && overlay && <>
-          <label className="block text-sm">Lớp hiển thị <select aria-label="Lớp hiển thị" value={overlay.key} onChange={e=>setOverlayKey(e.target.value)}>
-            {overlays.map(o=><option key={o.key} value={o.key}>{o.label}</option>)}</select></label>
-          <V4DemoGraph graph={graph} overlay={overlay}/>
-          <p className="text-xs" data-testid="policy-trace-note">Đường đi theo policy của Q-learning / DP / Greedy: không vẽ — {graph.policyTraces.reason}</p>
-          {overlay.ids.length>0 && <div data-testid="overlay-list"><h4 className="text-sm font-semibold">{overlay.label}</h4>
-            <ol className="text-sm list-decimal pl-5">{overlay.ids.map(id=>{const e=graph.edges.find(x=>x.id===id);return <li key={id}>{e?.type}: {label(e?.source ?? '')} → {e?.scope_path?.length?e.scope_path.map(label).join(' → ')+' → ':''}{label(e?.target ?? '')} ({e?.capability})</li>})}</ol></div>}
-        </>}
-
-        <h3 className="font-semibold">Cạnh chọn gỡ theo occupancy và tác động mô phỏng</h3>
-        <div className="overflow-x-auto"><table className="text-sm" data-testid="remediation-table"><thead><tr><th className="pr-3 text-left">Phương pháp</th><th className="pr-3">Số cạnh gỡ</th><th className="pr-3">ΔV</th><th className="pr-3">ΔP(goal)</th><th className="pr-3">ΔP(detected)</th><th>Còn tới goal trong H</th></tr></thead>
-          <tbody>{METHODS.filter(m=>result.remediation?.[m]).map(m=>{const r=result.remediation![m];return <tr key={m}><th className="pr-3 text-left">{METHOD_LABEL[m]}</th><td className="pr-3">{r.removed.length}</td><td className="pr-3">{number(r.delta_V)}</td><td className="pr-3">{number(r.delta_P_goal)}</td><td className="pr-3">{number(r.delta_P_detected)}</td><td>{r.bounded_reachable===undefined?'—':r.bounded_reachable?'còn':'không còn'}</td></tr>})}</tbody></table></div>
-        <p className="text-xs">Occupancy = tần suất policy của phương pháp thử cạnh; cạnh chọn gỡ là top-occupancy. ΔV/ΔP = tác động mô phỏng sau khi gỡ (đánh giá bằng DP). “Còn tới goal trong H” = reachability sau khi gỡ.</p>
-        <p>Q SHA-256: <span className="break-all">{result.q_sha256}</span></p>
-        <p>{(['json','csv','md'] as const).map(format=><a className="mr-3 underline" key={format} href={`${api}/${job.analysisId}/export?format=${format}`}>Export {format.toUpperCase()}</a>)}</p>
-      </>}
-    </section>}
-    <section><h2 className="text-xl font-semibold">Lịch sử upload</h2>
-      {history.length===0?<p>Chưa có task.</p>:<div className="overflow-x-auto"><table className="text-sm" data-testid="history-table"><thead><tr><th className="pr-3 text-left">Thời điểm</th><th className="pr-3 text-left">Dataset</th><th className="pr-3 text-left">Start → target</th><th className="pr-3 text-left">Trạng thái</th><th></th></tr></thead>
-        <tbody>{history.map(row=><tr key={row.analysisId} data-analysis={row.analysisId}>
-          <td className="pr-3 whitespace-nowrap">{when(row.task?.started)}</td><td className="pr-3"><code>{short(row.task?.datasetSha256)}</code></td>
-          <td className="pr-3">{row.task?.entryName ?? row.task?.entry ?? '—'} → {row.task?.targetName ?? row.task?.target ?? '—'}</td>
-          <td className="pr-3">{row.status}{row.cache?` · cache ${row.cache}`:''}</td>
-          <td><button type="button" onClick={()=>open(row.analysisId)}>Mở {row.analysisId}</button></td></tr>)}</tbody></table></div>}
+  const pairs=useMemo(()=>survey?.pairs??[],[survey])
+  const pairIndex=useMemo(()=>new Map(pairs.map(row=>[pairKey(row),row])),[pairs])
+  const pairTargets=useMemo(()=>[...new Map(pairs.map(row=>[row.target,row.targetName])).entries()],[pairs])
+  const anyReachable=pairs.some(row=>row.status==='reachable')
+  const query=pairQuery.trim().toLocaleLowerCase('en-US')
+  const filteredPairs=pairs.filter(row=>(statusFilter==='ALL'||row.status===statusFilter)&&(!pairTarget||row.target===pairTarget)&&
+    (featureFilter==='ALL'||(row.status==='reachable'&&hasFeature(row,featureFilter)))&&
+    (!query||`${row.entryName} ${row.entry} ${row.targetName} ${row.target}`.toLocaleLowerCase('en-US').includes(query)))
+  const pageCount=Math.max(1,Math.ceil(filteredPairs.length/PAGE_SIZE));const currentPage=Math.min(page,pageCount-1)
+  const pageRows=filteredPairs.slice(currentPage*PAGE_SIZE,(currentPage+1)*PAGE_SIZE)
+  const advancedPair=entry&&target?pairIndex.get(pairKey({entry,target}))??null:null
+  const summary=survey?.summary
+  const eligible=summary?(summary.eligiblePairs??summary.sameDomainPairs):0
+  const notSurveyed=summary?(summary.notSurveyedPairs??0):0
+  const incomplete=!!summary&&(summary.inconclusivePairs>0||notSurveyed>0)
+  const noModelledPath=!!survey&&!!summary&&summary.reachablePairs===0&&!incomplete
+  return <main className="workspace space-y-6">
+    <header className="page-heading"><div><p className="eyebrow">GOAL A V4 · FULL PROFILE</p>
+      <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-bold mt-2">Goal A v4 Data &amp; Analysis</h1></div>
+      <Link to="/rl-final-results" className="underline text-sm">Research Results</Link></div></header>
+    <section className="detail-card space-y-4" aria-label="Upload SharpHound">
+      <h2 className="font-semibold">Upload SharpHound Dataset</h2>
+      <div className="upload-dropzone" onDragOver={event=>event.preventDefault()} onDrop={drop}>
+        <UploadCloud size={30}/><strong>Drop SharpHound ZIP here</strong>
+        <label className="secondary-button">Choose ZIP<input className="sr-only" aria-label="ZIP SharpHound" type="file" accept=".zip,application/zip" onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
+      </div>
+      {file&&<div className="file-summary"><FileArchive size={20}/><div><strong>{file.name}</strong><small>{(file.size/1024/1024).toFixed(2)} MiB</small></div></div>}
+      <button className="primary-button" type="button" disabled={busy||!file} onClick={()=>void upload()}>{busy?'Uploading…':'Upload & Validate'}</button>
     </section>
+    {busy && <p role="status">Processing…</p>}
+    {error && <p role="alert" className="break-all">{error}</p>}
+    {trashed&&<div className="notice flex items-center justify-between gap-3" role="status" data-testid="v4-trash-notice"><strong>“{trashed.name}” moved to trash.</strong><button type="button" className="secondary-button" onClick={()=>void restoreDataset()}><Undo2 size={14}/> Restore</button></div>}
+    <section className="detail-card space-y-4"><div className="flex gap-2 items-center"><Database size={19}/><h2 className="font-semibold">Goal A v4 Datasets</h2></div>
+      {datasets.length===0?<h3 className="font-medium">No uploaded datasets</h3>:<div className="registered-datasets-list divide-y divide-border border border-border rounded-md overflow-hidden bg-surface max-h-60 overflow-y-auto">
+        {datasets.map(item=><div key={item.datasetId} className={`flex items-center justify-between p-3 text-xs ${dataset===item.datasetId?'bg-primary/10 font-medium':''}`}>
+          <div className="min-w-0"><strong className="block truncate">{item.sourceZipName??`Dataset ${short(item.datasetId)}`}</strong><span className="text-neutral">{Object.values(item.counts).reduce((sum,count)=>sum+count,0)} object · SHA {short(item.datasetSha256)}</span></div>
+          <div className="inline-actions">{dataset===item.datasetId?<span className="contract-badge controlled">Selected</span>:<button className="secondary-button" type="button" onClick={()=>void selectDataset(item.datasetId)}>Select</button>}
+            <button className="secondary-button" type="button" aria-label={`Delete ${item.sourceZipName??item.datasetId}`} onClick={()=>void deleteDataset(item)}><Trash2 size={14}/> Delete</button></div>
+        </div>)}</div>}
+      {dataset&&<div className="dataset-summary-grid"><div><small>Dataset SHA-256</small><strong>{short(dataset)}</strong></div>{Object.entries(data?.counts??{}).map(([key,count])=><div key={key}><small>{key}</small><strong>{count}</strong></div>)}</div>}
+      {dataset&&data&&<div className={`notice ${data.entries.length&&data.targets.length?'success':'warning'}`}>
+        <strong>{data.entries.length&&data.targets.length?'Ready for Goal A v4 Analysis':'No Valid Goal A Tasks'}</strong>
+      </div>}
+    </section>
+    {dataset && <section className="detail-card space-y-4"><div><p className="eyebrow">STEP 2 · TASK SURVEY</p><h2 className="font-semibold mt-2">Goal A v4 Task Selection</h2></div>
+      {surveyBusy&&<p role="status">Surveying Goal A v4 topology…</p>}
+      {surveyError&&<p role="alert" className="run-error">Task survey failed: {surveyError}</p>}
+      {survey&&<>
+        <div className="dataset-summary-grid" data-testid="survey-summary">
+          <div><small>Eligible pairs</small><strong>{num(eligible)}</strong></div>
+          <div><small>Pairs checked</small><strong>{num(survey.summary.visitedPairs)}</strong></div>
+          <div><small>Reachable · H=8</small><strong>{num(survey.summary.reachablePairs)}</strong></div>
+          <div><small>No path within H=8</small><strong>{num(survey.summary.noPathPairs)}</strong></div>
+          <div><small>Goal already satisfied</small><strong>{num(survey.summary.goalAtStartPairs)}</strong></div>
+          <div><small>Inconclusive</small><strong>{num(survey.summary.inconclusivePairs)}</strong></div>
+          {notSurveyed>0&&<div><small>Not surveyed</small><strong>{num(notSurveyed)}</strong></div>}
+        </div>
+        <div className={`notice ${survey.summary.coverageComplete?'success':'warning'}`}>
+          <strong>{survey.summary.coverageComplete?'Full Same-domain Coverage':'Partial Coverage'}</strong>
+          {!survey.summary.coverageComplete&&<p className="text-sm mt-1">{num(notSurveyed)} of {num(eligible)} eligible pair(s) were not surveyed because the survey stops at {num(survey.summary.limits?.maxPairs??survey.summary.visitedPairs)} pairs. Their status is unknown.</p>}
+        </div>
+        {(survey.topologyWarnings?.length??0)>0&&<details className="notice warning" data-testid="topology-warnings">
+          <summary><strong>Incomplete topology in the archive: {survey.topologyWarnings!.length} container reference(s) ignored</strong></summary>
+          <p className="text-sm mt-1">SharpHound exported these containers with a parent that is not in the ZIP. The missing containment link is left out; no node or edge is invented, and the ZIP is unchanged.</p>
+          <ul className="text-xs list-disc pl-5 mt-1">{survey.topologyWarnings!.map(w=><li key={w.objectIdentifier}>{w.objectName??w.objectIdentifier} → missing {w.parentType} parent <code>{w.parentIdentifier}</code></li>)}</ul>
+        </details>}
+        <div className="notice"><strong>Deep Analysis Contract</strong><div>{survey.contract.modelVersion} · {survey.contract.profile} · {survey.contract.reward} · H={survey.contract.horizon} · {survey.contract.episodes.toLocaleString('en-US')} episodes · {short(survey.contract.configSha256)}</div></div>
+      </>}
+      <fieldset className="space-y-3" data-testid="v4-task-selector"><legend>Task Selection Mode</legend>
+        <div className="task-mode-options">
+          <label><input type="radio" name="v4-task-mode" checked={selectionMode==='auto'} onChange={()=>setSelectionMode('auto')}/> Automatic</label>
+          <label><input type="radio" name="v4-task-mode" checked={selectionMode==='manual'} onChange={()=>setSelectionMode('manual')}/> Manual</label>
+        </div>
+        {selectionMode==='auto'?<div className="space-y-3">
+          {(survey?.representatives.length??0)>0&&<>
+            <div className="grid gap-3 md:grid-cols-2" data-testid="auto-recommendations">{survey!.representatives.map(row=>
+              <label key={`${row.profile}:${row.entry}:${row.target}`} className={`notice cursor-pointer ${autoCandidate?.entry===row.entry&&autoCandidate?.target===row.target&&autoCandidate?.profile===row.profile?'success':''}`}>
+                <input type="radio" name="v4-auto-candidate" checked={autoCandidate?.entry===row.entry&&autoCandidate?.target===row.target&&autoCandidate?.profile===row.profile} onChange={()=>setAutoCandidate(row)}/>
+                <strong className="ml-2">{row.profile.replace('_PROFILE','')}</strong><span className="block text-sm mt-1 break-all">{row.entryName} → {row.targetName}</span>
+                <small className="block text-neutral break-words">d* {row.dStar} · {row.actionTypes.join(' → ')}</small>
+              </label>)}</div>
+            <p className="text-xs text-neutral" data-testid="auto-contract-note">Train and Compare runs one deep analysis with {survey!.contract.profile}, C5, H={survey!.contract.horizon} and {survey!.contract.episodes.toLocaleString('en-US')} episodes, then evaluates Q-learning, Dijkstra, Greedy and DP. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the {survey!.contract.profile} of the deep analysis.</p>
+          </>}
+          {noModelledPath&&<section className="notice" data-testid="no-modelled-path">
+            <h3 className="text-lg font-semibold">No modelled path to Goal A found within H={survey!.horizon}</h3>
+            <p className="text-sm mt-1">The survey completed for all eligible same-domain pairs. No valid path to Goal A was found within the modelled techniques and the {survey!.horizon}-step horizon. This does not establish that the AD environment is secure against techniques outside this model.</p>
+            <div className="dataset-summary-grid mt-2"><div><small>Eligible pairs</small><strong>{num(eligible)}</strong></div>
+              <div><small>Pairs checked</small><strong>{num(summary!.visitedPairs)}</strong></div>
+              <div><small>No path within H={survey!.horizon}</small><strong>{num(summary!.noPathPairs)}</strong></div>
+              <div><small>Goal already satisfied</small><strong>{num(summary!.goalAtStartPairs)}</strong></div>
+              <div><small>Inconclusive</small><strong>{num(summary!.inconclusivePairs)}</strong></div>
+              <div><small>Coverage</small><strong>{summary!.coverageComplete?'Complete':'Partial'}</strong></div></div>
+            <p className="text-sm mt-2">Q-learning is not started because no surveyed pair requires and supports a path-learning task.</p>
+            <p className="text-xs text-neutral mt-1">“Goal already satisfied” means the start already meets Goal A in its initial state. Manual mode lists every surveyed pair with its verification.</p>
+          </section>}
+          {survey&&incomplete&&<div className="notice warning" data-testid="survey-incomplete"><strong>Survey incomplete: one or more pairs remain inconclusive</strong>
+            <p className="text-sm mt-1">{num(summary!.inconclusivePairs)} surveyed pair(s) are inconclusive at the search limit of {num(summary!.limits?.maxStates??0)} states{notSurveyed>0?` and ${num(notSurveyed)} pair(s) were not surveyed (limit ${num(summary!.limits?.maxPairs??0)} pairs)`:''}. No conclusion about missing paths is drawn for the dataset, and no task is chosen from an inconclusive pair.</p></div>}
+          <button className="primary-button" type="button" data-testid="auto-train" disabled={busy||surveyBusy||!autoCandidate} onClick={()=>{if(autoCandidate)void start(autoCandidate,'auto')}}>{autoCandidate?TRAIN_LABEL:'No reachable task available'}</button>
+        </div>:<div className="space-y-3">
+          <div className="scenario-grid">
+            <label>Search<input className="block w-full" type="search" aria-label="Pair search" value={pairQuery} onChange={e=>{setPairQuery(e.target.value);setPage(0)}} placeholder="Name or SID"/></label>
+            <label>Target<select aria-label="Target filter" value={pairTarget} onChange={e=>{setPairTarget(e.target.value);setPage(0)}}><option value="">All targets</option>{pairTargets.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
+            <label>Status<select aria-label="Status filter" value={statusFilter} onChange={e=>{setStatusFilter(e.target.value as 'ALL'|PairStatus);setPage(0)}}><option value="ALL">All</option>{(Object.keys(STATUS_LABEL) as PairStatus[]).map(value=><option key={value} value={value}>{STATUS_LABEL[value]}</option>)}</select></label>
+            <label>Reachable-path feature filter<select aria-label="Reachable-path feature filter" value={anyReachable?featureFilter:'ALL'} disabled={!anyReachable} aria-describedby="feature-filter-note" onChange={e=>{setFeatureFilter(e.target.value);setPage(0)}}>{FEATURES.map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>
+          </div>
+          <p id="feature-filter-note" className="text-xs text-neutral">{anyReachable?'Filters reachable pairs by the techniques in their selector witness. It does not change the deep analysis, which always uses FULL_PROFILE.':'Feature filter disabled: the survey found no reachable pair.'}</p>
+          <p className="text-sm" role="status" data-testid="pair-page-status">{filteredPairs.length===0?`0 of ${num(pairs.length)} surveyed pairs match`:`Showing ${num(currentPage*PAGE_SIZE+1)}–${num(currentPage*PAGE_SIZE+pageRows.length)} of ${num(filteredPairs.length)} pairs · page ${currentPage+1} of ${pageCount}`}</p>
+          <ul className="pair-list" data-testid="pair-list">{pageRows.map(row=><li key={pairKey(row)} className="pair-row" data-status={row.status}>
+            <div className="min-w-0"><strong className="block break-all">{row.entryName}</strong><span className="block text-xs break-all">→ {row.targetName}</span>
+              <small className="block text-neutral break-words">{STATUS_LABEL[row.status]}{row.dStar!==null&&row.status==='reachable'?` · d* ${row.dStar}`:''}{row.searchedStates!==null?` · ${num(row.searchedStates)} state(s) searched`:''}{row.actionTypes.length?` · ${row.actionTypes.join(' → ')}`:''}{row.features.length?` · ${row.features.join(' + ')}`:''}</small></div>
+            <button type="button" className={row.status==='reachable'?'primary-button':'secondary-button'} disabled={busy} aria-label={`${STATUS_ACTION[row.status]}: ${row.entryName} → ${row.targetName}`} onClick={()=>act(row)}>{STATUS_ACTION[row.status]}</button>
+          </li>)}</ul>
+          {pageCount>1&&<div className="inline-actions" data-testid="pair-pagination"><button type="button" className="secondary-button" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><button type="button" className="secondary-button" disabled={currentPage>=pageCount-1} onClick={()=>setPage(currentPage+1)}>Next</button></div>}
+          {explained&&<PairExplanation pair={explained} maxStates={summary?.limits?.maxStates}/>}
+          <details><summary>Advanced start/target selection</summary><div className="scenario-grid mt-3"><label>Start<select aria-label="Start" value={entry} onChange={e=>setEntry(e.target.value)}><option value="">Select Start</option>{data?.entries.filter(id=>!target||sidDomain(id)===sidDomain(target)).map(id=><option key={id} value={id}>{label(id)}</option>)}</select></label>
+            <label>Target<select aria-label="Advanced target" value={target} onChange={e=>setTarget(e.target.value)}><option value="">Select Target</option>{data?.targets.map(id=><option key={id} value={id}>{label(id)}</option>)}</select></label></div>
+            {entry&&target&&<div className="mt-3 space-y-2" data-testid="advanced-pair-status">
+              <div className="notice"><strong className="break-all">{label(entry)} → {label(target)}</strong>
+                <p className="text-sm mt-1">{advancedPair?`Survey status: ${STATUS_LABEL[advancedPair.status]}${advancedPair.status==='reachable'&&advancedPair.dStar!==null?` · d* ${advancedPair.dStar}`:''}`:'This pair has not been surveyed yet.'}</p>
+                {!advancedPair&&<p className="text-xs text-neutral mt-1">Only pairs with a surveyed reachable status can be trained.</p>}</div>
+              {advancedPair&&<button type="button" className={advancedPair.status==='reachable'?'primary-button':'secondary-button'} disabled={busy} onClick={()=>act(advancedPair)}>{advancedPair.status==='reachable'?TRAIN_LABEL:STATUS_ACTION[advancedPair.status]}</button>}
+            </div>}
+          </details>
+        </div>}
+      </fieldset>
+    </section>}
+    {job && <section className="detail-card space-y-3" data-testid="demo-result"><p className="eyebrow">STEP 3 · V4 RESULTS</p><h2 className="text-xl font-semibold break-all">Task {job.analysisId}</h2>
+      <p role="status">{job.status} {job.progress?.stage ? `· ${job.progress.stage}` : ''} {job.cache ? `· cache ${job.cache}` : ''}</p>
+      {job.task && <div className="break-all" data-testid="task-identity">Dataset {short(job.task.datasetSha256)} · {job.task.entryName ?? job.task.entry} → {job.task.targetName ?? job.task.target} · {when(job.task.started)}</div>}
+      {job.task&&<div className="dataset-summary-grid" data-testid="runtime-contract"><div><small>Selection</small><strong>{job.task.selectionMode==='auto'?'Automatic':'Manual'}</strong></div><div><small>Selector Profile</small><strong>{job.task.selectionProfile?.replace('_PROFILE','')??'—'}</strong></div><div><small>Analysis Profile</small><strong>{job.task.profile??'FULL_PROFILE'}</strong></div><div><small>Reward</small><strong>C5 Frozen</strong></div></div>}
+      {job.error && <p role="alert">{job.error.message??job.error.code}</p>}
+      {result?.status==='no_path_within_horizon' && <div className="notice" data-testid="pair-no-path"><h3 className="font-semibold">No path within H=8 for this pair</h3><p className="text-sm mt-1">This stored analysis found no valid path from this start to Goal A within the modelled techniques and the 8-step horizon, so Q-learning was not trained. It does not establish that the environment is secure against techniques outside this model.</p></div>}
+      {result?.status==='goal_at_start' && <div className="notice" data-testid="pair-goal-satisfied"><h3 className="font-semibold">Goal already satisfied at the initial state</h3><p className="text-sm mt-1">The start already meets Goal A before any step, so Q-learning was not trained.</p></div>}
+      {result?.status==='complete' && <V4ResultTabs analysisId={job.analysisId} result={result} task={job.task} graph={graph} graphError={graphError}
+        overlays={overlays} overlay={overlay} onOverlay={setOverlayKey} label={label} exportBase={api}/>}
+    </section>}
   </main>
 }

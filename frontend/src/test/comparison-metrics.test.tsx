@@ -28,8 +28,8 @@ const real = () => ({
 })
 const open = (methods:Record<string,unknown>) => {
   render(<DisplayModeProvider><UnifiedResultView result={result(methods)}/></DisplayModeProvider>)
-  fireEvent.click(screen.getByRole('tab',{name:'So sánh'}))
-  return screen.getByRole('table',{name:'So sánh phương pháp'})
+  fireEvent.click(screen.getByRole('tab',{name:'Comparison'}))
+  return screen.getByRole('table',{name:'Method Comparison'})
 }
 const column = (table:HTMLElement,header:RegExp) =>
   within(table).getAllByRole('columnheader').findIndex(th=>header.test(th.textContent??''))
@@ -39,21 +39,21 @@ beforeEach(()=>localStorage.clear())
 
 it('shows the four added metrics with their direction',()=>{
   const table = open(real())
-  for (const header of [/Khoảng cách tới DP ↓/,/Bị chặn ↓/,/Phát hiện \(mô hình\) ↓/,/Số bước kỳ vọng ↓/,/Expected return ↑/,/Thành công ↑/])
+  for (const header of [/Gap to DP ↓/,/Blocked ↓/,/Modeled Detections ↓/,/Expected Steps ↓/,/Expected Return ↑/,/Success ↑/])
     expect(column(table,header)).toBeGreaterThan(-1)
-  expect(screen.getByTestId('metric-legend')).toHaveTextContent('không tính DP oracle')
+  expect(screen.getByTestId('metric-legend')).toHaveTextContent('the DP oracle is excluded')
 })
 
 it('marks Q-learning best where it leads: return, success, gap to DP, blocked probability',()=>{
   const table = open(real())
-  for (const header of [/Expected return/,/Thành công/,/Khoảng cách tới DP/,/Bị chặn/])
+  for (const header of [/Expected Return/,/Success/,/Gap to DP/,/Blocked/])
     expect(cellOf(table,'q_learning',header)).toHaveAttribute('data-best','true')
-  expect(cellOf(table,'q_learning',/Khoảng cách tới DP/)).toHaveTextContent('0,701')
+  expect(cellOf(table,'q_learning',/Gap to DP/)).toHaveTextContent('0,701')
 })
 
 it('does not hide the metrics where a baseline leads: detections and expected steps go to Dijkstra',()=>{
   const table = open(real())
-  for (const header of [/Phát hiện/,/Số bước kỳ vọng/]) {
+  for (const header of [/Modeled Detections/,/Expected Steps/]) {
     expect(cellOf(table,'q_learning',header)).not.toHaveAttribute('data-best')
     expect(cellOf(table,'dijkstra',header)).toHaveAttribute('data-best','true')
   }
@@ -62,8 +62,8 @@ it('does not hide the metrics where a baseline leads: detections and expected st
 it('has no role/objective columns; only the DP oracle carries a role badge',()=>{
   const table = open(real())
   const headers = within(table).getAllByRole('columnheader').map(th=>th.textContent)
-  expect(headers).not.toContain('Vai trò')
-  expect(headers).not.toContain('Mục tiêu')
+  expect(headers).not.toContain('Role')
+  expect(headers).not.toContain('Objective')
   expect(within(table).getByText('exact_dp').closest('td')).toHaveTextContent(/Oracle/)
   expect(within(table).getByText('q_learning').closest('td')).not.toHaveTextContent(/Learner|Baseline/)
 })
@@ -72,19 +72,19 @@ it('never marks the DP oracle as best and has no gap to itself',()=>{
   const table = open(real())
   const row = within(table).getByText('exact_dp').closest('tr')!
   expect(row.querySelector('[data-best]')).toBeNull()
-  expect(cellOf(table,'exact_dp',/Khoảng cách tới DP/)).toHaveTextContent('—')
+  expect(cellOf(table,'exact_dp',/Gap to DP/)).toHaveTextContent('—')
 })
 
-it('a result written before these metrics existed shows "Chưa có dữ liệu", not zeros, and marks nothing there',()=>{
+it('a result written before these metrics existed shows "No Data", not zeros, and marks nothing there',()=>{
   const old = Object.fromEntries(Object.entries(real()).map(([key,value]) => {
     const rest:Record<string,unknown> = {...value}
     for (const field of ['blockedProbability','modeledDetections','expectedSteps']) delete rest[field]
     return [key,rest]
   }))
   const table = open(old)
-  for (const header of [/Bị chặn/,/Phát hiện/,/Số bước kỳ vọng/]) {
-    expect(cellOf(table,'q_learning',header)).toHaveTextContent('Chưa có dữ liệu')
+  for (const header of [/Blocked/,/Modeled Detections/,/Expected Steps/]) {
+    expect(cellOf(table,'q_learning',header)).toHaveTextContent('No Data')
     expect(cellOf(table,'q_learning',header)).not.toHaveAttribute('data-best')
   }
-  expect(cellOf(table,'q_learning',/Khoảng cách tới DP/)).toHaveAttribute('data-best','true')
+  expect(cellOf(table,'q_learning',/Gap to DP/)).toHaveAttribute('data-best','true')
 })

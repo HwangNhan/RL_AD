@@ -111,11 +111,11 @@ it('renders adaptive_comparison with all three methods, the oracle label on exac
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('So sánh')
+  openTab('Comparison')
   const view = screen.getByTestId('comparison-view')
   expect(view).toHaveTextContent('q_learning')
-  expect(view).toHaveTextContent('Oracle (cận trên, không phải baseline)')
-  expect(within(view).getByText('Win / Tie / Loss (Q-learning so với từng baseline, qua các seed)')).toBeInTheDocument()
+  expect(view).toHaveTextContent('Oracle (upper bound, not a baseline)')
+  expect(within(view).getByText('Win / Tie / Loss (Q-learning against each baseline, across seeds)')).toBeInTheDocument()
   expect(within(view).getAllByText('dijkstra').length).toBeGreaterThan(0)
 })
 
@@ -125,12 +125,12 @@ it('shows a prominent objective-mismatch notice and never concludes a winner fro
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('So sánh')
+  openTab('Comparison')
   const view = screen.getByTestId('comparison-view')
   const notice = within(view).getByTestId('objective-notice')
-  expect(notice).toHaveTextContent('Dijkstra tối thiểu chi phí tĩnh')
-  expect(notice).toHaveTextContent('DP chỉ được sử dụng làm oracle')
-  expect(within(view).getByText(/Kết luận thắng\/thua chỉ dựa trên bảng này/)).toBeInTheDocument()
+  expect(notice).toHaveTextContent('Dijkstra minimises static cost')
+  expect(notice).toHaveTextContent('DP is used only as an oracle')
+  expect(within(view).getByText(/Win\/loss conclusions come only from this table/)).toBeInTheDocument()
 })
 
 it('renders the real route/action steps per method in adaptive_comparison, never a fabricated route',async () => {
@@ -139,19 +139,19 @@ it('renders the real route/action steps per method in adaptive_comparison, never
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('So sánh')
+  openTab('Comparison')
   const view = screen.getByTestId('comparison-view')
   expect(within(view).getByRole('list',{name:'Route q_learning'})).toHaveTextContent('EntryUser → TargetGroup')
   expect(within(view).getByRole('list',{name:'Route replanning_dijkstra'})).toHaveTextContent('EntryUser → TargetGroup')
 })
 
-it('shows Q/DP for q_learning from methods.q_learning.qOverDp, and "Chưa có dữ liệu" when it is missing',async () => {
+it('shows Q/DP for q_learning from methods.q_learning.qOverDp, and "No Data" when it is missing',async () => {
   mockRun(adaptiveComparisonResult())
   const first = renderAnalysisPage()
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('So sánh')
+  openTab('Comparison')
   const qRow = within(screen.getByTestId('comparison-view')).getByText('q_learning').closest('tr')!
   expect(qRow).toHaveTextContent('0,957')
   first.unmount()
@@ -164,9 +164,9 @@ it('shows Q/DP for q_learning from methods.q_learning.qOverDp, and "Chưa có d�
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('So sánh')
+  openTab('Comparison')
   const qRowMissing = within(screen.getByTestId('comparison-view')).getByText('q_learning').closest('tr')!
-  expect(qRowMissing).toHaveTextContent('Chưa có dữ liệu')
+  expect(qRowMissing).toHaveTextContent('No Data')
   expect(qRowMissing).not.toHaveTextContent(/[^.,\d]0(?!\d)/) // never a bare "0" standing in for missing data
 })
 
@@ -176,11 +176,11 @@ it('labels replanning Dijkstra\'s objective in Vietnamese, never the raw snake_c
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('So sánh')
+  openTab('Comparison')
   const view = screen.getByTestId('comparison-view')
   // The objective column was removed on request; the Vietnamese objective is the method name's tooltip.
   const cell = within(view).getByText('replanning_dijkstra').closest('td')!
-  expect(cell.getAttribute('title')).toContain('Dijkstra lập lại kế hoạch')
+  expect(cell.getAttribute('title')).toContain('Replanning Dijkstra')
   expect(cell.getAttribute('title')).not.toContain('minimize_expected_cost_replanning_on_every_decision')
   expect(view).not.toHaveTextContent('minimize_expected_cost_replanning_on_every_decision')
 })
@@ -193,13 +193,13 @@ it('translates adaptive-gate reasons in path_and_choke_point instead of showing 
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-path-and-choke-point')
-  const translated = within(view).getByText(/^Lý do chưa đủ cơ hội thích ứng:/).closest('div')!
-  expect(translated).toHaveTextContent('Dataset có ít hơn hai nhóm đường tấn công độc lập.')
-  expect(translated).toHaveTextContent('thấp hơn ngưỡng yêu cầu')
+  const translated = within(view).getByText(/^Why there is not enough adaptive opportunity:/).closest('div')!
+  expect(translated).toHaveTextContent('Fewer than two independent attack-path groups.')
+  expect(translated).toHaveTextContent('is below the required threshold')
   const bullets = within(translated).getByRole('list')
   expect(bullets).not.toHaveTextContent('fewer_than_2_route_groups')
   // the raw token stays available behind a collapsed technical-detail accordion
-  expect(within(translated).getByText('Chi tiết kỹ thuật')).toBeInTheDocument()
+  expect(within(translated).getByText('Technical Details')).toBeInTheDocument()
 })
 
 it('shows the integrity block with a short hash by default and the full hash in a title/tooltip',async () => {
@@ -210,7 +210,7 @@ it('shows the integrity block with a short hash by default and the full hash in 
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('Bằng chứng')
+  openTab('Evidence')
   const details = screen.getByTestId('integrity-details')
   expect(details).toHaveTextContent('abcdef012345')
   expect(details).not.toHaveTextContent('abcdef0123456789abcdef')
@@ -218,7 +218,7 @@ it('shows the integrity block with a short hash by default and the full hash in 
   expect(cell).toHaveAttribute('title','abcdef0123456789abcdef')
 })
 
-it('never claims integrity is OK when risk/Q are not actually frozen, and shows "Chưa có dữ liệu" for missing hashes',async () => {
+it('never claims integrity is OK when risk/Q are not actually frozen, and shows "No Data" for missing hashes',async () => {
   const result = pathAndChokePointResult()
   result.integrity = {risk_frozen:false,q_frozen:false}
   mockRun(result)
@@ -226,10 +226,10 @@ it('never claims integrity is OK when risk/Q are not actually frozen, and shows 
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-path-and-choke-point')
-  openTab('Bằng chứng')
+  openTab('Evidence')
   const details = screen.getByTestId('integrity-details')
   expect(details).not.toHaveTextContent('Risk/Q frozen · OK')
-  expect(details).toHaveTextContent('Chưa có dữ liệu')
+  expect(details).toHaveTextContent('No Data')
 })
 
 it('shows graph summary and never turns a missing field into 0',async () => {
@@ -240,13 +240,13 @@ it('shows graph summary and never turns a missing field into 0',async () => {
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-path-and-choke-point')
-  openTab('Bằng chứng')
+  openTab('Evidence')
   const summary = screen.getByTestId('graph-summary')
   fireEvent.click(within(summary).getByText('Graph summary'))
   expect(summary).toHaveTextContent('339')
-  expect(summary).toHaveTextContent('1.049')
+  expect(summary).toHaveTextContent('1,049')
   const actionsRow = within(summary).getByText('Actions').closest('div')!
-  expect(actionsRow).toHaveTextContent('Chưa có dữ liệu')
+  expect(actionsRow).toHaveTextContent('No Data')
 })
 
 it('renders path_and_choke_point with no winner table and a verified hard choke point',async () => {
@@ -255,11 +255,11 @@ it('renders path_and_choke_point with no winner table and a verified hard choke 
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-path-and-choke-point')
-  expect(view).toHaveTextContent('chưa có đủ cơ hội thích ứng')
+  expect(view).toHaveTextContent('not enough adaptive opportunity')
   expect(screen.queryByRole('table',{name:'Win tie loss'})).not.toBeInTheDocument()
-  expect(screen.queryByText(/thua|hòa|thắng/i)).not.toBeInTheDocument()
-  openTab('Nút thắt')
-  expect(screen.getByText('Hard choke point (transition cuối)')).toBeInTheDocument()
+  expect(screen.queryByText(/Win \/ Tie \/ Loss|\bwins?\b|\bloses?\b/i)).not.toBeInTheDocument()
+  openTab('Choke Points')
+  expect(screen.getByText('Hard Choke Point (Terminal Transition)')).toBeInTheDocument()
 })
 
 it('renders unreachable as a completed search, never a system error',async () => {
@@ -268,7 +268,7 @@ it('renders unreachable as a completed search, never a system error',async () =>
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-unreachable')
-  expect(view).toHaveTextContent('Tìm kiếm đã hoàn tất nhưng không có đường tấn công')
+  expect(view).toHaveTextContent('The search completed and found no attack path')
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
 })
 
@@ -278,7 +278,7 @@ it('renders inconclusive without ever becoming unreachable or "no choke point"',
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   const view = await screen.findByTestId('level-inconclusive')
-  expect(view).toHaveTextContent('Chưa thể kết luận')
+  expect(view).toHaveTextContent('Inconclusive')
   expect(screen.queryByTestId('level-unreachable')).not.toBeInTheDocument()
 })
 
@@ -368,7 +368,7 @@ it('falls back to the raw entry/target id in history when no name is available',
   expect(row).toHaveTextContent('S-1-5-...-1139 → S-1-5-...-863')
 })
 
-it('shows "Chưa có dữ liệu" for a missing optional metric instead of 0',async () => {
+it('shows "No Data" for a missing optional metric instead of 0',async () => {
   const result = adaptiveComparisonResult()
   ;(result.methods as Record<string,Record<string,unknown>>).dijkstra.goal_probability = null
   mockRun(result)
@@ -376,9 +376,9 @@ it('shows "Chưa có dữ liệu" for a missing optional metric instead of 0',as
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
-  openTab('So sánh')
+  openTab('Comparison')
   const view = screen.getByTestId('comparison-view')
-  expect(within(view).getAllByText('Chưa có dữ liệu').length).toBeGreaterThan(0)
+  expect(within(view).getAllByText('No Data').length).toBeGreaterThan(0)
 })
 
 it('only shows a hard choke point when the ground truth is complete, otherwise "Chưa đủ bằng chứng"',async () => {
@@ -389,10 +389,10 @@ it('only shows a hard choke point when the ground truth is complete, otherwise "
   fireEvent.click(await screen.findByRole('button',{name:'Chạy phân tích'}))
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-path-and-choke-point')
-  openTab('Nút thắt')
+  openTab('Choke Points')
   const view = screen.getByTestId('choke-view')
-  expect(within(view).getByText('Chưa đủ bằng chứng')).toBeInTheDocument()
-  expect(within(view).queryByText(/Hard choke point/)).not.toBeInTheDocument()
+  expect(within(view).getByText('Insufficient Evidence')).toBeInTheDocument()
+  expect(within(view).queryByText(/Hard Choke Point/)).not.toBeInTheDocument()
 })
 
 it('shows the V2.3 note only as an experimental preservation note in Research Mode, never in the main table',async () => {
@@ -403,8 +403,8 @@ it('shows the V2.3 note only as an experimental preservation note in Research Mo
   fireEvent.click(await screen.findByRole('link',{name:'Xem kết quả'}))
   await screen.findByTestId('level-adaptive-comparison')
   const note = await screen.findByTestId('v23-research-note')
-  expect(note).toHaveTextContent('V2.3 capacity-scaled training được bảo lưu dưới dạng thử nghiệm')
-  expect(note).toHaveTextContent('chưa được promote')
+  expect(note).toHaveTextContent('V2.3 capacity-scaled training is preserved as an experiment')
+  expect(note).toHaveTextContent('was not promoted')
 })
 
 it('keeps the unified analysis landing upload-free and exposes legacy',() => {
@@ -422,19 +422,22 @@ it('keeps the unified analysis landing upload-free and exposes legacy',() => {
   expect(section.tagName.toLowerCase()).toBe('details')
 })
 
-it('keeps /results on the unified empty state instead of redirecting to legacy',async () => {
-  localStorage.setItem('rladpath-display-mode','research')   // legacy page: its navigation entry exists in Research / Archive Mode
+it('keeps /results on the Goal A v4 empty state instead of redirecting to legacy',async () => {
+  // /results is the Goal A v4 landing page now; the unified V2.2 landing moved to /results-v22 (archive).
+  localStorage.setItem('rladpath-display-mode','research')
   vi.spyOn(globalThis,'fetch').mockImplementation(async input => {
     const url = String(input)
     if (url === '/api/health') return json({status:'ok'})
+    if (url === '/api/analysis/grounded-v4/history/list') return json({analyses:[]})
     throw new Error('unexpected '+url)
   })
   function Probe() { return <span data-testid="route">{useLocation().pathname}</span> }
   render(<MemoryRouter initialEntries={['/results']}><App/><Probe/></MemoryRouter>)
   await waitFor(() => expect(screen.getByTestId('route')).toHaveTextContent('/results'))
-  expect(screen.getByText('Chưa có lượt phân tích sẵn sàng.')).toBeInTheDocument()
-  const nav = screen.getByRole('navigation',{name:'Điều hướng chính'})
-  expect(within(nav).getByRole('link',{name:'Kết quả'})).toHaveAttribute('href','/results')
+  expect(await screen.findByText(/No Goal A v4 analysis has completed yet/)).toBeInTheDocument()
+  expect(screen.getByTestId('route')).toHaveTextContent('/results')
+  const nav = screen.getByRole('navigation',{name:'Main Navigation'})
+  expect(within(nav).getByRole('link',{name:'Results'})).toHaveAttribute('href','/results')
 })
 
 it('never calls a deprecated endpoint when the app boots on the unified analysis route',async () => {

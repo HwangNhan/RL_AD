@@ -18,23 +18,23 @@ const job = (over:Record<string,unknown> = {}) => ({runId:'a'.repeat(32),contrac
 it('shows the four subtasks apart, with null as "chưa kết luận" and never as "không có" or zero',() => {
   const c = cov()
   render(<MemoryRouter><UnifiedProgressView job={job({surveyCoverage:c,surveyProgress:{coverage:c,search:{stage:'routes',slice:41}}}) as never}/></MemoryRouter>)
-  for (const [key,label] of [['reachability','Reachability'],['routes','Liệt kê tuyến'],['choke_points','Kiểm chứng choke point'],['adaptive_gate','Adaptive gate']])
+  for (const [key,label] of [['reachability','Reachability'],['routes','Route Enumeration'],['choke_points','Choke-Point Validation'],['adaptive_gate','Adaptive Gate']])
     expect(screen.getByTestId(`subtask-${key}`)).toHaveTextContent(label)
-  expect(screen.getByTestId('subtask-adaptive_gate')).toHaveTextContent('Chưa kết luận')
-  expect(screen.getByTestId('subtask-adaptive_gate')).toHaveTextContent('0/8 candidate')                       // nothing concluded yet: a count of finished work, not a verdict
-  expect(screen.getByTestId('subtask-routes')).toHaveTextContent('Đang tiếp tục')
+  expect(screen.getByTestId('subtask-adaptive_gate')).toHaveTextContent('Inconclusive')
+  expect(screen.getByTestId('subtask-adaptive_gate')).toHaveTextContent('0/8 reachable candidates')                       // nothing concluded yet: a count of finished work, not a verdict
+  expect(screen.getByTestId('subtask-routes')).toHaveTextContent('In Progress')
   const text = screen.getByTestId('subtask-progress').textContent ?? ''
-  expect(text).not.toMatch(/không có|không thích ứng|0 choke|0 nút thắt/i)
+  expect(text).not.toMatch(/không có|không thích ứng|0 choke|0 nút thắt|\bnone\b|not adaptive|no path/i)
   expect(screen.getByTestId('analysis-incomplete')).toHaveTextContent('Candidate chưa hoàn tất toàn bộ phân tích')
 })
 
 it('says in words which subtask the current candidate is in, with the choke counter',() => {
-  expect(stageSentence({stage:'routes'})).toBe('Đã chứng minh có đường; đang tiếp tục liệt kê tuyến.')
-  expect(stageSentence({stage:'choke_points',choke_done:2,choke_total:7})).toBe('Đang kiểm chứng candidate choke point 3/7.')
-  expect(stageSentence({stage:'adaptive_gate'})).toBe('Adaptive gate đang tiếp tục từ checkpoint.')
-  expect(stageSentence({stage:'reachability'})).toMatch(/chưa kết luận có hay không có đường/)
+  expect(stageSentence({stage:'routes'})).toBe('A path is proven; route enumeration is continuing.')
+  expect(stageSentence({stage:'choke_points',choke_done:2,choke_total:7})).toBe('Validating choke-point candidate 3/7.')
+  expect(stageSentence({stage:'adaptive_gate'})).toBe('The adaptive gate is continuing from the checkpoint.')
+  expect(stageSentence({stage:'reachability'})).toMatch(/no conclusion yet on whether a path exists/)
   const rows = subtaskRows(cov({subtasks:{reachability:40,routes:40,choke_points:8,adaptive_gate:8},path_proven:8}))
-  expect(rows.map(r => r.state)).toEqual(['Hoàn tất','Hoàn tất','Hoàn tất','Hoàn tất'])
+  expect(rows.map(r => r.state)).toEqual(['Complete','Complete','Complete','Complete'])
 })
 
 it('uses the universe for route-stage completion and reachable candidates for choke and gate',() => {
@@ -45,15 +45,15 @@ it('uses the universe for route-stage completion and reachable candidates for ch
 
   expect(screen.getByTestId('subtask-routes')).toHaveTextContent('45/45 candidate')
   expect(screen.getByTestId('subtask-routes')).not.toHaveTextContent('45/43')
-  expect(screen.getByTestId('subtask-choke_points')).toHaveTextContent('42/43 candidate có đường')
-  expect(screen.getByTestId('subtask-adaptive_gate')).toHaveTextContent('40/43 candidate có đường')
+  expect(screen.getByTestId('subtask-choke_points')).toHaveTextContent('42/43 reachable candidates')
+  expect(screen.getByTestId('subtask-adaptive_gate')).toHaveTextContent('40/43 reachable candidates')
 })
 
 it('does not render an impossible fraction when an old backend sends an inconsistent counter',() => {
   const c = cov({universe_pairs:40,path_proven:8,subtasks:{reachability:41,routes:6,choke_points:2,adaptive_gate:0}})
   render(<MemoryRouter><UnifiedProgressView job={job({surveyCoverage:c}) as never}/></MemoryRouter>)
   const row = screen.getByTestId('subtask-reachability')
-  expect(row).toHaveTextContent('Dữ liệu tiến độ không nhất quán')
+  expect(row).toHaveTextContent('Inconsistent Progress Data')
   expect(row).not.toHaveTextContent('41/40')
 })
 
@@ -61,8 +61,8 @@ it('a resumable run with unfinished analysis is not presented as finished or ful
   const c = cov({survey_state:'paused'})
   render(<MemoryRouter><UnifiedProgressView job={job({status:'resumable',pauseReason:{code:'paused',message:'x'},surveyCoverage:c,recovery:{classification:'resumable',no_absolute_deadline:true}}) as never}/></MemoryRouter>)
   expect(screen.queryByText('Xem kết quả')).not.toBeInTheDocument()
-  expect(document.body.textContent ?? '').not.toMatch(/Khảo sát đầy đủ|Hoàn tất toàn bộ|Phân tích hoàn tất/)
-  expect(screen.getByTestId('search-sentence')).toHaveTextContent('Đã lưu checkpoint; có thể tiếp tục mà không tìm lại từ đầu.')
+  expect(document.body.textContent ?? '').not.toMatch(/Complete Survey|Hoàn tất toàn bộ|Phân tích hoàn tất/)
+  expect(screen.getByTestId('search-sentence')).toHaveTextContent('Checkpoint saved; the search can continue without starting over.')
 })
 
 function mountData(delete_:Response) {

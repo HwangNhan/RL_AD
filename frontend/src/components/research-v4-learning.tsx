@@ -15,7 +15,7 @@ function ticks(lo:number,hi:number,n=5){if(hi===lo){return [lo]}const step=(hi-l
 export function LineChart({title,yLabel,series,testId}:{title:string;yLabel:string;series:Series[];testId:string}){
   const W=640,H=260,L=58,R=12,T=12,B=40
   const all=series.flatMap(s=>s.points)
-  if(!all.length)return <figure data-testid={testId}><figcaption className="text-sm font-medium">{title}</figcaption><p className="text-sm">Không có dữ liệu</p></figure>
+  if(!all.length)return <figure data-testid={testId}><figcaption className="text-sm font-medium">{title}</figcaption><p className="text-sm">No Data</p></figure>
   const xs=all.map(p=>p.x),ys=all.map(p=>p.y)
   const x0=Math.min(...xs),x1=Math.max(...xs);let y0=Math.min(...ys),y1=Math.max(...ys)
   if(y0===y1){y0-=1;y1+=1}
@@ -44,7 +44,7 @@ function seriesFor(curves:LearningCurve[],pick:(p:LearningCurve['points'][number
     points:c.points.filter(p=>!(skipZero&&p.episode===0)).flatMap(p=>{const y=pick(p);return y==null?[]:[{x:p.episode,y,title:`${c.runId} · episode ${p.episode} · ${fmt(y,4)} · ${p.checkpointFile} · Q SHA ${p.qSha256}`}]})}))
   const byX=new Map<number,number[]>()
   lines.forEach(s=>s.points.forEach(p=>byX.set(p.x,[...(byX.get(p.x)??[]),p.y])))
-  const mean={id:'mean',label:`Trung bình ${curves.length} manifest (cùng Q seed; không phải biến thiên giữa các Q seed)`,colour:MEAN_COLOUR,dashed:true,
+  const mean={id:'mean',label:`Mean of ${curves.length} manifests (same Q seed; not variation across Q seeds)`,colour:MEAN_COLOUR,dashed:true,
     points:[...byX.entries()].filter(([,v])=>v.length===curves.length).sort((a,b)=>a[0]-b[0]).map(([x,v])=>({x,y:v.reduce((s,y)=>s+y,0)/v.length}))}
   return curves.length>1?[...lines,mean]:lines
 }
@@ -54,52 +54,50 @@ export function LearningReproSection(){
   const [profile,setProfile]=useState('ACL_PROFILE')
   useEffect(()=>{const c=new AbortController();void getLearningRepro(c.signal).then(setState);return()=>c.abort()},[])
   const curves=useMemo(()=>state.kind==='ready'?state.data.curves.filter(c=>c.profile===profile).sort((a,b)=>a.manifestSeed-b.manifestSeed):[],[state,profile])
-  if(state.kind==='loading')return <section aria-label="Bằng chứng bổ sung"><p role="status">Đang tải bằng chứng bổ sung…</p></section>
-  if(state.kind==='unavailable')return <section aria-label="Bằng chứng bổ sung" className="space-y-1" data-testid="learning-unavailable">
-    <h2 className="text-lg font-semibold">Bằng chứng bổ sung: tái lập và learning curve</h2>
-    <p className="text-sm">Không có dữ liệu ({state.code}{state.reason?` · ${state.reason}`:''}). Phần kết quả nghiên cứu phía trên không phụ thuộc phần này.</p>
+  if(state.kind==='loading')return <section aria-label="Supplementary Evidence"><p role="status">Loading supplementary evidence…</p></section>
+  if(state.kind==='unavailable')return <section aria-label="Supplementary Evidence" className="space-y-1" data-testid="learning-unavailable">
+    <h2 className="text-lg font-semibold">Reproducibility and Learning Curves</h2>
+    <p className="text-sm">No Data ({state.code}{state.reason?` · ${state.reason}`:''}). The research results above do not depend on this section.</p>
   </section>
   const d=state.data,s=d.summary
-  return <section aria-label="Bằng chứng bổ sung" className="space-y-3" data-testid="learning-section">
-    <h2 className="text-lg font-semibold">Bằng chứng bổ sung: tái lập và learning curve</h2>
+  return <section aria-label="Supplementary Evidence" className="space-y-3" data-testid="learning-section">
+    <h2 className="text-lg font-semibold">Reproducibility and Learning Curves</h2>
     <p className="font-medium" data-testid="learning-label">{d.label}</p>
     <ul className="text-sm list-disc pl-5 space-y-1">
       <li>{d.scope}</li>
       <li>{d.statusStatement}</li>
-      <li>Quy tắc chọn mẫu: {d.sampleRule}</li>
-      <li data-testid="repro-summary">{s.qShaMatch}/{s.runs} lượt khớp Q SHA · {s.metricsWithinTolerance}/{s.runs} lượt có mọi metric trong dung sai {d.tolerance} · {s.rowIdentical}/{s.runs} lượt có nội dung JSON của row kết quả bằng bản gốc (so sánh JSON chuẩn hóa; file không so theo byte).</li>
+      <li>Sampling rule: {d.sampleRule}</li>
+      <li data-testid="repro-summary">{s.qShaMatch}/{s.runs} runs match the Q SHA · {s.metricsWithinTolerance}/{s.runs} runs have every metric within tolerance {d.tolerance} · {s.rowIdentical}/{s.runs} runs have result-row JSON equal to the original (normalised JSON comparison; files are not compared byte by byte).</li>
       <li>{d.registered615Note}</li>
     </ul>
     <div className="overflow-x-auto"><table className="min-w-full text-sm border-collapse" data-testid="repro-table">
-      <thead><tr className="border-b">{['Lượt','Profile','Task','Manifest','Q seed','Q SHA gốc','Q SHA mới','Q SHA','Metric (dung sai)','Nội dung row (JSON)','Sai khác lớn nhất','Q return gốc','Q return mới'].map(h=><th key={h} className={th}>{h}</th>)}</tr></thead>
+      <thead><tr className="border-b">{['Run','Profile','Task','Manifest','Q Seed','Original Q SHA','New Q SHA','Q SHA','Metrics','Result Row (JSON)','Maximum Difference','Original Q Return','New Q Return'].map(h=><th key={h} className={th}>{h}</th>)}</tr></thead>
       <tbody>{d.comparison.map(r=><tr key={r.runId} className="border-b" data-run={r.runId}>
         <td className={td}>{r.runId}</td><td className={td}>{profileName(r.profile)}</td><td className={td}>{r.taskIndex}</td>
         <td className={td}>{r.manifestSeed}</td><td className={td}>{r.qSeed}</td>
         <td className={td}><code title={r.qShaOriginal}>{r.qShaOriginal.slice(0,12)}…</code></td><td className={td}><code title={r.qShaNew}>{r.qShaNew.slice(0,12)}…</code></td>
-        <td className={td}>{r.qShaMatch?'khớp':'không khớp'}</td><td className={td}>{r.metricsWithinTolerance?'trong dung sai':'ngoài dung sai'}</td>
-        <td className={td}>{r.rowIdentical?'JSON bằng nhau':'JSON khác'}</td><td className={td}>{r.maxAbsDiff.toExponential(1)}</td>
+        <td className={td}>{r.qShaMatch?'Match':'Mismatch'}</td><td className={td}>{r.metricsWithinTolerance?'Within Tolerance':'Outside Tolerance'}</td>
+        <td className={td}>{r.rowIdentical?'Identical':'Different'}</td><td className={td}>{r.maxAbsDiff.toExponential(1)}</td>
         <td className={td}>{fmt(r.qReturnOriginal,4)}</td><td className={td}>{fmt(r.qReturnNew,4)}</td></tr>)}</tbody>
     </table></div>
 
     <div className="space-y-2">
-      <h3 className="font-semibold" data-testid="learning-heading">Learning curve của {s.runs} lượt bổ sung ({s.checkpointPoints} checkpoint = {s.runs} lượt × {s.checkpointsPerRun}; không phải lịch sử checkpoint của 615 lượt gốc; episode {s.episodeRange[0].toLocaleString('vi-VN')}–{s.episodeRange[1].toLocaleString('vi-VN')})</h3>
-      <div role="group" aria-label="Chọn profile" className="flex flex-wrap gap-2">{PROFILE_ORDER.map(p=>
+      <h3 className="font-semibold" data-testid="learning-heading">Learning curves of the {s.runs} supplementary runs ({s.checkpointPoints} checkpoints = {s.runs} runs × {s.checkpointsPerRun}; not the checkpoint history of the original 615 runs; episodes {s.episodeRange[0].toLocaleString('en-US')}–{s.episodeRange[1].toLocaleString('en-US')})</h3>
+      <div role="group" aria-label="Select Profile" className="flex flex-wrap gap-2">{PROFILE_ORDER.map(p=>
         <button key={p} type="button" aria-pressed={p===profile} onClick={()=>setProfile(p)} className="px-2 py-1 text-sm border rounded" style={{fontWeight:p===profile?700:400}}>{profileName(p)}</button>)}</div>
-      <p className="text-xs text-neutral-600">Reward khối huấn luyện là reward khi còn khám phá (epsilon), không phải giá trị của policy. Expected return, P(goal) và DP − Q là giá trị của policy greedy tại checkpoint, đánh giá chính xác, không học tiếp. {d.checkpointMeaning}.</p>
       <div className="grid gap-4 lg:grid-cols-2">
-        <LineChart testId="chart-train-reward" title="1. Reward trung bình theo khối 1.000 episode huấn luyện (khám phá)" yLabel="reward" series={seriesFor(curves,p=>p.trainBlockRewardMean,true)}/>
-        <LineChart testId="chart-expected-return" title="2. Expected return của policy tại checkpoint" yLabel="expected return" series={seriesFor(curves,p=>p.expectedReturn)}/>
-        <LineChart testId="chart-p-goal" title="3. P(goal) của policy tại checkpoint" yLabel="P(goal)" series={seriesFor(curves,p=>p.pGoal)}/>
-        <LineChart testId="chart-dp-gap" title="4. DP − Q (expected return) tại checkpoint" yLabel="DP − Q" series={seriesFor(curves,p=>p.dpMinusQ)}/>
+        <p className="text-xs text-neutral-600 basis-full">Training-block reward is the reward while still exploring (epsilon), not the value of the policy. Expected return, P(goal) and DP − Q are values of the greedy policy at the checkpoint, evaluated exactly, without further learning. {d.checkpointMeaning}.</p>
+        <LineChart testId="chart-train-reward" title="1. Mean training reward per 1,000-episode block (while exploring)" yLabel="reward" series={seriesFor(curves,p=>p.trainBlockRewardMean,true)}/>
+        <LineChart testId="chart-expected-return" title="2. Policy Expected Return by Checkpoint" yLabel="expected return" series={seriesFor(curves,p=>p.expectedReturn)}/>
+        <LineChart testId="chart-p-goal" title="3. Policy P(goal) by Checkpoint" yLabel="P(goal)" series={seriesFor(curves,p=>p.pGoal)}/>
+        <LineChart testId="chart-dp-gap" title="4. DP − Q by Checkpoint" yLabel="DP − Q" series={seriesFor(curves,p=>p.dpMinusQ)}/>
       </div>
-      <p className="text-xs text-neutral-600">{d.meanLineDefinition}. Đánh giá: {d.evaluation}. Khối huấn luyện: {d.trainBlocks}.</p>
     </div>
 
     <div className="overflow-x-auto"><table className="text-sm border-collapse" data-testid="tail-table">
-      <caption className="text-left text-xs text-neutral-600 pb-1">Biến động ở các checkpoint cuối: {d.tailRangeDefinition}.</caption>
-      <thead><tr className="border-b">{['Lượt','Số checkpoint','max − min expected return'].map(h=><th key={h} className={th}>{h}</th>)}</tr></thead>
+      <caption className="text-left text-xs text-neutral-600 pb-1">Variation over the final checkpoints: {d.tailRangeDefinition}.</caption>
+      <thead><tr className="border-b">{['Run','Checkpoints','Max − Min Expected Return'].map(h=><th key={h} className={th}>{h}</th>)}</tr></thead>
       <tbody>{d.curves.map(c=><tr key={c.runId} className="border-b"><td className={td}>{c.runId}</td><td className={td}>{c.tailRange.checkpoints}</td><td className={td}>{fmt(c.tailRange.max_minus_min,4)}</td></tr>)}</tbody>
     </table></div>
-    <p className="text-xs text-neutral-600">Kiểm dữ liệu (tính lại khi tải): NaN/Inf {d.checks.non_finite} · xác suất ngoài [0,1] {d.checks.probability_out_of_range} · Q vượt DP {d.checks.q_above_dp} · checkpoint cuối khác kết quả lượt {d.checks.final_checkpoint_mismatch}. Manifest <code className="break-all">{d.manifestSha256}</code> · plan <code className="break-all">{d.planSha256}</code>.</p>
   </section>
 }

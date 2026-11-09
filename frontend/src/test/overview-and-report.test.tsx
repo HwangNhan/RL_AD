@@ -37,25 +37,32 @@ beforeEach(() => { localStorage.clear();vi.restoreAllMocks() })
 it('fills the tiles from the newest completed run even with no run selected in the session',async () => {
   mock([historyRow])
   page()
-  expect(await screen.findByText('Hoàn tất')).toBeInTheDocument()
-  expect(screen.getByText('Đã huấn luyện · replay hợp lệ')).toBeInTheDocument()
+  expect(await screen.findByText('Completed')).toBeInTheDocument()
+  expect(screen.getByText('Trained · Valid Replay')).toBeInTheDocument()
   expect(screen.getByText('Q/DP 0,9895')).toBeInTheDocument()
-  expect(screen.getByText('7 ứng viên')).toBeInTheDocument()
-  expect(screen.getByRole('link',{name:'Xem kết quả gần nhất'})).toHaveAttribute('href',`/results/${RUN}`)
+  expect(screen.getByText('7 Candidates')).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:'View Latest Result'})).toHaveAttribute('href',`/results/${RUN}`)
   expect(screen.queryByText('Chưa có')).toBeNull()
 })
 
 it('says plainly that nothing has run yet, instead of a bare "Chưa có"',async () => {
   mock([])
   page()
-  expect(await screen.findAllByText('Chưa chạy lần nào')).toHaveLength(3)
-  expect(screen.queryByRole('link',{name:'Xem kết quả gần nhất'})).toBeNull()
+  expect(await screen.findAllByText('Not Run')).toHaveLength(3)
+  expect(screen.queryByRole('link',{name:'View Latest Result'})).toBeNull()
+})
+
+it('sends the main action to the Goal A v4 Data & Analysis flow, never to the legacy /analysis workspace',async () => {
+  mock([])
+  page()
+  const cta = await screen.findByRole('link',{name:/Start Analysis|Select Dataset/})
+  expect(cta).toHaveAttribute('href','/data')
 })
 
 it('has no Rollback A3 tile and no hardcoded result claim',async () => {
   mock([historyRow])
   page()
-  await screen.findByText('Hoàn tất')
+  await screen.findByText('Completed')
   expect(screen.queryByText('Rollback A3')).toBeNull()
   expect(document.body.textContent).not.toMatch(/93\.0000|0\/30\/0/)
 })
@@ -105,7 +112,7 @@ it('a result without training or a win table says so rather than inventing numbe
   expect(report).not.toContain('So sánh phương pháp')
 })
 
-it('missing fields become "Chưa có dữ liệu", never 0',() => {
+it('missing fields become "Chưa có dữ liệu" (legacy Vietnamese export), never 0',() => {
   const report = buildAnalysisReport({run_id:RUN,dataset:{dataset_id:DATASET}})
   expect(report).toContain('Chưa có dữ liệu')
   expect(report).not.toMatch(/\| 0 \|/)

@@ -22,7 +22,7 @@ it('retains exported fixtures and new snapshots alongside E1, choosing primary b
   render(<MemoryRouter initialEntries={['/overview']}><App/></MemoryRouter>)
   expect(await screen.findByRole('option',{name:'Snapshot mới'})).toBeInTheDocument()
   expect(screen.getByRole('option',{name:'Fixture'})).toBeInTheDocument()
-  expect(screen.getByLabelText('Bộ dữ liệu đang xem')).toHaveValue('NEW')
+  expect(screen.getByLabelText('Current Dataset')).toHaveValue('NEW')
 })
 it('keeps an in-flight job and its unsuccessful report across routes, scoped to its dataset',async()=>{
   let finish!:(response:Response)=>void
@@ -40,9 +40,9 @@ it('keeps an in-flight job and its unsuccessful report across routes, scoped to 
   finish({ok:true,json:async()=>({artifacts:{'analysis_report.json':liveReport}})} as Response)
   expect(await screen.findByText('Lượt chạy persistent-job')).toBeInTheDocument()
   expect(screen.getByRole('cell',{name:'-17.0000'})).toBeInTheDocument()
-  fireEvent.change(screen.getByLabelText('Bộ dữ liệu đang xem'),{target:{value:'B0'}})
+  fireEvent.change(screen.getByLabelText('Current Dataset'),{target:{value:'B0'}})
   await waitFor(()=>expect(screen.queryByText('Lượt chạy persistent-job')).not.toBeInTheDocument())
-  fireEvent.change(screen.getByLabelText('Bộ dữ liệu đang xem'),{target:{value:'TEST'}})
+  fireEvent.change(screen.getByLabelText('Current Dataset'),{target:{value:'TEST'}})
   expect(await screen.findByText('Lượt chạy persistent-job')).toBeInTheDocument()
 })
 
@@ -84,7 +84,7 @@ it('uses the complete project navigation and persists appearance across routes a
   expect(screen.getAllByRole('link').filter(l=>l.getAttribute('aria-current')==='page')).toHaveLength(1)
   fireEvent.change(appearance,{target:{value:'dark'}})
   expect(document.documentElement.dataset.theme).toBe('dark')
-  fireEvent.click(screen.getByRole('link',{name:'Tổng quan'}))
+  fireEvent.click(screen.getByRole('link',{name:'Overview'}))
   expect(document.documentElement.dataset.theme).toBe('dark')
   view.unmount()
   render(<MemoryRouter initialEntries={['/settings']}><App/></MemoryRouter>)

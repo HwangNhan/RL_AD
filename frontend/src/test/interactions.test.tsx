@@ -61,10 +61,10 @@ describe('selection and honest UI states',()=>{
   })
   it('selects dataset globally and shows zero separately from unavailable',async()=>{
     render(<MemoryRouter initialEntries={['/overview']}><App/></MemoryRouter>)
-    await screen.findByLabelText('Bộ dữ liệu đang xem')
-    fireEvent.change(screen.getByLabelText('Bộ dữ liệu đang xem'),{target:{value:'B0'}})
-    expect(await screen.findByText(/Chưa có kết quả kịch bản/)).toBeInTheDocument()
-    expect(screen.getAllByText('Chưa có').length).toBeGreaterThan(0)
+    await screen.findByLabelText('Current Dataset')
+    fireEvent.change(screen.getByLabelText('Current Dataset'),{target:{value:'B0'}})
+    expect(screen.queryByText(/Chưa có kết quả kịch bản/)).not.toBeInTheDocument()
+    expect(screen.getAllByText('No Data').length).toBeGreaterThan(0)
     expect(screen.getAllByText('0.0000',{selector:'strong'}).length).toBeGreaterThan(0)
   })
   it('loads matching virtual source and keeps selected path across routes',async()=>{
@@ -104,14 +104,14 @@ describe('selection and honest UI states',()=>{
     render(<MemoryRouter><App/></MemoryRouter>)
     expect(screen.getByRole('status')).toHaveTextContent('Đang tải')
     expect(await screen.findByRole('alert')).toHaveTextContent('HTTP 503')
-    expect(screen.getByRole('button',{name:'Thử tải lại'})).toBeInTheDocument()
+    expect(screen.getByRole('button',{name:'Retry'})).toBeInTheDocument()
     expect(screen.queryByText('Đang tải kết quả đã xuất…')).not.toBeInTheDocument()
   })
   it('partial data displays Chưa có without fabricated measurements',async()=>{
     const ds=(await dataProvider.getDatasets())[0]
     vi.spyOn(dataProvider,'getDatasets').mockResolvedValueOnce([{...ds,nodeCount:undefined,edgeCount:undefined,actionCount:undefined}])
     render(<MemoryRouter><AnalysisProvider><OverviewPage/></AnalysisProvider></MemoryRouter>)
-    await waitFor(()=>expect(screen.getAllByText('Chưa có số liệu').length).toBe(3))
+    await waitFor(()=>expect(screen.getAllByText('No Data').length).toBe(3))
   })
   it('high-value empty state explains missing configuration',async()=>{
     vi.spyOn(dataProvider,'getGraph').mockResolvedValue({nodes:[],edges:[]})

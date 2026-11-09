@@ -112,14 +112,14 @@ export default function UnifiedProgressView({job}:{job:UnifiedJob}) {
     {survey?.continuous&&survey.subtasks&&(job.status==='running'||job.status==='resumable')&&<div data-testid="subtask-progress">
       <ul aria-label="Tiến độ từng phần">{subtaskRows(survey,search?.stage).map(row=><li key={row.key} data-testid={`subtask-${row.key}`}>
         {row.label}: <strong>{row.state}</strong> {row.inconsistent
-          ? `(${row.done.toLocaleString('vi-VN')} ${row.scope} đã ghi nhận)`
+          ? `(${row.done.toLocaleString('en-US')} ${row.scope} recorded)`
           : `(${row.done.toLocaleString('vi-VN')}/${row.of.toLocaleString('vi-VN')} ${row.scope})`}</li>)}</ul>
       {search?.stage&&stageSentence(search)&&<p data-testid="stage-sentence">{stageSentence(search)}</p>}
       <p className="text-xs text-neutral" data-testid="routes-contract-note">{ROUTES_CONTRACT_NOTE}</p>
       {(survey.parked_heavy??0)>0&&<p data-testid="parked-heavy">{(survey.parked_heavy??0).toLocaleString('vi-VN')} ứng viên nặng đang tạm đỗ để nhường lượt; chúng được giữ nguyên checkpoint và sẽ quay lại với hạn mức lớn hơn, không bị loại và không được coi là kết quả.</p>}
       {(survey.analysis_in_progress??0)>0&&<p data-testid="analysis-incomplete">Candidate chưa hoàn tất toàn bộ phân tích: {(survey.analysis_in_progress??0).toLocaleString('vi-VN')} cặp đã chứng minh có đường nhưng còn đang phân tích tiếp.</p>}</div>}
     {job.pauseReason&&job.status==='resumable'&&STOP_CODE_TEXT[job.pauseReason.code]&&<p className="notice warning" data-testid="stop-reason">
-      {STOP_CODE_TEXT[job.pauseReason.code]} Chưa có kết luận khoa học nào bị ghi; checkpoint cuối còn hợp lệ.</p>}
+      {STOP_CODE_TEXT[job.pauseReason.code]} No scientific conclusion was written; the last checkpoint is still valid.</p>}
     {!survey&&job.status==='completed'&&job.selectionScope==='partial'&&<p className="notice warning" data-testid="survey-statement">
       {legacyCoverageSentence(job.selectionScope,job.selectionUnvisitedPairs,job.selectionInconclusivePairs,job.selectionNotEvaluatedPairs)}</p>}
     {job.status==='completed'&&<Link className="primary-button" to={`/results/${encodeURIComponent(job.runId)}`}>Xem kết quả</Link>}

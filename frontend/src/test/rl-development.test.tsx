@@ -62,7 +62,7 @@ it('research mode keeps sources, hashes, limitations and the failed V2.3 detail'
   noBrokenValues()
 })
 
-it('a missing artifact shows "Chưa có dữ liệu" for that stage and the rest still renders',async()=>{
+it('a missing artifact shows "No Data" for that stage and the rest still renders',async()=>{
   const body=clone()
   const stage=body.stages.find(s=>s.id==='v2_3_confirmation')!
   Object.assign(stage,{status:'missing',data:null,error:'artifact not found: confirmation_result.json'})
@@ -74,7 +74,7 @@ it('a missing artifact shows "Chưa có dữ liệu" for that stage and the rest
   expect(screen.getByRole('region',{name:'Tóm tắt'})).toHaveTextContent(`${real.stage_count-1}/${real.stage_count}`)
 })
 
-it('null metrics render as "Chưa có dữ liệu", never as 0',async()=>{
+it('null metrics render as "No Data", never as 0',async()=>{
   const body=clone()
   const confirmation=body.stages.find(s=>s.id==='v2_2_confirmation')!
   const row=(confirmation.data as {clusters:Record<string,unknown>[]}).clusters[0]
@@ -105,9 +105,9 @@ it('the URL alone opens the page inside the app and keeps its breadcrumb, withou
   })
   render(<MemoryRouter initialEntries={['/rl-development']}><App/></MemoryRouter>)
   expect(await screen.findByTestId('rl-development-page')).toBeInTheDocument()
-  const nav=screen.getByRole('navigation',{name:'Điều hướng chính'})
+  const nav=screen.getByRole('navigation',{name:'Main Navigation'})
   expect(within(nav).queryByRole('link',{name:'Quá trình phát triển RL'})).toBeNull()
-  expect(screen.getByText('Quá trình phát triển RL',{selector:'.breadcrumbs strong'})).toBeInTheDocument()
+  expect(screen.getByText('RL Development',{selector:'.breadcrumbs strong'})).toBeInTheDocument()
 })
 
 it('a payload that is not the development contract is refused',async()=>{

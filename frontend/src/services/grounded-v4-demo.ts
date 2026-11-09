@@ -15,7 +15,8 @@ export type DemoGraph = {
   policyTraces: { q: string[] | null; dp: string[] | null; greedy: string[] | null; reason: string }
   stopIsEdge: false
 }
-export type Overlay = { key: string; label: string; ids: string[]; ordered: boolean; kind: 'none' | 'witness' | 'plan' | 'occupancy' }
+export type Overlay = { key: string; label: string; hint: string; group: 'path' | 'choke'; ids: string[]; ordered: boolean; kind: 'none' | 'witness' | 'plan' | 'occupancy' }
+export const OVERLAY_GROUP_LABEL: Record<Overlay['group'], string> = { path: 'Graph and Paths', choke: 'Proposed Choke Points (edges to block)' }
 
 export const NODE_COLOR: Record<string, string> = {
   User: '#3b82f6', Computer: '#22c55e', Group: '#eab308', GPO: '#ec4899', OU: '#a78bfa', Domain: '#f97316', Container: '#94a3b8',
@@ -33,13 +34,17 @@ const METHOD_LABEL: Record<string, string> = { q: 'Q-learning', dp: 'DP', dijkst
 /** Only overlays backed by stored data. Q/DP/Greedy trajectories are not stored, so they are never offered as paths. */
 export function overlaysFor(g: DemoGraph): Overlay[] {
   const out: Overlay[] = [
-    { key: 'none', label: 'Toàn bộ cạnh của task', ids: [], ordered: false, kind: 'none' },
-    { key: 'witness', label: 'Witness topology (chứng minh tồn tại đường — không phải policy)', ids: g.overlays.witness, ordered: true, kind: 'witness' },
+    { key: 'none', label: 'Whole Graph (no highlight)', group: 'path', ids: [], ordered: false, kind: 'none',
+      hint: 'Every attack action available in this task. No edge is highlighted.' },
+    { key: 'witness', label: 'Shortest Path (proof a path exists)', group: 'path', ids: g.overlays.witness, ordered: true, kind: 'witness',
+      hint: 'The fewest-step path from the start to the target. It only proves the task is reachable; it is not the path of any method.' },
   ]
-  if (g.overlays.dijkstra_path.length) out.push({ key: 'dijkstra_path', label: 'Kế hoạch Dijkstra (dijkstra_path đã lưu)', ids: g.overlays.dijkstra_path, ordered: true, kind: 'plan' })
+  if (g.overlays.dijkstra_path.length) out.push({ key: 'dijkstra_path', label: 'Dijkstra Fixed Plan', group: 'path', ids: g.overlays.dijkstra_path, ordered: true, kind: 'plan',
+    hint: 'Dijkstra executes exactly these steps in order and stops at the first failed step; it never changes course.' })
   for (const m of ['q', 'dp', 'dijkstra', 'greedy']) {
     const ids = g.overlays.removed_by_occupancy[m] ?? []
-    if (ids.length) out.push({ key: 'removed:' + m, label: `Cạnh chọn gỡ theo occupancy — ${METHOD_LABEL[m]} (không phải đường đi)`, ids, ordered: false, kind: 'occupancy' })
+    if (ids.length) out.push({ key: 'removed:' + m, label: `${METHOD_LABEL[m]} · ${ids.length} choke-point edges`, group: 'choke', ids, ordered: false, kind: 'occupancy',
+      hint: `The edges the ${METHOD_LABEL[m]} policy uses most (highest probability of being attempted). Blocking them is the ${METHOD_LABEL[m]} remediation proposal; its effect is in the "Choke Points & Remediation" table below.` })
   }
   return out
 }

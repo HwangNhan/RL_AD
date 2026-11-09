@@ -14,11 +14,11 @@ export interface CompletionResults {
 export type ResultGoal = 'A'|'B'
 export const RESULT_ENDPOINT:Record<ResultGoal,string> = {A:'/api/research/proposal-alignment',B:'/api/research/rl-final-completion'}
 export const RESULT_GOAL_LABEL:Record<ResultGoal,string> = {
-  A:'Goal A: kiểm soát một tài khoản có quyền Domain Admin trong mô hình (theo đề cương)',
-  B:'Goal B: điều khiển đối tượng nhóm Domain Admins · historical/object-control comparison (đợt trước, chỉ để đối chiếu)',
+  A:'Goal A: Control a Domain Admin-privileged account in the model (as in the proposal)',
+  B:'Goal B: Control the Domain Admins group object · historical/object-control comparison (earlier round, for reference only)',
 }
 export async function getCompletionResults(goal:ResultGoal = 'B'):Promise<CompletionResults> {
   const value = await apiJson(RESULT_ENDPOINT[goal]) as CompletionResults
-  if (!Array.isArray(value?.wins) || !Array.isArray(value?.comparison) || !value.run) throw new Error('Phản hồi kết quả không đúng định dạng.')
+  if (!Array.isArray(value?.wins) || !Array.isArray(value?.comparison) || !value.run) throw new Error('Invalid result response format.')
   return value
 }

@@ -25,17 +25,17 @@ export interface SearchProgress {slice?:number;states_in_slice?:number;cumulativ
   stage?:string;choke_done?:number|null;choke_total?:number|null}
 
 export type SubtaskKey = 'reachability'|'routes'|'adaptive_gate'|'choke_points'
-export const SUBTASKS:[SubtaskKey,string][] = [['reachability','Reachability'],['routes','Liệt kê tuyến'],['choke_points','Kiểm chứng choke point'],['adaptive_gate','Adaptive gate']]
+export const SUBTASKS:[SubtaskKey,string][] = [['reachability','Reachability'],['routes','Route Enumeration'],['choke_points','Choke-Point Validation'],['adaptive_gate','Adaptive Gate']]
 
 /** What the candidate being worked on is doing, in words that claim nothing beyond what has been proven. `null` is "chưa kết luận", never "không có". */
 export function stageSentence(search:SearchProgress|null|undefined):string {
   if (!search?.stage) return ''
-  if (search.stage === 'reachability') return 'Đang tiếp tục tìm kiếm đường từ checkpoint; chưa kết luận có hay không có đường.'
-  if (search.stage === 'routes') return 'Đã chứng minh có đường; đang tiếp tục liệt kê tuyến.'
-  if (search.stage === 'adaptive_gate') return 'Adaptive gate đang tiếp tục từ checkpoint.'
+  if (search.stage === 'reachability') return 'Continuing the reachability search from the checkpoint; no conclusion yet on whether a path exists.'
+  if (search.stage === 'routes') return 'A path is proven; route enumeration is continuing.'
+  if (search.stage === 'adaptive_gate') return 'The adaptive gate is continuing from the checkpoint.'
   if (search.stage === 'choke_points') {
     const total = search.choke_total, done = search.choke_done ?? 0
-    return typeof total === 'number' && total > 0 ? `Đang kiểm chứng candidate choke point ${Math.min(done + 1, total)}/${total}.` : 'Đang kiểm chứng choke point.'
+    return typeof total === 'number' && total > 0 ? `Validating choke-point candidate ${Math.min(done + 1, total)}/${total}.` : 'Validating choke points.'
   }
   return ''
 }
@@ -52,27 +52,27 @@ export function subtaskRows(c:SurveyCoverage|null|undefined, current?:string):
     const allCandidates = key === 'reachability' || key === 'routes'
     const of = allCandidates ? n(c.universe_pairs) : n(c.path_proven)
     const inconsistent = done > of
-    const state = inconsistent ? 'Dữ liệu tiến độ không nhất quán'
-      : current === key ? 'Đang tiếp tục' : of > 0 && done >= of ? 'Hoàn tất' : done > 0 ? 'Đang tiếp tục' : 'Chưa kết luận'
-    return {key,label,done,of,state,scope:allCandidates ? 'candidate' : 'candidate có đường',inconsistent}
+    const state = inconsistent ? 'Inconsistent Progress Data'
+      : current === key ? 'In Progress' : of > 0 && done >= of ? 'Complete' : done > 0 ? 'In Progress' : 'Inconclusive'
+    return {key,label,done,of,state,scope:allCandidates ? 'candidates' : 'reachable candidates',inconsistent}
   })
 }
 
 /** What the search has done, in words that never claim a conclusion: "đang tiếp tục" while it runs, "đã lưu checkpoint" once it stopped. */
 export function searchSentence(c:SurveyCoverage|null|undefined, running:boolean):string {
   if (!c) return ''
-  const states = n(c.cumulative_states).toLocaleString('vi-VN'), slices = n(c.slices_committed).toLocaleString('vi-VN')
-  return running ? `Đang tiếp tục tìm kiếm; đã xét ${states} state qua ${slices} lát xử lý.`
-    : 'Đã lưu checkpoint; có thể tiếp tục mà không tìm lại từ đầu.'
+  const states = n(c.cumulative_states).toLocaleString('en-US'), slices = n(c.slices_committed).toLocaleString('en-US')
+  return running ? `Search continuing; ${states} states examined across ${slices} slices.`
+    : 'Checkpoint saved; the search can continue without starting over.'
 }
 
 /** Why a run stopped with a valid checkpoint and no conclusion. */
 export const STOP_CODE_TEXT:Record<string,string> = {
-  paused:'Đã dừng theo giới hạn phiên.',
-  insufficient_disk:'Hết dung lượng đĩa để ghi checkpoint.',
-  memory_pressure:'Bộ nhớ khả dụng quá thấp.',
-  checkpoint_write_failed:'Không ghi được checkpoint (checkpoint cũ vẫn nguyên vẹn).',
-  search_replay_failed:'Tuyến tìm được không replay hợp lệ nên chưa được ghi nhận.'}
+  paused:'Paused at the session limit.',
+  insufficient_disk:'Insufficient disk space for a checkpoint.',
+  memory_pressure:'Available memory is too low.',
+  checkpoint_write_failed:'The checkpoint could not be written (the previous checkpoint is intact).',
+  search_replay_failed:'The route found did not replay validly, so it was not recorded.'}
 
 /** True only when every pair has been visited and concluded and nothing is queued or running. */
 export function isFullyConcluded(c:SurveyCoverage|null|undefined):boolean {
@@ -82,59 +82,59 @@ export function isFullyConcluded(c:SurveyCoverage|null|undefined):boolean {
 /** The coverage sentence for a survey that is running, stopped or done. */
 export function coverageSentence(c:SurveyCoverage|null|undefined, opts:{running?:boolean;taskSelected?:boolean} = {}):string {
   if (!c) return ''
-  if (isFullyConcluded(c)) return 'Đã rà toàn bộ vũ trụ ứng viên.'
+  if (isFullyConcluded(c)) return 'The full candidate universe was surveyed.'
   const pending = n(c.pending), left = unconcluded(c)
   if (pending > 0 || n(c.not_evaluated) > 0 || n(c.running) > 0) {
-    if (!opts.running && opts.taskSelected === false) return 'Quy trình đã dừng; chưa chọn được task.'
-    return `Khảo sát còn ${(pending || n(c.not_evaluated)).toLocaleString('vi-VN')} ứng viên chưa xử lý.`
+    if (!opts.running && opts.taskSelected === false) return 'The process stopped without selecting a task.'
+    return `${(pending || n(c.not_evaluated)).toLocaleString('en-US')} candidates have not been processed yet.`
   }
   if (left > 0 && n(c.inconclusive) + n(c.ladder_exhausted) === 0)
-    return `Đã tìm xong; ${left.toLocaleString('vi-VN')} cặp có đường nhưng chưa phân loại được (cơ hội thích ứng vẫn chưa kết luận).`
-  if (left > 0) return `Đã thử hết thang hiện tại; ${left.toLocaleString('vi-VN')} ứng viên vẫn chưa kết luận.`
-  return 'Đã rà toàn bộ vũ trụ ứng viên.'
+    return `Search finished; ${left.toLocaleString('en-US')} reachable pairs are not yet classified (adaptive opportunity still inconclusive).`
+  if (left > 0) return `The current ladder is exhausted; ${left.toLocaleString('en-US')} candidates are still inconclusive.`
+  return 'The full candidate universe was surveyed.'
 }
 
 /** Headline of the coverage panel: full survey, all attempted but some unconcluded, or still incomplete. */
 export function coverageHeadline(c:SurveyCoverage|null|undefined):string {
   if (!c) return ''
-  if (isFullyConcluded(c)) return 'Khảo sát đầy đủ'
+  if (isFullyConcluded(c)) return 'Complete Survey'
   if (n(c.not_evaluated) === 0 && n(c.pending) === 0 && n(c.running) === 0 && unconcluded(c) > 0)
-    return `Đã rà toàn bộ ứng viên; ${unconcluded(c).toLocaleString('vi-VN')} cặp vẫn chưa kết luận sau giới hạn hiện tại.`
-  return 'Khảo sát chưa hoàn tất'
+    return `All candidates surveyed; ${unconcluded(c).toLocaleString('en-US')} pairs are still inconclusive after the current limit.`
+  return 'Incomplete Survey'
 }
 
 /** The rows of the coverage panel, in the order the contract names them. Each is a separate question with its own denominator. */
 export function coverageRows(c:SurveyCoverage):[string,number][] {
-  return [['Tổng cặp hợp lệ',n(c.universe_pairs)],['Đã sàng lọc cấu trúc',n(c.prescreened)],['Đã kiểm tra exact',n(c.exact_checked)],
-    ['Đã chứng minh có đường',n(c.path_proven)],['Có đường — phân tích candidate hoàn tất',n(c.complete_reachable)],
-    ['Có đường — đang tiếp tục phân tích',n(c.analysis_in_progress)],['Không có đường (hoàn tất)',n(c.complete_unreachable)],
-    ['Chưa kết luận (sẽ thử lại)',n(c.inconclusive)],['Hết thang, chưa kết luận',n(c.ladder_exhausted)],
-    ['Đang tạm dừng giữa các lát (còn tiếp tục)',n(c.paused)],['Có đường nhưng chưa phân loại',n(c.classification_unfinished)],
-    ['Chưa đánh giá',n(c.not_evaluated)],
-    ...(n(c.parked_heavy) > 0 ? [['Ứng viên nặng đang tạm đỗ (sẽ quay lại)',n(c.parked_heavy)] as [string,number]] : [])]
+  return [['Valid Pairs',n(c.universe_pairs)],['Structurally Prescreened',n(c.prescreened)],['Exact Checks',n(c.exact_checked)],
+    ['Path Proven',n(c.path_proven)],['Reachable — Analysis Complete',n(c.complete_reachable)],
+    ['Reachable — Analysis in Progress',n(c.analysis_in_progress)],['Unreachable — Complete',n(c.complete_unreachable)],
+    ['Inconclusive (will retry)',n(c.inconclusive)],['Ladder Exhausted',n(c.ladder_exhausted)],
+    ['Paused Between Slices (will continue)',n(c.paused)],['Reachable but Unclassified',n(c.classification_unfinished)],
+    ['Not Evaluated',n(c.not_evaluated)],
+    ...(n(c.parked_heavy) > 0 ? [['Parked Heavy Candidates (will return)',n(c.parked_heavy)] as [string,number]] : [])]
 }
 
 /** What the route result of a candidate is. `representative_routes_v1` counts route CLASSES; the number of raw action orderings is a different quantity that is
  *  reported only when every ordering was enumerated. A result written before the contract existed keeps its old wording. */
 export interface RouteCountInfo {route_count?:number|null;equivalence_contract_version?:string|null;raw_route_count?:number|null;raw_route_enumeration_complete?:boolean|null}
-export const ROUTES_CONTRACT_NOTE = 'Tuyến được liệt kê theo lớp tương đương đại diện (representative_routes_v1); hệ thống không liệt kê và không đếm mọi thứ tự hành động thô.'
+export const ROUTES_CONTRACT_NOTE = 'Routes are listed by representative equivalence class (representative_routes_v1); the system does not list or count every raw action ordering.'
 export function routeCountText(info:RouteCountInfo|null|undefined):{label:string|null;note:string|null} {
   if (!info || typeof info.route_count !== 'number') return {label:null,note:null}
   if (info.equivalence_contract_version !== 'representative_routes_v1' && info.equivalence_contract_version !== 'raw_orderings_v1')
-    return {label:`${info.route_count} tuyến`,note:null}
+    return {label:`${info.route_count} routes`,note:null}
   if (info.equivalence_contract_version === 'raw_orderings_v1')
-    return {label:`${info.route_count} tuyến`,note:info.raw_route_enumeration_complete === true && typeof info.raw_route_count === 'number'
-      ? `Số tuyến thô đã liệt kê đủ: ${info.raw_route_count.toLocaleString('vi-VN')}.` : null}
-  return {label:`${info.route_count} lớp tuyến đại diện`,
-    note:'Số thứ tự hành động thô chưa được liệt kê; số lớp tuyến không phải số tuyến thô.'}
+    return {label:`${info.route_count} routes`,note:info.raw_route_enumeration_complete === true && typeof info.raw_route_count === 'number'
+      ? `Raw routes fully enumerated: ${info.raw_route_count.toLocaleString('en-US')}.` : null}
+  return {label:`${info.route_count} representative route classes`,
+    note:'Raw action orderings were not enumerated; the number of route classes is not the number of raw routes.'}
 }
 
 /** Legacy shortlist artifacts carry no exhaustive counters; their sentence still depends on what is left, never on a fixed phrase. */
 export function legacyCoverageSentence(scope:'complete'|'partial'|null|undefined, unvisited:number|null|undefined,
   inconclusive:number|null|undefined, notEvaluated:number|null|undefined):string {
-  if (scope !== 'partial') return 'Phạm vi khảo sát ứng viên đã hoàn tất.'
+  if (scope !== 'partial') return 'Candidate survey complete.'
   const waiting = n(unvisited) + n(notEvaluated)
-  if (waiting > 0) return `Khảo sát còn ${waiting.toLocaleString('vi-VN')} ứng viên chưa xử lý.`
-  if (n(inconclusive) > 0) return `Đã thử hết thang hiện tại; ${n(inconclusive).toLocaleString('vi-VN')} ứng viên vẫn chưa kết luận.`
-  return 'Khảo sát ứng viên chưa đầy đủ.'
+  if (waiting > 0) return `${waiting.toLocaleString('en-US')} candidates have not been processed yet.`
+  if (n(inconclusive) > 0) return `The current ladder is exhausted; ${n(inconclusive).toLocaleString('en-US')} candidates are still inconclusive.`
+  return 'Candidate survey incomplete.'
 }

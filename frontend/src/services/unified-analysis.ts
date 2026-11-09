@@ -7,7 +7,7 @@ import type {SearchProgress,SurveyCoverage} from './survey-language'
 
 export const UNIFIED_CONTRACT = 'RL_ADPATH_V2_2_UNIFIED'
 export const DASH = '—'
-export const NO_DATA = 'Chưa có dữ liệu'
+export const NO_DATA = 'No Data'
 
 export type AnalysisLevel = 'adaptive_comparison'|'path_and_choke_point'|'unreachable'|'inconclusive'
 export type GroundTruthStatus = 'complete'|'inconclusive'|'not_applicable'
@@ -225,19 +225,19 @@ export const STAGE_ORDER = ['receiving_zip','validating_zip','importing_dataset'
   'discovering_task','enumerating_paths','validating_choke_points','checking_adaptive_gate','training',
   'evaluating_baselines','replaying','committing_evidence','completed'] as const
 export const stageLabel:Record<string,string> = {
-  receiving_zip:'Nhận tệp ZIP',validating_zip:'Kiểm tra tệp ZIP',importing_dataset:'Nhập dữ liệu vào registry',
-  building_graph:'Dựng graph và danh mục hành động',verifying_graph_provenance:'Đóng gói và kiểm tra nguồn Neo4j',discovering_task:'Tự chọn mục tiêu phân tích',
-  enumerating_paths:'Liệt kê đường tấn công chính xác',validating_choke_points:'Kiểm chứng nút thắt bằng phản thực tế',
-  checking_adaptive_gate:'Kiểm tra cơ hội thích ứng',training:'Huấn luyện Q-learning',
-  evaluating_baselines:'Đánh giá Dijkstra/DP',replaying:'Replay và kiểm tra tính hợp lệ',
-  committing_evidence:'Khóa bằng chứng',completed:'Hoàn tất',
+  receiving_zip:'Receiving ZIP',validating_zip:'Validating ZIP',importing_dataset:'Registering Dataset',
+  building_graph:'Building Graph and Action Catalog',verifying_graph_provenance:'Verifying Graph Provenance',discovering_task:'Selecting Analysis Task',
+  enumerating_paths:'Enumerating Exact Attack Paths',validating_choke_points:'Validating Choke Points',
+  checking_adaptive_gate:'Checking Adaptive Opportunity',training:'Training Q-learning',
+  evaluating_baselines:'Evaluating Dijkstra and DP',replaying:'Replaying and Validating',
+  committing_evidence:'Locking Evidence',completed:'Completed',
 }
 /** Demo-mode stepper: the pipeline grouped into the four steps a viewer needs to follow. */
 export const DEMO_STEPS:{key:string;label:string;stages:string[]}[] = [
-  {key:'import',label:'Nhập dữ liệu',stages:['receiving_zip','validating_zip','importing_dataset','building_graph','verifying_graph_provenance']},
-  {key:'discover',label:'Chọn mục tiêu',stages:['discovering_task']},
-  {key:'verify',label:'Kiểm chứng đường và nút thắt',stages:['enumerating_paths','validating_choke_points','checking_adaptive_gate']},
-  {key:'learn',label:'Học và so sánh',stages:['training','evaluating_baselines','replaying','committing_evidence','completed']},
+  {key:'import',label:'Import Data',stages:['receiving_zip','validating_zip','importing_dataset','building_graph','verifying_graph_provenance']},
+  {key:'discover',label:'Select Task',stages:['discovering_task']},
+  {key:'verify',label:'Verify Paths and Choke Points',stages:['enumerating_paths','validating_choke_points','checking_adaptive_gate']},
+  {key:'learn',label:'Learn and Compare',stages:['training','evaluating_baselines','replaying','committing_evidence','completed']},
 ]
 
 export const isNum = (value:unknown):value is number => typeof value==='number' && Number.isFinite(value)
@@ -272,10 +272,10 @@ export function diagnosticCandidateOf(r:UnifiedResult):DiagnosticCandidate|null 
   return r.dataset?.entry ? {...r.dataset} : null
 }
 /** Gate wording: only an evaluated, selected task can read as passed or failed. */
-export function gateText(r:UnifiedResult,passed='Đạt',failed='Chưa đạt'):string {
+export function gateText(r:UnifiedResult,passed='Passed',failed='Not Passed'):string {
   const status = taskStatusOf(r)
-  if (status === 'not_selected' || r.adaptive_gate.pass === null || r.adaptive_gate.pass === undefined) return 'Chưa kết luận'
-  if (status === 'legacy_unknown' && r.analysis_level === 'inconclusive') return 'Chưa kết luận'
+  if (status === 'not_selected' || r.adaptive_gate.pass === null || r.adaptive_gate.pass === undefined) return 'Inconclusive'
+  if (status === 'legacy_unknown' && r.analysis_level === 'inconclusive') return 'Inconclusive'
   return r.adaptive_gate.pass ? passed : failed
 }
 /** Evidence level of the result. Stored value when present; otherwise derived the way the backend derives it. */
@@ -286,41 +286,41 @@ export function evidenceLevelOf(r:UnifiedResult):EvidenceLevel {
   return r.verified_route ? 'verified_path_partial' : 'scalable_summary'
 }
 export const evidenceLevelText:Record<EvidenceLevel,string> = {
-  exact:'Bằng chứng exact: đã liệt kê và kiểm chứng đầy đủ',
-  verified_path_partial:'Đã xác minh một đường; exact enumeration chưa hoàn tất',
-  scalable_summary:'Chưa có đường nào được xác minh; chỉ có thống kê graph và phạm vi khảo sát',
+  exact:'Exact evidence: fully enumerated and verified',
+  verified_path_partial:'One path verified; exact enumeration not complete',
+  scalable_summary:'No path verified yet; only graph statistics and survey scope',
 }
 /** Choke points are only a verified count (possibly 0) when the exact ground truth finished for a selected task. */
 export const chokeKnown = (r:UnifiedResult) => taskStatusOf(r) !== 'not_selected' && r.ground_truth_status === 'complete'
-export const NO_TASK_MESSAGE = 'Chưa xác định được task phù hợp trong phạm vi đã khảo sát.'
+export const NO_TASK_MESSAGE = 'No suitable task was identified within the surveyed scope.'
 
 export const analysisLevelLabel:Record<AnalysisLevel,string> = {
-  adaptive_comparison:'So sánh thích ứng (có cơ hội chính sách thay đổi theo trạng thái)',
-  path_and_choke_point:'Đường tấn công và choke point (không đủ cơ hội thích ứng)',
-  unreachable:'Không thể tới mục tiêu',
-  inconclusive:'Chưa thể kết luận',
+  adaptive_comparison:'Adaptive comparison (the policy can change with the state)',
+  path_and_choke_point:'Attack path and choke points (not enough adaptive opportunity)',
+  unreachable:'Target unreachable',
+  inconclusive:'Inconclusive',
 }
 export const methodObjectiveLabel:Record<string,string> = {
-  minimize_static_additive_cost:'Dijkstra: tối thiểu chi phí cộng tĩnh',
-  minimize_expected_cost_replanning_on_every_decision:'Dijkstra lập lại kế hoạch: tối thiểu chi phí kỳ vọng, tính lại ở mỗi quyết định',
-  maximize_discounted_state_dependent_return:'Q-learning: tối đa expected return phụ thuộc trạng thái',
-  upper_bound_not_a_baseline:'DP chính xác: cận trên oracle, không phải baseline để so sánh thắng/thua',
+  minimize_static_additive_cost:'Dijkstra: minimize static additive cost',
+  minimize_expected_cost_replanning_on_every_decision:'Replanning Dijkstra: minimize expected cost, recomputed at every decision',
+  maximize_discounted_state_dependent_return:'Q-learning: maximize state-dependent expected return',
+  upper_bound_not_a_baseline:'Exact DP: oracle upper bound, not a baseline for win/loss comparison',
 }
-export const roleLabel:Record<MethodRole,string> = {baseline:'Baseline',oracle:'Oracle (cận trên, không phải baseline)',learner:'Learner'}
+export const roleLabel:Record<MethodRole,string> = {baseline:'Baseline',oracle:'Oracle (upper bound, not a baseline)',learner:'Learner'}
 export const chokeLabelText:Record<ChokeLabel,string> = {
-  hard_internal_choke_point:'Hard choke point (dependency nội bộ)',
-  hard_terminal_transition:'Hard choke point (transition cuối)',
-  high_impact_dependency:'Dependency ảnh hưởng cao',
-  not_choke_point:'Không phải choke point',
-  inconclusive:'Chưa đủ bằng chứng',
+  hard_internal_choke_point:'Hard Choke Point (Internal Dependency)',
+  hard_terminal_transition:'Hard Choke Point (Terminal Transition)',
+  high_impact_dependency:'High-Impact Dependency',
+  not_choke_point:'Not a Choke Point',
+  inconclusive:'Insufficient Evidence',
 }
 /** Fixed-token adaptive-gate reasons, Vietnamese. Dynamic tokens (adaptive_value_gap_<value>_below_<threshold>) are
  * parsed by regex below, never hard-coded per value. An unmapped token is shown as-is with an explicit "not mapped"
  * prefix -- never dropped, never crashes. */
 const GATE_REASON_FIXED:Record<string,string> = {
-  fewer_than_2_route_groups:'Dataset có ít hơn hai nhóm đường tấn công độc lập.',
-  no_shared_branching_state:'Không tìm thấy trạng thái rẽ nhánh chung giữa các đường.',
-  dp_action_never_changes_with_alert_or_failure:'Hành động tối ưu không thay đổi theo cảnh báo hoặc thất bại.',
+  fewer_than_2_route_groups:'Fewer than two independent attack-path groups.',
+  no_shared_branching_state:'No shared branching state was found.',
+  dp_action_never_changes_with_alert_or_failure:'The optimal action does not change after alerts or failures.',
 }
 const GATE_GAP_PATTERN = /^adaptive_value_gap_([0-9]+(?:\.[0-9]+)?)_below_([0-9]+(?:\.[0-9]+)?)$/
 
@@ -329,11 +329,11 @@ function formatGateReasonToken(token:string):string {
   if (fixed) return fixed
   const gap = GATE_GAP_PATTERN.exec(token)
   if (gap) {
-    const value = Number(gap[1]).toLocaleString('vi-VN',{maximumFractionDigits:3})
-    const threshold = Number(gap[2]).toLocaleString('vi-VN',{maximumFractionDigits:3})
-    return `Lợi ích thích ứng ${value} thấp hơn ngưỡng yêu cầu ${threshold}.`
+    const value = Number(gap[1]).toLocaleString('en-US',{maximumFractionDigits:3})
+    const threshold = Number(gap[2]).toLocaleString('en-US',{maximumFractionDigits:3})
+    return `Adaptive value ${value} is below the required threshold ${threshold}.`
   }
-  return `Lý do chưa được ánh xạ: ${token}`
+  return `Unmapped reason: ${token}`
 }
 
 /** A full adaptive_gate.reasons entry may bundle several tokens separated by "; " (see unified_v22.py). Each is
@@ -345,9 +345,9 @@ export function formatGateReason(reason:string):string {
 export const shortHash = (value:unknown) => typeof value === 'string' && value ? value.slice(0,12) : NO_DATA
 
 export const errorTitle:Record<string,string> = {
-  bad_goal_mode:'Goal mode không hợp lệ',bad_endpoints:'Entry và target phải khác nhau',
-  frozen_config_violated:'Cấu hình V2.2 đã khóa bị thay đổi',timeout:'Quá thời gian giới hạn',
-  worker_crashed:'Tiến trình bị dừng đột ngột',interrupted:'Phân tích bị gián đoạn',
+  bad_goal_mode:'Invalid goal mode',bad_endpoints:'Entry and target must differ',
+  frozen_config_violated:'Locked configuration changed',timeout:'Analysis timed out',
+  worker_crashed:'Worker crashed',interrupted:'Analysis interrupted',
 }
 
 export async function startUnifiedAnalysis(req:{datasetId:string;entry:string;target:string;goalMode:string;horizon:number},signal?:AbortSignal):Promise<UnifiedJob> {

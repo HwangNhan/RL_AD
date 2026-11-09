@@ -85,9 +85,9 @@ it('keeps a live run across pages and refresh without saved fallback', async () 
   expect(screen.getByTestId('unified-context')).toHaveTextContent('UP_LIVE')
 
   // 2. Chuyển sang Thực nghiệm (/rl-training): Layout render Outlet của ResearchPage
-  fireEvent.click(screen.getByRole('link', {name: 'Thực nghiệm'}))
+  fireEvent.click(screen.getByRole('link', {name: 'Experiments'}))
   expect(screen.getByTestId('unified-context')).toHaveTextContent('UP_LIVE')
-  expect(await screen.findByRole('heading', {name: 'Huấn luyện RL', level: 1})).toBeInTheDocument()
+  expect(await screen.findByRole('heading', {name: 'RL Training', level: 1})).toBeInTheDocument()
 
   // 3. Refresh trực tiếp tại /attack-graph: vẫn giữ UP_LIVE và RUN_LIVE mà không fallback sang saved
   view.unmount()

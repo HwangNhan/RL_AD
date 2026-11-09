@@ -55,7 +55,15 @@ const descriptions: Record<string, string> = {
   'Báo cáo thực nghiệm': 'Xem nguồn gốc, mọi seed đã ghi nhận và tải bằng chứng của kết quả đang xem.',
 }
 
-export default function ResearchPage({focus = 'So sánh thuật toán'}: {focus?: string}) {
+// App.tsx passes English route labels; the page's own logic is keyed by its original (Vietnamese) section names.
+// Without this mapping /rl-training, /choke-points, /remediation and /reports silently lost their sections.
+const FOCUS_KEY: Record<string, string> = {
+  'RL Training': 'Huấn luyện RL', 'Choke-Point Candidates': 'Ứng viên nút thắt',
+  'Remediation Simulation': 'Mô phỏng khắc phục', 'Experimental Reports': 'Báo cáo thực nghiệm',
+}
+
+export default function ResearchPage({focus: label = 'So sánh thuật toán'}: {focus?: string}) {
+  const focus = FOCUS_KEY[label] ?? label
   const {selection} = useAnalysis()
   const {profile,setProfile} = useResearch()
   const live = useLiveSession()
@@ -70,7 +78,7 @@ export default function ResearchPage({focus = 'So sánh thuật toán'}: {focus?
       <header className="page-heading">
         <div>
           <p className="eyebrow">THỰC NGHIỆM VÀ BẰNG CHỨNG</p>
-          <h1 className="text-2xl font-bold mt-2">{focus}</h1>
+          <h1 className="text-2xl font-bold mt-2">{label}</h1>
           <p className="text-neutral text-sm mt-2">{descriptions[focus]}</p>
         </div>
         <label className="profile-picker">

@@ -54,9 +54,9 @@ it('builds a dependency key that separates parallel edges', () => {
 
 it('focuses exactly the choke edge, not every edge between the same pair',async () => {
   view()
-  fireEvent.click(screen.getByRole('tab',{name:'Nút thắt'}))
+  fireEvent.click(screen.getByRole('tab',{name:'Choke Points'}))
   const rows = screen.getAllByTestId('choke-point-row')
-  fireEvent.click(within(rows[0]).getByRole('button',{name:'Xem trên đồ thị'}))
+  fireEvent.click(within(rows[0]).getByRole('button',{name:'View Graph'}))
   await waitFor(() => {
     const graph = screen.getByTestId('unified-result-graph')
     expect(graph.getAttribute('data-focus')).toContain('GenericAll')
@@ -66,10 +66,10 @@ it('focuses exactly the choke edge, not every edge between the same pair',async 
 
 it('marks only the proven edge as a hard choke point',() => {
   view()
-  fireEvent.click(screen.getByRole('tab',{name:'Nút thắt'}))
+  fireEvent.click(screen.getByRole('tab',{name:'Choke Points'}))
   const rows = screen.getAllByTestId('choke-point-row')
   expect(rows[0]).toHaveTextContent('GenericAll')
-  expect(rows[0]).toHaveTextContent('Hard choke point')
+  expect(rows[0]).toHaveTextContent('Hard Choke Point')
   expect(rows[1]).toHaveTextContent('WriteOwner')
-  expect(rows[1]).not.toHaveTextContent('Hard choke point')
+  expect(rows[1]).not.toHaveTextContent('Hard Choke Point')
 })

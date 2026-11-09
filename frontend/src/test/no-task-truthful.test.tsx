@@ -28,7 +28,7 @@ const view = (result:unknown) => render(<MemoryRouter><DisplayModeProvider>
 it('no selected task: says so, and a diagnostic candidate is not shown as the task',() => {
   view(noTask())
   const level = screen.getByTestId('level-inconclusive')
-  expect(screen.getByTestId('no-task-notice')).toHaveTextContent('Chưa xác định được task phù hợp trong phạm vi đã khảo sát')
+  expect(screen.getByTestId('no-task-notice')).toHaveTextContent('No suitable task was identified within the surveyed scope')
   expect(screen.queryByText('CAND.ENTRY@LAB')).not.toBeInTheDocument()
   expect(level).not.toHaveTextContent('CAND.ENTRY@LAB')
 })
@@ -36,18 +36,18 @@ it('no selected task: says so, and a diagnostic candidate is not shown as the ta
 it('no selected task: an unevaluated gate is not "Chưa đạt" and unknown choke count is not 0',() => {
   view(noTask())
   const level = screen.getByTestId('level-inconclusive')
-  expect(within(level).getByText('Nút thắt đã kiểm chứng').nextSibling).toHaveTextContent('Chưa kết luận')
-  expect(within(level).getByText('Cơ hội thích ứng').nextSibling).toHaveTextContent('Chưa kết luận')
-  expect(level).not.toHaveTextContent('Chưa đạt')
+  expect(within(level).getByText('Verified Choke Points').nextSibling).toHaveTextContent('Inconclusive')
+  expect(within(level).getByText('Adaptive Opportunity').nextSibling).toHaveTextContent('Inconclusive')
+  expect(level).not.toHaveTextContent('Not Passed')
 })
 
 it('no selected task: the survey summary shows only counts present in the receipt',() => {
   view(noTask())
   const summary = screen.getByTestId('survey-summary')
-  expect(within(summary).getByText('Đã xét').nextSibling).toHaveTextContent('12')
-  expect(within(summary).getByText('Hoàn tất').nextSibling).toHaveTextContent('3')
-  expect(within(summary).getByText('Chưa kết luận').nextSibling).toHaveTextContent('9')
-  expect(within(summary).getByText('Chưa xét').nextSibling).toHaveTextContent('—')  // absent in receipt => not inferred
+  expect(within(summary).getByText('Considered').nextSibling).toHaveTextContent('12')
+  expect(within(summary).getByText('Complete').nextSibling).toHaveTextContent('3')
+  expect(within(summary).getByText('Inconclusive').nextSibling).toHaveTextContent('9')
+  expect(within(summary).getByText('Unvisited').nextSibling).toHaveTextContent('—')  // absent in receipt => not inferred
 })
 
 it('a legacy result whose receipt says nothing was selected is re-read without a task',() => {
@@ -55,8 +55,8 @@ it('a legacy result whose receipt says nothing was selected is re-read without a
     task_selection:{...receipt,selected:null},adaptive_gate:{pass:false,reasons:[],uses_q_table_or_outcomes:false}}))
   expect(screen.getByTestId('no-task-notice')).toBeInTheDocument()
   expect(screen.getByTestId('level-inconclusive')).not.toHaveTextContent('CAND.ENTRY@LAB')
-  expect(within(screen.getByTestId('level-inconclusive')).getByText('Nút thắt đã kiểm chứng').nextSibling)
-    .toHaveTextContent('Chưa kết luận')
+  expect(within(screen.getByTestId('level-inconclusive')).getByText('Verified Choke Points').nextSibling)
+    .toHaveTextContent('Inconclusive')
 })
 
 it('a task selected and then inconclusive keeps its task',() => {
@@ -80,7 +80,7 @@ it('a legacy result without a receipt is neither erased nor called the selected 
   view(noTask({dataset:{dataset_id:'UP_1',...task},diagnostic_candidate:undefined,task_selection:undefined}))
   expect(screen.queryByTestId('no-task-notice')).not.toBeInTheDocument()
   expect(screen.getByText('CAND.ENTRY@LAB')).toBeInTheDocument()
-  expect(screen.getByTestId('legacy-task')).toHaveTextContent('chưa xác định')
+  expect(screen.getByTestId('legacy-task')).toHaveTextContent('status unknown')
 })
 
 it('a result with a selected task still shows the task, the gate and the verified count',() => {
@@ -89,10 +89,10 @@ it('a result with a selected task still shows the task, the gate and the verifie
     adaptive_gate:{pass:false,reasons:[],uses_q_table_or_outcomes:false},task_selection:{...receipt,outcome:'selected'}})
   expect(screen.queryByTestId('no-task-notice')).not.toBeInTheDocument()
   expect(screen.getByText('CAND.ENTRY@LAB')).toBeInTheDocument()
-  expect(within(screen.getByTestId('level-path-and-choke-point')).getByText('Nút thắt đã kiểm chứng').nextSibling)
+  expect(within(screen.getByTestId('level-path-and-choke-point')).getByText('Verified Choke Points').nextSibling)
     .toHaveTextContent('0')
-  expect(within(screen.getByTestId('level-path-and-choke-point')).getByText('Cơ hội thích ứng').nextSibling)
-    .toHaveTextContent('Chưa đạt')
+  expect(within(screen.getByTestId('level-path-and-choke-point')).getByText('Adaptive Opportunity').nextSibling)
+    .toHaveTextContent('Not Passed')
 })
 
 it('history shows "Chưa chọn được task" and "Chưa kết luận" instead of a candidate or 0',async () => {
@@ -110,5 +110,5 @@ it('history shows "Chưa chọn được task" and "Chưa kết luận" instead 
   const line = await screen.findByTestId('history-row')
   expect(line).toHaveTextContent('Chưa chọn được task')
   expect(line).not.toHaveTextContent('CAND.ENTRY@LAB')
-  expect(within(line).getByTestId('history-choke')).toHaveTextContent('Chưa kết luận')
+  expect(within(line).getByTestId('history-choke')).toHaveTextContent('Chưa kết luận')   // legacy history page, still Vietnamese
 })

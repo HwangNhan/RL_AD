@@ -77,7 +77,7 @@ it('a failed load does not leave the previous result on screen and offers a retr
   const failure = await screen.findByRole('alert')
   expect(failure).toHaveTextContent(/boom|500/)
   expect(screen.queryAllByText(/DS_A/)).toHaveLength(0)
-  fireEvent.click(screen.getByRole('button',{name:/Thử lại/}))
+  fireEvent.click(screen.getByRole('button',{name:/Retry/}))
   await waitFor(() => expect(screen.getAllByText(/DS_A/).length).toBeGreaterThan(0))
   expect(attempts).toBe(2)
 })
@@ -92,9 +92,9 @@ it('the route count comes from the selected task, not from the number of methods
   expect(routes).toHaveTextContent('7')   // not 1, which is routes.length
 })
 
-it('shows "Chưa có dữ liệu" when the selected task carries no route count',() => {
+it('shows "No Data" when the selected task carries no route count',() => {
   render(<MemoryRouter><DisplayModeProvider><UnifiedResultView result={result(RUN_A,'DS_A') as never}/></DisplayModeProvider></MemoryRouter>)
-  expect(screen.getByTestId('route-count')).toHaveTextContent('Chưa có dữ liệu')
+  expect(screen.getByTestId('route-count')).toHaveTextContent('No Data')
 })
 
 it('names the method behind the primary route and prefers Q-learning when present',() => {
@@ -122,7 +122,7 @@ it('a remembered run that no longer exists (404) is forgotten, including the leg
   localStorage.setItem('rladpath-live-run:t1', JSON.stringify({run_id:stale}))
   vi.spyOn(globalThis,'fetch').mockResolvedValue(json({detail:'Analysis not found'},404))
   renderAt(stale)
-  expect(await screen.findByRole('alert')).toHaveTextContent('Không tìm thấy lượt phân tích này')
+  expect(await screen.findByRole('alert')).toHaveTextContent('Analysis Not Found')
   await waitFor(() => expect(JSON.parse(localStorage.getItem('rladpath-live-selection-v2') ?? '{}').runId).toBe(''))
   expect(localStorage.getItem('rladpath-live-run:t1')).toBeNull()
 })
@@ -133,7 +133,7 @@ it('a 404 for a run that is not the remembered one does not touch the saved sele
   localStorage.setItem('rladpath-live-selection-v2', JSON.stringify({datasetId:'ds1',taskId:'t1',runId:kept,seed:42,artifactStatus:'ready'}))
   vi.spyOn(globalThis,'fetch').mockResolvedValue(json({detail:'Analysis not found'},404))
   renderAt('e'.repeat(32))
-  expect(await screen.findByRole('alert')).toHaveTextContent('Không tìm thấy lượt phân tích này')
+  expect(await screen.findByRole('alert')).toHaveTextContent('Analysis Not Found')
   expect(JSON.parse(localStorage.getItem('rladpath-live-selection-v2') ?? '{}').runId).toBe(kept)
 })
 
@@ -144,25 +144,25 @@ it('a run that is still running is explained as information with a link to its p
   renderAt(run)
   const notice = await screen.findByTestId('result-notice')
   expect(notice).toHaveAttribute('role','status')
-  expect(notice).toHaveTextContent('Phân tích đang chạy — chưa có kết quả')
-  expect(notice).toHaveTextContent('đây không phải lỗi')
-  expect(screen.getByRole('link',{name:'Xem tiến độ'})).toHaveAttribute('href',`/analysis/${run}`)
+  expect(notice).toHaveTextContent('Analysis Running — No Result Yet')
+  expect(notice).toHaveTextContent('this is not an error')
+  expect(screen.getByRole('link',{name:'View Progress'})).toHaveAttribute('href',`/analysis/${run}`)
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-  expect(document.body.textContent).not.toMatch(/Không tải được/)
+  expect(document.body.textContent).not.toMatch(/Unable to Load/)
 })
 
 it.each([
-  ['failed','Phân tích đã dừng vì lỗi — không có kết quả'],
-  ['interrupted','Phân tích bị gián đoạn — không có kết quả'],
-  ['queued','Phân tích đang chờ chạy — chưa có kết quả'],
-  ['weird_state','Backend báo trạng thái “weird_state”'],
+  ['failed','Analysis Stopped by an Error — No Result'],
+  ['interrupted','Analysis Interrupted — No Result'],
+  ['queued','Analysis Queued — No Result Yet'],
+  ['weird_state','The backend reports status “weird_state”'],
 ])('409 with status %s gets its own explanation', async (status, text) => {
   localStorage.clear()
   const run = '1'.repeat(32)
   vi.spyOn(globalThis,'fetch').mockResolvedValue(json({detail:`Analysis ${run} is ${status}, not completed`},409))
   renderAt(run)
   expect(await screen.findByTestId('result-notice')).toHaveTextContent(text)
-  expect(screen.getByRole('link',{name:'Xem tiến độ'})).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:'View Progress'})).toBeInTheDocument()
 })
 
 it('a network failure says the backend could not be read, with the technical detail kept apart', async () => {
@@ -170,7 +170,7 @@ it('a network failure says the backend could not be read, with the technical det
   vi.spyOn(globalThis,'fetch').mockRejectedValue(new TypeError('Failed to fetch'))
   renderAt('2'.repeat(32))
   const notice = await screen.findByRole('alert')
-  expect(notice).toHaveTextContent('Không tải được kết quả')
-  expect(notice).toHaveTextContent('Kiểm tra backend đang chạy')
+  expect(notice).toHaveTextContent('Unable to Load Result')
+  expect(notice).toHaveTextContent('Check that the backend is running')
   expect(notice.querySelector('details')!.textContent).toContain('Failed to fetch')
 })

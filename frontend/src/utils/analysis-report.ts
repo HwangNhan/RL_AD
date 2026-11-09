@@ -146,7 +146,7 @@ export function buildAnalysisReport(result:Row):string {
     for (const [method,value] of Object.entries(byMethod)) {
       const row = rec(value)
       const checks = (row.goal_reachability_after_removal ?? []) as {horizon:number;structural:{status:ReachabilityStatus}}[]
-      put(`| ${method} | ${text(row.delta_V)} | ${text(row.delta_P_goal)} | ${checks.length ? checks.map(c => reachabilityText(c.structural.status,c.horizon,true,'các cạnh này')).join(' ') : NOT_VERIFIED_TEXT} |`)
+      put(`| ${method} | ${text(row.delta_V)} | ${text(row.delta_P_goal)} | ${checks.length ? checks.map(c => reachabilityText(c.structural.status,c.horizon,true,'these edges')).join(' ') : NOT_VERIFIED_TEXT} |`)
     }
   } else put(NOT_VERIFIED_TEXT)
   put()

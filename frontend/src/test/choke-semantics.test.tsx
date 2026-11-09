@@ -15,28 +15,28 @@ const input = (methods:Record<string,ChokeMethodView>,extra:Partial<ChokeSemanti
 it('keeps policy usage and removal impact in two sections, with unit and horizon',() => {
   render(<ChokeSemanticsPanels input={input({q_learning:method({goal_reachability_after_removal:[row('reachable',4),row('unreachable',8)]}),dijkstra:method(),greedy:method()},{requiredEdges:[{status:'complete',horizon:4,baseline:'reachable',required:['L'],views:[edge('LAST')]}]})}/>)
   const usage = screen.getByTestId('policy-usage')
-  expect(within(usage).getByRole('heading')).toHaveTextContent('Cạnh được chính sách sử dụng nhiều nhất')
-  expect(usage).toHaveTextContent('trong phạm vi 4 bước')
-  expect(usage).toHaveTextContent('không bảo đảm là tập cạnh có tác động khắc phục lớn nhất')
-  expect(within(screen.getByTestId('choke-q_learning')).getAllByTestId('edge-occupancy')[0]).toHaveTextContent('Occupancy 0.875 lần thử/episode')
+  expect(within(usage).getByRole('heading')).toHaveTextContent('Edges the policy uses most')
+  expect(usage).toHaveTextContent('within 4 steps')
+  expect(usage).toHaveTextContent('it does not guarantee the edge set with the largest remediation impact')
+  expect(within(screen.getByTestId('choke-q_learning')).getAllByTestId('edge-occupancy')[0]).toHaveTextContent('Occupancy 0.875 attempts/episode')
   expect(within(usage).getByText('Q-learning C5')).toBeInTheDocument()
-  expect(within(usage).getByText('Dijkstra ít hop')).toBeInTheDocument()
+  expect(within(usage).getByText('Fewest-hop Dijkstra')).toBeInTheDocument()
   expect(within(usage).getByText('Greedy')).toBeInTheDocument()
   const impact = screen.getByTestId('removal-impact')
-  expect(within(impact).getByRole('heading')).toHaveTextContent('Tác động khi loại bỏ cạnh')
-  expect(impact).toHaveTextContent('không phải thao tác sửa AD thật')
+  expect(within(impact).getByRole('heading')).toHaveTextContent('Impact of removing edges')
+  expect(impact).toHaveTextContent('not a change to the real AD')
   const q = screen.getByTestId('impact-q_learning')
-  expect(q).toHaveTextContent('Vẫn còn chuỗi hành động hợp lệ tới mục tiêu trong 4 bước.')
-  expect(q).toHaveTextContent('Loại bỏ các cạnh này khiến không còn chuỗi hành động hợp lệ tới mục tiêu trong 8 bước.')
-  expect(screen.getByTestId('required-edges')).toHaveTextContent('Cạnh bắt buộc để tới mục tiêu trong phạm vi 4 bước của mô hình này: A → LAST')
-  expect(document.body.textContent).not.toContain('Nút thắt quan trọng nhất')
+  expect(q).toHaveTextContent('A valid action sequence to the target still exists within 4 steps.')
+  expect(q).toHaveTextContent('Removing these edges leaves no valid action sequence to the target within 8 steps.')
+  expect(screen.getByTestId('required-edges')).toHaveTextContent("Required edge for reaching the target within this model's 4-step horizon: A → LAST")
+  expect(document.body.textContent).not.toContain('most important choke point')
 })
 
 it('never turns a limit into a verdict',() => {
   expect(reachabilityText('inconclusive',8,true)).toBe(INCONCLUSIVE_TEXT)
   render(<ChokeSemanticsPanels input={input({q_learning:method({goal_reachability_after_removal:[row('inconclusive',8)]})})}/>)
   expect(screen.getByTestId('reachability-after-removal')).toHaveTextContent(INCONCLUSIVE_TEXT)
-  expect(screen.getByTestId('reachability-after-removal')).not.toHaveTextContent('không còn')
+  expect(screen.getByTestId('reachability-after-removal')).not.toHaveTextContent('leaves no valid')
 })
 
 it('shows an old result as not verified, even when its old field says the goal is unreachable',() => {
@@ -45,7 +45,7 @@ it('shows an old result as not verified, even when its old field says the goal i
   expect(screen.getByTestId('reachability-not-verified')).toHaveTextContent(NOT_VERIFIED_TEXT)
   expect(screen.getByTestId('usage-not-verified')).toHaveTextContent(NOT_VERIFIED_TEXT)
   expect(screen.getByTestId('required-edges')).toHaveTextContent(NOT_VERIFIED_TEXT)
-  expect(screen.getByTestId('removal-impact')).not.toHaveTextContent('khiến không còn')
+  expect(screen.getByTestId('removal-impact')).not.toHaveTextContent('leaves no valid')
 })
 
 it('marks padding',() => {
@@ -55,9 +55,9 @@ it('marks padding',() => {
 
 it('words a removal by what was checked, at the stated horizon',() => {
   const required = [{status:'complete',horizon:8,baseline:'reachable',required:['one'],views:[]}]
-  expect(removalSentence({key:'k',action_ids:['one'],semantics:[row('unreachable',8)]},8,required)).toBe('Cạnh bắt buộc để tới mục tiêu trong phạm vi 8 bước của mô hình này.')
-  expect(removalSentence({key:'k',action_ids:['one','two'],semantics:[row('unreachable',8)]},8,required)).toBe('Loại bỏ cạnh này khiến không còn chuỗi hành động hợp lệ tới mục tiêu trong 8 bước.')
-  expect(removalSentence({key:'k',action_ids:['one'],semantics:[row('reachable',8)]},8,required)).toBe('Vẫn còn chuỗi hành động hợp lệ tới mục tiêu trong 8 bước.')
+  expect(removalSentence({key:'k',action_ids:['one'],semantics:[row('unreachable',8)]},8,required)).toBe("Required edge for reaching the target within this model's 8-step horizon.")
+  expect(removalSentence({key:'k',action_ids:['one','two'],semantics:[row('unreachable',8)]},8,required)).toBe('Removing this edge leaves no valid action sequence to the target within 8 steps.')
+  expect(removalSentence({key:'k',action_ids:['one'],semantics:[row('reachable',8)]},8,required)).toBe('A valid action sequence to the target still exists within 8 steps.')
   expect(removalSentence({key:'k',action_ids:['one'],semantics:[row('inconclusive',8)]},8,required)).toBe(INCONCLUSIVE_TEXT)
   expect(removalSentence(undefined,8,required)).toBe(NOT_VERIFIED_TEXT)
   expect(removalSentence({key:'k',action_ids:['one'],semantics:[row('unreachable',4)]},8,required)).toBe(NOT_VERIFIED_TEXT)
@@ -66,10 +66,11 @@ it('words a removal by what was checked, at the stated horizon',() => {
 it('gives the Markdown report the same numbers, labels and horizon as the panels',() => {
   const q = method({goal_reachability_after_removal:[row('unreachable',8)]})
   const report = buildAnalysisReport({dataset:{},grounded_c5:{status:'complete',occupancy_horizon:4,choke_by_method:{q_learning:q}}})
+  // the legacy V2.2 Markdown export is still written in Vietnamese; only the shared removal sentence is English
   expect(report).toContain('Cạnh được chính sách sử dụng nhiều nhất')
   expect(report).toContain('phạm vi 4 bước')
   expect(report).toContain('Tác động khi loại bỏ cạnh')
-  expect(report).toContain('Loại bỏ các cạnh này khiến không còn chuỗi hành động hợp lệ tới mục tiêu trong 8 bước.')
+  expect(report).toContain('Removing these edges leaves no valid action sequence to the target within 8 steps.')
   expect(report).toContain('0.875')
   expect(report).toContain('7.25')
 })
@@ -77,5 +78,5 @@ it('gives the Markdown report the same numbers, labels and horizon as the panels
 it('reports an old result as not verified in Markdown too',() => {
   const report = buildAnalysisReport({dataset:{},grounded_c5:{status:'complete',choke:{goal_unreachable_after:true}}})
   expect(report).toContain(NOT_VERIFIED_TEXT)
-  expect(report).not.toContain('khiến không còn')
+  expect(report).not.toContain('leaves no valid')
 })

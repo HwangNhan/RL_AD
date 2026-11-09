@@ -15,12 +15,12 @@ import generic from './fixtures/grounded_v2_generic.json'
 import evidence from './fixtures/rl_final_results.json'
 
 const json=(value:unknown)=>Promise.resolve(new Response(JSON.stringify(value),{status:200,headers:{'Content-Type':'application/json'}}))
-const FINAL_NAV=['Kết quả nghiên cứu','Phân tích ZIP / Demo','Bằng chứng huấn luyện RL']
-const LEGACY_NAV=['Tổng quan','Dữ liệu & phân tích','Kết quả','Lịch sử','Báo cáo']
+const FINAL_NAV=['Research Results','Data & Analysis','Bằng chứng phát triển lịch sử']
+const LEGACY_NAV=['Overview','Data & Analysis','Results','History','Reports']
 
 function Where(){return <output data-testid="where">{useLocation().pathname}</output>}
 function open(path:string){return render(<MemoryRouter initialEntries={[path]}><App/><Where/></MemoryRouter>)}
-const navNames=()=>within(screen.getByRole('navigation',{name:'Điều hướng chính'})).getAllByRole('link').map(l=>l.textContent)
+const navNames=()=>within(screen.getByRole('navigation',{name:'Main Navigation'})).getAllByRole('link').map(l=>l.textContent)
 
 beforeEach(()=>{
   localStorage.clear()
@@ -34,14 +34,14 @@ beforeEach(()=>{
   })
 })
 
-it('sends / to /grounded',async()=>{
+it('sends / to the unified Goal A v4 data workspace',async()=>{
   open('/')
-  await waitFor(()=>expect(screen.getByTestId('where')).toHaveTextContent(/^\/grounded$/))
+  await waitFor(()=>expect(screen.getByTestId('where')).toHaveTextContent(/^\/data$/))
 })
 
-it('points the brand link at /grounded',async()=>{
+it('points the brand link at /data',async()=>{
   open('/grounded')
-  expect(await screen.findByRole('link',{name:'RL-ADPath · Trang chủ'})).toHaveAttribute('href','/grounded')
+  expect(await screen.findByRole('link',{name:'RL-ADPath · Home'})).toHaveAttribute('href','/data')
 })
 
 it('has one mode: no mode picker, no archive notice, and every listed page in the menu',async()=>{
@@ -54,9 +54,9 @@ it('has one mode: no mode picker, no archive notice, and every listed page in th
 
 it('marks the current page in the navigation',async()=>{
   open('/rl-final-results')
-  const link=await screen.findByRole('link',{name:'Kết quả nghiên cứu'})
+  const link=await screen.findByRole('link',{name:'Research Results'})
   expect(link).toHaveAttribute('aria-current','page')
-  expect(screen.getByRole('link',{name:'Phân tích ZIP / Demo'})).not.toHaveAttribute('aria-current')
+  expect(screen.getByRole('link',{name:'Data & Analysis'})).not.toHaveAttribute('aria-current')
 })
 
 it('keeps an older page working by URL, without a notice',async()=>{
@@ -101,9 +101,9 @@ it('wraps every wide table of the active pages in the scrolling container',async
   const usual=vi.mocked(globalThis.fetch).getMockImplementation()!
   vi.mocked(globalThis.fetch).mockImplementation((url,init)=>['/api/research/rl-final-completion','/api/research/proposal-alignment'].includes(String(url))?Promise.resolve(new Response(JSON.stringify(completion),{status:200,headers:{'Content-Type':'application/json'}})):usual(url,init))
   const page=render(<MemoryRouter><RlFinalResultsPage/></MemoryRouter>)
-  await screen.findByRole('table',{name:'Các chỉ số RL có lợi thế đã được xác nhận'})
-  await screen.findByRole('table',{name:'Toàn bộ so sánh goal A'})
-  await screen.findByRole('table',{name:'Toàn bộ so sánh goal B (đợt tái lập)'})
+  await screen.findByRole('table',{name:'Confirmed RL Advantages'})
+  await screen.findByRole('table',{name:'All Goal A Comparisons'})
+  await screen.findByRole('table',{name:'All Goal B Comparisons (Reproduction)'})
   const pageTables=[...page.container.querySelectorAll('table')]
   expect(pageTables.length).toBeGreaterThan(0)
   for(const table of pageTables)expect(table.closest('.comparison-table-wrap')).not.toBeNull()

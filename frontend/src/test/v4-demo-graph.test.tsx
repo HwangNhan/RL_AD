@@ -2,6 +2,7 @@ import {expect,it,vi,afterEach} from 'vitest'
 import {fireEvent,render,screen,waitFor,within} from '@testing-library/react'
 import {MemoryRouter,Route,Routes} from 'react-router-dom'
 import GroundedV4Page from '@/pages/GroundedV4Page'
+import GoalAV4HistoryPage from '@/pages/GoalAV4HistoryPage'
 import {overlaysFor,type DemoGraph} from '@/services/grounded-v4-demo'
 
 const ID_A='a'.repeat(32), ID_B='b'.repeat(32)
@@ -21,10 +22,12 @@ const graph=(id:string):DemoGraph=>({analysisId:id,mode:'demo',partOfRegistered6
 const fetched:string[]=[]
 function mockFetch(){
   fetched.length=0
-  vi.stubGlobal('fetch',vi.fn(async(input:string)=>{
+  vi.stubGlobal('fetch',vi.fn(async(input:string,init?:RequestInit)=>{
     const url=String(input);fetched.push(url)
     const ok=(body:unknown)=>({ok:true,status:200,json:async()=>body,text:async()=>JSON.stringify(body)}) as Response
+    if(url.endsWith(`/history/${ID_A}`)&&init?.method==='DELETE')return ok({analysisId:ID_A,deleted:true,restorable:true})
     if(url.endsWith('/history/list'))return ok({analyses:[{analysisId:ID_A,status:'completed',cache:'miss',task:task('ALICE')},{analysisId:ID_B,status:'completed',cache:'hit',task:task('BOB')}]})
+    if(url.endsWith('/datasets'))return ok({datasets:[]})
     if(url.endsWith(`/${ID_A}/graph`))return ok(graph(ID_A))
     if(url.endsWith(`/${ID_B}/graph`))return ok(graph(ID_B))
     if(url.endsWith(`/${ID_A}`))return ok({analysisId:ID_A,status:'completed',cache:'miss',task:task('ALICE'),result:result(['e1','e2'])})
@@ -34,16 +37,23 @@ function mockFetch(){
 }
 afterEach(()=>vi.unstubAllGlobals())
 
+async function openGraphTab(){
+  fireEvent.click(await screen.findByRole('tab',{name:'Graph'}))
+  await waitFor(()=>expect(screen.getByTestId('demo-graph')).toBeInTheDocument())
+}
+
 function renderAt(path:string){
   return render(<MemoryRouter initialEntries={[path]}><Routes>
     <Route path="/grounded" element={<GroundedV4Page/>}/><Route path="/grounded/:analysisId" element={<GroundedV4Page/>}/>
+    <Route path="/history" element={<GoalAV4HistoryPage/>}/>
+    <Route path="/data/:analysisId" element={<GroundedV4Page/>}/>
   </Routes></MemoryRouter>)
 }
 
 it('opening /grounded/:id fetches exactly that analysis and its graph',async()=>{
   mockFetch()
   renderAt(`/grounded/${ID_B}`)
-  await waitFor(()=>expect(screen.getByTestId('demo-graph')).toBeInTheDocument())
+  await openGraphTab()
   expect(screen.getByText(`Task ${ID_B}`)).toBeInTheDocument()
   expect(screen.getByTestId('task-identity').textContent).toMatch(/BOB@LAB → DOMAIN ADMINS@LAB/)
   expect(fetched.some(u=>u.endsWith(`/${ID_A}`))).toBe(false)
@@ -52,34 +62,84 @@ it('opening /grounded/:id fetches exactly that analysis and its graph',async()=>
 it('labels witness separately, offers only stored overlays and states that policy paths are absent',async()=>{
   mockFetch()
   renderAt(`/grounded/${ID_A}`)
-  await waitFor(()=>expect(screen.getByTestId('demo-graph')).toBeInTheDocument())
-  const select=screen.getByLabelText('Lớp hiển thị') as HTMLSelectElement
+  await openGraphTab()
+  const select=screen.getByLabelText('Graph Overlay') as HTMLSelectElement
   const labels=[...select.options].map(o=>o.textContent ?? '')
-  expect(labels.some(l=>/Witness topology .*không phải policy/.test(l))).toBe(true)
-  expect(labels.some(l=>/^Đường .*Q-learning/.test(l))).toBe(false)  // never a "Q path" built from the witness
-  expect(labels.filter(l=>/occupancy/.test(l))).toHaveLength(4)
-  expect(screen.getByTestId('policy-trace-note').textContent).toMatch(/không vẽ/)
+  expect(labels).toContain('Shortest Path (proof a path exists)')
+  expect(labels.some(l=>/Path/i.test(l)&&/Q-learning/.test(l))).toBe(false)  // never a "Q path" built from the witness
+  expect(labels.filter(l=>/choke-point edges/.test(l))).toHaveLength(4)
+  expect([...select.querySelectorAll('optgroup')].map(g=>g.label)).toEqual(['Graph and Paths','Proposed Choke Points (edges to block)'])
+  expect(screen.getByTestId('overlay-hint').textContent).toMatch(/not the path of any method/)
+  expect(screen.queryByTestId('policy-trace-note')).not.toBeInTheDocument()
   expect(within(screen.getByTestId('overlay-list')).getAllByRole('listitem')).toHaveLength(2)
   fireEvent.change(select,{target:{value:'removed:q'}})
   expect(screen.getByTestId('demo-graph').dataset.overlay).toBe('removed:q')
   expect(within(screen.getByTestId('overlay-list')).getByText(/KERBEROAST/)).toBeInTheDocument()
+  expect(screen.getByTestId('overlay-hint').textContent).toMatch(/Q-learning policy uses most/)
   // legend distinguishes node and edge types
-  expect(screen.getByLabelText('Loại node').textContent).toMatch(/User/)
-  expect(screen.getByLabelText('Loại node').textContent).toMatch(/Group/)
-  expect(screen.getByLabelText('Loại cạnh').textContent).toMatch(/KERBEROAST/)
+  expect(screen.getByLabelText('Node Types').textContent).toMatch(/User/)
+  expect(screen.getByLabelText('Node Types').textContent).toMatch(/Group/)
+  expect(screen.getByLabelText('Edge Types').textContent).toMatch(/KERBEROAST/)
 })
 
-it('history lists dataset, start/target, time and status, and opens the clicked analysis',async()=>{
+it('the separate v4 history lists current task details and opens the clicked analysis',async()=>{
   mockFetch()
-  renderAt('/grounded')
-  await waitFor(()=>expect(screen.getByTestId('history-table')).toBeInTheDocument())
-  const row=screen.getByTestId('history-table').querySelector(`[data-analysis="${ID_A}"]`) as HTMLElement
+  renderAt('/history')
+  await waitFor(()=>expect(screen.getByTestId('v4-history-table')).toBeInTheDocument())
+  const row=screen.getByTestId('v4-history-table').querySelector(`[data-analysis="${ID_A}"]`) as HTMLElement
   expect(row.textContent).toMatch(/cccccccccccc…/)
   expect(row.textContent).toMatch(/ALICE@LAB → DOMAIN ADMINS@LAB/)
-  expect(row.textContent).toMatch(/completed/)
-  fireEvent.click(within(row).getByRole('button'))
+  expect(row.textContent).toMatch(/Completed/)
+  fireEvent.click(within(row).getByRole('button',{name:'Open'}))
   await waitFor(()=>expect(screen.getByText(`Task ${ID_A}`)).toBeInTheDocument())
   expect(fetched.some(u=>u.endsWith(`/${ID_A}`))).toBe(true)
+})
+
+it('soft-deletes a completed history row',async()=>{
+  mockFetch()
+  vi.spyOn(window,'confirm').mockReturnValue(true)
+  renderAt('/history')
+  await waitFor(()=>expect(screen.getByTestId('v4-history-table')).toBeInTheDocument())
+  const row=screen.getByTestId('v4-history-table').querySelector(`[data-analysis="${ID_A}"]`) as HTMLElement
+  fireEvent.click(within(row).getByRole('button',{name:'Delete'}))
+  await waitFor(()=>expect(screen.queryByText('ALICE@LAB')).not.toBeInTheDocument())
+  expect(fetched.some(u=>u.endsWith(`/history/${ID_A}`))).toBe(true)
+})
+
+it('graph view: focus by default, overlay-only on request, full graph when no overlay is chosen',async()=>{
+  mockFetch()
+  renderAt(`/grounded/${ID_A}`)
+  await openGraphTab()
+  const g=()=>screen.getByTestId('demo-graph')
+  expect(g().dataset.view).toBe('focus')
+  fireEvent.click(screen.getByRole('button',{name:'Overlay Only'}))
+  expect(g().dataset.view).toBe('path')
+  fireEvent.click(screen.getByRole('button',{name:/Enlarge/}))
+  expect(screen.getByRole('button',{name:/Normal Size/})).toHaveAttribute('aria-pressed','true')
+  fireEvent.change(screen.getByLabelText('Graph Overlay'),{target:{value:'none'}})
+  expect(g().dataset.view).toBe('all')
+  expect(screen.getByRole('button',{name:'Overlay Only'})).toBeDisabled()
+})
+
+it('result is split into the eight tabs, Overview first, and each tab shows its own section',async()=>{
+  mockFetch()
+  renderAt(`/grounded/${ID_A}`)
+  const tabs=await screen.findAllByRole('tab')
+  expect(tabs.map(t=>t.textContent)).toEqual(['Overview','Graph','Learning Process','Choke Points','Comparison','Risk Matrix','Remediation','Evidence'])
+  expect(screen.getByRole('tab',{name:'Overview'})).toHaveAttribute('aria-selected','true')
+  expect(screen.getByTestId('tab-overview').textContent).toMatch(/KERBEROAST: U@LAB → S@LAB/)  // Q's proposed choke edge, by name
+  fireEvent.click(screen.getByRole('tab',{name:'Comparison'}))
+  expect(within(screen.getByRole('table',{name:'Algorithm comparison'})).getAllByRole('row')).toHaveLength(5)
+  fireEvent.click(screen.getByRole('tab',{name:'Remediation'}))
+  expect(screen.getByTestId('remediation-table')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('tab',{name:'Risk Matrix'}))
+  expect(screen.getByRole('table',{name:'Risk matrix'}).textContent).toMatch(/ADD_MEMBER/)
+  fireEvent.click(screen.getByRole('tab',{name:'Evidence'}))
+  expect(screen.getByTestId('tab-evidence').textContent).toContain('f'.repeat(64))
+  // "Show on Graph" from a choke card opens the graph with that method's edges highlighted
+  fireEvent.click(screen.getByRole('tab',{name:'Choke Points'}))
+  fireEvent.click(within(screen.getByTestId('choke-details')).getAllByRole('button',{name:'Show on Graph'})[0])
+  await waitFor(()=>expect(screen.getByTestId('demo-graph').dataset.overlay).toBe('removed:q'))
 })
 
 it('overlaysFor never turns the witness into a method path',()=>{

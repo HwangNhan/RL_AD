@@ -63,8 +63,8 @@ it('states that repeat checks do not cover every run',async()=>{
   render(<MemoryRouter><ResearchV4ResultsPage/></MemoryRouter>)
   await waitFor(()=>expect(screen.getByTestId('invariants')).toBeInTheDocument())
   const text=screen.getByTestId('invariants').textContent ?? ''
-  expect(text).toMatch(/đã chạy lặp lại và khớp: 0/)
-  expect(text).not.toMatch(/mỗi lượt (đã )?tái lập/)
+  expect(text).toMatch(/re-run and matched: 0/)
+  expect(text).not.toMatch(/every run (was )?reproduced/i)
 })
 
 it('fails closed on integrity failure and shows no numbers',async()=>{
@@ -72,7 +72,7 @@ it('fails closed on integrity failure and shows no numbers',async()=>{
   render(<MemoryRouter><ResearchV4ResultsPage/></MemoryRouter>)
   await waitFor(()=>expect(screen.getByTestId('integrity-failed')).toBeInTheDocument())
   expect(screen.queryByTestId('return-table')).toBeNull()
-  expect(screen.queryByText(/615 lượt/)).toBeNull()
+  expect(screen.queryByText(/615 runs/i)).toBeNull()
 })
 
 it('treats absent results as an integrity failure (no pending fallback to older numbers)',async()=>{

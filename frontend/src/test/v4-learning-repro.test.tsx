@@ -8,7 +8,7 @@ import {VERDICT_WORDS} from './verdict-words'
 import type {FinalResultsV4,LearningRepro} from '@/services/rl-final-v4'
 
 // Both fixtures are verbatim dumps of the real API responses (served correction-1 + supplementary 15-run set).
-const SPECULATIVE=/hội tụ|tối ưu|ổn định tuyệt đối|ước tính|có lẽ|chắc chắn|615\/615 tái lập/i
+const SPECULATIVE=/converge|optimal|absolutely stable|estimated|probably|certainly|615\/615 reproduced/i
 const clone=<T,>(x:T):T=>JSON.parse(JSON.stringify(x))
 
 function mockFetch(results:unknown,learning:{status:number;body:unknown}){
@@ -33,8 +33,8 @@ it('descriptive table shows task/job/run counts and four-number summaries taken 
   expect(acl.slice(1,4)).toEqual(['10','30','150'])  // task, job, runs
   expect(screen.getByTestId('descriptive-diff-table').querySelector('[data-profile="ACL_PROFILE"]')!.textContent).toContain('/7/')
   const section=screen.getByTestId('descriptive-section').textContent ?? ''
-  expect(section).toMatch(/Kết quả trên mô hình mô phỏng/)
-  expect(section).toMatch(/điểm reward/)
+  expect(section).toMatch(/Results on the simulation model/)
+  expect(section).toMatch(/reward points/)
   expect(section).toContain(String(custom.descriptiveTable.zero_tolerance))
 })
 
@@ -44,7 +44,7 @@ it('supplementary section: label, computed reproduction summary, identities and 
   await waitFor(()=>expect(screen.getByTestId('learning-section')).toBeInTheDocument())
   expect(screen.getByTestId('learning-label').textContent).toBe('Chẩn đoán học bổ sung — 15 lượt, không thuộc bộ 615 lượt gốc.')
   const s=(LEARNING as unknown as LearningRepro).summary
-  expect(screen.getByTestId('repro-summary').textContent).toContain(`${s.qShaMatch}/${s.runs} lượt khớp Q SHA`)
+  expect(screen.getByTestId('repro-summary').textContent).toContain(`${s.qShaMatch}/${s.runs} runs match the Q SHA`)
   expect(screen.getByTestId('repro-table').querySelectorAll('tbody tr')).toHaveLength(15)
   for(const id of ['chart-train-reward','chart-expected-return','chart-p-goal','chart-dp-gap']){
     const fig=screen.getByTestId(id)
@@ -53,8 +53,8 @@ it('supplementary section: label, computed reproduction summary, identities and 
     expect(titles.length).toBeGreaterThan(0)
     expect(titles.every(t=>/runs\/task\d+_m\d+_q\d+\/checkpoints\/ep_\d{5}\.pkl\.gz/.test(t))).toBe(true)
   }
-  expect(screen.getByTestId('chart-train-reward').textContent).toMatch(/khám phá/)
-  expect(container.textContent).toMatch(/không phải biến thiên giữa các Q seed/)
+  expect(screen.getByTestId('chart-train-reward').textContent).toMatch(/exploring/)
+  expect(container.textContent).toMatch(/not variation across Q seeds/)
   expect(container.textContent).not.toMatch(VERDICT_WORDS)
   expect(container.textContent).not.toMatch(SPECULATIVE)
   fireEvent.click(screen.getByRole('button',{name:'FULL'}))
@@ -69,15 +69,15 @@ it('a mismatch is shown as it is, not as 15/15',async()=>{
   mockFetch(FIXTURE,{status:200,body:custom})
   render(<MemoryRouter><ResearchV4ResultsPage/></MemoryRouter>)
   await waitFor(()=>expect(screen.getByTestId('repro-summary')).toBeInTheDocument())
-  expect(screen.getByTestId('repro-summary').textContent).toContain('14/15 lượt khớp Q SHA')
-  expect(screen.getByTestId('repro-table').querySelector(`[data-run="${custom.comparison[4].runId}"]`)!.textContent).toContain('không khớp')
+  expect(screen.getByTestId('repro-summary').textContent).toContain('14/15 runs match the Q SHA')
+  expect(screen.getByTestId('repro-table').querySelector(`[data-run="${custom.comparison[4].runId}"]`)!.textContent).toContain('Mismatch')
 })
 
-it('supplement unavailable: research numbers still shown, supplement says "Không có dữ liệu" with the reason',async()=>{
+it('supplement unavailable: research numbers still shown, supplement says "No Data" with the reason',async()=>{
   mockFetch(FIXTURE,{status:503,body:{detail:{code:'learning_repro_integrity_failed',reason:'manifest:missing'}}})
   render(<MemoryRouter><ResearchV4ResultsPage/></MemoryRouter>)
   await waitFor(()=>expect(screen.getByTestId('learning-unavailable')).toBeInTheDocument())
-  expect(screen.getByTestId('learning-unavailable').textContent).toMatch(/Không có dữ liệu \(learning_repro_integrity_failed · manifest:missing\)/)
+  expect(screen.getByTestId('learning-unavailable').textContent).toMatch(/No Data \(learning_repro_integrity_failed · manifest:missing\)/)
   expect(screen.getByTestId('return-table')).toBeInTheDocument()
   expect(screen.getByTestId('descriptive-table')).toBeInTheDocument()
 })
@@ -87,9 +87,9 @@ it('reproduction wording: Q SHA and row JSON reported separately; 765 checkpoint
   const {container}=render(<MemoryRouter><ResearchV4ResultsPage/></MemoryRouter>)
   await waitFor(()=>expect(screen.getByTestId('learning-section')).toBeInTheDocument())
   const summary=screen.getByTestId('repro-summary').textContent ?? ''
-  expect(summary).toMatch(/lượt khớp Q SHA/)
-  expect(summary).toMatch(/nội dung JSON của row kết quả bằng bản gốc \(so sánh JSON chuẩn hóa; file không so theo byte\)/)
-  expect(container.textContent).not.toMatch(/giống hệt|byte-identical/i)
-  expect(within(screen.getByTestId('repro-table')).getByRole('columnheader',{name:'Nội dung row (JSON)'})).toBeInTheDocument()
-  expect(screen.getByTestId('learning-heading').textContent).toMatch(/765 checkpoint = 15 lượt × 51; không phải lịch sử checkpoint của 615 lượt gốc/)
+  expect(summary).toMatch(/runs match the Q SHA/)
+  expect(summary).toMatch(/result-row JSON equal to the original \(normalised JSON comparison; files are not compared byte by byte\)/)
+  expect(container.textContent).not.toMatch(/identical files|byte-identical/i)
+  expect(within(screen.getByTestId('repro-table')).getByRole('columnheader',{name:'Result Row (JSON)'})).toBeInTheDocument()
+  expect(screen.getByTestId('learning-heading').textContent).toMatch(/765 checkpoints = 15 runs × 51; not the checkpoint history of the original 615 runs/)
 })

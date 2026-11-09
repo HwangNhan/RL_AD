@@ -15,6 +15,8 @@ import threading
 import time
 import uuid
 from datetime import datetime,timezone
+from urllib.parse import unquote
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
@@ -23,7 +25,13 @@ import psutil
 from rladpath.data.snapshot_importer import ImportLimits, _no_links
 from rladpath.env.goal_a_v3.model import entry_problem,target_problem
 from rladpath.env.goal_a_v4.facts import facts_from_sharphound
+from .grounded_v4_sharphound_policy import tolerate_dangling_base_containment
 from rladpath.env.goal_a_v4.model import MODEL_VERSION
+from rladpath.api.grounded_v4_selector import (GOAL_SATISFIED, INCONCLUSIVE, NO_PATH, SELECTOR_VERSION, SURVEY_SCHEMA,
+                                               survey as survey_tasks)
+from rladpath.env.goal_a_v3.model import SpaceExplosion
+from rladpath.env.goal_a_v4.mdp import shortest_witness
+from rladpath.env.goal_a_v4.slice import build_goal_slice
 from rladpath.env.goal_a_v4.task_profiles import FULL_PROFILE, PROFILE_VERSION, TaskIdentity, profile_digest
 from rladpath.paths import CODE_ROOT, data_root
 from rladpath.runtime.process_tree import MEMORY_MEASURE, JobTree
@@ -39,6 +47,12 @@ _JOB=re.compile(r'^[0-9a-f]{32}$')
 _LOCK=threading.RLock()
 _WORKERS={}
 
+
+
+def _facts(loaded):
+    """Parse an upload after dropping only dangling Base ContainedBy references (see grounded_v4_sharphound_policy)."""
+    view,warnings=tolerate_dangling_base_containment(loaded)
+    return facts_from_sharphound(view),warnings
 
 def _integrity_failure(error):
     return HTTPException(503,{'code':'results_integrity_failed','reason':error.reason})
@@ -178,7 +192,8 @@ def _source_digest():
       'src/rladpath/training/q_trainer_counted.py','src/rladpath/training/state_keys.py',
       'src/rladpath/training/grounded_telemetry_v2.py','src/rladpath/experiment_v2/traditional_baselines_v1.py',
       'src/rladpath/experiment_v2/choke_ranking_v1.py','src/rladpath/graph/capability_graph.py',
-      'src/rladpath/actions/action_model.py','src/rladpath/api/grounded_v4_worker.py')]
+      'src/rladpath/actions/action_model.py','src/rladpath/api/grounded_v4_worker.py',
+      'src/rladpath/api/grounded_v4_sharphound_policy.py')]
     return _object_digest({p.relative_to(CODE_ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))})
 
 
@@ -222,6 +237,68 @@ def _read_dataset(dataset_id):
         raise HTTPException(422,{'code':'dataset_corrupt'}) from error
 
 
+@router.get('/api/analysis/grounded-v4/datasets')
+def datasets():
+    """List content-addressed uploads for the unified V4 data workspace."""
+    root=_store_root()/'datasets'
+    if not root.is_dir():return {'datasets':[]}
+    rows=[]
+    for path in sorted(root.glob('*.json')):
+        dataset_id=path.stem
+        if not _SHA.fullmatch(dataset_id):continue
+        try:data=_read_dataset(dataset_id)
+        except HTTPException:continue
+        row={'datasetId':dataset_id,'datasetSha256':dataset_id,'counts':data['counts'],'mode':'upload'}
+        if data.get('sourceZipName'):row['sourceZipName']=data['sourceZipName']
+        rows.append(row)
+    return {'datasets':rows}
+
+
+@router.delete('/api/analysis/grounded-v4/datasets/{dataset_id}')
+def delete_dataset(dataset_id:str):
+    """Move one V4 upload to the local trash. Completed job artifacts remain readable."""
+    path=_dataset_path(dataset_id)
+    if not path.is_file():raise HTTPException(404,{'code':'dataset_not_found'})
+    jobs=_store_root()/'jobs'
+    if jobs.is_dir():
+        for directory in jobs.iterdir():
+            if not directory.is_dir() or _verified_result(directory) is not None:continue
+            request=_request_record(directory)
+            if request.get('dataset_id')==dataset_id:
+                raise HTTPException(409,{'code':'dataset_in_use','analysisId':directory.name})
+    transaction=uuid.uuid4().hex
+    trash=_store_root()/'trash'/'datasets'/transaction
+    _no_links(trash);trash.mkdir(parents=True,exist_ok=False)
+    _write_json(trash/'metadata.json',{'transactionId':transaction,'datasetId':dataset_id,
+      'deletedAt':datetime.now(timezone.utc).isoformat()})
+    os.replace(path,trash/'dataset.json')
+    _dataset_labels.cache_clear()
+    return {'datasetId':dataset_id,'transactionId':transaction,'restorable':True}
+
+
+@router.post('/api/analysis/grounded-v4/datasets/trash/{transaction_id}/restore')
+def restore_dataset(transaction_id:str):
+    if not _JOB.fullmatch(transaction_id):raise HTTPException(404,{'code':'trash_not_found'})
+    trash=_store_root()/'trash'/'datasets'/transaction_id
+    try:metadata=json.loads((trash/'metadata.json').read_text(encoding='utf8'))
+    except (OSError,ValueError):raise HTTPException(404,{'code':'trash_not_found'})
+    dataset_id=metadata.get('datasetId');source=trash/'dataset.json'
+    if not isinstance(dataset_id,str) or not _SHA.fullmatch(dataset_id) or not source.is_file():
+        raise HTTPException(422,{'code':'trash_corrupt'})
+    target=_dataset_path(dataset_id)
+    if target.exists():raise HTTPException(409,{'code':'dataset_exists'})
+    try:
+        value=json.loads(source.read_text(encoding='utf8'))
+        if value['datasetSha256']!=dataset_id or value['loadedSha256']!=_object_digest(value['loaded']):raise ValueError
+    except (OSError,ValueError,KeyError,TypeError) as error:
+        raise HTTPException(422,{'code':'trash_corrupt'}) from error
+    target.parent.mkdir(parents=True,exist_ok=True);os.replace(source,target)
+    try:shutil.rmtree(trash)
+    except OSError:pass
+    _dataset_labels.cache_clear()
+    return {'datasetId':dataset_id,'restored':True}
+
+
 @router.post('/api/analysis/grounded-v4/upload',status_code=201)
 async def upload(request:Request):
     if request.headers.get('content-type','').split(';')[0]!='application/zip':
@@ -233,7 +310,9 @@ async def upload(request:Request):
     try:inspected=inspect_upload_bytes(bytes(data),limits=limits)
     except ValueError as error:raise HTTPException(422,{'code':'invalid_zip','message':str(error)}) from error
     digest=inspected['sha256'];path=_dataset_path(digest)
+    source_name=Path(unquote(request.headers.get('x-upload-filename',''))).name[:255]
     value={'datasetSha256':digest,'loaded':inspected['loaded'],'loadedSha256':_object_digest(inspected['loaded']),'counts':inspected['counts']}
+    if source_name:value['sourceZipName']=source_name
     if not path.exists():_write_json(path,value)
     else:_read_dataset(digest)
     return {'datasetId':digest,'datasetSha256':digest,'counts':inspected['counts'],'mode':'upload'}
@@ -242,12 +321,32 @@ async def upload(request:Request):
 @router.get('/api/analysis/grounded-v4/datasets/{dataset_id}/endpoints')
 def endpoints(dataset_id:str):
     data=_read_dataset(dataset_id)
-    try:facts=facts_from_sharphound(data['loaded'])
+    try:facts,warnings=_facts(data['loaded'])
     except (ValueError,KeyError,TypeError) as error:raise HTTPException(422,{'code':'dataset_unreadable','message':str(error)}) from error
     nodes=[{'id':p,'name':facts.base.names.get(p) or p,'type':t} for p,t in sorted(facts.base.types.items())]
     return {'datasetId':dataset_id,'datasetSha256':dataset_id,'counts':data['counts'],'nodes':nodes,
             'entries':[x['id'] for x in nodes if not entry_problem(facts.base,x['id'])],
-            'targets':[x['id'] for x in nodes if not target_problem(facts.base,x['id'])]}
+            'targets':[x['id'] for x in nodes if not target_problem(facts.base,x['id'])],'topologyWarnings':warnings}
+
+
+@router.get('/api/analysis/grounded-v4/datasets/{dataset_id}/survey')
+def task_survey(dataset_id:str):
+    """Topology-only deterministic V4 survey. No reward, Q table, DP value, or run outcome is read."""
+    data=_read_dataset(dataset_id);source_sha=_source_digest()
+    cache=_store_root()/'surveys'/dataset_id/(source_sha+'.json')
+    if cache.is_file():
+        try:
+            value=json.loads(cache.read_text(encoding='utf8'))
+            if (value.get('selectorVersion')==SELECTOR_VERSION and value.get('surveySchema')==SURVEY_SCHEMA
+                    and value.get('datasetSha256')==dataset_id):return value
+        except (OSError,ValueError):pass
+    try:facts,warnings=_facts(data['loaded']);value=survey_tasks(facts)
+    except (ValueError,KeyError,TypeError) as error:
+        raise HTTPException(422,{'code':'dataset_unreadable','message':str(error)}) from error
+    config=CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml'
+    value.update(datasetSha256=dataset_id,topologyWarnings=warnings,contract={'modelVersion':MODEL_VERSION,'profile':'FULL_PROFILE','horizon':8,
+      'reward':'C5 frozen','configSha256':hashlib.sha256(config.read_bytes()).hexdigest(),'episodes':50000})
+    _write_json(cache,value);return value
 
 
 class StartRequest(BaseModel):
@@ -255,6 +354,9 @@ class StartRequest(BaseModel):
     datasetId:str=Field(min_length=64,max_length=64)
     entry:str=Field(min_length=1,max_length=256)
     target:str=Field(min_length=1,max_length=256)
+    selectionMode:Literal['auto','manual']='manual'
+    selectionProfile:str|None=Field(default=None,max_length=32)
+    selectorVersion:str|None=Field(default=None,max_length=64)
 
 
 def _job_dir(job_id):
@@ -563,13 +665,37 @@ def stop_workers_on_shutdown():
                     with _LOCK:_WORKERS.pop(job_id,None);_ORPHANED.discard(job_id)
 
 
+def _trainable_preflight(facts,entry,target,horizon=8):
+    """Same first step as env.goal_a_v4.mdp.build_task (bounded goal slice + shortest witness, default state limit), run
+    before any job folder or worker exists. Returns None when the pair has a witness of length >= 1; otherwise the structured
+    reason the pair is not a path-learning task. Read-only: no reward, Q table, DP value or prior outcome is used."""
+    base={'entry':entry,'target':target,'horizon':horizon}
+    try:
+        probe,_=build_goal_slice(facts,entry,target,horizon)
+        witness,searched=shortest_witness(probe,horizon)
+    except SpaceExplosion as error:
+        return {**base,'taskStatus':INCONCLUSIVE,'reasonCode':'state_limit_exceeded','searchedStates':None,'message':str(error)}
+    except (RuntimeError,ValueError) as error:
+        return {**base,'taskStatus':INCONCLUSIVE,'reasonCode':'slice_build_failed','searchedStates':None,'message':str(error)}
+    if witness is None:
+        return {**base,'taskStatus':NO_PATH,'reasonCode':'search_completed_without_witness','searchedStates':searched}
+    if len(witness)==0:
+        return {**base,'taskStatus':GOAL_SATISFIED,'reasonCode':'goal_holds_in_initial_state','searchedStates':searched,'dStar':0}
+    return None
+
+
 @router.post('/api/analysis/grounded-v4',status_code=202)
 def start_job(req:StartRequest):
     data=_read_dataset(req.datasetId)
-    try:facts=facts_from_sharphound(data['loaded'])
+    try:facts,_=_facts(data['loaded'])
     except (ValueError,KeyError,TypeError) as error:raise HTTPException(422,{'code':'dataset_unreadable','message':str(error)}) from error
     if entry_problem(facts.base,req.entry) or target_problem(facts.base,req.target):
         raise HTTPException(422,{'code':'bad_endpoints'})
+    # Fail closed: Q-learning starts only for a pair with a witness of length >= 1. No job folder, no worker, no cache lookup
+    # for a pair with no path within H=8, a goal already satisfied at the start, or an inconclusive search.
+    refusal=_trainable_preflight(facts,req.entry,req.target)
+    if refusal is not None:
+        raise HTTPException(409,{'code':'task_not_trainable','trainingStarted':False,**refusal})
     config=CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml';config_sha=hashlib.sha256(config.read_bytes()).hexdigest()
     source_sha=_source_digest()
     identity=make_cache_identity(dataset_sha256=req.datasetId,entry=req.entry,target=req.target,config_sha256=config_sha,source_sha256=source_sha)
@@ -579,9 +705,13 @@ def start_job(req:StartRequest):
         if cached is None and (_WORKERS or _STARTING or _active_processes()):raise HTTPException(429,{'code':'busy'})
         job_id=uuid.uuid4().hex;directory=_store_root()/'jobs'/job_id
         _no_links(directory);directory.mkdir(parents=True,exist_ok=False)
+        names=dict(facts.base.names)
         request={'dataset_id':req.datasetId,'dataset_path':str(_dataset_path(req.datasetId)),
                  'entry':req.entry,'target':req.target,'cache_key':identity,'config_sha256':config_sha,'source_sha256':source_sha,
-                 'manifest_seed':20261104,'q_seed':1,'episodes':50000,'started':datetime.now(timezone.utc).isoformat()}
+                 'selection_mode':req.selectionMode,'manifest_seed':20261104,'q_seed':1,'episodes':50000,
+                 'selection_profile':req.selectionProfile,'selector_version':req.selectorVersion,
+                 'entry_name':names.get(req.entry),'target_name':names.get(req.target),'source_zip_name':data.get('sourceZipName'),
+                 'started':datetime.now(timezone.utc).isoformat()}
         _write_json(directory/'request.json',request)
         if cached is not None:
             _write_json(directory/'result.json',cached);_write_json(directory/'result.sha256.json',{'sha256':_object_digest(cached)})
@@ -610,7 +740,7 @@ def _request_record(directory):
 def _dataset_labels(dataset_id):
     """Names/types of a stored upload. Safe to cache: the store is content-addressed and _read_dataset re-verifies it."""
     data=_read_dataset(dataset_id)
-    facts=facts_from_sharphound(data['loaded'])
+    facts,_=_facts(data['loaded'])
     return dict(facts.base.names),dict(facts.base.types)
 
 
@@ -624,7 +754,12 @@ def _task_identity(directory):
     dataset_id=request.get('dataset_id')
     names,_=_labels(dataset_id) if isinstance(dataset_id,str) and _SHA.fullmatch(dataset_id) else ({},{})
     entry=request.get('entry');target=request.get('target')
-    return {'datasetSha256':dataset_id,'entry':entry,'target':target,'entryName':names.get(entry),'targetName':names.get(target),
+    return {'datasetSha256':dataset_id,'entry':entry,'target':target,
+            'entryName':request.get('entry_name') or names.get(entry),'targetName':request.get('target_name') or names.get(target),
+            'sourceZipName':request.get('source_zip_name'),
+            'selectionMode':request.get('selection_mode','manual'),
+            'selectionProfile':request.get('selection_profile'),'selectorVersion':request.get('selector_version'),
+            'configSha256':request.get('config_sha256'),'profile':'FULL_PROFILE','modelVersion':MODEL_VERSION,
             'started':request.get('started'),'manifestSeed':request.get('manifest_seed'),'qSeed':request.get('q_seed'),
             'episodes':request.get('episodes')}
 
@@ -667,6 +802,23 @@ def history():
         row.pop('result',None)
         rows.append(row)
     return {'analyses':rows}
+
+
+@router.delete('/api/analysis/grounded-v4/history/{analysis_id}')
+def delete_history(analysis_id:str):
+    """Soft-delete one terminal upload-analysis job; active work is never removed."""
+    directory=_job_dir(analysis_id)
+    current=status(analysis_id)
+    if current.get('status') in ('queued','running'):
+        raise HTTPException(409,{'code':'analysis_in_progress'})
+    transaction=uuid.uuid4().hex
+    trash_root=_store_root()/'trash'/'history';trash_root.mkdir(parents=True,exist_ok=True)
+    destination=trash_root/transaction
+    if destination.exists():raise HTTPException(409,{'code':'trash_collision'})
+    os.replace(directory,destination)
+    _write_json(destination/'trash.json',{'transactionId':transaction,'analysisId':analysis_id,
+      'deletedAt':datetime.now(timezone.utc).isoformat()})
+    return {'analysisId':analysis_id,'transactionId':transaction,'deleted':True,'restorable':True}
 
 
 def _completed(analysis_id):
@@ -720,6 +872,9 @@ def _export_header(row,result):
     return {'mode':'demo','part_of_registered_615':False,'note':_DEMO_NOTE,'analysis_id':row['analysisId'],
             'dataset_sha256':task['datasetSha256'],'entry':task['entry'],'entry_name':task['entryName'],
             'target':task['target'],'target_name':task['targetName'],'model_version':result.get('model_version'),
+            'profile':task.get('profile','FULL_PROFILE'),'selection_mode':task.get('selectionMode'),
+            'selection_profile':task.get('selectionProfile'),'selector_version':task.get('selectorVersion'),
+            'c5_config_sha256':task.get('configSha256'),
             'horizon':result.get('horizon'),'d_star':result.get('d_star'),'manifest_seed':result.get('manifest_seed'),
             'q_seed':result.get('q_seed'),'episodes':result.get('episodes'),'q_sha256':result.get('q_sha256'),
             'cache_key':result.get('cache_key')}
@@ -749,7 +904,8 @@ def export(analysis_id:str,format:str='json'):
                         headers={'Content-Disposition':f'attachment; filename="demo_{analysis_id}.md"'})
     if format=='csv':
         import csv,io
-        identity=['mode','part_of_registered_615','dataset_sha256','entry','target','model_version','horizon','analysis_id']
+        identity=['mode','part_of_registered_615','dataset_sha256','entry','target','model_version','profile',
+                  'selection_mode','selection_profile','selector_version','c5_config_sha256','horizon','analysis_id']
         fields=identity+['record','method','metric','value','step','action_id','action_type','source','target_node','capability']
         stream=io.StringIO(newline='');writer=csv.writer(stream,lineterminator='\n');writer.writerow(fields)
         base=[header[k] for k in identity]

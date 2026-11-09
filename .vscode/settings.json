@@ -8,6 +8,16 @@
     "**/Thumbs.db": true,
     "**/.tmp_*": true,
     "**/.audit-runtime-*": true,
-    "**/.test-runtime-*": true
+    "**/.test-runtime-*": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.tsbuildinfo": true,
+    "frontend/node_modules": true,
+    "frontend/dist": true,
+    ".runtime": true,
+    "outputs/app_sessions": true,
+    "outputs/upload_diagnostics": true,
+    "outputs/reward_reference_v1": true,
+    "outputs/historical": true
   }
 }

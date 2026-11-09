@@ -114,7 +114,7 @@ it('loads a result from its URL with one GET and no POST',async()=>{
   vi.spyOn(globalThis,'fetch').mockImplementation(async(input,init)=>{calls.push(`${init?.method??'GET'} ${String(input)}`);return json(result)})
   render(<MemoryRouter initialEntries={['/results/RUN_1']}><Providers><Routes>
     <Route path="results/:runId" element={<UnifiedResultPage/>}/></Routes></Providers></MemoryRouter>)
-  expect(await screen.findByRole('heading',{name:'Kết quả phân tích'})).toBeInTheDocument()
+  expect(await screen.findByRole('heading',{name:'Analysis Results'})).toBeInTheDocument()
   expect(await screen.findByTestId('level-path-and-choke-point')).toBeInTheDocument()
   expect(calls).toEqual(['GET /api/analysis/RUN_1/result'])
 })

@@ -74,7 +74,7 @@ it('a missing metric is left out of the plot and shown as "Chưa có dữ liệu
   const chart = await screen.findByTestId('chart-learning-curve')
   expect(chart.querySelectorAll('polyline.viz-line').length).toBe(5)
   expect(chart.querySelectorAll('.viz-legend li').length).toBe(5)
-  expect(NO_DATA).toBe('Chưa có dữ liệu')
+  expect(NO_DATA).toBe('Chưa có dữ liệu')   // legacy page, still Vietnamese
 })
 
 it('shows nothing but a no-data note when no stage carries chart numbers',async () => {

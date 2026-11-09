@@ -56,7 +56,7 @@ it('never calls the legacy job endpoint for a unified run',async () => {
   mockApi()
   const fetcher = vi.spyOn(globalThis,'fetch')
   renderPage()
-  await screen.findByRole('heading',{name:'Kết quả hợp nhất'})
+  await screen.findByRole('heading',{name:'Unified Result'})
   const urls = fetcher.mock.calls.map(call => String(call[0]))
   expect(urls).toContain(`/api/analysis/${RUN}/result`)
   expect(urls.some(url => url.startsWith('/api/analyses/'))).toBe(false)
@@ -69,20 +69,20 @@ it('shows the dataset import time from the field the API really returns',async (
   const card = group('Dataset integrity')
   expect(within(card).getByText('v22_ext.zip')).toBeInTheDocument()
   expect(card).toHaveTextContent('2026-10-26T08:05:26+00:00')
-  expect(card).not.toHaveTextContent('Không có dữ liệu')
+  expect(card).not.toHaveTextContent('No Data')
 })
 
 it('shows the locked configuration, graph provenance and the unified result as real evidence',async () => {
   mockApi()
   renderPage()
-  await screen.findByRole('heading',{name:'Kết quả hợp nhất'})
-  expect(group('Cấu hình đã khóa (risk / Q freeze)')).toHaveTextContent('Đã xác minh trước khi chạy')
-  expect(group('Graph provenance')).toHaveTextContent('Xuất và đọc lại khớp (không cần Neo4j)')
-  const result = group('Kết quả hợp nhất')
+  await screen.findByRole('heading',{name:'Unified Result'})
+  expect(group('Locked Configuration')).toHaveTextContent('Verified Before Execution')
+  expect(group('Graph provenance')).toHaveTextContent('Export and round-trip verified')
+  const result = group('Unified Result')
   expect(result).toHaveTextContent('Ground truth: complete')
-  expect(result).toHaveTextContent('1 nút thắt đã kiểm chứng')
-  expect(result).toHaveTextContent('đã huấn luyện 5 seed')
-  expect(within(result).getByRole('link',{name:/Tải artifact/})).toHaveAttribute('href',`/api/analysis/${RUN}/result`)
+  expect(result).toHaveTextContent('1 verified choke point')
+  expect(result).toHaveTextContent('5 trained seeds')
+  expect(within(result).getByRole('link',{name:/Download Artifact/})).toHaveAttribute('href',`/api/analysis/${RUN}/result`)
 })
 
 it('shows the real run start time, not a placeholder, and the full hash',async () => {
@@ -91,17 +91,17 @@ it('shows the real run start time, not a placeholder, and the full hash',async (
   await screen.findByRole('heading',{name:'Graph provenance'})
   const card = group('Graph provenance')
   expect(card).toHaveTextContent('2026-10-26T08:05:29+00:00')
-  expect(card).not.toHaveTextContent('Theo run metadata')
+  expect(card).not.toHaveTextContent('Per run metadata')
   expect(card).toHaveTextContent('9b'.repeat(32))
 })
 
 it('keeps them in Research Mode and says why they are empty, instead of blank cards',async () => {
   mockApi()
   renderPage(true)
-  await screen.findByRole('heading',{name:'Kết quả hợp nhất'})
-  expect(group('Benchmark')).toHaveTextContent('đã bị gỡ trong đợt dọn dữ liệu 24/10')
-  expect(group('Rollback')).toHaveTextContent('đã bị gỡ trong đợt dọn dữ liệu 24/10')
-  expect(group('Cấu hình đã khóa (risk / Q freeze)')).toHaveTextContent('2b2b2b')  // hashes only in Research Mode
+  await screen.findByRole('heading',{name:'Unified Result'})
+  expect(group('Benchmark')).toHaveTextContent('removed in the 24/10 data clean-up')
+  expect(group('Rollback')).toHaveTextContent('removed in the 24/10 data clean-up')
+  expect(group('Locked Configuration')).toHaveTextContent('2b2b2b')  // hashes only in Research Mode
 })
 
 it('falls back to the newest completed run of this dataset when the session has none selected',async () => {
@@ -112,8 +112,8 @@ it('falls back to the newest completed run of this dataset when the session has 
     JSON.stringify({datasetId:DATASET,taskId:'',runId:'',artifactStatus:'empty'}))
   render(<MemoryRouter><DisplayModeProvider><LiveProvider><EvidencePage/></LiveProvider></DisplayModeProvider></MemoryRouter>)
   // the run belonging to the current dataset wins, not simply the first row
-  expect(await screen.findByRole('heading',{name:'Kết quả hợp nhất'})).toBeInTheDocument()
-  await waitFor(()=>expect(group('Kết quả hợp nhất')).toHaveTextContent('Ground truth: complete'))
+  expect(await screen.findByRole('heading',{name:'Unified Result'})).toBeInTheDocument()
+  await waitFor(()=>expect(group('Unified Result')).toHaveTextContent('Ground truth: complete'))
 })
 
 it('asks for an analysis when no completed run exists at all',async () => {
@@ -121,18 +121,18 @@ it('asks for an analysis when no completed run exists at all',async () => {
   localStorage.setItem('rladpath-live-selection-v2',
     JSON.stringify({datasetId:DATASET,taskId:'',runId:'',artifactStatus:'empty'}))
   render(<MemoryRouter><DisplayModeProvider><LiveProvider><EvidencePage/></LiveProvider></DisplayModeProvider></MemoryRouter>)
-  expect(await screen.findByRole('heading',{name:/Chưa có lượt phân tích nào để lấy bằng chứng/})).toBeInTheDocument()
+  expect(await screen.findByRole('heading',{name:/No analysis to take evidence from yet/})).toBeInTheDocument()
 })
 
 it('does not show the removed A3 rollback banner when no such artifact exists',async () => {
   mockApi()
   renderPage(true)
-  await screen.findByRole('heading',{name:'Kết quả hợp nhất'})
+  await screen.findByRole('heading',{name:'Unified Result'})
   expect(document.querySelector('.rollback-banner')).toBeNull()
 })
 
 it('a run that no longer exists is reported as stale, not as empty evidence',async () => {
   mockApi({[`/api/analysis/${RUN}/result`]:() => json({detail:'Analysis not found'},404)})
   renderPage()
-  expect(await screen.findByRole('heading',{name:/không còn khả dụng/})).toBeInTheDocument()
+  expect(await screen.findByRole('heading',{name:/no longer available/})).toBeInTheDocument()
 })

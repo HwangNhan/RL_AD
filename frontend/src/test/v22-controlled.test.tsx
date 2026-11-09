@@ -17,7 +17,7 @@ const taskView=(r:typeof t5,chokeScope:boolean)=>({taskId:r.task.taskId,entry:r.
   goalMode:r.task.goalMode,horizon:r.task.horizon,demoRole:r.task.demoRole,headline:r.task.headline,chokeScope,claims:claims(r.task.demoRole)})
 const eligibility={eligible:true,datasetId:'UP_C',contract:'V2.2_CONTROLLED',reason:null,sourceZipSha256:'c35f66d8'.padEnd(64,'0'),datasetClass:'adsynth_derived_controlled',
   group:'choke_t4_t6',synthetic:true,empirical:false,topologyOverlay:true,tasks:[
-    {...taskView(t6 as unknown as typeof t5,true),taskId:'t4_three_routes',entryName:'EX00C0@TESTLAB.LOCALE',horizon:8,demoRole:'choke_primary_policy_diagnostic',headline:'Ba tuyến song song'},
+    {...taskView(t6 as unknown as typeof t5,true),taskId:'t4_three_routes',entryName:'EX00C0@TESTLAB.LOCALE',horizon:8,demoRole:'choke_primary_policy_diagnostic',headline:'Ba routes song song'},
     taskView(t5,true),taskView(t6 as unknown as typeof t5,true)]}
 const refused={eligible:false,datasetId:'UP_X',contract:'V2.2_CONTROLLED',reason:'Dataset này không phải một trong hai ZIP controlled V2.2 đã đăng ký. Hệ thống không tự chuyển sang R1/V2.',
   sourceZipSha256:'f'.repeat(64),datasetClass:null,tasks:[]}

@@ -1,6 +1,6 @@
 /** Fields and wording shared by the choke panels and the Markdown report, so both say the same thing. */
-export const NOT_VERIFIED_TEXT = 'Chưa kiểm chứng theo định nghĩa mới'
-export const INCONCLUSIVE_TEXT = 'Chưa xác định được khả năng tới mục tiêu trong giới hạn tính toán.'
+export const NOT_VERIFIED_TEXT = 'Not verified under the new definition'
+export const INCONCLUSIVE_TEXT = 'Reachability to the target could not be determined within the computation limit.'
 
 export type ReachabilityStatus = 'reachable'|'unreachable'|'inconclusive'
 export interface ReachabilityCheck {
@@ -22,10 +22,10 @@ export interface ChokeSemanticsInput {
 }
 
 /** A verdict with its horizon. Only `unreachable` from a finished search says the path is gone, and only within that horizon. */
-export function reachabilityText(status:ReachabilityStatus,horizon:number,afterRemoval=false,edges='cạnh này'):string {
+export function reachabilityText(status:ReachabilityStatus,horizon:number,afterRemoval=false,edges='this edge'):string {
   if (status === 'inconclusive') return INCONCLUSIVE_TEXT
-  if (status === 'unreachable') return afterRemoval ? `Loại bỏ ${edges} khiến không còn chuỗi hành động hợp lệ tới mục tiêu trong ${horizon} bước.` : `Không có chuỗi hành động hợp lệ tới mục tiêu trong ${horizon} bước.`
-  return `Vẫn còn chuỗi hành động hợp lệ tới mục tiêu trong ${horizon} bước.`
+  if (status === 'unreachable') return afterRemoval ? `Removing ${edges} leaves no valid action sequence to the target within ${horizon} steps.` : `No valid action sequence reaches the target within ${horizon} steps.`
+  return `A valid action sequence to the target still exists within ${horizon} steps.`
 }
 
 /** The sentence for one reported dependency in the main flow, from its own removal check at the stated horizon. */
@@ -34,7 +34,7 @@ export function removalSentence(check:RemovalCheck|undefined,horizon:number,requ
   if (!check || !row) return NOT_VERIFIED_TEXT
   const set = required?.find(r => r.horizon === horizon)
   if (row.structural.status === 'unreachable' && check.action_ids.length === 1 && set?.status === 'complete' && set.required.includes(check.action_ids[0])) {
-    return `Cạnh bắt buộc để tới mục tiêu trong phạm vi ${horizon} bước của mô hình này.`
+    return `Required edge for reaching the target within this model's ${horizon}-step horizon.`
   }
   return reachabilityText(row.structural.status,horizon,true)
 }

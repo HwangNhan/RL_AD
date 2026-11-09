@@ -7,15 +7,15 @@ const four=(s:Summary4,signedValues=false)=>{const f=signedValues?signed:fmt;ret
 /** Main descriptive table of the served 615-run release. Numbers come from the verified run table (API); none are typed in. */
 export function DescriptiveSection({d}:{d:FinalResultsV4}){
   const t=d.descriptiveTable
-  if(!t)return <section aria-label="Thống kê mô tả"><h2 className="text-lg font-semibold">Thống kê mô tả</h2><p className="text-sm">Không có dữ liệu</p></section>
+  if(!t)return <section aria-label="Descriptive Statistics"><h2 className="text-lg font-semibold">Descriptive Statistics</h2><p className="text-sm">No Data</p></section>
   const profiles=PROFILE_ORDER.filter(p=>t.profiles[p])
-  return <section aria-label="Thống kê mô tả" className="space-y-2" data-testid="descriptive-section">
-    <h2 className="text-lg font-semibold">Thống kê mô tả (bộ {d.runs} lượt, phiên bản {d.resultVersion})</h2>
-    <p className="text-xs text-neutral-600">Kết quả trên mô hình mô phỏng. Mỗi ô: trung bình · trung vị · nhỏ nhất · lớn nhất. Đơn vị: task — giá trị của một task là trung bình các lượt của task đó ({d.manifestSeeds.length} manifest × {d.qSeeds.length} Q seed). Expected return tính bằng điểm reward; P(goal) là xác suất.</p>
+  return <section aria-label="Descriptive Statistics" className="space-y-2" data-testid="descriptive-section">
+    <h2 className="text-lg font-semibold">Descriptive Statistics · {d.runs} Runs · {d.resultVersion}</h2>
+    <p className="text-xs text-neutral-600">Results on the simulation model. Each cell: mean · median · min · max. Unit: task — a task's value is the mean of its runs ({d.manifestSeeds.length} manifests × {d.qSeeds.length} Q seeds). Expected return is in reward points; P(goal) is a probability.</p>
     <div className="overflow-x-auto">
       <table className="min-w-full text-sm border-collapse" data-testid="descriptive-table">
         <thead><tr className="border-b">
-          {['Profile','Task','Job','Lượt',...METHODS.map(m=>`${METHOD_LABEL[m]} (return)`)].map(h=><th key={h} className={th}>{h}</th>)}
+          {['Profile','Tasks','Jobs','Runs',...METHODS.map(m=>`${METHOD_LABEL[m]} (Return)`)].map(h=><th key={h} className={th}>{h}</th>)}
         </tr></thead>
         <tbody>{profiles.map(p=>{const b=t.profiles[p];return <tr key={p} className="border-b" data-profile={p}>
           <td className="py-1 pr-3 font-medium">{profileName(p)}</td>
@@ -27,7 +27,7 @@ export function DescriptiveSection({d}:{d:FinalResultsV4}){
     <div className="overflow-x-auto">
       <table className="min-w-full text-sm border-collapse" data-testid="descriptive-diff-table">
         <thead><tr className="border-b">
-          {['Profile','Q − Dijkstra (return)','Task dương/bằng 0/âm','Q − Greedy (return)','Task dương/bằng 0/âm'].map(h=><th key={h} className={th}>{h}</th>)}
+          {['Profile','Q − Dijkstra (Return)','Tasks +/0/−','Q − Greedy (Return)','Tasks +/0/−'].map((h,index)=><th key={`${h}-${index}`} className={th}>{h}</th>)}
         </tr></thead>
         <tbody>{profiles.map(p=>{const x=t.profiles[p].differences;return <tr key={p} className="border-b" data-profile={p}>
           <td className="py-1 pr-3 font-medium">{profileName(p)}</td>
@@ -46,9 +46,9 @@ export function DescriptiveSection({d}:{d:FinalResultsV4}){
       </table>
     </div>
     <ul className="text-xs text-neutral-600 list-disc pl-5 space-y-1">
-      <li>Chênh lệch có |giá trị| ≤ {t.zero_tolerance} được tính là bằng 0.</li>
-      <li>Nguồn: {t.source} · dataset SHA <code className="break-all">{d.datasetSha256}</code> · cấu hình <code>{d.trainingConfig.source}</code> (SHA <code className="break-all">{d.configSha256}</code>) · manifest <code className="break-all">{d.sources.served.manifestSha256}</code>.</li>
-      <li>FULL có {t.profiles.FULL_PROFILE?.n_tasks ?? 0} task: chỉ dùng thống kê mô tả.</li>
+      <li>Differences with |value| ≤ {t.zero_tolerance} count as 0.</li>
+      <li>Source: {t.source} · dataset SHA <code className="break-all">{d.datasetSha256}</code> · configuration <code>{d.trainingConfig.source}</code> (SHA <code className="break-all">{d.configSha256}</code>) · manifest <code className="break-all">{d.sources.served.manifestSha256}</code>.</li>
+      <li>FULL has {t.profiles.FULL_PROFILE?.n_tasks ?? 0} task(s): descriptive statistics only.</li>
     </ul>
   </section>
 }

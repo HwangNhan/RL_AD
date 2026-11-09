@@ -9,9 +9,16 @@ import traceback
 import yaml
 from rladpath.env.goal_a_v4.analysis import analyze
 from rladpath.env.goal_a_v4.facts import facts_from_sharphound
+from .grounded_v4_sharphound_policy import tolerate_dangling_base_containment
 from rladpath.paths import CODE_ROOT
 from .grounded_v4_api import _object_digest, _write_json, _source_digest
 
+
+
+def _facts(loaded):
+    """Parse an upload after dropping only dangling Base ContainedBy references (see grounded_v4_sharphound_policy)."""
+    view,warnings=tolerate_dangling_base_containment(loaded)
+    return facts_from_sharphound(view),warnings
 
 def execute(request, directory):
     directory=Path(directory)
@@ -26,10 +33,11 @@ def execute(request, directory):
     config=yaml.safe_load(config_path.read_text(encoding='utf8'))
     def progress(stage):_write_json(directory/'progress.json',{'stage':stage})
     progress('parsing')
-    facts=facts_from_sharphound(data['loaded'])
+    facts,topology_warnings=_facts(data['loaded'])
     result=analyze(facts,request['entry'],request['target'],manifest_seed=20261104,q_seed=1,
                    hp=config['hyper_parameters'],episodes=config['episodes'],cap=8,progress=progress)
-    result.update(datasetSha256=request['dataset_id'],datasetSource='user_upload',cache_key=request['cache_key'])
+    result.update(datasetSha256=request['dataset_id'],datasetSource='user_upload',cache_key=request['cache_key'],
+                  topology_warnings=topology_warnings)
     _write_json(directory/'result.json',result)
     _write_json(directory/'result.sha256.json',{'sha256':_object_digest(result)})
     progress('complete')

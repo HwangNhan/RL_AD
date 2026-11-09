@@ -19,10 +19,10 @@ type Tab = 'overview'|'graph'|'training'|'choke'|'comparison'|'risk'|'remediatio
 
 /** Plain-language level names for Demo Mode; the machine value stays visible in Research Mode. */
 const LEVEL_HEADLINE:Record<string,string> = {
-  adaptive_comparison:'Có cơ hội thích ứng — đã so sánh các phương pháp',
-  path_and_choke_point:'Đã tìm đường tấn công và nút thắt',
-  unreachable:'Không có đường tới mục tiêu',
-  inconclusive:'Chưa thể kết luận',
+  adaptive_comparison:'Adaptive Comparison',
+  path_and_choke_point:'Attack Path and Choke Points',
+  unreachable:'Target Unreachable',
+  inconclusive:'Inconclusive',
 }
 
 export default function UnifiedResultView({result}:{result:UnifiedResult}) {
@@ -31,19 +31,19 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
   const [tab,setTab] = useState<Tab>('overview')
   const [focus,setFocus] = useState<string|null>(null)
 
-  const tabs:[Tab,string][] = [['overview','Tổng quan'],['graph','Đồ thị']]
-  if (result.training_summary || adaptive) tabs.push(['training','Quá trình học'])
-  tabs.push(['choke','Nút thắt'])
-  if (Object.keys(result.methods).length > 0) tabs.push(['comparison','So sánh'])
-  if (result.risk_matrix) tabs.push(['risk','Ma trận rủi ro'])
-  if (result.remediation_analysis) tabs.push(['remediation','Mô phỏng khắc phục'])
-  tabs.push(['evidence','Bằng chứng'])
+  const tabs:[Tab,string][] = [['overview','Overview'],['graph','Graph']]
+  if (result.training_summary || adaptive) tabs.push(['training','Learning Process'])
+  tabs.push(['choke','Choke Points'])
+  if (Object.keys(result.methods).length > 0) tabs.push(['comparison','Comparison'])
+  if (result.risk_matrix) tabs.push(['risk','Risk Matrix'])
+  if (result.remediation_analysis) tabs.push(['remediation','Remediation'])
+  tabs.push(['evidence','Evidence'])
 
   const focusChoke = (key:string) => { setFocus(key);setTab('graph') }
 
   return <div className="space-y-4" data-testid="unified-result">
     {research&&<p className="notice text-xs text-neutral" data-testid="v23-research-note">
-      V2.3 capacity-scaled training được bảo lưu dưới dạng thử nghiệm và chưa được promote vì confirmation gate chưa đạt.
+      V2.3 capacity-scaled training is preserved as an experiment and was not promoted because its confirmation gate did not pass.
     </p>}
     <div className="result-header">
       <h2 className="text-lg font-semibold">{LEVEL_HEADLINE[result.analysis_level] ?? result.analysis_level}</h2>
@@ -51,7 +51,7 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
         <strong>{result.dataset.entry_name}</strong> → <strong>{result.dataset.target_name}</strong>
         {' · '}{result.dataset.goal_mode}{research && ` · horizon ${result.dataset.horizon}`}
         {taskStatusOf(result) === 'legacy_unknown' && <span className="text-xs text-neutral" data-testid="legacy-task">
-          {' '}(kết quả cũ: chưa xác định đây có phải task đã được chọn hay không)</span>}
+          {' '}(legacy result: selected-task status unknown)</span>}
       </p> : <>
         <p className="text-sm mt-1" data-testid="no-task-notice">{NO_TASK_MESSAGE}</p>
         <DiagnosticCandidateNote result={result}/></>}
@@ -60,10 +60,10 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
         run {result.run_id} · analysis_level <strong>{result.analysis_level}</strong> · ground truth{' '}
         <strong>{result.ground_truth_status}</strong> · {analysisLevelLabel[result.analysis_level]}
       </p>}
-      {research && result.engine && <p className="text-xs text-neutral mt-1" data-testid="engine-line">Schema là tên định dạng kết quả, không phải thuật toán đã chạy. Q-learning: {result.engine.q_learning ?? 'không chạy'}{result.engine.c5_horizon ? ` (horizon ${result.engine.c5_horizon})` : ''} · liệt kê đường và dependency: horizon {result.engine.enumeration_horizon}{result.grounded_c5?.seed !== undefined ? ` · seed ${result.grounded_c5.seed}` : ''}{result.grounded_c5?.manifest_sha256 ? ` · manifest ${result.grounded_c5.manifest_sha256.slice(0,12)}…` : ''} · goal {result.dataset.goal_mode}.</p>}
+      {research && result.engine && <p className="text-xs text-neutral mt-1" data-testid="engine-line">The schema is the result format name, not the algorithm that ran. Q-learning: {result.engine.q_learning ?? 'not run'}{result.engine.c5_horizon ? ` (horizon ${result.engine.c5_horizon})` : ''} · path and dependency enumeration: horizon {result.engine.enumeration_horizon}{result.grounded_c5?.seed !== undefined ? ` · seed ${result.grounded_c5.seed}` : ''}{result.grounded_c5?.manifest_sha256 ? ` · manifest ${result.grounded_c5.manifest_sha256.slice(0,12)}…` : ''} · goal {result.dataset.goal_mode}.</p>}
     </div>
 
-    <nav className="result-tabs" role="tablist" aria-label="Kết quả phân tích">
+    <nav className="result-tabs" role="tablist" aria-label="Analysis Results">
       {tabs.map(([key,label]) => <button key={key} type="button" role="tab" aria-selected={tab === key}
         onClick={() => setTab(key)}>{label}</button>)}
     </nav>
@@ -71,18 +71,18 @@ export default function UnifiedResultView({result}:{result:UnifiedResult}) {
     {tab === 'overview' && result.grounded_c5 && <C5Card c5={result.grounded_c5}/>}
     {tab === 'overview' && <Overview result={result} research={research} onFocus={focusChoke}/>}
     {tab === 'graph' && <section className="detail-card" data-testid="graph-view">
-      <Suspense fallback={<p role="status">Đang tải mô-đun đồ thị…</p>}>
+      <Suspense fallback={<p role="status">Loading Graph Module…</p>}>
         <UnifiedResultGraph result={result} focus={focus} research={research}/>
       </Suspense>
     </section>}
     {tab === 'training' && <TrainingView result={result} research={research}/>}
     {tab === 'choke' && <section className="detail-card space-y-2" data-testid="choke-view">
       {result.grounded_c5 && <C5Card c5={result.grounded_c5}/>}
-      <h3 className="font-semibold text-sm">Nút thắt đã kiểm chứng (phạm vi {result.dataset.horizon} bước)</h3>
+      <h3 className="font-semibold text-sm">Verified Choke Points ({result.dataset.horizon}-Step Horizon)</h3>
       <ChokePointList chokePoints={result.choke_points} onFocus={focusChoke}/>
       {research && <p className="text-[11px] text-neutral">
-        Ground truth được kiểm chứng bằng cách loại dependency trên graph clone và liệt kê lại đường; Q-learning
-        dùng bằng chứng rollout để xếp hạng.
+        Ground truth is verified by removing the dependency on a graph clone and enumerating the paths again;
+        Q-learning uses rollout evidence for ranking.
       </p>}
     </section>}
     {tab === 'comparison' && Object.keys(result.methods).length > 0 && <Comparison result={result}/>}
@@ -96,7 +96,7 @@ function DiagnosticCandidateNote({result}:{result:UnifiedResult}) {
   const diagnostic = diagnosticCandidateOf(result)
   if (!diagnostic) return null
   return <details className="text-xs text-neutral mt-1" data-testid="diagnostic-candidate">
-    <summary>Cặp chẩn đoán (không phải task đã chọn)</summary>
+    <summary>Diagnostic Pair (not the selected task)</summary>
     <p>{`${diagnostic.entry_name ?? diagnostic.entry ?? NO_DATA} → ${diagnostic.target_name ?? diagnostic.target ?? NO_DATA}`}
       {diagnostic.search_status ? ` · ${diagnostic.search_status}` : ''}</p></details>
 }
@@ -104,7 +104,7 @@ function DiagnosticCandidateNote({result}:{result:UnifiedResult}) {
 function SurveySummary({result}:{result:UnifiedResult}) {
   const receipt = result.task_selection
   if (!receipt) return null
-  const count = (value:number|undefined) => typeof value === 'number' ? value.toLocaleString('vi-VN') : DASH
+  const count = (value:number|undefined) => typeof value === 'number' ? value.toLocaleString('en-US') : DASH
   const partial = receipt.selection_scope === 'partial' || (receipt.selection_scope === undefined &&
     ((receipt.inconclusive_pairs ?? 0) > 0 || (receipt.unvisited_pairs ?? 0) > 0))
   const exhaustive = receipt.coverage?.exhaustive
@@ -115,15 +115,15 @@ function SurveySummary({result}:{result:UnifiedResult}) {
     <p className={partial ? 'notice warning' : 'notice'} data-testid="selection-coverage">
       {surveySentence}
     </p>
-    <dl className="locked-fields" aria-label="Tóm tắt khảo sát">
-      <div><dt>Đã xét</dt><dd>{count(receipt.candidate_pairs_considered)}</dd></div>
-      <div><dt>Hoàn tất</dt><dd>{count(receipt.complete_pairs)}</dd></div>
-      <div><dt>Có đường</dt><dd>{count(receipt.reachable_pairs)}</dd></div>
-      <div><dt>Chưa kết luận</dt><dd>{count(receipt.inconclusive_pairs)}</dd></div>
-      <div><dt>Chưa xét</dt><dd>{count(receipt.unvisited_pairs)}</dd></div>
-      <div><dt>Chưa đánh giá trong pool</dt><dd>{count(receipt.not_evaluated_pairs)}</dd></div>
+    <dl className="locked-fields" aria-label="Survey Summary">
+      <div><dt>Considered</dt><dd>{count(receipt.candidate_pairs_considered)}</dd></div>
+      <div><dt>Complete</dt><dd>{count(receipt.complete_pairs)}</dd></div>
+      <div><dt>Reachable</dt><dd>{count(receipt.reachable_pairs)}</dd></div>
+      <div><dt>Inconclusive</dt><dd>{count(receipt.inconclusive_pairs)}</dd></div>
+      <div><dt>Unvisited</dt><dd>{count(receipt.unvisited_pairs)}</dd></div>
+      <div><dt>Not Evaluated</dt><dd>{count(receipt.not_evaluated_pairs)}</dd></div>
       <div><dt>Timeout</dt><dd>{count(receipt.timeout_pairs)}</dd></div>
-      <div><dt>Giới hạn state</dt><dd>{count(receipt.state_limit_pairs)}</dd></div>
+      <div><dt>State Limit</dt><dd>{count(receipt.state_limit_pairs)}</dd></div>
     </dl>
   </div>
 }
@@ -134,23 +134,23 @@ function CoverageTiers({result}:{result:UnifiedResult}) {
   // Legacy artifacts carry the shortlist numbers on the receipt itself; the universe is simply unknown for them.
   const shortlist = coverage.shortlist ?? {shortlisted:receipt?.shortlisted_pairs,considered:receipt?.candidate_pairs_considered}
   const universe = coverage.universe ?? {pairs_generated:receipt?.pairs_generated}
-  const count = (value:number|undefined|null) => typeof value === 'number' ? value.toLocaleString('vi-VN') : DASH
+  const count = (value:number|undefined|null) => typeof value === 'number' ? value.toLocaleString('en-US') : DASH
   const level = evidenceLevelOf(result)
   const selectedText = taskStatusOf(result) === 'not_selected'
     ? (level === 'verified_path_partial' ? evidenceLevelText.verified_path_partial : evidenceLevelText.scalable_summary)
-    : level === 'exact' ? 'Task được chọn đã hoàn tất exact.' : evidenceLevelText[level]
+    : level === 'exact' ? 'The selected task completed exact evaluation.' : evidenceLevelText[level]
   const exhaustive = receipt?.coverage?.exhaustive
   if (exhaustive) return <div className="space-y-1 text-sm" data-testid="coverage-tiers">
-    <p data-testid="coverage-selected"><strong>Task được chọn:</strong> {selectedText}</p>
-    <p data-testid="coverage-universe"><strong>Vũ trụ ứng viên:</strong> {coverageHeadline(exhaustive)} — {count(exhaustive.exact_checked)}/{count(exhaustive.universe_pairs)} cặp đã được kiểm tra exact;
-      {' '}{count(exhaustive.complete_reachable)} có đường, {count(exhaustive.complete_unreachable)} không có đường (hoàn tất), {count(exhaustive.ladder_exhausted)} hết thang vẫn chưa kết luận.</p>
-    <p data-testid="coverage-retry"><strong>Thử lại:</strong> {count(exhaustive.retry_attempts)} lượt thử lại{receipt?.selected_is_best_so_far ? ' · kết quả hiện tại mới là best_so_far' : ''}.</p>
+    <p data-testid="coverage-selected"><strong>Selected Task:</strong> {selectedText}</p>
+    <p data-testid="coverage-universe"><strong>Candidate Universe:</strong> {coverageHeadline(exhaustive)} — {count(exhaustive.exact_checked)}/{count(exhaustive.universe_pairs)} pairs checked exactly;
+      {' '}{count(exhaustive.complete_reachable)} reachable, {count(exhaustive.complete_unreachable)} unreachable (complete), {count(exhaustive.ladder_exhausted)} still inconclusive after the full ladder.</p>
+    <p data-testid="coverage-retry"><strong>Retries:</strong> {count(exhaustive.retry_attempts)} retries{receipt?.selected_is_best_so_far ? ' · the current result is only best_so_far' : ''}.</p>
   </div>
   return <div className="space-y-1 text-sm" data-testid="coverage-tiers">
-    <p data-testid="coverage-selected"><strong>Task được chọn:</strong> {selectedText}</p>
-    <p data-testid="coverage-shortlist"><strong>Shortlist:</strong> {count(shortlist.considered)}/{count(shortlist.shortlisted)} ứng viên shortlist đã được khảo sát.</p>
-    <p data-testid="coverage-universe"><strong>Toàn bộ ứng viên:</strong> {typeof universe.pairs_generated === 'number'
-      ? `Shortlist đại diện cho ${count(shortlist.considered)}/${count(universe.pairs_generated)} cặp ứng viên đã sinh.`
+    <p data-testid="coverage-selected"><strong>Selected Task:</strong> {selectedText}</p>
+    <p data-testid="coverage-shortlist"><strong>Shortlist:</strong> {count(shortlist.considered)}/{count(shortlist.shortlisted)} shortlisted candidates surveyed.</p>
+    <p data-testid="coverage-universe"><strong>Candidate Universe:</strong> {typeof universe.pairs_generated === 'number'
+      ? `The shortlist represents ${count(shortlist.considered)}/${count(universe.pairs_generated)} generated candidate pairs.`
       : DASH}</p>
   </div>
 }
@@ -160,10 +160,10 @@ function RetryNote({result}:{result:UnifiedResult}) {
   const pending = receipt?.retry_pending_count ?? 0
   if (!receipt || (pending <= 0 && receipt.selection_final !== false)) return null
   return <div className="notice warning text-sm space-y-1" data-testid="retry-pending">
-    {receipt.selection_final === false && <p>Lựa chọn task chưa cuối cùng: còn ứng viên có dấu hiệu thích ứng đang chờ kiểm tra sâu hơn.</p>}
-    {pending > 0 && <p>{pending.toLocaleString('vi-VN')} ứng viên chưa kết luận cần kiểm tra sâu hơn
-      {receipt.retry_policy?.deep_execution === false ? ' (kiểm tra sâu chưa chạy trong profile hiện tại)' : ''}.
-      Chưa kết luận không đồng nghĩa với việc không tồn tại đường hoặc cơ hội thích ứng.</p>}
+    {receipt.selection_final === false && <p>Task selection is not final: candidates with adaptive signals are still waiting for a deeper check.</p>}
+    {pending > 0 && <p>{pending.toLocaleString('en-US')} inconclusive candidates need a deeper check
+      {receipt.retry_policy?.deep_execution === false ? ' (the deep check did not run in the current profile)' : ''}.
+      Inconclusive does not mean that no path or adaptive opportunity exists.</p>}
   </div>
 }
 
@@ -171,31 +171,31 @@ function VerifiedRoutePanel({result}:{result:UnifiedResult}) {
   const route = result.verified_route
   if (!route) return null
   return <div data-testid="verified-route" className="space-y-1">
-    <h3 className="font-semibold text-sm">Đường đã xác minh bằng replay</h3>
+    <h3 className="font-semibold text-sm">Replay-Verified Route</h3>
     <p className="text-xs text-neutral">{route.entry_name ?? route.entry ?? NO_DATA} → {route.target_name ?? route.target ?? NO_DATA}.
-      {' '}Route đã replay thành công trong môi trường mô phỏng nhưng chưa chứng minh là đường ngắn nhất hay tối thiểu,
-      vì chưa liệt kê hết các đường.</p>
-    <RouteSteps route={{method:'replay đã xác minh',hops:route.hops,steps:route.steps}}/>
+      {' '}The route replayed successfully in the simulation but is not proven to be the shortest or a minimal route,
+      because not every route was enumerated.</p>
+    <RouteSteps route={{method:'verified replay',hops:route.hops,steps:route.steps}}/>
   </div>
 }
 
 function LevelNotice({result}:{result:UnifiedResult}) {
   if (result.analysis_level === 'adaptive_comparison') {
     return <p className="notice" data-testid="level-adaptive-comparison-notice"><CheckCircle2 size={14} className="inline mr-1"/>
-      Dataset có cơ hội thích ứng: chính sách tối ưu thay đổi theo trạng thái quan sát, nên hệ thống đã huấn luyện
-      và so sánh các phương pháp.</p>
+      The dataset has an adaptive opportunity: the optimal policy changes with the observed state, so the system trained
+      and compared the methods.</p>
   }
   if (result.analysis_level === 'path_and_choke_point') {
     return <p className="notice warning"><HelpCircle size={14} className="inline mr-1"/>
-      Graph có đường tấn công nhưng chưa có đủ cơ hội thích ứng để so sánh lợi thế chính sách; hệ thống tiếp tục
-      kiểm chứng đường và nút thắt.</p>
+      The graph has an attack path but not enough adaptive opportunity to compare policy advantage; the system still
+      verifies the path and the choke points.</p>
   }
   if (result.analysis_level === 'unreachable') {
     return <p className="notice" role="status"><Info size={14} className="inline mr-1"/>
-      Tìm kiếm đã hoàn tất nhưng không có đường tấn công trong entry, target, horizon và goal mode đã chọn.</p>
+      The search completed and found no attack path for the selected entry, target, horizon and goal mode.</p>
   }
   return <p className="notice warning" role="status"><HelpCircle size={14} className="inline mr-1"/>
-    Chưa thể kết luận vì quá trình tìm kiếm chạm giới hạn tài nguyên.</p>
+    Inconclusive: the search reached its resource limit.</p>
 }
 
 function Overview({result,research,onFocus}:{result:UnifiedResult;research:boolean;onFocus:(key:string)=>void}) {
@@ -219,43 +219,43 @@ function Overview({result,research,onFocus}:{result:UnifiedResult;research:boole
     <dl className="locked-fields">
       {/* routes[] holds one entry per METHOD, so its length is not the number of attack paths. The real count
           is the minimal-route count the selected task was verified with. */}
-      <div><dt>Đường tấn công</dt><dd data-testid="route-count">
+      <div><dt>Attack Paths</dt><dd data-testid="route-count">
         {typeof selected?.route_count === 'number' && routeText.label ? routeText.label
-          : typeof routeCount === 'number' ? `${routeCount} tuyến`
-          : result.verified_route ? '1 đường đã xác minh (chưa liệt kê đủ)' : NO_DATA}
+          : typeof routeCount === 'number' ? `${routeCount} routes`
+          : result.verified_route ? '1 verified route (not fully enumerated)' : NO_DATA}
         {routeText.note && <small className="text-xs text-neutral block" data-testid="route-count-note">{routeText.note}</small>}</dd></div>
-      <div><dt>Nút thắt đã kiểm chứng</dt><dd>{chokeKnown(result) && !(level === 'inconclusive' && hard.length === 0) ? hard.length : 'Chưa kết luận'}</dd></div>
-      <div><dt>Cơ hội thích ứng</dt><dd>{gateText(result)}</dd></div>
+      <div><dt>Verified Choke Points</dt><dd>{chokeKnown(result) && !(level === 'inconclusive' && hard.length === 0) ? hard.length : 'Inconclusive'}</dd></div>
+      <div><dt>Adaptive Opportunity</dt><dd>{gateText(result)}</dd></div>
       {level === 'adaptive_comparison' && <div><dt>Q/DP</dt><dd>{num(q?.qOverDp)}</dd></div>}
       {level === 'adaptive_comparison' && <div><dt>Replay</dt>
-        <dd>{q?.replay_valid === undefined ? NO_DATA : q.replay_valid ? 'Hợp lệ' : 'Không hợp lệ'}</dd></div>}
+        <dd>{q?.replay_valid === undefined ? NO_DATA : q.replay_valid ? 'Valid' : 'Invalid'}</dd></div>}
     </dl>
     <p className={evidenceLevelOf(result) === 'exact' ? 'notice' : 'notice warning'} data-testid="evidence-level">
       {evidenceLevelText[evidenceLevelOf(result)]}</p>
-    <p className="text-xs text-neutral" data-testid="graph-stats">Graph: {result.graph_summary?.nodes?.toLocaleString('vi-VN') ?? DASH} node
-      {' · '}{result.graph_summary?.edges?.toLocaleString('vi-VN') ?? DASH} cạnh</p>
+    <p className="text-xs text-neutral" data-testid="graph-stats">Graph: {result.graph_summary?.nodes?.toLocaleString('en-US') ?? DASH} nodes
+      {' · '}{result.graph_summary?.edges?.toLocaleString('en-US') ?? DASH} edges</p>
     <VerifiedRoutePanel result={result}/>
     <CoverageTiers result={result}/>
     <RetryNote result={result}/>
     {result.task_selection && <SurveySummary result={result}/>}
     {hard.length > 0 && <div className="text-sm space-y-1" data-testid="verified-dependencies">
-      <p className="font-medium">Tác động khi loại bỏ dependency (phạm vi {result.dataset.horizon} bước):</p>
+      <p className="font-medium">Dependency Removal Impact ({result.dataset.horizon}-Step Horizon)</p>
       {hard.map(row => <p key={row.identity.key}>
         <strong>{row.identity.source_name ?? row.identity.source} → {row.identity.target_name ?? row.identity.target}</strong>
         {' '}({row.identity.capability || row.identity.relation}): {result.grounded_c5?.status === 'complete' ? removalSentence(result.grounded_c5.removal_checks?.find(c => c.key === row.identity.key),Number(result.dataset.horizon),result.grounded_c5.required_edges) : NOT_VERIFIED_TEXT}{' '}
-        <button type="button" className="secondary-button" onClick={() => onFocus(`${row.identity.source}|${row.identity.target}`)}>Xem trên đồ thị</button></p>)}
+        <button type="button" className="secondary-button" onClick={() => onFocus(`${row.identity.source}|${row.identity.target}`)}>View Graph</button></p>)}
     </div>}
     {result.adaptive_gate.pass !== true && result.adaptive_gate.reasons.length > 0 && <div className="text-xs text-neutral space-y-1">
-      <p>Lý do chưa đủ cơ hội thích ứng:</p>
+      <p>Why there is not enough adaptive opportunity:</p>
       <ul className="list-disc pl-5">{result.adaptive_gate.reasons.map((reason,index) =>
         <li key={index}>{formatGateReason(reason)}</li>)}</ul>
-      {research && <details><summary>Chi tiết kỹ thuật</summary><code>{result.adaptive_gate.reasons.join('; ')}</code></details>}
+      {research && <details><summary>Technical Details</summary><code>{result.adaptive_gate.reasons.join('; ')}</code></details>}
     </div>}
     {primary && <div data-testid="primary-route">
-      <h3 className="font-semibold text-sm mb-1">Các bước của tuyến chính ({primary.method})</h3>
+      <h3 className="font-semibold text-sm mb-1">Primary Route Steps ({primary.method})</h3>
       <RouteSteps route={primary}/>
     </div>}
-    <p className="text-[11px] text-neutral">Kết quả được đánh giá trong môi trường mô phỏng đã khóa.</p>
+    <p className="text-[11px] text-neutral">Results are evaluated in the locked simulation environment.</p>
   </section>
 }
 
@@ -272,7 +272,7 @@ function primaryRoute(result:UnifiedResult):Route|undefined {
 
 function RouteSteps({route}:{route:Route}) {
   return <ol className="pipeline-list" aria-label={`Route ${route.method}`}>
-    <li className="completed">{route.method} · {route.hops} bước</li>
+    <li className="completed">{route.method} · {route.hops} steps</li>
     {route.steps.map((step,index) => <li key={index} className="completed">
       {step.source_name} → {step.target_name} · {step.type}{step.capability ? ` (${step.capability})` : ''}
     </li>)}
@@ -321,18 +321,18 @@ function Comparison({result}:{result:UnifiedResult}) {
   }
   return <section className="detail-card space-y-4" data-testid="comparison-view">
     {result.comparison_status === 'exploratory_not_eligible' && <p className="notice warning">
-      Q-learning và baseline đã được chạy để cung cấp bằng chứng đồ án, nhưng adaptive gate không đạt; kết quả này
-      chỉ mang tính thăm dò và không được dùng để tuyên bố Q-learning ưu việt.</p>}
+      Q-learning and the baselines were run as project evidence, but the adaptive gate did not pass; this result is
+      exploratory only and is not used to claim that Q-learning is superior.</p>}
     <p className="notice" data-testid="objective-notice"><Info size={14} className="inline mr-1"/>
-      Các phương pháp sử dụng cùng môi trường đánh giá nhưng tối ưu mục tiêu khác nhau:
-      Dijkstra tối thiểu chi phí tĩnh, Q-learning tối đa expected return phụ thuộc trạng thái. DP chỉ được sử dụng
-      làm oracle.</p>
-    <div className="overflow-x-auto max-w-full"><table className="w-full text-sm" aria-label="So sánh phương pháp">
-      <thead><tr><th className="text-left">Phương pháp</th><th>Expected return ↑</th><th>Thành công ↑</th>
-        <th title="Expected return của DP trừ expected return của phương pháp">Khoảng cách tới DP ↓</th>
-        <th title="Xác suất bị chặn trước khi tới mục tiêu">Bị chặn ↓</th>
-        <th title="Số lần bị phát hiện kỳ vọng theo mô hình rủi ro đã khóa">Phát hiện (mô hình) ↓</th>
-        <th>Số bước kỳ vọng ↓</th><th>Replay</th><th>Q/DP</th></tr></thead>
+      The methods use the same evaluation environment but optimise different objectives:
+      Dijkstra minimises static cost, Q-learning maximises state-dependent expected return. DP is used only
+      as an oracle.</p>
+    <div className="overflow-x-auto max-w-full"><table className="w-full text-sm" aria-label="Method Comparison">
+      <thead><tr><th className="text-left">Method</th><th>Expected Return ↑</th><th>Success ↑</th>
+        <th title="DP expected return minus method expected return">Gap to DP ↓</th>
+        <th title="Probability of being blocked before reaching the goal">Blocked ↓</th>
+        <th title="Expected detections under the locked risk model">Modeled Detections ↓</th>
+        <th>Expected Steps ↓</th><th>Replay</th><th>Q/DP</th></tr></thead>
       <tbody>{methods.map(key => {
         const method = result.methods[key]
         return <tr key={key} className={method.role === 'oracle' ? 'row-oracle' : undefined}>
@@ -351,13 +351,13 @@ function Comparison({result}:{result:UnifiedResult}) {
         </tr>
       })}</tbody>
     </table></div>
-    <p className="text-xs text-neutral" data-testid="metric-legend">↑ cao hơn là tốt hơn · ↓ thấp hơn là tốt hơn ·
-      in đậm: tốt nhất giữa Q-learning và các baseline (không tính DP oracle). Mỗi phương pháp tối ưu một mục tiêu
-      khác nhau, nên không phương pháp nào bắt buộc dẫn đầu mọi cột.</p>
+    <p className="text-xs text-neutral" data-testid="metric-legend">↑ higher is better · ↓ lower is better ·
+      bold: best among Q-learning and the baselines (the DP oracle is excluded). Each method optimises a different
+      objective, so no method has to lead every column.</p>
     {result.win_tie_loss && <div>
-      <h3 className="font-semibold text-sm mb-1">Win / Tie / Loss (Q-learning so với từng baseline, qua các seed)</h3>
-      <p className="text-xs text-neutral mb-2">Kết luận thắng/thua chỉ dựa trên bảng này do backend tính, không suy
-        ra từ cột expected return ở trên.</p>
+      <h3 className="font-semibold text-sm mb-1">Win / Tie / Loss (Q-learning against each baseline, across seeds)</h3>
+      <p className="text-xs text-neutral mb-2">Win/loss conclusions come only from this table, computed by the backend; they are not
+        inferred from the expected-return column above.</p>
       <table className="w-full text-sm" aria-label="Win tie loss">
         <thead><tr><th className="text-left">Baseline</th><th>Win</th><th>Tie</th><th>Loss</th><th>Seeds</th></tr></thead>
         <tbody>{Object.entries(result.win_tie_loss).map(([baseline,row]) => <tr key={baseline}>
@@ -366,15 +366,15 @@ function Comparison({result}:{result:UnifiedResult}) {
       </table>
     </div>}
     <div>
-      <h3 className="font-semibold text-sm mb-1">Bằng chứng cơ hội thích ứng</h3>
+      <h3 className="font-semibold text-sm mb-1">Adaptive Opportunity Evidence</h3>
       <dl className="locked-fields">
-        <div><dt>Đạt gate</dt><dd>{gateText(result,'Có','Không')}</dd></div>
+        <div><dt>Gate Passed</dt><dd>{gateText(result,'Yes','No')}</dd></div>
         <div><dt>Policy switch states</dt><dd>{result.adaptive_gate.policy_switch_states ?? NO_DATA}</dd></div>
         <div><dt>Adaptive value gap</dt><dd>{num(result.adaptive_gate.adaptive_value_gap)}</dd></div>
       </dl>
     </div>
     <div>
-      <h3 className="font-semibold text-sm mb-1">Route / action steps theo từng phương pháp</h3>
+      <h3 className="font-semibold text-sm mb-1">Route and Action Steps by Method</h3>
       {result.routes.map((route,index) => <RouteSteps key={index} route={route}/>)}
     </div>
   </section>
@@ -382,10 +382,10 @@ function Comparison({result}:{result:UnifiedResult}) {
 
 /** C5 on this task. A run from before the new definitions has only Q-learning's fields and shows them as not verified. */
 function C5Card({c5}:{c5:NonNullable<UnifiedResult['grounded_c5']>}) {
-  if (c5.status !== 'complete') return <section className="detail-card" data-testid="c5-card"><p className="notice warning">Q-learning C5 chưa chạy xong trên task này; phần liệt kê đường và kiểm chứng dependency bên dưới vẫn giữ nguyên.</p></section>
+  if (c5.status !== 'complete') return <section className="detail-card" data-testid="c5-card"><p className="notice warning">Q-learning C5 has not finished on this task; the path enumeration and dependency verification below are unchanged.</p></section>
   const methods = c5.choke_by_method ?? (c5.choke ? {q_learning:c5.choke} : {})
   return <div data-testid="c5-card" className="space-y-2">
-    <p className="text-xs text-neutral">{c5.method} · {c5.episodes?.toLocaleString('vi-VN')} episode · horizon {c5.horizon} · Return {c5.expected_return?.toFixed(2)} · P(goal) của policy {c5.p_goal?.toFixed(3)}. Đường hiển thị của policy là nhánh mọi bước đều thành công, không phải toàn bộ policy.</p>
+    <p className="text-xs text-neutral">{c5.method} · {c5.episodes?.toLocaleString('en-US')} episodes · horizon {c5.horizon} · Return {c5.expected_return?.toFixed(2)} · policy P(goal) {c5.p_goal?.toFixed(3)}. The policy path shown is the branch where every step succeeds, not the whole policy.</p>
     <ChokeSemanticsPanels input={{methods,semanticsVersion:c5.semantics_version,occupancyHorizon:c5.occupancy_horizon,requiredEdges:c5.required_edges,status:c5.choke?.status}}/>
   </div>
 }
@@ -402,45 +402,45 @@ function TrainingView({result,research}:{result:UnifiedResult;research:boolean})
   if (summary && summary.trained === false) {
     return <section className="detail-card space-y-2" data-testid="training-view">
       <p className="notice warning"><HelpCircle size={14} className="inline mr-1"/>
-        Hệ thống không huấn luyện Q-learning cho bài toán này vì chưa có đủ cơ hội thích ứng — đây là một kết luận
-        hợp lệ, không phải lỗi huấn luyện.</p>
+        The system did not train Q-learning for this task because there is not enough adaptive opportunity — this is a
+        valid conclusion, not a training failure.</p>
       {research && <dl className="locked-fields">
-        <div><dt>Lý do</dt><dd>{summary.not_trained_reason ?? NO_DATA}</dd></div>
-        <div><dt>Cấu hình đã khóa</dt><dd>{summary.candidate ?? NO_DATA} · {summary.episodes_per_seed ?? NO_DATA} episode/seed</dd></div>
-        <div><dt>Seed đã khóa</dt><dd>{summary.seeds?.join(', ') ?? NO_DATA}</dd></div>
+        <div><dt>Reason</dt><dd>{summary.not_trained_reason ?? NO_DATA}</dd></div>
+        <div><dt>Locked Configuration</dt><dd>{summary.candidate ?? NO_DATA} · {summary.episodes_per_seed ?? NO_DATA} episodes/seed</dd></div>
+        <div><dt>Locked Seeds</dt><dd>{summary.seeds?.join(', ') ?? NO_DATA}</dd></div>
       </dl>}
     </section>
   }
   const seedValues = summary?.seed_values ?? []
   return <section className="detail-card space-y-3" data-testid="training-view">
     <dl className="locked-fields">
-      <div><dt>Số seed đã hoàn tất</dt>
+      <div><dt>Completed Seeds</dt>
         <dd>{summary?.completed_seeds ?? NO_DATA}{summary?.seed_count ? ` / ${summary.seed_count}` : ''}</dd></div>
-      <div><dt>Expected return (chính xác)</dt><dd>{num(summary?.expected_return ?? q?.expected_return)}</dd></div>
+      <div><dt>Exact Expected Return</dt><dd>{num(summary?.expected_return ?? q?.expected_return)}</dd></div>
       <div><dt>Q/DP</dt><dd>{num(summary?.q_over_dp ?? q?.qOverDp)}</dd></div>
       <div><dt>Replay</dt><dd>{(summary?.replay_valid ?? q?.replay_valid) === undefined
         || (summary?.replay_valid ?? q?.replay_valid) === null ? NO_DATA
-        : (summary?.replay_valid ?? q?.replay_valid) ? 'Hợp lệ' : 'Không hợp lệ'}</dd></div>
-      <div><dt>Thời gian mỗi seed</dt><dd>{num(summary?.seconds_per_seed)}</dd></div>
-      <div><dt>Tỉ lệ thành công khi huấn luyện</dt><dd>{pct(summary?.mean_training_success_rate)}</dd></div>
-      <div><dt>Kích thước Q-table lớn nhất</dt><dd>{summary?.max_q_table_size ?? NO_DATA}</dd></div>
-      <div><dt>Episode thành công đầu tiên</dt><dd>{summary?.first_success_episode ?? NO_DATA}</dd></div>
-      <div><dt>Ổn định reward</dt><dd>{String(summary?.convergence?.status ?? NO_DATA)}</dd></div>
+        : (summary?.replay_valid ?? q?.replay_valid) ? 'Valid' : 'Invalid'}</dd></div>
+      <div><dt>Time per Seed</dt><dd>{num(summary?.seconds_per_seed)}</dd></div>
+      <div><dt>Training Success Rate</dt><dd>{pct(summary?.mean_training_success_rate)}</dd></div>
+      <div><dt>Maximum Q-table Size</dt><dd>{summary?.max_q_table_size ?? NO_DATA}</dd></div>
+      <div><dt>First Successful Episode</dt><dd>{summary?.first_success_episode ?? NO_DATA}</dd></div>
+      <div><dt>Reward Stability</dt><dd>{String(summary?.convergence?.status ?? NO_DATA)}</dd></div>
     </dl>
     {research && <dl className="locked-fields">
-      <div><dt>Cấu hình Q đã khóa</dt><dd>{summary?.candidate ?? NO_DATA} · {summary?.episodes_per_seed ?? NO_DATA} episode/seed</dd></div>
+      <div><dt>Locked Q Configuration</dt><dd>{summary?.candidate ?? NO_DATA} · {summary?.episodes_per_seed ?? NO_DATA} episodes/seed</dd></div>
       <div><dt>Exploration</dt><dd>{summary?.exploration ?? NO_DATA}</dd></div>
       <div><dt>Seed</dt><dd>{summary?.seeds?.join(', ') ?? NO_DATA}</dd></div>
     </dl>}
-    {seedValues.length > 0 && <table className="w-full text-sm" aria-label="Giá trị theo seed">
+    {seedValues.length > 0 && <table className="w-full text-sm" aria-label="Values by Seed">
       <thead><tr><th className="text-left">Seed</th><th>Expected return</th><th>Q/DP</th><th>Replay</th></tr></thead>
       <tbody>{seedValues.map(row => <tr key={row.seed}>
         <td>{row.seed}</td><td className="text-right">{num(row.expectedReturn)}</td>
         <td className="text-right">{num(row.qOverDp)}</td>
-        <td className="text-right">{row.replayValid ? 'Hợp lệ' : NO_DATA}</td></tr>)}</tbody>
+        <td className="text-right">{row.replayValid ? 'Valid' : NO_DATA}</td></tr>)}</tbody>
     </table>}
     {(summary?.reward_curves ?? []).length > 0 && <details className="detail-card" open>
-      <summary>Reward convergence theo checkpoint</summary>
+      <summary>Reward Convergence by Checkpoint</summary>
       <table className="w-full text-sm mt-2" aria-label="Reward convergence">
         <thead><tr><th>Seed</th><th>Episode</th><th>Mean reward</th><th>Success rate</th></tr></thead>
         <tbody>{summary!.reward_curves!.flatMap(curve => curve.points.map(point => <tr key={`${curve.seed}-${point.episode}`}>
@@ -449,17 +449,17 @@ function TrainingView({result,research}:{result:UnifiedResult;research:boolean})
         </tr>))}</tbody>
       </table>
     </details>}
-    <p className="text-[11px] text-neutral">Chỉ hiển thị số liệu backend thực sự tạo ra; chỉ số chưa có trong
-      contract được ghi “{NO_DATA}”, không thay bằng 0.</p>
+    <p className="text-[11px] text-neutral">Only numbers the backend actually produced are shown; a metric missing from the
+      contract is shown as “{NO_DATA}”, never replaced by 0.</p>
   </section>
 }
 
 function RiskMatrix({result}:{result:UnifiedResult}) {
   const rows = result.risk_matrix ?? []
   return <section className="detail-card space-y-3" data-testid="risk-matrix-view">
-    <table className="w-full text-sm" aria-label="Ma trận rủi ro">
-      <thead><tr><th className="text-left">Kỹ thuật</th><th className="text-left">Capability</th><th>Action</th>
-        <th>Thành công</th><th>Phát hiện</th><th>Effort</th><th>MITRE</th></tr></thead>
+    <table className="w-full text-sm" aria-label="Risk Matrix">
+      <thead><tr><th className="text-left">Technique</th><th className="text-left">Capability</th><th>Actions</th>
+        <th>Success</th><th>Detection</th><th>Effort</th><th>MITRE</th></tr></thead>
       <tbody>{rows.map((row,index) => <tr key={`${String(row.type)}-${String(row.capability)}-${index}`}>
         <td>{String(row.type ?? NO_DATA)}</td><td>{String(row.capability ?? NO_DATA)}</td>
         <td className="text-right">{typeof row.action_count === 'number' ? row.action_count : NO_DATA}</td>
@@ -468,8 +468,8 @@ function RiskMatrix({result}:{result:UnifiedResult}) {
       </tr>)}</tbody>
     </table>
     {/* Kept as a plain footnote, not a warning: the same statement is the first entry of result.limitations and
-        is shown in full on the Bằng chứng tab. */}
-    <p className="text-[11px] text-neutral">Xác suất là giả định thiết kế đã khóa (calibrated = false).</p>
+        is shown in full on the Evidence tab. */}
+    <p className="text-[11px] text-neutral">Probabilities are locked design assumptions (calibrated = false).</p>
   </section>
 }
 
@@ -477,14 +477,14 @@ function RemediationView({result}:{result:UnifiedResult}) {
   const analysis = result.remediation_analysis
   if (!analysis) return <section className="detail-card">{NO_DATA}</section>
   return <section className="detail-card space-y-3" data-testid="remediation-view">
-    <p className="notice">Mô phỏng chỉ loại dependency trên graph clone; không thay đổi Active Directory thật.</p>
+    <p className="notice">The simulation removes dependencies only on a graph clone; the real Active Directory is not changed.</p>
     <dl className="locked-fields">
-      <div><dt>Phạm vi</dt><dd>{analysis.scope}</dd></div>
-      <div><dt>Số đường ban đầu</dt><dd>{analysis.baseline_paths}</dd></div>
-      <div><dt>Ứng viên đã đánh giá</dt><dd>{analysis.evaluated_candidates ?? analysis.top_candidates.length}</dd></div>
+      <div><dt>Scope</dt><dd>{analysis.scope}</dd></div>
+      <div><dt>Baseline Paths</dt><dd>{analysis.baseline_paths}</dd></div>
+      <div><dt>Evaluated Candidates</dt><dd>{analysis.evaluated_candidates ?? analysis.top_candidates.length}</dd></div>
     </dl>
-    <table className="w-full text-sm" aria-label="Tác động khắc phục">
-      <thead><tr><th className="text-left">Dependency</th><th>Trước</th><th>Sau</th><th>Mức giảm</th><th>Reachability</th></tr></thead>
+    <table className="w-full text-sm" aria-label="Remediation Impact">
+      <thead><tr><th className="text-left">Dependency</th><th>Before</th><th>After</th><th>Reduction</th><th>Reachability</th></tr></thead>
       <tbody>{analysis.top_candidates.map((row,index) => {
         const candidate = (row.candidate ?? {}) as Record<string,unknown>
         return <tr key={index}><td>{String(candidate.source_name ?? candidate.source ?? '')} → {String(candidate.target_name ?? candidate.target ?? '')}</td>
@@ -503,14 +503,14 @@ function EvidenceView({result}:{result:UnifiedResult}) {
   const known = typeof integrity?.risk_frozen === 'boolean' && typeof integrity?.q_frozen === 'boolean'
   const ok = known && integrity.risk_frozen && integrity.q_frozen
   const graphSummary = result.graph_summary ?? {}
-  const count = (value:number|undefined|null) => typeof value === 'number' ? value.toLocaleString('vi-VN') : NO_DATA
+  const count = (value:number|undefined|null) => typeof value === 'number' ? value.toLocaleString('en-US') : NO_DATA
   return <section className="detail-card space-y-3" data-testid="evidence-view">
     <details className="detail-card" data-testid="integrity-details" open>
       <summary className="flex items-center gap-1">
         {ok ? <ShieldCheck size={14} className="text-emerald-500"/> : <HelpCircle size={14} className="text-amber-500"/>}
-        Chi tiết toàn vẹn (integrity/provenance)
+        Integrity and Provenance
         <span className={`contract-badge ${ok ? 'controlled' : 'exploratory'}`}>
-          {known ? (ok ? 'Risk/Q frozen · OK' : 'Risk/Q chưa xác nhận') : NO_DATA}</span>
+          {known ? (ok ? 'Risk/Q Frozen · OK' : 'Risk/Q Unverified') : NO_DATA}</span>
       </summary>
       <dl className="locked-fields mt-2">
         <div><dt>Risk freeze sha256</dt><dd title={integrity?.risk_freeze_sha256 ?? undefined}>{shortHash(integrity?.risk_freeze_sha256)}</dd></div>
@@ -535,38 +535,38 @@ function EvidenceView({result}:{result:UnifiedResult}) {
     {result.graph_provenance && <details className="detail-card" data-testid="neo4j-provenance" open>
       <summary>Neo4j / graph provenance</summary>
       <dl className="locked-fields mt-2">
-        <div><dt>Trạng thái</dt><dd>{String(result.graph_provenance.neo4j_execution ?? NO_DATA)}</dd></div>
-        <div><dt>Bridge round-trip</dt><dd>{result.graph_provenance.bridge_roundtrip_verified ? 'Đã xác minh' : NO_DATA}</dd></div>
-        <div><dt>Database Neo4j</dt><dd>{result.graph_provenance.database_verified ? 'Đã xác minh' : 'Chưa kết nối'}</dd></div>
+        <div><dt>Status</dt><dd>{String(result.graph_provenance.neo4j_execution ?? NO_DATA)}</dd></div>
+        <div><dt>Bridge Round-trip</dt><dd>{result.graph_provenance.bridge_roundtrip_verified ? 'Verified' : NO_DATA}</dd></div>
+        <div><dt>Neo4j Database</dt><dd>{result.graph_provenance.database_verified ? 'Verified' : 'Not Connected'}</dd></div>
         <div><dt>Graph SHA-256</dt><dd title={String(result.graph_provenance.graph_sha256 ?? '')}>
           {shortHash(result.graph_provenance.graph_sha256)}</dd></div>
       </dl>
     </details>}
 
     {selection && <details className="detail-card" data-testid="selection-details">
-      <summary>Bài toán được chọn tự động</summary>
+      <summary>Automatically Selected Task</summary>
       <dl className="locked-fields mt-2">
         <div><dt>Selector</dt><dd>{selection.selector_version}</dd></div>
-        <div><dt>Đọc Q-table/kết quả học</dt><dd>{selection.uses_q_table_or_outcomes ? 'Có' : 'Không'}</dd></div>
-        <div><dt>Kết quả chọn</dt><dd>{selection.outcome}</dd></div>
-        <div><dt>Phân loại</dt><dd>{selection.selection_classification ?? NO_DATA}</dd></div>
-        <div><dt>Mục đích</dt><dd>{selection.selection_purpose ?? NO_DATA}</dd></div>
-        <div><dt>Phạm vi khảo sát</dt><dd>{selection.selection_scope ?? NO_DATA}</dd></div>
-        <div><dt>Lý do dừng</dt><dd>{(selection as {stop_reason?:string}).stop_reason ?? NO_DATA}</dd></div>
-        <div><dt>Cặp đã xét</dt><dd>{selection.candidate_pairs_considered ?? NO_DATA}</dd></div>
-        <div><dt>Cặp reachable</dt><dd>{selection.reachable_pairs ?? NO_DATA}</dd></div>
-        <div><dt>Cặp đạt gate</dt><dd>{selection.adaptive_pairs ?? NO_DATA}</dd></div>
+        <div><dt>Reads Q-table or Outcomes</dt><dd>{selection.uses_q_table_or_outcomes ? 'Yes' : 'No'}</dd></div>
+        <div><dt>Selection Outcome</dt><dd>{selection.outcome}</dd></div>
+        <div><dt>Classification</dt><dd>{selection.selection_classification ?? NO_DATA}</dd></div>
+        <div><dt>Purpose</dt><dd>{selection.selection_purpose ?? NO_DATA}</dd></div>
+        <div><dt>Survey Scope</dt><dd>{selection.selection_scope ?? NO_DATA}</dd></div>
+        <div><dt>Stop Reason</dt><dd>{(selection as {stop_reason?:string}).stop_reason ?? NO_DATA}</dd></div>
+        <div><dt>Pairs Considered</dt><dd>{selection.candidate_pairs_considered ?? NO_DATA}</dd></div>
+        <div><dt>Reachable Pairs</dt><dd>{selection.reachable_pairs ?? NO_DATA}</dd></div>
+        <div><dt>Gate-Passing Pairs</dt><dd>{selection.adaptive_pairs ?? NO_DATA}</dd></div>
         <div><dt>Tie-break digest</dt><dd title={selection.tie_break_digest}>{shortHash(selection.tie_break_digest)}</dd></div>
       </dl>
       {selection.selection_reasons && selection.selection_reasons.length > 0 && <ul className="list-disc pl-5 text-xs mt-2">
         {selection.selection_reasons.map((reason,index) => <li key={index}>{reason}</li>)}</ul>}
-      {selection.rejected_reason_counts && <details className="mt-2"><summary>Lý do loại ứng viên</summary>
+      {selection.rejected_reason_counts && <details className="mt-2"><summary>Candidate Rejection Reasons</summary>
         <ul className="list-disc pl-5 text-xs">{Object.entries(selection.rejected_reason_counts).map(([reason,n]) =>
           <li key={reason}>{reason}: {n}</li>)}</ul></details>}
     </details>}
 
     <div>
-      <h3 className="font-semibold text-sm mb-1">Giới hạn khoa học</h3>
+      <h3 className="font-semibold text-sm mb-1">Scientific Limitations</h3>
       <ul className="list-disc pl-5 text-xs text-neutral space-y-1">
         {result.limitations.map((line,index) => <li key={index}>{line}</li>)}</ul>
     </div>

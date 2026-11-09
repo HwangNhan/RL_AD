@@ -110,15 +110,15 @@ export function metricText(metric:string,value:unknown,signed=false):string {
 }
 /** Readable name only. The locked CSV keeps its own text. */
 export function metricName(metric:string):string {
-  if (metric.startsWith('Alternative-edge coverage')) return 'Tỷ trọng occupancy của attacker DP trên top-3 (alternative-edge coverage)'
-  if (metric.startsWith('Share of entries with no path to goal')) return 'Tỷ lệ entry có P(goal) của attacker DP = 0 sau khi loại bỏ top-3'
-  if (metric.startsWith('Choke top-3 delta_V')) return 'ΔV của attacker DP khi loại bỏ top-3 theo occupancy'
-  if (metric.startsWith('Choke top-3 delta_P_goal')) return 'ΔP(goal) của attacker DP khi loại bỏ top-3 theo occupancy'
+  if (metric.startsWith('Alternative-edge coverage')) return 'Attacker DP occupancy on top-3 edges'
+  if (metric.startsWith('Share of entries with no path to goal')) return 'Entries with attacker DP P(goal) = 0 after top-3 removal'
+  if (metric.startsWith('Choke top-3 delta_V')) return 'Attacker DP ΔV after occupancy-ranked top-3 removal'
+  if (metric.startsWith('Choke top-3 delta_P_goal')) return 'Attacker DP ΔP(goal) after occupancy-ranked top-3 removal'
   return metric
 }
 export function percent(share:number,digits=1) {return `${fixed(share * 100,digits)}%`}
 export function miB(bytes:number) {return `${fixed(bytes / 1048576,2)} MiB`}
 export function wtl(value:number[]|string) {return Array.isArray(value) ? value.join('/') : value}
 export function decisionText(decision:string) {
-  return ({Q_ADVANTAGE:'Q có lợi thế',RULE_NOT_MET:'Chưa đạt luật',COMPARATOR_ADVANTAGE:'Đối thủ có lợi thế',NOT_A_COMPARISON:'Chỉ tham chiếu'} as Record<string,string>)[decision] ?? decision
+  return ({Q_ADVANTAGE:'Q Advantage',RULE_NOT_MET:'Rule Not Met',COMPARATOR_ADVANTAGE:'Comparator Advantage',NOT_A_COMPARISON:'Reference Only'} as Record<string,string>)[decision] ?? decision
 }

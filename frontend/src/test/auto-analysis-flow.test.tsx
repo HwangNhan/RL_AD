@@ -104,9 +104,9 @@ it('separates a completed task from partial selector coverage',() => {
   Object.assign(result.task_selection,{selection_scope:'partial',inconclusive_pairs:2,
     not_evaluated_pairs:7,timeout_pairs:2,state_limit_pairs:0})
   renderResult(result)
-  expect(screen.getByTestId('selection-coverage')).toHaveTextContent('Khảo sát còn 7 ứng viên chưa xử lý.')
-  expect(screen.getByTestId('selection-coverage')).not.toHaveTextContent('Task đã hoàn tất; phạm vi khảo sát ứng viên chưa đầy đủ.')
-  expect(screen.getByText('Chưa đánh giá trong pool')).toBeInTheDocument()
+  expect(screen.getByTestId('selection-coverage')).toHaveTextContent('7 candidates have not been processed yet.')
+  expect(screen.getByTestId('selection-coverage')).not.toHaveTextContent('Task completed; candidate survey scope incomplete.')
+  expect(screen.getByText('Not Evaluated')).toBeInTheDocument()
 })
 
 // ------------------------------------------------------------------------------------------------ one action
@@ -126,7 +126,7 @@ it('the analysis landing is an upload-free empty state with no task selectors',(
 it('adaptive comparison shows the methods table with Q/DP and the oracle label',async () => {
   renderResult(adaptiveResult())
   expect(screen.getByTestId('level-adaptive-comparison')).toBeInTheDocument()  // overview names the level
-  fireEvent.click(screen.getByRole('tab',{name:'So sánh'}))
+  fireEvent.click(screen.getByRole('tab',{name:'Comparison'}))
   const view = screen.getByTestId('comparison-view')
   expect(view).toHaveTextContent('q_learning')
   expect(view).toHaveTextContent('Oracle')
@@ -137,23 +137,23 @@ it('adaptive comparison shows the methods table with Q/DP and the oracle label',
 it('a path-only result never renders a winner table and offers no comparison tab at all',() => {
   renderResult(pathResult())
   expect(screen.queryByRole('table',{name:'Win tie loss'})).not.toBeInTheDocument()
-  expect(screen.queryByRole('table',{name:'So sánh phương pháp'})).not.toBeInTheDocument()
-  expect(screen.queryByRole('tab',{name:'So sánh'})).not.toBeInTheDocument()
+  expect(screen.queryByRole('table',{name:'Method Comparison'})).not.toBeInTheDocument()
+  expect(screen.queryByRole('tab',{name:'Comparison'})).not.toBeInTheDocument()
   expect(screen.getByTestId('level-path-and-choke-point')).toBeInTheDocument()
 })
 
 it('an inconclusive result never claims unreachable or "no choke point"',() => {
   renderResult(base('inconclusive'))
   const view = screen.getByTestId('level-inconclusive')
-  expect(view).toHaveTextContent(/giới hạn tài nguyên/i)
-  expect(view).not.toHaveTextContent(/không có đường/i)
-  expect(view).not.toHaveTextContent(/an toàn/i)
+  expect(view).toHaveTextContent(/resource limit/i)
+  expect(view).not.toHaveTextContent(/no attack path|unreachable/i)
+  expect(view).not.toHaveTextContent(/\bsafe\b/i)
   expect(screen.queryByTestId('level-unreachable')).not.toBeInTheDocument()
 })
 
 it('an unreachable result states the search completed',() => {
   renderResult(base('unreachable'))
-  expect(screen.getByTestId('level-unreachable')).toHaveTextContent(/hoàn tất/i)
+  expect(screen.getByTestId('level-unreachable')).toHaveTextContent(/completed/i)
 })
 
 it('a hard choke point is marked apart from an unproven candidate',() => {
@@ -161,30 +161,30 @@ it('a hard choke point is marked apart from an unproven candidate',() => {
   result.choke_points = [chokePoint,{...chokePoint,label:'inconclusive',ground_truth_status:'inconclusive',
     identity:{...chokePoint.identity,source_name:'OTHER'}}] as typeof result.choke_points
   renderResult(result)
-  fireEvent.click(screen.getByRole('tab',{name:'Nút thắt'}))
+  fireEvent.click(screen.getByRole('tab',{name:'Choke Points'}))
   const rows = screen.getAllByTestId('choke-point-row')
-  expect(rows[0]).toHaveTextContent('Hard choke point')
-  expect(rows[1]).toHaveTextContent('Chưa đủ bằng chứng')
-  expect(rows[1]).not.toHaveTextContent('Hard choke point')
+  expect(rows[0]).toHaveTextContent('Hard Choke Point')
+  expect(rows[1]).toHaveTextContent('Insufficient Evidence')
+  expect(rows[1]).not.toHaveTextContent('Hard Choke Point')
 })
 
 it('clicking a choke point focuses it on the graph',async () => {
   renderResult(pathResult())
-  fireEvent.click(screen.getByRole('tab',{name:'Nút thắt'}))
-  fireEvent.click(screen.getAllByRole('button',{name:'Xem trên đồ thị'})[0])
+  fireEvent.click(screen.getByRole('tab',{name:'Choke Points'}))
+  fireEvent.click(screen.getAllByRole('button',{name:'View Graph'})[0])
   // the focus key carries the capability too, so a parallel edge between the same pair is not highlighted
   await waitFor(() => expect(screen.getByTestId('unified-result-graph'))
     .toHaveAttribute('data-focus','id-MID|id-DA|GenericAll'))
 })
 
-it('a missing optional metric reads "Chưa có dữ liệu" and never 0',() => {
+it('a missing optional metric reads "No Data" and never 0',() => {
   const result = adaptiveResult()
   delete (result.methods as Record<string,Record<string,unknown>>).q_learning.qOverDp
   result.training_summary = {...result.training_summary,q_over_dp:null,seconds_per_seed:null}
   renderResult(result,true)
-  fireEvent.click(screen.getByRole('tab',{name:'Quá trình học'}))
+  fireEvent.click(screen.getByRole('tab',{name:'Learning Process'}))
   const training = screen.getByTestId('training-view')
-  expect(within(training).getAllByText('Chưa có dữ liệu').length).toBeGreaterThan(0)
+  expect(within(training).getAllByText('No Data').length).toBeGreaterThan(0)
   expect(within(training).queryByText('0')).not.toBeInTheDocument()
 })
 
@@ -193,7 +193,7 @@ it('a missing optional metric reads "Chưa có dữ liệu" and never 0',() => {
 
 it('research mode still exposes limitations, hashes, provenance and the selected task',() => {
   renderResult(adaptiveResult(),true)
-  fireEvent.click(screen.getByRole('tab',{name:'Bằng chứng'}))
+  fireEvent.click(screen.getByRole('tab',{name:'Evidence'}))
   expect(screen.getByTestId('integrity-details')).toBeInTheDocument()
   const evidence = screen.getByTestId('evidence-view')
   expect(evidence).toHaveTextContent('calibrated = false')

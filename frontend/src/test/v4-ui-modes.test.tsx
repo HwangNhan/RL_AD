@@ -23,16 +23,17 @@ it('research page shows the locked-research badge and never fetches demo endpoin
   mockFetch()
   render(<MemoryRouter><ResearchV4ResultsPage/></MemoryRouter>)
   await waitFor(()=>expect(screen.getByTestId('research-badge')).toBeInTheDocument())
-  expect(screen.getByTestId('research-badge').textContent).toMatch(/đã khóa — 615 lượt/)
+  expect(screen.getByTestId('research-badge').textContent).toMatch(/LOCKED RESULTS · 615 RUNS/)
   expect(calls.some(u=>u.includes('final-results'))).toBe(true)
   expect(calls.some(u=>u.includes('/analysis/grounded-v4')||u.includes('history/list'))).toBe(false)
 })
 
-it('demo page shows the uploaded-result badge (not part of 615) and never fetches research endpoints',async()=>{
+it('upload page does not show the retired mode badge and never fetches research endpoints',async()=>{
   mockFetch()
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
-  await waitFor(()=>expect(screen.getByTestId('demo-badge')).toBeInTheDocument())
-  expect(screen.getByTestId('demo-badge').textContent).toMatch(/không thuộc bộ 615 lượt/)
+  await waitFor(()=>expect(calls.some(u=>u.endsWith('/datasets'))).toBe(true))
+  expect(screen.queryByTestId('demo-badge')).not.toBeInTheDocument()
+  expect(screen.queryByText(/UPLOAD MODE/)).not.toBeInTheDocument()
   expect(calls.some(u=>u.includes('/api/research/'))).toBe(false)
 })
 
@@ -63,9 +64,9 @@ it('presentation: every slide is built from the API and none carries win/loss wo
   expect(screen.getByTestId('presentation').dataset.slide).toBe(String(total-1))
   fireEvent.keyDown(window,{key:'Home'})
   expect(screen.getByTestId('presentation').dataset.slide).toBe('1')
-  fireEvent.click(screen.getByRole('button',{name:/Tiếp/}))
+  fireEvent.click(screen.getByRole('button',{name:/Next/}))
   expect(screen.getByTestId('presentation').dataset.slide).toBe('2')
-  fireEvent.click(screen.getByRole('button',{name:/Lùi/}))
+  fireEvent.click(screen.getByRole('button',{name:/Previous/}))
   expect(screen.getByTestId('presentation').dataset.slide).toBe('1')
 })
 
@@ -81,8 +82,8 @@ it('presentation slides show numbers from the response (not hard-coded)',async()
     for(let k=0;k<20&&!(screen.getByTestId('presentation').textContent ?? '').includes(title);k++)fireEvent.keyDown(window,{key:'ArrowRight'})
     return screen.getByTestId('slide-body').textContent ?? ''
   }
-  expect(goTo('Expected return trung bình')).toContain('22.222')
-  expect(goTo('Thống kê mô tả theo task')).toContain('33.333')
+  expect(goTo('Mean Expected Return')).toContain('22.222')
+  expect(goTo('Descriptive Statistics by Task')).toContain('33.333')
 })
 
 it('presentation: Escape leaves to the research page when not fullscreen',async()=>{
@@ -99,8 +100,8 @@ it('presentation: a refused fullscreen request is reported, not swallowed',async
   await waitFor(()=>expect(screen.getByTestId('presentation')).toBeInTheDocument())
   const el=screen.getByTestId('presentation') as HTMLElement & {requestFullscreen:()=>Promise<void>}
   el.requestFullscreen=vi.fn(()=>Promise.reject(new Error('Permissions check failed')))
-  await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Toàn màn hình'}))})
-  await waitFor(()=>expect(screen.getByRole('alert').textContent).toMatch(/từ chối toàn màn hình: Permissions check failed/))
+  await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Fullscreen'}))})
+  await waitFor(()=>expect(screen.getByRole('alert').textContent).toMatch(/refused fullscreen: Permissions check failed/))
 })
 
 it('presentation: no numbers when integrity fails',async()=>{

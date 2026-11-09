@@ -68,15 +68,15 @@ it('validated_pending_review remains technically eligible without the semantic-r
   })
 
   render(
-    <MemoryRouter initialEntries={['/data']}>
+    <MemoryRouter initialEntries={['/archive/data']}>
       <App />
     </MemoryRouter>
   )
 
-  expect(await screen.findByText('Đủ điều kiện kỹ thuật')).toBeInTheDocument()
+  expect(await screen.findByText('Technically Valid')).toBeInTheDocument()
   expect(screen.queryByText('Chờ review ngữ nghĩa')).not.toBeInTheDocument()
-  expect(screen.queryByText('Đã xác minh')).not.toBeInTheDocument()
-  expect(screen.queryByText('Integrity: Đã xác minh')).not.toBeInTheDocument()
+  expect(screen.queryByText('Verified')).not.toBeInTheDocument()
+  expect(screen.queryByText('Integrity: Verified')).not.toBeInTheDocument()
 
   // Allowed to proceed with analysis because technical graph is valid (nodeCount > 0)
   const continueBtn = screen.getByRole('button', { name: /Phân tích dataset này/ })
@@ -105,7 +105,7 @@ it('nodeCount=0 dataset is blocked from analysis even if pending', async () => {
   })
 
   render(
-    <MemoryRouter initialEntries={['/data']}>
+    <MemoryRouter initialEntries={['/archive/data']}>
       <App />
     </MemoryRouter>
   )
@@ -135,12 +135,12 @@ it('failed dataset is blocked from analysis', async () => {
   })
 
   render(
-    <MemoryRouter initialEntries={['/data']}>
+    <MemoryRouter initialEntries={['/archive/data']}>
       <App />
     </MemoryRouter>
   )
 
-  expect(await screen.findByText('Không đủ dữ liệu')).toBeInTheDocument()
+  expect(await screen.findByText('Insufficient Data')).toBeInTheDocument()
   const continueBtn = screen.getByRole('button', { name: /Phân tích dataset này/ })
   expect(continueBtn).toBeDisabled()
 })
@@ -222,7 +222,7 @@ it('graph does not render when report does not exist', async () => {
 
   // Attack graph canvas / container is not rendered
   expect(screen.queryByTestId('attack-graph-canvas')).not.toBeInTheDocument()
-  expect(screen.queryByText(/Đồ thị đường dẫn tấn công/i)).not.toBeInTheDocument()
+  expect(screen.queryByText(/Đồ thị đường dẫn tấn công|Attack path graph/i)).not.toBeInTheDocument()
 })
 
 it('live A3 choke-point uses authentic report schema, does not contain global ADSynth candidates, and handles missing coverage', async () => {
@@ -250,7 +250,7 @@ it('live A3 choke-point uses authentic report schema, does not contain global AD
         {
           id: 'permission:perm_generic_all',
           kind: 'permission',
-          // path_coverage is undefined -> must display "Không có dữ liệu", NOT "100.0000%"!
+          // path_coverage is undefined -> must display "No Data", NOT "100.0000%"!
           permission: {
             source: 'S-1-5-21-1139',
             target: 'S-1-5-21-DC',
@@ -374,7 +374,7 @@ it('live A3 choke-point uses authentic report schema, does not contain global AD
   // Defined coverage displays percentage
   expect(screen.getByText('75.0000%')).toBeInTheDocument()
 
-  // Missing coverage displays "Không có dữ liệu", NOT "100.0000%"!
+  // Missing coverage displays "Không có dữ liệu" (legacy page, still Vietnamese), NOT "100.0000%"!
   expect(screen.getByText('Không có dữ liệu')).toBeInTheDocument()
   expect(screen.queryByText('100.0000%')).not.toBeInTheDocument()
 

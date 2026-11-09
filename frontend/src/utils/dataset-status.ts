@@ -18,7 +18,7 @@ export function evaluateDatasetIntegrity(dataset: {
   if (!dataset || !dataset.id) {
     return {
       status: 'empty',
-      integrityBadge: 'Không đủ dữ liệu',
+      integrityBadge: 'Insufficient Data',
       canAnalyze: false,
       isPending: false,
       isFailed: false,
@@ -34,12 +34,12 @@ export function evaluateDatasetIntegrity(dataset: {
   if (raw === 'failed' || raw === 'corrupted' || raw === 'invalid') {
     return {
       status: 'failed',
-      integrityBadge: 'Không đủ dữ liệu',
+      integrityBadge: 'Insufficient Data',
       canAnalyze: false,
       isPending: false,
       isFailed: true,
       isVerified: false,
-      warningText: 'Dataset không vượt qua kiểm tra toàn vẹn hoặc cấu trúc; đã bị chặn phân tích.',
+      warningText: 'Dataset failed integrity or structure validation and cannot be analyzed.',
     }
   }
 
@@ -50,7 +50,7 @@ export function evaluateDatasetIntegrity(dataset: {
   if (raw === 'validated_pending_review' || raw === 'pending_review' || raw.includes('pending')) {
     return {
       status: 'pending',
-      integrityBadge: 'Đủ điều kiện kỹ thuật',
+      integrityBadge: 'Technically Valid',
       canAnalyze: hasGraph,
       isPending: true,
       isFailed: false,
@@ -63,7 +63,7 @@ export function evaluateDatasetIntegrity(dataset: {
   if (raw === 'verified' || (raw === 'validated' && dataset.integrityPassed === true)) {
     return {
       status: 'verified',
-      integrityBadge: 'Đã xác minh',
+      integrityBadge: 'Verified',
       canAnalyze: hasGraph,
       isPending: false,
       isFailed: false,
@@ -75,7 +75,7 @@ export function evaluateDatasetIntegrity(dataset: {
   // 4. Registered / other
   return {
     status: 'registered',
-    integrityBadge: hasGraph ? 'Đủ điều kiện kỹ thuật' : 'Không đủ dữ liệu',
+    integrityBadge: hasGraph ? 'Technically Valid' : 'Insufficient Data',
     canAnalyze: hasGraph,
     isPending: false,
     isFailed: false,
