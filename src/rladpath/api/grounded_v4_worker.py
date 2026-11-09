@@ -34,9 +34,10 @@ def execute(request, directory):
     def progress(stage):_write_json(directory/'progress.json',{'stage':stage})
     progress('parsing')
     facts,topology_warnings=_facts(data['loaded'])
-    # Demo contract goal-a-v4-demo-fixed-h8-myopic-v1: fixed H=8 (no d*+1), FULL_PROFILE, MyopicGreedyV1 + TopologyGreedy.
+    # Demo contract goal-a-v4-demo-h8-four-methods-v2: fixed H=8, FULL_PROFILE; Q-learning, Dijkstra, MyopicGreedyV1, DP.
     result=analyze_demo(facts,request['entry'],request['target'],dataset_sha256=request['dataset_id'],manifest_seed=20261104,
-                        q_seed=1,hp=config['hyper_parameters'],episodes=config['episodes'],progress=progress)
+                        q_seed=1,hp=config['hyper_parameters'],episodes=config['episodes'],progress=progress,
+                        loaded=data['loaded'])
     result.update(datasetSha256=request['dataset_id'],datasetSource='user_upload',cache_key=request['cache_key'],
                   topology_warnings=topology_warnings)
     _write_json(directory/'result.json',result)

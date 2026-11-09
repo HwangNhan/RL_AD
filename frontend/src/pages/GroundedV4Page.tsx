@@ -3,6 +3,8 @@ import {Link,useParams} from 'react-router-dom'
 import {Database,FileArchive,Trash2,Undo2,UploadCloud} from 'lucide-react'
 import {V4ResultTabs,type V4Result} from '@/components/grounded-v4/V4ResultTabs'
 import {overlaysFor,type DemoGraph,type DemoTask} from '@/services/grounded-v4-demo'
+import {TaskBadges,TaskFacts,TaskPreview,TaskReasons,TaskWarnings} from '@/components/grounded-v4/V4TaskCards'
+import {profileIndex,rankIndex,type TaskProfiles} from '@/services/v4-task-profiles'
 
 type NodeRow={id:string;name:string;type:string}
 type Endpoints={nodes:NodeRow[];entries:string[];targets:string[];counts:Record<string,number>}
@@ -18,7 +20,7 @@ type Survey={selectorVersion:string;surveySchema?:string;usesQTableOrOutcomes:fa
     limits?:{maxPairs:number;maxStates:number;horizon:number};representativesByProfile:Record<string,number>};
   topologyWarnings?:{code:string;objectIdentifier:string;parentIdentifier:string;parentType:string;objectName?:string|null}[];
   recommended:SurveyCandidate|null;representatives:SurveyCandidate[];candidates:SurveyCandidate[];pairs?:SurveyPair[];
-  contract:{modelVersion:string;profile:string;horizon:number;reward:string;configSha256:string;episodes:number;demoContractVersion?:string;greedyVersion?:string;topologyGreedyVersion?:string}}
+  contract:{modelVersion:string;profile:string;horizon:number;reward:string;configSha256:string;episodes:number;demoContractVersion?:string;greedyVersion?:string;methods?:string[]}}
 type AnalysisResult=V4Result
 type SelectionMode='auto'|'manual'
 type JobTask=DemoTask&{selectionMode?:SelectionMode;selectionProfile?:string;selectorVersion?:string;configSha256?:string;profile?:string;modelVersion?:string}
@@ -40,7 +42,7 @@ const when=(iso?:string|null)=>{if(!iso)return '—';const d=new Date(iso);retur
 const num=(value:number)=>value.toLocaleString('en-US')
 
 const PAGE_SIZE=25
-const TRAIN_LABEL='Train and Compare · Q-learning / Dijkstra / Greedy'
+const RUN_RECOMMENDED='Run Recommended Task'
 const STATUS_LABEL:Record<PairStatus,string>={reachable:'Reachable',no_path_within_horizon:'No path within H=8',
   goal_already_satisfied:'Goal already satisfied',inconclusive:'Inconclusive'}
 const STATUS_ACTION:Record<PairStatus,string>={reachable:'Train and Compare',no_path_within_horizon:'View Verification',
@@ -75,9 +77,15 @@ export default function GroundedV4Page(){
   const [entry,setEntry]=useState('');const [target,setTarget]=useState('')
   const [selectionMode,setSelectionMode]=useState<SelectionMode>('auto')
   const [survey,setSurvey]=useState<Survey|null>(null);const [surveyBusy,setSurveyBusy]=useState(false);const [surveyError,setSurveyError]=useState('')
-  const [autoCandidate,setAutoCandidate]=useState<SurveyCandidate|null>(null);const [pairQuery,setPairQuery]=useState('');const [featureFilter,setFeatureFilter]=useState('ALL')
+  // Automatic runs only recommendedTask: the API recommendation of the dataset shown, set once its task profiles are loaded
+  // and match the survey. Representative cards never touch it; an alternative is an explicit Manual override.
+  const [recommendedTask,setRecommendedTask]=useState<SurveyCandidate|null>(null)
+  const [selectedAlternative,setSelectedAlternative]=useState<SurveyCandidate|null>(null)
+  const [pairQuery,setPairQuery]=useState('');const [featureFilter,setFeatureFilter]=useState('ALL')
   const [pairTarget,setPairTarget]=useState('');const [statusFilter,setStatusFilter]=useState<'ALL'|PairStatus>('ALL');const [page,setPage]=useState(0)
   const [explained,setExplained]=useState<SurveyPair|null>(null)
+  const [profiles,setProfiles]=useState<TaskProfiles|null>(null);const [profilesError,setProfilesError]=useState('')
+  const [showNonTrainable,setShowNonTrainable]=useState(false);const [manualTaskKey,setManualTaskKey]=useState('')
   const [job,setJob]=useState<Job|null>(null);const [trashed,setTrashed]=useState<TrashedDataset|null>(null)
   const [graph,setGraph]=useState<DemoGraph|null>(null);const [graphError,setGraphError]=useState('')
   const [overlayKey,setOverlayKey]=useState('witness')
@@ -87,13 +95,26 @@ export default function GroundedV4Page(){
     setDatasets(Array.isArray(result.datasets)?result.datasets:[])
   },[])
   const loadSurvey=useCallback(async(id:string,current:number)=>{
-    setSurvey(null);setAutoCandidate(null);setSurveyError('');setSurveyBusy(true)
-    setPairQuery('');setPairTarget('');setStatusFilter('ALL');setFeatureFilter('ALL');setPage(0);setExplained(null)
+    setSurvey(null);setRecommendedTask(null);setSelectedAlternative(null);setSurveyError('');setSurveyBusy(true);setProfiles(null);setProfilesError('')
+    setPairQuery('');setPairTarget('');setStatusFilter('ALL');setFeatureFilter('ALL');setPage(0);setExplained(null);setManualTaskKey('');setShowNonTrainable(false)
+    let surveyed:Survey|null=null
     try{
       const value=await json<Survey>(`${api}/datasets/${encodeURIComponent(id)}/survey`)
-      if(current===generation.current){setSurvey(value);setAutoCandidate(value.recommended)}
+      if(current===generation.current){setSurvey(value);surveyed=value}
     }catch(e){if(current===generation.current)setSurveyError(e instanceof Error?e.message:String(e))}
     finally{if(current===generation.current)setSurveyBusy(false)}
+    // topology profiles are presentation only: a failure leaves every survey row and action as it was
+    try{
+      const value=await json<TaskProfiles>(`${api}/datasets/${encodeURIComponent(id)}/task-profiles`)
+      if(current===generation.current){
+        setProfiles(value)
+        // validate before binding: same dataset, same task as the survey's recommendation, and a reachable surveyed pair
+        const rec=value.recommended,sv=surveyed?.recommended
+        const valid=!!rec&&!!sv&&value.datasetSha256===id&&rec.entry===sv.entry&&rec.target===sv.target&&rec.profile===sv.profile&&
+          !!surveyed?.pairs?.some(p=>p.entry===rec.entry&&p.target===rec.target&&p.status==='reachable')
+        setRecommendedTask(valid?rec:null)
+      }
+    }catch(e){if(current===generation.current)setProfilesError(e instanceof Error?e.message:String(e))}
   },[])
   useEffect(()=>{
     let alive=true
@@ -157,7 +178,7 @@ export default function GroundedV4Page(){
     try{
       const result=await json<{transactionId:string}>(`${api}/datasets/${encodeURIComponent(item.datasetId)}`,{method:'DELETE'})
       setDatasets(current=>current.filter(row=>row.datasetId!==item.datasetId))
-      if(dataset===item.datasetId){setDataset('');setData(null);setSurvey(null);setAutoCandidate(null);setEntry('');setTarget('')}
+      if(dataset===item.datasetId){setDataset('');setData(null);setSurvey(null);setRecommendedTask(null);setSelectedAlternative(null);setEntry('');setTarget('')}
       setTrashed({datasetId:item.datasetId,transactionId:result.transactionId,name})
     }catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}
   }
@@ -177,7 +198,8 @@ export default function GroundedV4Page(){
     setBusy(true);setError('');setExplained(null)
     try{
       const result=await json<Job>(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({datasetId:dataset,entry:pair.entry,target:pair.target,selectionMode:mode,
-        selectionProfile:mode==='auto'?autoCandidate?.profile:(survey?.candidates.find(row=>row.entry===pair.entry&&row.target===pair.target)?.profile??null),selectorVersion:survey?.selectorVersion??null})})
+        selectionProfile:mode==='auto'?recommendedTask?.profile??null:
+          selectedAlternative&&selectedAlternative.entry===pair.entry&&selectedAlternative.target===pair.target?selectedAlternative.profile:selectorProfileFor(pair),selectorVersion:survey?.selectorVersion??null})})
       setGraph(null);setJob(result)
     }catch(e){
       const message=e instanceof Error?e.message:String(e)
@@ -187,9 +209,36 @@ export default function GroundedV4Page(){
       setError(refused??message)
     }finally{setBusy(false)}
   }
+  /** Selector profile recorded for a pair: the recommended task's own profile when it is that pair (so Automatic and
+   *  Manual send the same analysis request), otherwise the first selector candidate for the pair. */
+  function selectorProfileFor(pair:{entry:string;target:string}){
+    const rec=survey?.recommended
+    if(rec&&rec.entry===pair.entry&&rec.target===pair.target)return rec.profile
+    return survey?.candidates.find(row=>row.entry===pair.entry&&row.target===pair.target)?.profile??null
+  }
+  /** Selecting a pair never starts anything: a reachable pair opens its Preview, any other pair its verification. */
   const act=(pair:SurveyPair)=>{
-    if(pair.status==='reachable'){setEntry(pair.entry);setTarget(pair.target);void start(pair,'manual')}
-    else setExplained(pair)
+    if(pair.status==='reachable'){setEntry(pair.entry);setTarget(pair.target);setExplained(null);setManualTaskKey(pairKey(pair))}
+    else{setManualTaskKey('');setExplained(pair)}
+  }
+  const activeTask=selectionMode==='auto'?recommendedTask:null
+  const runRecommended=()=>{if(activeTask)void start(activeTask,'auto')}
+  const chooseMode=(mode:SelectionMode)=>{
+    setSelectionMode(mode)
+    if(mode==='auto'){setSelectedAlternative(null);setManualTaskKey('');setExplained(null)}
+  }
+  /** The only way to run a representative that is not the recommendation: an explicit Manual override. */
+  const selectAlternative=(row:SurveyCandidate)=>{
+    const surveyed=survey?.pairs?.find(p=>p.entry===row.entry&&p.target===row.target)
+    setSelectedAlternative(row);setSelectionMode('manual');setShowNonTrainable(false);setPairQuery('');setPairTarget('');setFeatureFilter('ALL');setStatusFilter('ALL')
+    if(surveyed)act(surveyed)
+  }
+  const useRecommended=()=>{
+    const rec=survey?.recommended
+    if(!rec)return
+    const row=survey?.pairs?.find(p=>p.entry===rec.entry&&p.target===rec.target)
+    setSelectedAlternative(null);setSelectionMode('manual');setShowNonTrainable(false);setPairQuery('');setPairTarget('');setFeatureFilter('ALL');setStatusFilter('ALL')
+    if(row)act(row)
   }
   const label=(id:string)=>data?.nodes.find(n=>n.id===id)?.name ?? graph?.nodes.find(n=>n.id===id)?.name ?? id
   const result=job?.result
@@ -200,9 +249,19 @@ export default function GroundedV4Page(){
   const pairTargets=useMemo(()=>[...new Map(pairs.map(row=>[row.target,row.targetName])).entries()],[pairs])
   const anyReachable=pairs.some(row=>row.status==='reachable')
   const query=pairQuery.trim().toLocaleLowerCase('en-US')
-  const filteredPairs=pairs.filter(row=>(statusFilter==='ALL'||row.status===statusFilter)&&(!pairTarget||row.target===pairTarget)&&
+  const profileByPair=useMemo(()=>profileIndex(profiles),[profiles])
+  const rankByPair=useMemo(()=>rankIndex(profiles),[profiles])
+  const recommendedKey=survey?.recommended?pairKey(survey.recommended):''
+  // Reachable pairs only by default; the recommended task first, then the backend ranking (topology rules), then survey order.
+  const order=(row:SurveyPair)=>row.status!=='reachable'?3:pairKey(row)===recommendedKey?0:rankByPair.has(pairKey(row))?1:2
+  const filteredPairs=pairs.map((row,index)=>({row,index})).filter(({row})=>(showNonTrainable||row.status==='reachable')&&
+    (!showNonTrainable||statusFilter==='ALL'||row.status===statusFilter)&&(!pairTarget||row.target===pairTarget)&&
     (featureFilter==='ALL'||(row.status==='reachable'&&hasFeature(row,featureFilter)))&&
     (!query||`${row.entryName} ${row.entry} ${row.targetName} ${row.target}`.toLocaleLowerCase('en-US').includes(query)))
+    .sort((a,b)=>order(a.row)-order(b.row)||(rankByPair.get(pairKey(a.row))??0)-(rankByPair.get(pairKey(b.row))??0)||a.index-b.index)
+    .map(({row})=>row)
+  const selectedPair=manualTaskKey?pairIndex.get(manualTaskKey)??null:null
+  const nonTrainableCount=pairs.filter(row=>row.status!=='reachable').length
   const pageCount=Math.max(1,Math.ceil(filteredPairs.length/PAGE_SIZE));const currentPage=Math.min(page,pageCount-1)
   const pageRows=filteredPairs.slice(currentPage*PAGE_SIZE,(currentPage+1)*PAGE_SIZE)
   const advancedPair=entry&&target?pairIndex.get(pairKey({entry,target}))??null:null
@@ -261,22 +320,38 @@ export default function GroundedV4Page(){
           <p className="text-sm mt-1">SharpHound exported these containers with a parent that is not in the ZIP. The missing containment link is left out; no node or edge is invented, and the ZIP is unchanged.</p>
           <ul className="text-xs list-disc pl-5 mt-1">{survey.topologyWarnings!.map(w=><li key={w.objectIdentifier}>{w.objectName??w.objectIdentifier} → missing {w.parentType} parent <code>{w.parentIdentifier}</code></li>)}</ul>
         </details>}
-        <div className="notice"><strong>Deep Analysis Contract</strong><div>{survey.contract.modelVersion} · {survey.contract.profile} · {survey.contract.reward} · H={survey.contract.horizon} · {survey.contract.episodes.toLocaleString('en-US')} episodes · {short(survey.contract.configSha256)}</div>{survey.contract.demoContractVersion&&<div className="text-xs break-all" data-testid="demo-contract">Horizon = {survey.contract.horizon} for every method · {survey.contract.demoContractVersion} · Greedy {survey.contract.greedyVersion} · Topology Greedy {survey.contract.topologyGreedyVersion}</div>}</div>
+        <div className="notice"><strong>Deep Analysis Contract</strong><div>{survey.contract.modelVersion} · {survey.contract.profile} · {survey.contract.reward} · H={survey.contract.horizon} · {survey.contract.episodes.toLocaleString('en-US')} episodes · {short(survey.contract.configSha256)}</div>{survey.contract.demoContractVersion&&<div className="text-xs break-all" data-testid="demo-contract">Horizon = {survey.contract.horizon} for every method · {survey.contract.demoContractVersion} · Methods: Q-learning, Dijkstra, Myopic Greedy ({survey.contract.greedyVersion}), DP</div>}</div>
       </>}
       <fieldset className="space-y-3" data-testid="v4-task-selector"><legend>Task Selection Mode</legend>
         <div className="task-mode-options">
-          <label><input type="radio" name="v4-task-mode" checked={selectionMode==='auto'} onChange={()=>setSelectionMode('auto')}/> Automatic</label>
-          <label><input type="radio" name="v4-task-mode" checked={selectionMode==='manual'} onChange={()=>setSelectionMode('manual')}/> Manual</label>
+          <label><input type="radio" name="v4-task-mode" checked={selectionMode==='auto'} onChange={()=>chooseMode('auto')}/> Automatic</label>
+          <label><input type="radio" name="v4-task-mode" checked={selectionMode==='manual'} onChange={()=>chooseMode('manual')}/> Manual</label>
         </div>
         {selectionMode==='auto'?<div className="space-y-3">
+          {survey?.recommended&&(()=>{const rec=recommendedTask??survey.recommended;const p=profileByPair.get(pairKey(rec));const row=pairIndex.get(pairKey(rec))
+            return <section className="notice success space-y-2" data-testid="recommended-task" aria-label="Recommended task">
+              <p className="eyebrow">Recommended task</p>
+              <h3 className="font-semibold break-all">{rec.entryName} → {rec.targetName}</h3>
+              <TaskBadges profile={p} recommended/>
+              <TaskFacts profile={p} dStar={row?.dStar??rec.dStar} actionTypes={row?.actionTypes??rec.actionTypes} selectorProfile={rec.profile}/>
+              <p className="text-sm" data-testid="recommended-reason">Why this task: the topology selector chose it ({rec.profile.replace('_PROFILE','')} witness of {rec.dStar} action{rec.dStar===1?'':'s'}; no Q table, reward or outcome read){p?.reasons?.length?'. Measured topology:':'.'}</p>
+              <TaskReasons profile={p}/>
+              <TaskWarnings profile={p}/>
+              {!recommendedTask&&<p className="text-sm" role="status" data-testid="recommendation-pending">{profilesError?'Recommendation unavailable: the task profiles could not be loaded, so Automatic cannot run. Manual selection still works.':'Loading the recommendation for this dataset…'}</p>}
+              <div className="inline-actions"><button type="button" className="secondary-button" onClick={useRecommended}>Open in Manual Preview</button></div>
+            </section>})()}
           {(survey?.representatives.length??0)>0&&<>
-            <div className="grid gap-3 md:grid-cols-2" data-testid="auto-recommendations">{survey!.representatives.map(row=>
-              <label key={`${row.profile}:${row.entry}:${row.target}`} className={`notice cursor-pointer ${autoCandidate?.entry===row.entry&&autoCandidate?.target===row.target&&autoCandidate?.profile===row.profile?'success':''}`}>
-                <input type="radio" name="v4-auto-candidate" checked={autoCandidate?.entry===row.entry&&autoCandidate?.target===row.target&&autoCandidate?.profile===row.profile} onChange={()=>setAutoCandidate(row)}/>
-                <strong className="ml-2">{row.profile.replace('_PROFILE','')}</strong><span className="block text-sm mt-1 break-all">{row.entryName} → {row.targetName}</span>
+            <p className="text-sm font-semibold">Representative tasks by selector profile</p>
+            <div className="grid gap-3 md:grid-cols-2" data-testid="auto-recommendations">{survey!.representatives.map(row=>{
+              const isRec=!!recommendedTask&&recommendedTask.entry===row.entry&&recommendedTask.target===row.target&&recommendedTask.profile===row.profile
+              return <div key={`${row.profile}:${row.entry}:${row.target}`} className={`notice ${isRec?'success':''}`}>
+                <strong>{row.profile.replace('_PROFILE','')}</strong>{isRec&&<span className="contract-badge controlled ml-2">Recommended · runs in Automatic</span>}
+                <span className="block text-sm mt-1 break-all">{row.entryName} → {row.targetName}</span>
                 <small className="block text-neutral break-words">d* {row.dStar} · {row.actionTypes.join(' → ')}</small>
-              </label>)}</div>
-            <p className="text-xs text-neutral" data-testid="auto-contract-note">Train and Compare runs one deep analysis with {survey!.contract.profile}, C5, H={survey!.contract.horizon} and {survey!.contract.episodes.toLocaleString('en-US')} episodes, then evaluates Q-learning, Dijkstra, Myopic Greedy, Topology Greedy (historical lookahead) and DP on the same H={survey!.contract.horizon} task. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the {survey!.contract.profile} of the deep analysis.</p>
+                {!isRec&&<button type="button" className="secondary-button mt-2" aria-label={`Select alternative: ${row.entryName} → ${row.targetName}`} onClick={()=>selectAlternative(row)}>Select alternative</button>}
+              </div>})}</div>
+            <p className="text-xs text-neutral">Alternatives are for reference: they never change the Automatic task. Select alternative switches to Manual and records the run as Manual.</p>
+            <p className="text-xs text-neutral" data-testid="auto-contract-note">Train and Compare runs one deep analysis with {survey!.contract.profile}, C5, H={survey!.contract.horizon} and {survey!.contract.episodes.toLocaleString('en-US')} episodes, then evaluates exactly four methods — Q-learning, Dijkstra, Myopic Greedy and DP — on the same H={survey!.contract.horizon} task. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the {survey!.contract.profile} of the deep analysis.</p>
           </>}
           {noModelledPath&&<section className="notice" data-testid="no-modelled-path">
             <h3 className="text-lg font-semibold">No modelled path to Goal A found within H={survey!.horizon}</h3>
@@ -292,22 +367,33 @@ export default function GroundedV4Page(){
           </section>}
           {survey&&incomplete&&<div className="notice warning" data-testid="survey-incomplete"><strong>Survey incomplete: one or more pairs remain inconclusive</strong>
             <p className="text-sm mt-1">{num(summary!.inconclusivePairs)} surveyed pair(s) are inconclusive at the search limit of {num(summary!.limits?.maxStates??0)} states{notSurveyed>0?` and ${num(notSurveyed)} pair(s) were not surveyed (limit ${num(summary!.limits?.maxPairs??0)} pairs)`:''}. No conclusion about missing paths is drawn for the dataset, and no task is chosen from an inconclusive pair.</p></div>}
-          <button className="primary-button" type="button" data-testid="auto-train" disabled={busy||surveyBusy||!autoCandidate} onClick={()=>{if(autoCandidate)void start(autoCandidate,'auto')}}>{autoCandidate?TRAIN_LABEL:'No reachable task available'}</button>
+          <button className="primary-button" type="button" data-testid="auto-train" disabled={busy||surveyBusy||!activeTask} onClick={runRecommended}>{activeTask?RUN_RECOMMENDED:
+            survey&&!survey.recommended?'No reachable task available':profilesError?'Recommendation unavailable':'Loading recommendation…'}</button>
         </div>:<div className="space-y-3">
           <div className="scenario-grid">
-            <label>Search<input className="block w-full" type="search" aria-label="Pair search" value={pairQuery} onChange={e=>{setPairQuery(e.target.value);setPage(0)}} placeholder="Name or SID"/></label>
+            <label>Search<input className="block w-full" type="search" aria-label="Pair search" value={pairQuery} onChange={e=>{setPairQuery(e.target.value);setPage(0)}} placeholder="Account or group name"/></label>
             <label>Target<select aria-label="Target filter" value={pairTarget} onChange={e=>{setPairTarget(e.target.value);setPage(0)}}><option value="">All targets</option>{pairTargets.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
-            <label>Status<select aria-label="Status filter" value={statusFilter} onChange={e=>{setStatusFilter(e.target.value as 'ALL'|PairStatus);setPage(0)}}><option value="ALL">All</option>{(Object.keys(STATUS_LABEL) as PairStatus[]).map(value=><option key={value} value={value}>{STATUS_LABEL[value]}</option>)}</select></label>
+            {showNonTrainable&&<label>Status<select aria-label="Status filter" value={statusFilter} onChange={e=>{setStatusFilter(e.target.value as 'ALL'|PairStatus);setPage(0)}}><option value="ALL">All</option>{(Object.keys(STATUS_LABEL) as PairStatus[]).map(value=><option key={value} value={value}>{STATUS_LABEL[value]}</option>)}</select></label>}
             <label>Reachable-path feature filter<select aria-label="Reachable-path feature filter" value={anyReachable?featureFilter:'ALL'} disabled={!anyReachable} aria-describedby="feature-filter-note" onChange={e=>{setFeatureFilter(e.target.value);setPage(0)}}>{FEATURES.map(([value,name])=><option key={value} value={value}>{name}</option>)}</select></label>
           </div>
           <p id="feature-filter-note" className="text-xs text-neutral">{anyReachable?'Filters reachable pairs by the techniques in their selector witness. It does not change the deep analysis, which always uses FULL_PROFILE.':'Feature filter disabled: the survey found no reachable pair.'}</p>
+          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showNonTrainable} onChange={e=>{setShowNonTrainable(e.target.checked);setStatusFilter('ALL');setPage(0)}}/>
+            Show non-trainable pairs ({num(nonTrainableCount)}: no path, goal already satisfied, inconclusive)</label>
+          {profilesError&&<p className="text-xs text-neutral" data-testid="profiles-unavailable">Topology profiles unavailable; the survey rows and their actions are unchanged.</p>}
           <p className="text-sm" role="status" data-testid="pair-page-status">{filteredPairs.length===0?`0 of ${num(pairs.length)} surveyed pairs match`:`Showing ${num(currentPage*PAGE_SIZE+1)}–${num(currentPage*PAGE_SIZE+pageRows.length)} of ${num(filteredPairs.length)} pairs · page ${currentPage+1} of ${pageCount}`}</p>
-          <ul className="pair-list" data-testid="pair-list">{pageRows.map(row=><li key={pairKey(row)} className="pair-row" data-status={row.status}>
-            <div className="min-w-0"><strong className="block break-all">{row.entryName}</strong><span className="block text-xs break-all">→ {row.targetName}</span>
-              <small className="block text-neutral break-words">{STATUS_LABEL[row.status]}{row.dStar!==null&&row.status==='reachable'?` · d* ${row.dStar}`:''}{row.searchedStates!==null?` · ${num(row.searchedStates)} state(s) searched`:''}{row.actionTypes.length?` · ${row.actionTypes.join(' → ')}`:''}{row.features.length?` · ${row.features.join(' + ')}`:''}</small></div>
-            <button type="button" className={row.status==='reachable'?'primary-button':'secondary-button'} disabled={busy} aria-label={`${STATUS_ACTION[row.status]}: ${row.entryName} → ${row.targetName}`} onClick={()=>act(row)}>{STATUS_ACTION[row.status]}</button>
-          </li>)}</ul>
+          <ul className="pair-list" data-testid="pair-list">{pageRows.map(row=>{const key=pairKey(row);const p=profileByPair.get(key);const reachable=row.status==='reachable'
+            return <li key={key} className="pair-row" data-status={row.status} data-selected={key===manualTaskKey?'yes':undefined}>
+            <div className="min-w-0 space-y-1"><strong className="block break-all">{row.entryName}</strong><span className="block text-xs break-all">→ {row.targetName}</span>
+              <small className="block text-neutral break-words">{STATUS_LABEL[row.status]}{row.dStar!==null&&reachable?` · d* ${row.dStar}`:''}{row.searchedStates!==null?` · ${num(row.searchedStates)} state(s) searched`:''}{row.features.length?` · ${row.features.join(' + ')}`:''}</small>
+              <TaskBadges profile={p} recommended={key===recommendedKey} trainable={reachable}/>
+              {reachable&&<><TaskFacts profile={p} dStar={row.dStar} actionTypes={row.actionTypes} selectorProfile={selectorProfileFor(row)}/><TaskReasons profile={p}/></>}
+            </div>
+            <button type="button" className={reachable?'primary-button':'secondary-button'} disabled={busy} aria-label={`${reachable?'Select':STATUS_ACTION[row.status]}: ${row.entryName} → ${row.targetName}`} onClick={()=>act(row)}>{reachable?'Select':STATUS_ACTION[row.status]}</button>
+          </li>})}</ul>
           {pageCount>1&&<div className="inline-actions" data-testid="pair-pagination"><button type="button" className="secondary-button" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><button type="button" className="secondary-button" disabled={currentPage>=pageCount-1} onClick={()=>setPage(currentPage+1)}>Next</button></div>}
+          {selectedPair?.status==='reachable'&&<TaskPreview key={manualTaskKey} entryName={selectedPair.entryName} targetName={selectedPair.targetName} dStar={selectedPair.dStar}
+            actionTypes={selectedPair.actionTypes} profile={profileByPair.get(manualTaskKey)} selectorProfile={selectorProfileFor(selectedPair)} busy={busy}
+            onTrain={()=>void start(selectedPair,'manual')} label={label} horizon={survey?.horizon??8}/>}
           {explained&&<PairExplanation pair={explained} maxStates={summary?.limits?.maxStates}/>}
           <details><summary>Advanced start/target selection</summary><div className="scenario-grid mt-3"><label>Start<select aria-label="Start" value={entry} onChange={e=>setEntry(e.target.value)}><option value="">Select Start</option>{data?.entries.filter(id=>!target||sidDomain(id)===sidDomain(target)).map(id=><option key={id} value={id}>{label(id)}</option>)}</select></label>
             <label>Target<select aria-label="Advanced target" value={target} onChange={e=>setTarget(e.target.value)}><option value="">Select Target</option>{data?.targets.map(id=><option key={id} value={id}>{label(id)}</option>)}</select></label></div>
@@ -315,7 +401,7 @@ export default function GroundedV4Page(){
               <div className="notice"><strong className="break-all">{label(entry)} → {label(target)}</strong>
                 <p className="text-sm mt-1">{advancedPair?`Survey status: ${STATUS_LABEL[advancedPair.status]}${advancedPair.status==='reachable'&&advancedPair.dStar!==null?` · d* ${advancedPair.dStar}`:''}`:'This pair has not been surveyed yet.'}</p>
                 {!advancedPair&&<p className="text-xs text-neutral mt-1">Only pairs with a surveyed reachable status can be trained.</p>}</div>
-              {advancedPair&&<button type="button" className={advancedPair.status==='reachable'?'primary-button':'secondary-button'} disabled={busy} onClick={()=>act(advancedPair)}>{advancedPair.status==='reachable'?TRAIN_LABEL:STATUS_ACTION[advancedPair.status]}</button>}
+              {advancedPair&&<button type="button" className={advancedPair.status==='reachable'?'primary-button':'secondary-button'} disabled={busy} onClick={()=>act(advancedPair)}>{advancedPair.status==='reachable'?'Preview Task':STATUS_ACTION[advancedPair.status]}</button>}
             </div>}
           </details>
         </div>}

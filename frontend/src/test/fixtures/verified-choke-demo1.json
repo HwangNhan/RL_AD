@@ -1,0 +1,1393 @@
+{
+ "source": "store job fc9abef280f44790b5c386ceb0a4f64b (verified result, acceptance fixture only)",
+ "names": {
+  "S-1-5-21-1466586123-1960960237-480500863-1176": "GG_RLD1_W01_ADM@AD.RLADPATH.COM",
+  "S-1-5-21-1466586123-1960960237-480500863-1103": "RLAD-WIN01.AD.RLADPATH.COM",
+  "S-1-5-21-1466586123-1960960237-480500863-1104": "RLAD-WIN02.AD.RLADPATH.COM",
+  "S-1-5-21-1466586123-1960960237-480500863-1181": "RLD1.DA@AD.RLADPATH.COM",
+  "S-1-5-21-1466586123-1960960237-480500863-1178": "RLD1.ENTRY@AD.RLADPATH.COM",
+  "S-1-5-21-1466586123-1960960237-480500863-1180": "RLD1.SVC@AD.RLADPATH.COM",
+  "S-1-5-21-1466586123-1960960237-480500863-1177": "GG_RLD1_W02_ADM@AD.RLADPATH.COM",
+  "S-1-5-21-1466586123-1960960237-480500863-1179": "RLD1.OPS@AD.RLADPATH.COM"
+ },
+ "result": {
+  "status": "complete",
+  "d_star": 3,
+  "horizon": 8,
+  "demo_contract_version": "goal-a-v4-demo-fixed-h8-myopic-v1",
+  "greedy_version": "myopic-greedy-v1",
+  "topology_greedy_version": "topology-greedy-lookahead-v1",
+  "actions": {
+   "0f9a8bd44bc2708a4209257095c48d22a7bd74b5": {
+    "capability": "AdminTo",
+    "id": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+    "source": "S-1-5-21-1466586123-1960960237-480500863-1177",
+    "target": "S-1-5-21-1466586123-1960960237-480500863-1104",
+    "type": "ADMIN_ACCESS"
+   },
+   "3f9844815a0217c0d6bf649971933c103b433cdf": {
+    "capability": "HasSession",
+    "id": "3f9844815a0217c0d6bf649971933c103b433cdf",
+    "source": "S-1-5-21-1466586123-1960960237-480500863-1104",
+    "target": "S-1-5-21-1466586123-1960960237-480500863-1181",
+    "type": "SESSION_CREDENTIAL_ACCESS"
+   },
+   "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8": {
+    "capability": "HasSession",
+    "id": "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+    "source": "S-1-5-21-1466586123-1960960237-480500863-1103",
+    "target": "S-1-5-21-1466586123-1960960237-480500863-1179",
+    "type": "SESSION_CREDENTIAL_ACCESS"
+   },
+   "c4de398220828994445955d531441b4d2114bf54": {
+    "capability": "AdminTo",
+    "id": "c4de398220828994445955d531441b4d2114bf54",
+    "source": "S-1-5-21-1466586123-1960960237-480500863-1176",
+    "target": "S-1-5-21-1466586123-1960960237-480500863-1103",
+    "type": "ADMIN_ACCESS"
+   },
+   "daa4ea0d40f375b0326e107a723a3dbe0db00c43": {
+    "capability": "GenericAll",
+    "id": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+    "source": "S-1-5-21-1466586123-1960960237-480500863-1178",
+    "target": "S-1-5-21-1466586123-1960960237-480500863-1180",
+    "type": "CONTROL_OBJECT"
+   }
+  },
+  "metrics": {
+   "dijkstra": {
+    "expected_real_actions": 2.391558629153552,
+    "p_detected": 0.17952117419445934,
+    "p_goal": 0.6169485416241877,
+    "p_stop": 0.203530284181353,
+    "return": 50.32723682354225,
+    "value": 50.32723682354225
+   },
+   "dp": {
+    "expected_real_actions": 2.9537146400344128,
+    "p_detected": 0.24296955911560777,
+    "p_goal": 0.7159598742597573,
+    "p_stop": 0.04107056662463498,
+    "return": 56.49379483016093,
+    "value": 56.49379483016093
+   },
+   "greedy": {
+    "expected_real_actions": 2.9653848879163838,
+    "p_detected": 0.2445503969792344,
+    "p_goal": 0.7159598742597573,
+    "p_stop": 0.03948972876100835,
+    "return": 56.40308268909762,
+    "value": 56.40308268909762
+   },
+   "q": {
+    "expected_real_actions": 2.9537146400344128,
+    "p_detected": 0.24296955911560777,
+    "p_goal": 0.7159598742597573,
+    "p_stop": 0.04107056662463498,
+    "return": 56.49379483016093,
+    "value": 56.49379483016093
+   },
+   "topology_greedy": {
+    "expected_real_actions": 2.9537146400344128,
+    "p_detected": 0.24296955911560777,
+    "p_goal": 0.7159598742597573,
+    "p_stop": 0.04107056662463498,
+    "return": 56.49379483016093,
+    "value": 56.49379483016093
+   }
+  },
+  "remediation": {
+   "dijkstra": {
+    "alternative_edge_coverage": 0.8852865001177614,
+    "bounded_reachable": false,
+    "delta_P_detected": -0.24296955911560777,
+    "delta_P_goal": 0.7159598742597573,
+    "delta_V": 56.49379483016093,
+    "padding": 0,
+    "removed": [
+     "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "3f9844815a0217c0d6bf649971933c103b433cdf"
+    ]
+   },
+   "dp": {
+    "alternative_edge_coverage": 0.8852865001177614,
+    "bounded_reachable": false,
+    "delta_P_detected": -0.24296955911560777,
+    "delta_P_goal": 0.7159598742597573,
+    "delta_V": 56.49379483016093,
+    "padding": 0,
+    "removed": [
+     "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "3f9844815a0217c0d6bf649971933c103b433cdf"
+    ]
+   },
+   "greedy": {
+    "alternative_edge_coverage": 0.8852865001177614,
+    "bounded_reachable": false,
+    "delta_P_detected": -0.24296955911560777,
+    "delta_P_goal": 0.7159598742597573,
+    "delta_V": 56.49379483016093,
+    "padding": 0,
+    "removed": [
+     "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "3f9844815a0217c0d6bf649971933c103b433cdf"
+    ]
+   },
+   "q": {
+    "alternative_edge_coverage": 0.8852865001177614,
+    "bounded_reachable": false,
+    "delta_P_detected": -0.24296955911560777,
+    "delta_P_goal": 0.7159598742597573,
+    "delta_V": 56.49379483016093,
+    "padding": 0,
+    "removed": [
+     "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "3f9844815a0217c0d6bf649971933c103b433cdf"
+    ]
+   },
+   "topology_greedy": {
+    "alternative_edge_coverage": 0.8852865001177614,
+    "bounded_reachable": false,
+    "delta_P_detected": -0.24296955911560777,
+    "delta_P_goal": 0.7159598742597573,
+    "delta_V": 56.49379483016093,
+    "padding": 0,
+    "removed": [
+     "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "3f9844815a0217c0d6bf649971933c103b433cdf"
+    ]
+   }
+  },
+  "witness": [
+   "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+   "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+   "3f9844815a0217c0d6bf649971933c103b433cdf"
+  ],
+  "choke_verification": {
+   "baseline": {
+    "baselineReachable": true,
+    "dStar": 3,
+    "manifestSha256": "23a522680692e6537d56a4f586cd242a5ad2a246d33267e458ea8afbf2bce334",
+    "pDetected": 0.24296955911560777,
+    "pGoal": 0.7159598742597573,
+    "status": "REACHABLE",
+    "value": 56.49379483016093,
+    "witness": [
+     "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "3f9844815a0217c0d6bf649971933c103b433cdf"
+    ]
+   },
+   "coverage": {
+    "cacheHits": 21,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 18,
+    "eligible": 5,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 9,
+     "FULL_MODEL_WITNESS_REPLAYED": 3
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.226,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 102,
+    "totalRegistryActions": 5,
+    "verified": 5,
+    "verifiedChokesFullModelProven": 2,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "edges": [
+    {
+     "actionId": "c4de398220828994445955d531441b4d2114bf54",
+     "actionType": "ADMIN_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "HIGH_IMPACT_REMEDIATION_EDGE",
+     "dStarAfter": 3,
+     "deltaPGoal": 0.0990113326355696,
+     "deltaValue": 6.166558006618679,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "20d3edeb675eb14a73f979c1ddba47e5c8367ed1a5eb156fa6b835a5746064c1",
+     "fullModelCheck": "FULL_MODEL_WITNESS_REPLAYED",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.0,
+      "dp": 0.19675356295238627,
+      "greedy": 0.203530284181353,
+      "q": 0.19675356295238627,
+      "topology_greedy": 0.19675356295238627
+     },
+     "pDetectedAfter": 0.17952117419445934,
+     "pGoalAfter": 0.6169485416241877,
+     "permissionHolder": null,
+     "proofMethod": "witness_replayed_on_unsliced_full_model_with_blocked_set",
+     "reachableAfter": true,
+     "relation": "AdminTo",
+     "sourceName": "GG_RLD1_W01_ADM@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1176",
+     "sourceType": "Group",
+     "status": "VERIFIED",
+     "targetName": "RLAD-WIN01.AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1103",
+     "targetType": "Computer",
+     "usedByPolicies": [
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 50.32723682354225,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "witnessReplay": true
+    },
+    {
+     "actionId": "3f9844815a0217c0d6bf649971933c103b433cdf",
+     "actionType": "SESSION_CREDENTIAL_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "VERIFIED_STRUCTURAL_ACTION_CHOKE",
+     "dStarAfter": null,
+     "deltaPGoal": 0.7159598742597573,
+     "deltaValue": 56.49379483016093,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.6584730652492515,
+      "dp": 0.7641484843422606,
+      "greedy": 0.7641484843422606,
+      "q": 0.7641484843422606,
+      "topology_greedy": 0.7641484843422606
+     },
+     "pDetectedAfter": 0.0,
+     "pGoalAfter": 0.0,
+     "permissionHolder": null,
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "reachableAfter": false,
+     "relation": "HasSession",
+     "sourceName": "RLAD-WIN02.AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1104",
+     "sourceType": "Computer",
+     "status": "VERIFIED",
+     "targetName": "RLD1.DA@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1181",
+     "targetType": "User",
+     "usedByPolicies": [
+      "dijkstra",
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 0.0,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": null,
+     "witnessReplay": null
+    },
+    {
+     "actionId": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "actionType": "CONTROL_OBJECT",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "HIGH_IMPACT_REMEDIATION_EDGE",
+     "dStarAfter": 4,
+     "deltaPGoal": 0.21273476793967494,
+     "deltaValue": 25.15226325082702,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+     "fullModelCheck": "FULL_MODEL_WITNESS_REPLAYED",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 1.0,
+      "dp": 1.0,
+      "greedy": 1.0,
+      "q": 1.0,
+      "topology_greedy": 1.0
+     },
+     "pDetectedAfter": 0.3224764216163278,
+     "pGoalAfter": 0.5032251063200823,
+     "permissionHolder": null,
+     "proofMethod": "witness_replayed_on_unsliced_full_model_with_blocked_set",
+     "reachableAfter": true,
+     "relation": "GenericAll",
+     "sourceName": "RLD1.ENTRY@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1178",
+     "sourceType": "User",
+     "status": "VERIFIED",
+     "targetName": "RLD1.SVC@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1180",
+     "targetType": "User",
+     "usedByPolicies": [
+      "dijkstra",
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 31.34153157933391,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": [
+      "c4de398220828994445955d531441b4d2114bf54",
+      "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "witnessReplay": true
+    },
+    {
+     "actionId": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "actionType": "ADMIN_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "VERIFIED_STRUCTURAL_ACTION_CHOKE",
+     "dStarAfter": null,
+     "deltaPGoal": 0.7159598742597573,
+     "deltaValue": 56.49379483016093,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.7330855639043007,
+      "dp": 0.8507352116803983,
+      "greedy": 0.8507352116803983,
+      "q": 0.8507352116803983,
+      "topology_greedy": 0.8507352116803983
+     },
+     "pDetectedAfter": 0.0,
+     "pGoalAfter": 0.0,
+     "permissionHolder": null,
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "reachableAfter": false,
+     "relation": "AdminTo",
+     "sourceName": "GG_RLD1_W02_ADM@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1177",
+     "sourceType": "Group",
+     "status": "VERIFIED",
+     "targetName": "RLAD-WIN02.AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1104",
+     "targetType": "Computer",
+     "usedByPolicies": [
+      "dijkstra",
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 0.0,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": null,
+     "witnessReplay": null
+    },
+    {
+     "actionId": "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+     "actionType": "SESSION_CREDENTIAL_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "HIGH_IMPACT_REMEDIATION_EDGE",
+     "dStarAfter": 3,
+     "deltaPGoal": 0.0990113326355696,
+     "deltaValue": 6.166558006618679,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "ca7bb6f972c4cab7090834ce964eb679941ab6a9114073563c0a38c167ce0caa",
+     "fullModelCheck": "FULL_MODEL_WITNESS_REPLAYED",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.0,
+      "dp": 0.14207738105936743,
+      "greedy": 0.14697090771237145,
+      "q": 0.14207738105936743,
+      "topology_greedy": 0.14207738105936743
+     },
+     "pDetectedAfter": 0.17952117419445934,
+     "pGoalAfter": 0.6169485416241877,
+     "permissionHolder": null,
+     "proofMethod": "witness_replayed_on_unsliced_full_model_with_blocked_set",
+     "reachableAfter": true,
+     "relation": "HasSession",
+     "sourceName": "RLAD-WIN01.AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1103",
+     "sourceType": "Computer",
+     "status": "VERIFIED",
+     "targetName": "RLD1.OPS@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1179",
+     "targetType": "User",
+     "usedByPolicies": [
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 50.32723682354225,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "witnessReplay": true
+    }
+   ],
+   "environment": "registered task environment (conservative goal slice + task profile, H = 8) for metrics; every unreachable result is proven on the unsliced full model (monotone fixed-point closure, or exact bounded BFS within H = 8) and every reachable result by a full-model witness replay",
+   "excludedCandidates": [],
+   "highImpactRemediationEdges": [
+    {
+     "actionId": "c4de398220828994445955d531441b4d2114bf54",
+     "actionType": "ADMIN_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "HIGH_IMPACT_REMEDIATION_EDGE",
+     "dStarAfter": 3,
+     "deltaPGoal": 0.0990113326355696,
+     "deltaValue": 6.166558006618679,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "20d3edeb675eb14a73f979c1ddba47e5c8367ed1a5eb156fa6b835a5746064c1",
+     "fullModelCheck": "FULL_MODEL_WITNESS_REPLAYED",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.0,
+      "dp": 0.19675356295238627,
+      "greedy": 0.203530284181353,
+      "q": 0.19675356295238627,
+      "topology_greedy": 0.19675356295238627
+     },
+     "pDetectedAfter": 0.17952117419445934,
+     "pGoalAfter": 0.6169485416241877,
+     "permissionHolder": null,
+     "proofMethod": "witness_replayed_on_unsliced_full_model_with_blocked_set",
+     "reachableAfter": true,
+     "relation": "AdminTo",
+     "sourceName": "GG_RLD1_W01_ADM@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1176",
+     "sourceType": "Group",
+     "status": "VERIFIED",
+     "targetName": "RLAD-WIN01.AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1103",
+     "targetType": "Computer",
+     "usedByPolicies": [
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 50.32723682354225,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "witnessReplay": true
+    },
+    {
+     "actionId": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+     "actionType": "CONTROL_OBJECT",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "HIGH_IMPACT_REMEDIATION_EDGE",
+     "dStarAfter": 4,
+     "deltaPGoal": 0.21273476793967494,
+     "deltaValue": 25.15226325082702,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+     "fullModelCheck": "FULL_MODEL_WITNESS_REPLAYED",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 1.0,
+      "dp": 1.0,
+      "greedy": 1.0,
+      "q": 1.0,
+      "topology_greedy": 1.0
+     },
+     "pDetectedAfter": 0.3224764216163278,
+     "pGoalAfter": 0.5032251063200823,
+     "permissionHolder": null,
+     "proofMethod": "witness_replayed_on_unsliced_full_model_with_blocked_set",
+     "reachableAfter": true,
+     "relation": "GenericAll",
+     "sourceName": "RLD1.ENTRY@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1178",
+     "sourceType": "User",
+     "status": "VERIFIED",
+     "targetName": "RLD1.SVC@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1180",
+     "targetType": "User",
+     "usedByPolicies": [
+      "dijkstra",
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 31.34153157933391,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": [
+      "c4de398220828994445955d531441b4d2114bf54",
+      "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "witnessReplay": true
+    },
+    {
+     "actionId": "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+     "actionType": "SESSION_CREDENTIAL_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "HIGH_IMPACT_REMEDIATION_EDGE",
+     "dStarAfter": 3,
+     "deltaPGoal": 0.0990113326355696,
+     "deltaValue": 6.166558006618679,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "ca7bb6f972c4cab7090834ce964eb679941ab6a9114073563c0a38c167ce0caa",
+     "fullModelCheck": "FULL_MODEL_WITNESS_REPLAYED",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.0,
+      "dp": 0.14207738105936743,
+      "greedy": 0.14697090771237145,
+      "q": 0.14207738105936743,
+      "topology_greedy": 0.14207738105936743
+     },
+     "pDetectedAfter": 0.17952117419445934,
+     "pGoalAfter": 0.6169485416241877,
+     "permissionHolder": null,
+     "proofMethod": "witness_replayed_on_unsliced_full_model_with_blocked_set",
+     "reachableAfter": true,
+     "relation": "HasSession",
+     "sourceName": "RLAD-WIN01.AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1103",
+     "sourceType": "Computer",
+     "status": "VERIFIED",
+     "targetName": "RLD1.OPS@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1179",
+     "targetType": "User",
+     "usedByPolicies": [
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 50.32723682354225,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "witnessReplay": true
+    }
+   ],
+   "horizon": 8,
+   "hotspotWarning": "Policy hotspots are frequently used policy edges. They are not security choke points unless exact counterfactual verification confirms them.",
+   "inconclusive": [],
+   "inconclusiveCutSets": [],
+   "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+   "policyHotspotsByMethod": {
+    "dijkstra": [
+     {
+      "actionId": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "deltaPGoal": 0.21273476793967494,
+      "deltaValue": 25.15226325082702,
+      "edgeKey": "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "inRemediationSet": true,
+      "method": "Dijkstra",
+      "methodKey": "dijkstra",
+      "occupancy": 1.0,
+      "rank": 1,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "inRemediationSet": true,
+      "method": "Dijkstra",
+      "methodKey": "dijkstra",
+      "occupancy": 0.7330855639043007,
+      "rank": 2,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "3f9844815a0217c0d6bf649971933c103b433cdf",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8",
+      "inRemediationSet": true,
+      "method": "Dijkstra",
+      "methodKey": "dijkstra",
+      "occupancy": 0.6584730652492515,
+      "rank": 3,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     }
+    ],
+    "dp": [
+     {
+      "actionId": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "deltaPGoal": 0.21273476793967494,
+      "deltaValue": 25.15226325082702,
+      "edgeKey": "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "inRemediationSet": true,
+      "method": "DP",
+      "methodKey": "dp",
+      "occupancy": 1.0,
+      "rank": 1,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "inRemediationSet": true,
+      "method": "DP",
+      "methodKey": "dp",
+      "occupancy": 0.8507352116803983,
+      "rank": 2,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "3f9844815a0217c0d6bf649971933c103b433cdf",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8",
+      "inRemediationSet": true,
+      "method": "DP",
+      "methodKey": "dp",
+      "occupancy": 0.7641484843422606,
+      "rank": 3,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "c4de398220828994445955d531441b4d2114bf54",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "20d3edeb675eb14a73f979c1ddba47e5c8367ed1a5eb156fa6b835a5746064c1",
+      "inRemediationSet": false,
+      "method": "DP",
+      "methodKey": "dp",
+      "occupancy": 0.19675356295238627,
+      "rank": 4,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "ca7bb6f972c4cab7090834ce964eb679941ab6a9114073563c0a38c167ce0caa",
+      "inRemediationSet": false,
+      "method": "DP",
+      "methodKey": "dp",
+      "occupancy": 0.14207738105936743,
+      "rank": 5,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     }
+    ],
+    "greedy": [
+     {
+      "actionId": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "deltaPGoal": 0.21273476793967494,
+      "deltaValue": 25.15226325082702,
+      "edgeKey": "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "inRemediationSet": true,
+      "method": "Myopic Greedy",
+      "methodKey": "greedy",
+      "occupancy": 1.0,
+      "rank": 1,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "inRemediationSet": true,
+      "method": "Myopic Greedy",
+      "methodKey": "greedy",
+      "occupancy": 0.8507352116803983,
+      "rank": 2,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "3f9844815a0217c0d6bf649971933c103b433cdf",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8",
+      "inRemediationSet": true,
+      "method": "Myopic Greedy",
+      "methodKey": "greedy",
+      "occupancy": 0.7641484843422606,
+      "rank": 3,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "c4de398220828994445955d531441b4d2114bf54",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "20d3edeb675eb14a73f979c1ddba47e5c8367ed1a5eb156fa6b835a5746064c1",
+      "inRemediationSet": false,
+      "method": "Myopic Greedy",
+      "methodKey": "greedy",
+      "occupancy": 0.203530284181353,
+      "rank": 4,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "ca7bb6f972c4cab7090834ce964eb679941ab6a9114073563c0a38c167ce0caa",
+      "inRemediationSet": false,
+      "method": "Myopic Greedy",
+      "methodKey": "greedy",
+      "occupancy": 0.14697090771237145,
+      "rank": 5,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     }
+    ],
+    "q": [
+     {
+      "actionId": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "deltaPGoal": 0.21273476793967494,
+      "deltaValue": 25.15226325082702,
+      "edgeKey": "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "inRemediationSet": true,
+      "method": "Q-learning",
+      "methodKey": "q",
+      "occupancy": 1.0,
+      "rank": 1,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "inRemediationSet": true,
+      "method": "Q-learning",
+      "methodKey": "q",
+      "occupancy": 0.8507352116803983,
+      "rank": 2,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "3f9844815a0217c0d6bf649971933c103b433cdf",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8",
+      "inRemediationSet": true,
+      "method": "Q-learning",
+      "methodKey": "q",
+      "occupancy": 0.7641484843422606,
+      "rank": 3,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "c4de398220828994445955d531441b4d2114bf54",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "20d3edeb675eb14a73f979c1ddba47e5c8367ed1a5eb156fa6b835a5746064c1",
+      "inRemediationSet": false,
+      "method": "Q-learning",
+      "methodKey": "q",
+      "occupancy": 0.19675356295238627,
+      "rank": 4,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "ca7bb6f972c4cab7090834ce964eb679941ab6a9114073563c0a38c167ce0caa",
+      "inRemediationSet": false,
+      "method": "Q-learning",
+      "methodKey": "q",
+      "occupancy": 0.14207738105936743,
+      "rank": 5,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     }
+    ],
+    "topology_greedy": [
+     {
+      "actionId": "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "deltaPGoal": 0.21273476793967494,
+      "deltaValue": 25.15226325082702,
+      "edgeKey": "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "inRemediationSet": true,
+      "method": "Topology Greedy",
+      "methodKey": "topology_greedy",
+      "occupancy": 1.0,
+      "rank": 1,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "inRemediationSet": true,
+      "method": "Topology Greedy",
+      "methodKey": "topology_greedy",
+      "occupancy": 0.8507352116803983,
+      "rank": 2,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "3f9844815a0217c0d6bf649971933c103b433cdf",
+      "deltaPGoal": 0.7159598742597573,
+      "deltaValue": 56.49379483016093,
+      "edgeKey": "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8",
+      "inRemediationSet": true,
+      "method": "Topology Greedy",
+      "methodKey": "topology_greedy",
+      "occupancy": 0.7641484843422606,
+      "rank": 3,
+      "reachableAfter": false,
+      "verificationClassification": "VERIFIED_STRUCTURAL_ACTION_CHOKE"
+     },
+     {
+      "actionId": "c4de398220828994445955d531441b4d2114bf54",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "20d3edeb675eb14a73f979c1ddba47e5c8367ed1a5eb156fa6b835a5746064c1",
+      "inRemediationSet": false,
+      "method": "Topology Greedy",
+      "methodKey": "topology_greedy",
+      "occupancy": 0.19675356295238627,
+      "rank": 4,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     },
+     {
+      "actionId": "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+      "deltaPGoal": 0.0990113326355696,
+      "deltaValue": 6.166558006618679,
+      "edgeKey": "ca7bb6f972c4cab7090834ce964eb679941ab6a9114073563c0a38c167ce0caa",
+      "inRemediationSet": false,
+      "method": "Topology Greedy",
+      "methodKey": "topology_greedy",
+      "occupancy": 0.14207738105936743,
+      "rank": 5,
+      "reachableAfter": true,
+      "verificationClassification": "HIGH_IMPACT_REMEDIATION_EDGE"
+     }
+    ]
+   },
+   "profile": "FULL_PROFILE",
+   "remediationSets": [
+    {
+     "blockedEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "blockedEdgeKeys": [
+      "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8"
+     ],
+     "bypassWitness": null,
+     "bypassWitnessReplay": null,
+     "criterion": "Goal A unreachable within H = 8 after blocking the whole set (exact reachability)",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "method": "q",
+     "methodLabel": "Q-learning",
+     "minimalSubset": [
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5"
+     ],
+     "minimalityProofLevel": "FULL_MODEL_PROVEN",
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "redundantEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "setDStarAfter": null,
+     "setDeltaPGoal": 0.7159598742597573,
+     "setDeltaValue": 56.49379483016093,
+     "setEffective": true,
+     "setMinimal": false,
+     "setPGoalAfter": 0.0,
+     "setReachableAfter": false,
+     "setValueAfter": 0.0,
+     "status": "VERIFIED",
+     "verificationLevel": "FULL_MODEL_PROVEN"
+    },
+    {
+     "blockedEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "blockedEdgeKeys": [
+      "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8"
+     ],
+     "bypassWitness": null,
+     "bypassWitnessReplay": null,
+     "criterion": "Goal A unreachable within H = 8 after blocking the whole set (exact reachability)",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "method": "dijkstra",
+     "methodLabel": "Dijkstra",
+     "minimalSubset": [
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5"
+     ],
+     "minimalityProofLevel": "FULL_MODEL_PROVEN",
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "redundantEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "setDStarAfter": null,
+     "setDeltaPGoal": 0.7159598742597573,
+     "setDeltaValue": 56.49379483016093,
+     "setEffective": true,
+     "setMinimal": false,
+     "setPGoalAfter": 0.0,
+     "setReachableAfter": false,
+     "setValueAfter": 0.0,
+     "status": "VERIFIED",
+     "verificationLevel": "FULL_MODEL_PROVEN"
+    },
+    {
+     "blockedEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "blockedEdgeKeys": [
+      "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8"
+     ],
+     "bypassWitness": null,
+     "bypassWitnessReplay": null,
+     "criterion": "Goal A unreachable within H = 8 after blocking the whole set (exact reachability)",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "method": "greedy",
+     "methodLabel": "Myopic Greedy",
+     "minimalSubset": [
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5"
+     ],
+     "minimalityProofLevel": "FULL_MODEL_PROVEN",
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "redundantEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "setDStarAfter": null,
+     "setDeltaPGoal": 0.7159598742597573,
+     "setDeltaValue": 56.49379483016093,
+     "setEffective": true,
+     "setMinimal": false,
+     "setPGoalAfter": 0.0,
+     "setReachableAfter": false,
+     "setValueAfter": 0.0,
+     "status": "VERIFIED",
+     "verificationLevel": "FULL_MODEL_PROVEN"
+    },
+    {
+     "blockedEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "blockedEdgeKeys": [
+      "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8"
+     ],
+     "bypassWitness": null,
+     "bypassWitnessReplay": null,
+     "criterion": "Goal A unreachable within H = 8 after blocking the whole set (exact reachability)",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "method": "topology_greedy",
+     "methodLabel": "Topology Greedy",
+     "minimalSubset": [
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5"
+     ],
+     "minimalityProofLevel": "FULL_MODEL_PROVEN",
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "redundantEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "setDStarAfter": null,
+     "setDeltaPGoal": 0.7159598742597573,
+     "setDeltaValue": 56.49379483016093,
+     "setEffective": true,
+     "setMinimal": false,
+     "setPGoalAfter": 0.0,
+     "setReachableAfter": false,
+     "setValueAfter": 0.0,
+     "status": "VERIFIED",
+     "verificationLevel": "FULL_MODEL_PROVEN"
+    },
+    {
+     "blockedEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "blockedEdgeKeys": [
+      "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+      "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8"
+     ],
+     "bypassWitness": null,
+     "bypassWitnessReplay": null,
+     "criterion": "Goal A unreachable within H = 8 after blocking the whole set (exact reachability)",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "method": "dp",
+     "methodLabel": "DP",
+     "minimalSubset": [
+      "0f9a8bd44bc2708a4209257095c48d22a7bd74b5"
+     ],
+     "minimalityProofLevel": "FULL_MODEL_PROVEN",
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "redundantEdgeIds": [
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+      "3f9844815a0217c0d6bf649971933c103b433cdf"
+     ],
+     "setDStarAfter": null,
+     "setDeltaPGoal": 0.7159598742597573,
+     "setDeltaValue": 56.49379483016093,
+     "setEffective": true,
+     "setMinimal": false,
+     "setPGoalAfter": 0.0,
+     "setReachableAfter": false,
+     "setValueAfter": 0.0,
+     "status": "VERIFIED",
+     "verificationLevel": "FULL_MODEL_PROVEN"
+    }
+   ],
+   "setEffectiveCriterion": "Goal A unreachable within H = 8 after blocking the whole set (exact reachability)",
+   "singleEdgeChokeStatus": "FOUND",
+   "status": "VERIFIED",
+   "supportingBottleneckRelations": [
+    {
+     "appearsOnAllVerifiedWitnesses": false,
+     "appearsOnWitnesses": 1,
+     "edgeClass": "supporting_relation",
+     "evidenceSource": "Groups.Members",
+     "id": "membership:S-1-5-21-1466586123-1960960237-480500863-1178>S-1-5-21-1466586123-1960960237-480500863-1176",
+     "isAction": false,
+     "producerActionId": null,
+     "reachableAfterRemovingSnapshotMembership": true,
+     "relation": "MemberOf",
+     "removingSourceRelationWouldBreakDisplayedChain": false,
+     "roles": [
+      "permission"
+     ],
+     "source": "snapshot",
+     "sourceName": "RLD1.ENTRY@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1178",
+     "targetName": "GG_RLD1_W01_ADM@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1176",
+     "witnessesConsidered": 2
+    },
+    {
+     "appearsOnAllVerifiedWitnesses": false,
+     "appearsOnWitnesses": 1,
+     "edgeClass": "supporting_relation",
+     "evidenceSource": "Groups.Members",
+     "id": "membership:S-1-5-21-1466586123-1960960237-480500863-1179>S-1-5-21-1466586123-1960960237-480500863-1177",
+     "isAction": false,
+     "producerActionId": null,
+     "reachableAfterRemovingSnapshotMembership": true,
+     "relation": "MemberOf",
+     "removingSourceRelationWouldBreakDisplayedChain": false,
+     "roles": [
+      "permission"
+     ],
+     "source": "snapshot",
+     "sourceName": "RLD1.OPS@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1179",
+     "targetName": "GG_RLD1_W02_ADM@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1177",
+     "witnessesConsidered": 2
+    },
+    {
+     "appearsOnAllVerifiedWitnesses": false,
+     "appearsOnWitnesses": 1,
+     "edgeClass": "supporting_relation",
+     "evidenceSource": "Groups.Members",
+     "id": "membership:S-1-5-21-1466586123-1960960237-480500863-1180>S-1-5-21-1466586123-1960960237-480500863-1177",
+     "isAction": false,
+     "producerActionId": null,
+     "reachableAfterRemovingSnapshotMembership": true,
+     "relation": "MemberOf",
+     "removingSourceRelationWouldBreakDisplayedChain": true,
+     "roles": [
+      "permission"
+     ],
+     "source": "snapshot",
+     "sourceName": "RLD1.SVC@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1180",
+     "targetName": "GG_RLD1_W02_ADM@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1177",
+     "witnessesConsidered": 2
+    },
+    {
+     "appearsOnAllVerifiedWitnesses": true,
+     "appearsOnWitnesses": 2,
+     "edgeClass": "supporting_relation",
+     "evidenceSource": "Groups.Members",
+     "id": "membership:S-1-5-21-1466586123-1960960237-480500863-1181>S-1-5-21-1466586123-1960960237-480500863-512",
+     "isAction": false,
+     "producerActionId": null,
+     "reachableAfterRemovingSnapshotMembership": false,
+     "relation": "MemberOf",
+     "removingSourceRelationWouldBreakDisplayedChain": true,
+     "roles": [
+      "goal"
+     ],
+     "source": "snapshot",
+     "sourceName": "RLD1.DA@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1181",
+     "targetName": "DOMAIN ADMINS@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-512",
+     "witnessesConsidered": 2
+    }
+   ],
+   "verificationContract": "goal-a-v4-verified-choke-v1",
+   "verificationMethod": "independent_exact_counterfactual_h8",
+   "verifiedMinimalCutSets": [
+    {
+     "deltaPGoal": 0.7159598742597573,
+     "deltaValue": 56.49379483016093,
+     "edgeIds": [
+      "c4de398220828994445955d531441b4d2114bf54",
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43"
+     ],
+     "edgeKeys": [
+      "20d3edeb675eb14a73f979c1ddba47e5c8367ed1a5eb156fa6b835a5746064c1",
+      "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c"
+     ],
+     "foundBy": [
+      "pair_search"
+     ],
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "minimal": true,
+     "minimalityProofLevel": "FULL_MODEL_PROVEN",
+     "note": "each edge alone does not cut the path unless listed as a single-edge choke",
+     "pGoalAfter": 0.0,
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "reachableAfter": false,
+     "size": 2,
+     "valueAfter": 0.0,
+     "verificationLevel": "FULL_MODEL_PROVEN"
+    },
+    {
+     "deltaPGoal": 0.7159598742597573,
+     "deltaValue": 56.49379483016093,
+     "edgeIds": [
+      "6d3fcf57ee5cedfd540dcbebfcc5c68135330bc8",
+      "daa4ea0d40f375b0326e107a723a3dbe0db00c43"
+     ],
+     "edgeKeys": [
+      "74aea44883d32d37a0096d846eb049b8afbd02329c49fbf15d283b7cf3b1612c",
+      "ca7bb6f972c4cab7090834ce964eb679941ab6a9114073563c0a38c167ce0caa"
+     ],
+     "foundBy": [
+      "pair_search"
+     ],
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "minimal": true,
+     "minimalityProofLevel": "FULL_MODEL_PROVEN",
+     "note": "each edge alone does not cut the path unless listed as a single-edge choke",
+     "pGoalAfter": 0.0,
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "reachableAfter": false,
+     "size": 2,
+     "valueAfter": 0.0,
+     "verificationLevel": "FULL_MODEL_PROVEN"
+    }
+   ],
+   "verifiedStructuralChokes": [
+    {
+     "actionId": "3f9844815a0217c0d6bf649971933c103b433cdf",
+     "actionType": "SESSION_CREDENTIAL_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "VERIFIED_STRUCTURAL_ACTION_CHOKE",
+     "dStarAfter": null,
+     "deltaPGoal": 0.7159598742597573,
+     "deltaValue": 56.49379483016093,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "2cdfe6739a4d7aa5c00baa1130aa54a95cda95370a7a7418818891aea03673c8",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.6584730652492515,
+      "dp": 0.7641484843422606,
+      "greedy": 0.7641484843422606,
+      "q": 0.7641484843422606,
+      "topology_greedy": 0.7641484843422606
+     },
+     "pDetectedAfter": 0.0,
+     "pGoalAfter": 0.0,
+     "permissionHolder": null,
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "reachableAfter": false,
+     "relation": "HasSession",
+     "sourceName": "RLAD-WIN02.AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1104",
+     "sourceType": "Computer",
+     "status": "VERIFIED",
+     "targetName": "RLD1.DA@AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1181",
+     "targetType": "User",
+     "usedByPolicies": [
+      "dijkstra",
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 0.0,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": null,
+     "witnessReplay": null
+    },
+    {
+     "actionId": "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+     "actionType": "ADMIN_ACCESS",
+     "baselineDStar": 3,
+     "baselinePGoal": 0.7159598742597573,
+     "baselineReachable": true,
+     "baselineValue": 56.49379483016093,
+     "classification": "VERIFIED_STRUCTURAL_ACTION_CHOKE",
+     "dStarAfter": null,
+     "deltaPGoal": 0.7159598742597573,
+     "deltaValue": 56.49379483016093,
+     "domain": "S-1-5-21-1466586123-1960960237-480500863",
+     "edgeClass": "modeled_action",
+     "edgeKey": "b7763a08d64c57dac44987e7a592406b2f4a9993aecef2cd04becf206b3bfbcf",
+     "fullModelCheck": "FULL_MODEL_UNREACHABLE",
+     "isAction": true,
+     "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+     "occupancyByMethod": {
+      "dijkstra": 0.7330855639043007,
+      "dp": 0.8507352116803983,
+      "greedy": 0.8507352116803983,
+      "q": 0.8507352116803983,
+      "topology_greedy": 0.8507352116803983
+     },
+     "pDetectedAfter": 0.0,
+     "pGoalAfter": 0.0,
+     "permissionHolder": null,
+     "proofMethod": "monotone_fixed_point_closure_any_horizon",
+     "reachableAfter": false,
+     "relation": "AdminTo",
+     "sourceName": "GG_RLD1_W02_ADM@AD.RLADPATH.COM",
+     "sourceSid": "S-1-5-21-1466586123-1960960237-480500863-1177",
+     "sourceType": "Group",
+     "status": "VERIFIED",
+     "targetName": "RLAD-WIN02.AD.RLADPATH.COM",
+     "targetSid": "S-1-5-21-1466586123-1960960237-480500863-1104",
+     "targetType": "Computer",
+     "usedByPolicies": [
+      "dijkstra",
+      "dp",
+      "greedy",
+      "q",
+      "topology_greedy"
+     ],
+     "valueAfter": 0.0,
+     "verificationLevel": "FULL_MODEL_PROVEN",
+     "verificationMethod": "independent_exact_counterfactual_h8",
+     "witnessAfter": null,
+     "witnessReplay": null
+    }
+   ]
+  },
+  "verification_contract": "goal-a-v4-verified-choke-v1",
+  "model_version": "a3-capabilities-v4-goal-a-gpo"
+ }
+}

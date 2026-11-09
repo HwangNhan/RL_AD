@@ -40,8 +40,10 @@ from . import goal_a_v4_learning
 from .goal_a_v4_descriptive import descriptive_table
 from .grounded_v4_intake import inspect_upload_bytes
 from .grounded_v4_jobs import cache_key, classify_termination
-from .grounded_v4_demo_analysis import (DEMO_CONTRACT_VERSION, DEMO_HORIZON, GREEDY_VERSION, METHOD_KEYS,
-                                        TOPOLOGY_GREEDY_VERSION)
+from .goal_a_v4_verified_choke import HOTSPOT_WARNING, VERIFICATION_CONTRACT
+from .grounded_v4_task_graph import GRAPH_CONTRACT, UNAVAILABLE as TASK_GRAPH_UNAVAILABLE, build_task_graph
+from .grounded_v4_demo_analysis import (DEMO_CONTRACT_VERSION, DEMO_HORIZON, FIXED_H8_CONTRACTS, GREEDY_VERSION,
+                                        METHOD_KEYS, METHOD_SET_CONTRACT)
 from .grounded_v4_graph_membership import membership_provenance
 
 router=APIRouter()
@@ -196,7 +198,8 @@ def _source_digest():
       'src/rladpath/training/grounded_telemetry_v2.py','src/rladpath/experiment_v2/traditional_baselines_v1.py',
       'src/rladpath/experiment_v2/choke_ranking_v1.py','src/rladpath/graph/capability_graph.py',
       'src/rladpath/actions/action_model.py','src/rladpath/api/grounded_v4_worker.py',
-      'src/rladpath/api/grounded_v4_sharphound_policy.py','src/rladpath/api/grounded_v4_demo_analysis.py')]
+      'src/rladpath/api/grounded_v4_sharphound_policy.py','src/rladpath/api/grounded_v4_demo_analysis.py',
+      'src/rladpath/api/goal_a_v4_verified_choke.py','src/rladpath/api/grounded_v4_graph_membership.py')]
     return _object_digest({p.relative_to(CODE_ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))})
 
 
@@ -205,9 +208,11 @@ def _object_digest(value):
 
 
 def demo_contract_identity():
-    """Pinned in every demo cache key: a result of another contract (e.g. the adaptive H=d*+1 demo) is never a hit."""
+    """Pinned in every demo cache key: a result of another contract (the adaptive H=d*+1 demo, or the five-method
+    fixed-H8 demo) is never a hit."""
     return {'demo_contract_version':DEMO_CONTRACT_VERSION,'horizon':DEMO_HORIZON,'profile':'FULL_PROFILE',
-            'greedy_version':GREEDY_VERSION,'topology_greedy_version':TOPOLOGY_GREEDY_VERSION}
+            'greedy_version':GREEDY_VERSION,'method_set_contract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS),
+            'choke_verification_contract':VERIFICATION_CONTRACT}
 
 
 def make_cache_identity(*,dataset_sha256,entry,target,config_sha256,source_sha256):
@@ -227,7 +232,22 @@ def _write_json(path,value):
     fd,tmp=tempfile.mkstemp(dir=path.parent,prefix='.'+path.name,suffix='.tmp')
     with os.fdopen(fd,'w',encoding='utf8',newline='\n') as f:
         json.dump(value,f,sort_keys=True,separators=(',',':'));f.write('\n');f.flush();os.fsync(f.fileno())
-    os.replace(tmp,path)
+    _replace(tmp,path)
+
+
+def _replace(tmp,path,attempts=80,pause=.025):
+    """Atomic replace that survives a concurrent reader. On Windows os.replace fails with PermissionError (WinError 5)
+    while another handle (e.g. the status endpoint polling progress.json) has the target open; that must not kill a
+    worker. Retries for up to ~2 s, then removes the temporary file and re-raises."""
+    for attempt in range(attempts):
+        try:
+            os.replace(tmp,path);return
+        except PermissionError:
+            if attempt==attempts-1:
+                try:os.unlink(tmp)
+                except OSError:pass
+                raise
+            time.sleep(pause)
 
 
 def _dataset_path(dataset_id):
@@ -356,8 +376,69 @@ def task_survey(dataset_id:str):
     config=CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml'
     value.update(datasetSha256=dataset_id,topologyWarnings=warnings,contract={'modelVersion':MODEL_VERSION,'profile':'FULL_PROFILE','horizon':8,
       'reward':'C5 frozen','configSha256':hashlib.sha256(config.read_bytes()).hexdigest(),'episodes':50000,
-      'demoContractVersion':DEMO_CONTRACT_VERSION,'greedyVersion':GREEDY_VERSION,'topologyGreedyVersion':TOPOLOGY_GREEDY_VERSION})
+      'demoContractVersion':DEMO_CONTRACT_VERSION,'greedyVersion':GREEDY_VERSION,'methodSetContract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS)})
     _write_json(cache,value);return value
+
+
+PROFILE_BUDGET_SECONDS=120
+
+
+def _profile_source_digest():
+    from . import grounded_v4_selector,grounded_v4_task_profile
+    return _object_digest({Path(m.__file__).name:hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()
+                           for m in (grounded_v4_selector,grounded_v4_task_profile)})
+
+
+def _rank_key(row):
+    """Order of reachable rows in Manual mode: tasks suited to both policy comparison and choke analysis first, then one
+    purpose, then demonstrations; a start that sits inside another start's route last within its group."""
+    purposes=row.get('purposes') or []
+    score=2*('policy_comparison' in purposes)+2*('choke_analysis' in purposes)-bool(row.get('intermediateOf'))
+    return (-score,-(row.get('routeCount') or 0),-(row.get('dStar') or 0),row.get('entryName') or '',row.get('targetName') or '')
+
+
+@router.get('/api/analysis/grounded-v4/datasets/{dataset_id}/task-profiles')
+def task_profiles(dataset_id:str):
+    """Topology-only profile of every reachable surveyed pair (contract goal-a-v4-task-profile-v1), for task selection.
+    Presentation only: the survey, its statuses, its recommended task and every analysis are unchanged."""
+    from .grounded_v4_task_profile import PROFILE_CONTRACT,task_profile
+    survey=task_survey(dataset_id)
+    key=_object_digest({'contract':PROFILE_CONTRACT,'survey':_object_digest(survey),'source':_profile_source_digest()})
+    cache=_store_root()/'surveys'/dataset_id/'task-profiles'/(key+'.json')
+    if cache.is_file():
+        try:
+            value=json.loads(cache.read_text(encoding='utf8'))
+            if value.get('profileContract')==PROFILE_CONTRACT and value.get('datasetSha256')==dataset_id:return value
+        except (OSError,ValueError):pass
+    data=_read_dataset(dataset_id)
+    try:facts,_=_facts(data['loaded'])
+    except (ValueError,KeyError,TypeError) as error:
+        raise HTTPException(422,{'code':'dataset_unreadable','message':str(error)}) from error
+    started=time.monotonic();rows=[]
+    for pair in survey.get('pairs') or []:
+        if pair.get('status')!='reachable':continue
+        ident={'entry':pair['entry'],'entryName':pair.get('entryName'),'target':pair['target'],'targetName':pair.get('targetName')}
+        if time.monotonic()-started>PROFILE_BUDGET_SECONDS:
+            rows.append({**ident,'status':'not_profiled','reason':f'profiling budget of {PROFILE_BUDGET_SECONDS} s reached'});continue
+        rows.append({**ident,**task_profile(facts,pair['entry'],pair['target'])})
+    profiled=[r for r in rows if r.get('status')=='reachable']
+    for row in profiled:
+        # measured, not named: another start's routes gain this start's principal, so this start is mid-route
+        row['intermediateOf']=sorted({o['entryName'] or o['entry'] for o in profiled
+                                      if o is not row and o['target']==row['target'] and row['entry'] in o.get('acquired',[])})
+        row['selectorProfiles']=sorted({c['profile'] for c in survey.get('candidates') or []
+                                        if c['entry']==row['entry'] and c['target']==row['target']})
+    ranking=[{'entry':r['entry'],'target':r['target']} for r in sorted(profiled,key=_rank_key)]
+    complete=all(r.get('status')!='not_profiled' for r in rows)
+    value={'profileContract':PROFILE_CONTRACT,'datasetSha256':dataset_id,'horizon':8,'usesQTableOrOutcomes':False,
+           'selectorVersion':survey.get('selectorVersion'),'recommended':survey.get('recommended'),
+           'profiles':rows,'ranking':ranking,
+           'summary':{'reachablePairs':len(rows),'profiled':len(profiled),
+                      'unavailable':sum(r.get('status')=='profile_unavailable' for r in rows),
+                      'notProfiled':sum(r.get('status')=='not_profiled' for r in rows),'complete':complete,
+                      'seconds':round(time.monotonic()-started,2)}}
+    if complete:_write_json(cache,value)
+    return value
 
 
 class StartRequest(BaseModel):
@@ -395,6 +476,15 @@ def _cached(key):
     # fail closed: an entry under a contract key must carry the current demo contract and H=8
     if result.get('demo_contract_version')!=DEMO_CONTRACT_VERSION or result.get('horizon')!=DEMO_HORIZON:
         raise HTTPException(409,{'code':'cache_corrupt','reason':'demo_contract_mismatch'})
+    # no silent fallback: an entry under this key must carry exactly the current method-set contract and its methods
+    if result.get('method_set_contract')!=METHOD_SET_CONTRACT:
+        raise HTTPException(409,{'code':'cache_corrupt','reason':'method_set_contract_mismatch'})
+    if (set(result.get('metrics') or {})|set(result.get('remediation') or {}))-set(METHOD_KEYS):
+        raise HTTPException(409,{'code':'cache_corrupt','reason':'method_set_mismatch'})
+    verification=result.get('choke_verification')
+    if (result.get('verification_contract')!=VERIFICATION_CONTRACT or not isinstance(verification,dict)
+            or verification.get('verificationContract')!=VERIFICATION_CONTRACT or verification.get('horizon')!=DEMO_HORIZON):
+        raise HTTPException(409,{'code':'cache_corrupt','reason':'verification_contract_mismatch'})
     return result
 
 
@@ -724,7 +814,7 @@ def start_job(req:StartRequest):
                  'entry':req.entry,'target':req.target,'cache_key':identity,'config_sha256':config_sha,'source_sha256':source_sha,
                  'selection_mode':req.selectionMode,'manifest_seed':20261104,'q_seed':1,'episodes':50000,
                  'horizon':DEMO_HORIZON,'demo_contract_version':DEMO_CONTRACT_VERSION,'greedy_version':GREEDY_VERSION,
-                 'topology_greedy_version':TOPOLOGY_GREEDY_VERSION,
+                 'method_set_contract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS),
                  'selection_profile':req.selectionProfile,'selector_version':req.selectorVersion,
                  'entry_name':names.get(req.entry),'target_name':names.get(req.target),'source_zip_name':data.get('sourceZipName'),
                  'started':datetime.now(timezone.utc).isoformat()}
@@ -732,7 +822,8 @@ def start_job(req:StartRequest):
         if cached is not None:
             _write_json(directory/'result.json',cached);_write_json(directory/'result.sha256.json',{'sha256':_object_digest(cached)})
             _write_json(directory/'progress.json',{'stage':'complete','cache':'hit'})
-            return {'analysisId':job_id,'status':'completed','cache':'hit','result':cached}
+            # the header of THIS request (entry/target/selection mode/profile), never the one of the job that filled the cache
+            return {'analysisId':job_id,'status':'completed','cache':'hit','result':cached,'task':_task_identity(directory)}
         _write_json(directory/'progress.json',{'stage':'queued','cache':'miss'})
         _STARTING.add(job_id)  # reservation: the spawn below runs without _LOCK (it may wait for processes to stop)
     try:_spawn_worker(directory)
@@ -740,7 +831,7 @@ def start_job(req:StartRequest):
         raise HTTPException(500,{'code':'worker_spawn_failed'}) from error
     finally:
         with _LOCK:_STARTING.discard(job_id)
-    return {'analysisId':job_id,'status':'queued','cache':'miss'}
+    return {'analysisId':job_id,'status':'queued','cache':'miss','task':_task_identity(directory)}
 
 
 _STOP_ACTION_ID='__GOAL_A_V3_VOLUNTARY_STOP__'
@@ -771,7 +862,7 @@ def _task_identity(directory):
     dataset_id=request.get('dataset_id')
     names,_=_labels(dataset_id) if isinstance(dataset_id,str) and _SHA.fullmatch(dataset_id) else ({},{})
     entry=request.get('entry');target=request.get('target')
-    return {'datasetSha256':dataset_id,'entry':entry,'target':target,
+    identity={'datasetSha256':dataset_id,'entry':entry,'target':target,
             'entryName':request.get('entry_name') or names.get(entry),'targetName':request.get('target_name') or names.get(target),
             'sourceZipName':request.get('source_zip_name'),
             'selectionMode':request.get('selection_mode','manual'),
@@ -782,8 +873,14 @@ def _task_identity(directory):
             # None for analyses made before the fixed-H8 contract: their 'greedy' is the historical TopologyGreedy
             'horizon':request.get('horizon') or stored.get('horizon'),
             'demoContractVersion':request.get('demo_contract_version') or stored.get('demo_contract_version'),
-            'greedyVersion':request.get('greedy_version') or stored.get('greedy_version'),
-            'topologyGreedyVersion':request.get('topology_greedy_version') or stored.get('topology_greedy_version')}
+            'greedyVersion':request.get('greedy_version') or stored.get('greedy_version')}
+    # only results of the five-method contract carry it (historical method, never part of the current contract)
+    # only jobs made under a method-set contract carry one; older jobs are never labelled with the current contract
+    method_set=request.get('method_set_contract') or stored.get('method_set_contract')
+    if method_set:identity['methodSetContract']=method_set
+    topology=request.get('topology_greedy_version') or stored.get('topology_greedy_version')
+    if topology:identity['topologyGreedyVersion']=topology
+    return identity
 
 
 @router.get('/api/analysis/grounded-v4/{analysis_id}')
@@ -865,49 +962,155 @@ def _membership_block(task,result):
 
 @router.get('/api/analysis/grounded-v4/{analysis_id}/graph')
 def graph(analysis_id:str):
-    """Read-only presentation adapter over a stored result + its stored upload. Never retrains, never edits the model."""
+    """Full task graph (contract grounded-v4-task-graph-v1): rebuilt from the analysis' own verified snapshot and action
+    registry by build_task_graph. Fail-closed: if the registry, manifest, stored actions or dataset digest do not match,
+    the payload is GRAPH_PROVENANCE_UNAVAILABLE with no node and no edge (never a partial graph). Read-only."""
     row,result=_completed(analysis_id)
-    task=row['task'];names,types=_labels(task['datasetSha256'] or '')
-    actions=result.get('actions') or {}
-    if _STOP_ACTION_ID in actions:raise HTTPException(500,{'code':'stop_in_action_manifest'})
-    membership,_=_membership_block(task,result)
-    edges=[];node_ids=set(x for x in (task['entry'],task['target']) if x)
-    for aid,edge in sorted(actions.items()):
-        scope=[x for x in (edge.get('scope_path') or []) if isinstance(x,str)]
-        edges.append({'id':aid,'type':edge.get('type'),'source':edge.get('source'),'target':edge.get('target'),
-                      'capability':edge.get('capability'),'scope_path':scope})
-        node_ids.update(x for x in (edge.get('source'),edge.get('target')) if isinstance(x,str))
-    node_ids.update(membership['contextNodeIds'])
-    known=set(actions)
-    def ids(values):return [x for x in (values or []) if x in known and x!=_STOP_ACTION_ID]
-    removed={m:ids((result.get('remediation') or {}).get(m,{}).get('removed')) for m in _methods(result)}
-    return {'analysisId':analysis_id,'mode':'demo','partOfRegistered615':False,'note':_DEMO_NOTE,
-            'graphSchemaVersion':membership['graphSchemaVersion'],
+    task=row['task']
+    if _STOP_ACTION_ID in (result.get('actions') or {}):raise HTTPException(500,{'code':'stop_in_action_manifest'})
+    facts,loaded=_snapshot(task)
+    built=build_task_graph(facts,loaded,result,task.get('entry'),task.get('target'),task.get('datasetSha256'))
+    common={'analysisId':analysis_id,'mode':'demo','partOfRegistered615':False,'note':_DEMO_NOTE,
             'datasetSha256':task['datasetSha256'],'entry':task['entry'],'target':task['target'],'horizon':result.get('horizon'),
-            'demoContractVersion':result.get('demo_contract_version'),
-            'nodes':[{'id':n,'name':names.get(n) or n,'type':types.get(n,'Unknown')} for n in sorted(node_ids)],
-            'edges':edges,'contextEdges':membership['contextEdges'],
-            'overlayContext':membership['overlayContext'],'provenanceStatus':membership['provenanceStatus'],
-            'membershipComplete':membership['membershipComplete'],
-            'overlays':{'witness':ids(result.get('witness')),'dijkstra_path':ids(result.get('dijkstra_path')),
-                        'removed_by_occupancy':removed},
+            'demoContractVersion':result.get('demo_contract_version'),'methodSetContract':result.get('method_set_contract'),
+            'methods':[m for m,_ in _method_labels(result)],'stopIsEdge':False,
             'policyTraces':{'q':None,'dp':None,'greedy':None,
                             'reason':'The stored result keeps the Q-table SHA-256 and exact-evaluation metrics only; no step-by-step '
-                                     'Q, DP or Greedy trajectory was saved, so no per-method path is drawn for them.'},
-            'stopIsEdge':False}
+                                     'Q, DP or Greedy trajectory was saved, so no per-method path is drawn for them.'}}
+    summary={k:built.get(k) for k in ('graphContract','provenanceStatus','reason','cacheKey','taskIdentity','horizon','modelDigest')}
+    if built['provenanceStatus']!='complete':
+        verification,_=_verification_overlay(result,lambda values:[])
+        return {**common,'graphSchemaVersion':GRAPH_CONTRACT,'taskGraph':{**summary,'counts':built['counts']},
+                'graphUnavailable':True,'provenanceStatus':TASK_GRAPH_UNAVAILABLE,'membershipComplete':False,
+                'nodes':[],'edges':[],'contextEdges':[],'overlayContext':{},'verification':verification,
+                'overlays':{'witness':[],'dijkstra_path':[],'removed_by_occupancy':{},'verified_chokes':[],'bypass_witness':{}}}
+    known={e['id'] for e in built['edges']}
+    def ids(values):return [x for x in (values or []) if x in known and x!=_STOP_ACTION_ID]
+    removed={m:ids((result.get('remediation') or {}).get(m,{}).get('removed')) for m in _methods(result)}
+    verification,bypass=_verification_overlay(result,ids)
+    classification={r.get('actionId'):r.get('classification') for r in ((result.get('choke_verification') or {}).get('edges') or [])}
+    hot=defaultdict_list();via=defaultdict_list()
+    for m,values in removed.items():
+        for x in values:hot[x].append(m)
+    for m,values in bypass.items():
+        for x in values:via[x].append(m)
+    edges=[]
+    for e in built['edges']:
+        roles=['modeled_action']
+        cls=classification.get(e['id'])
+        if cls=='VERIFIED_STRUCTURAL_ACTION_CHOKE':roles.append('verified_structural_choke')
+        if cls=='HIGH_IMPACT_REMEDIATION_EDGE':roles.append('high_impact_remediation_edge')
+        if hot.get(e['id']):roles.append('policy_hotspot')
+        if via.get(e['id']):roles.append('bypass_witness_edge')
+        edges.append({**e,'type':e['actionType'],'source':e['sourceSid'],'target':e['targetSid'],'capability':e['relation'],
+                      'scope_path':e['scopePath'],'roles':roles,'verificationClassification':cls,
+                      'hotspotMethods':hot.get(e['id'],[]),'bypassMethods':via.get(e['id'],[]),
+                      'provenance':{'registry':'rebuilt_from_snapshot','graphContract':GRAPH_CONTRACT,'cacheKey':built['cacheKey']}})
+    context={}
+    for r in built['supportingEdges']:
+        context[r['id']]={**r,'type':'MEMBER_OF','source':r['sourceSid'],'target':r['targetSid'],'capability':'MemberOf',
+                          'datasetSha256':task['datasetSha256'],'supportedActionIds':[],'overlays':['full_graph'],'roles':[]}
+    membership=membership_provenance(facts,loaded,result,task.get('entry'),task.get('target'),task.get('datasetSha256'))
+    for method,witness in bypass.items():
+        _add_bypass_membership(membership,task,result,method,witness)
+    for r in membership['contextEdges']:                      # overlay chains: same snapshot, same ids
+        merged=context.setdefault(r['id'],{**r,'overlays':[]})
+        for key in ('supportedActionIds','overlays','roles'):
+            merged[key]=sorted(set(merged.get(key) or [])|set(r.get(key) or []))
+    context_edges=[context[k] for k in sorted(context)]
+    node_ids={n['id'] for n in built['nodes']}|{x for r in context_edges for x in (r['source'],r['target'])}
+    names={n['id']:n['name'] for n in built['nodes']};types={n['id']:n['type'] for n in built['nodes']}
+    base=facts.base
+    counts={**built['counts'],'supportingRelations':len(context_edges),'nodes':len(node_ids),
+            'highImpact':sum(1 for e in edges if 'high_impact_remediation_edge' in e['roles']),
+            'hotspots':sum(1 for e in edges if 'policy_hotspot' in e['roles']),
+            'bypassEdges':sum(1 for e in edges if 'bypass_witness_edge' in e['roles'])}
+    return {**common,'graphSchemaVersion':GRAPH_CONTRACT,'membershipSchemaVersion':membership['graphSchemaVersion'],
+            'taskGraph':{**summary,'counts':counts},'graphUnavailable':False,
+            'nodes':[{'id':n,'name':names.get(n) or base.names.get(n) or n,'type':types.get(n) or base.types.get(n,'Unknown')} for n in sorted(node_ids)],
+            'edges':edges,'contextEdges':context_edges,'overlayContext':membership['overlayContext'],
+            'provenanceStatus':'complete','membershipComplete':membership['membershipComplete'],
+            'overlays':{'witness':ids(result.get('witness')),'dijkstra_path':ids(result.get('dijkstra_path')),
+                        'removed_by_occupancy':removed,'verified_chokes':verification['verifiedChokeIds'],
+                        'bypass_witness':bypass},
+            'verification':verification}
+
+
+def defaultdict_list():
+    from collections import defaultdict
+    return defaultdict(list)
+
+
+def _snapshot(task):
+    """(facts, loaded) of the upload pinned by the analysis' dataset SHA; _read_dataset re-verifies its digest.
+    (None, {}) when it is missing or unreadable (the caller fails closed)."""
+    dataset_sha=task.get('datasetSha256')
+    if not (isinstance(dataset_sha,str) and _SHA.fullmatch(dataset_sha)):return None,{}
+    try:
+        data=_read_dataset(dataset_sha);facts,_=_facts(data['loaded'])
+        return facts,data['loaded']
+    except (HTTPException,ValueError,KeyError,TypeError):
+        return None,{}
+
+
+_HISTORICAL_VERIFICATION='Verification not available for this historical result'
+
+
+def _verification_overlay(result,ids):
+    """Graph view of the verified-choke payload: verified single-edge chokes, policy hotspots (the top-k proposals) and
+    the replayed bypass witness of every ineffective remediation set. Historical results carry no verification."""
+    payload=result.get('choke_verification')
+    if not isinstance(payload,dict) or payload.get('verificationContract')!=VERIFICATION_CONTRACT:
+        return {'available':False,'contract':None,'note':_HISTORICAL_VERIFICATION,'verifiedChokeIds':[],
+                'hotspotWarning':HOTSPOT_WARNING},{}
+    bypass={row['method']:ids(row.get('bypassWitness')) for row in payload.get('remediationSets') or []
+            if row.get('setReachableAfter') and row.get('bypassWitness')}
+    return {'available':True,'contract':payload['verificationContract'],'status':payload.get('status'),
+            'singleEdgeChokeStatus':payload.get('singleEdgeChokeStatus'),
+            'verifiedChokeIds':ids([r['actionId'] for r in payload.get('verifiedStructuralChokes') or []]),
+            'highImpactIds':ids([r['actionId'] for r in payload.get('highImpactRemediationEdges') or []]),
+            'inconclusiveIds':ids([r['actionId'] for r in payload.get('inconclusive') or []]),
+            'hotspotWarning':HOTSPOT_WARNING},bypass
+
+
+def _add_bypass_membership(membership,task,result,method,witness):
+    """Supporting MemberOf relations for one bypass witness, from the same pinned snapshot (never fabricated)."""
+    if not witness:return
+    try:
+        data=_read_dataset(task['datasetSha256']);facts,_=_facts(data['loaded'])
+    except (HTTPException,ValueError,KeyError,TypeError):
+        membership['overlayContext']['bypass:'+method]={'actionEdgeIds':list(witness),'supportingRelationIds':[],
+            'goalMembershipEdgeIds':[],'edgeIds':list(witness),'nodeIds':[],'complete':False,'provenanceStatus':'snapshot_unavailable'}
+        return
+    block=membership_provenance(facts,data['loaded'],{'horizon':result.get('horizon'),'actions':result.get('actions') or {},
+                                'witness':list(witness)},task.get('entry'),task.get('target'),task.get('datasetSha256'))
+    context=block['overlayContext'].get('witness')
+    if context is not None:
+        membership['overlayContext']['bypass:'+method]=context
+    known={e['id'] for e in membership['contextEdges']}
+    for edge in block['contextEdges']:
+        if edge['id'] not in known:membership['contextEdges'].append(edge);known.add(edge['id'])
+    membership['contextEdges'].sort(key=lambda e:e['id'])
+    membership['contextNodeIds']=sorted({x for e in membership['contextEdges'] for x in (e['source'],e['target'])})
+
+
+HISTORICAL_TOPOLOGY_LABEL='Topology Greedy — historical method, not part of the current Demo contract.'
+# Display order for reading stored results of every contract. New results only ever carry METHOD_KEYS;
+# 'topology_greedy' exists only in results of the earlier five-method fixed-H8 contract.
+_DISPLAY_METHOD_KEYS=('q','dijkstra','greedy','topology_greedy','dp')
 
 
 def _methods(result):
-    """Method keys present in a stored result, in display order (older results have no 'topology_greedy')."""
+    """Method keys present in a stored result, in display order."""
     present=set(result.get('metrics') or {})|set(result.get('remediation') or {})
-    return [m for m in METHOD_KEYS if m in present]
+    return [m for m in _DISPLAY_METHOD_KEYS if m in present]
 
 
 def _method_labels(result):
-    """Before the fixed-H8 contract, 'greedy' WAS the historical TopologyGreedy: label it so, never as Myopic."""
-    current=result.get('demo_contract_version')==DEMO_CONTRACT_VERSION
-    names={'q':'Q-learning','dijkstra':'Dijkstra','dp':'DP','topology_greedy':'Topology Greedy (historical lookahead)',
-           'greedy':'Myopic Greedy' if current else 'Topology Greedy (historical lookahead)'}
+    """Before the fixed-H8 contracts, 'greedy' WAS the historical topology baseline: label it so, never as Myopic."""
+    fixed=result.get('demo_contract_version') in FIXED_H8_CONTRACTS
+    names={'q':'Q-learning','dijkstra':'Dijkstra','dp':'DP','topology_greedy':HISTORICAL_TOPOLOGY_LABEL,
+           'greedy':'Myopic Greedy' if fixed else HISTORICAL_TOPOLOGY_LABEL}
     return [(m,names[m]) for m in _methods(result)]
 
 
@@ -923,6 +1126,63 @@ def _cell(value):
     return "'"+text if text.startswith(_FORMULA_PREFIX) else text
 
 
+def _verification_rows(result):
+    """CSV records of the verified-choke payload: (record, method, metric, value, action id)."""
+    payload=result.get('choke_verification')
+    if not isinstance(payload,dict):
+        return [('verification_status','','status',_HISTORICAL_VERIFICATION,None)]
+    out=[('verification_status','','status',payload.get('status'),None),
+         ('verification_status','','single_edge_choke_status',payload.get('singleEdgeChokeStatus'),None)]
+    for r in payload.get('edges') or []:
+        out.append(('verified_choke' if r.get('classification')=='VERIFIED_STRUCTURAL_ACTION_CHOKE' else 'edge_verification',
+                    '','classification',r.get('classification'),r.get('actionId')))
+        for k in ('reachableAfter','dStarAfter','deltaPGoal','deltaValue'):
+            out.append(('edge_verification','',k,r.get(k),r.get('actionId')))
+    for method,rows in (payload.get('policyHotspotsByMethod') or {}).items():
+        for h in rows:
+            out.append(('policy_hotspot',method,'occupancy',h.get('occupancy'),h.get('actionId')))
+            out.append(('policy_hotspot',method,'verification_classification',h.get('verificationClassification'),h.get('actionId')))
+    for row in payload.get('remediationSets') or []:
+        for k in ('setReachableAfter','setEffective','setMinimal','setDeltaPGoal','setDeltaValue'):
+            out.append(('remediation_set',row.get('method'),k,row.get(k),None))
+        for aid in row.get('blockedEdgeIds') or []:
+            out.append(('remediation_set_edge',row.get('method'),'blocked','',aid))
+        for aid in row.get('bypassWitness') or []:
+            out.append(('remediation_set_bypass_step',row.get('method'),'bypass','',aid))
+    return out
+
+
+def _verification_markdown(result):
+    payload=result.get('choke_verification')
+    if not isinstance(payload,dict):
+        return ['','## Security choke points','',_HISTORICAL_VERIFICATION+'. The edges below were proposed by policy occupancy only.']
+    actions=result.get('actions') or {}
+    def edge(aid):
+        e=actions.get(aid,{});return f"{e.get('type')}: {e.get('source')} → {e.get('target')} ({e.get('capability')})"
+    lines=['',f"## Verified security choke points ({payload['verificationContract']})",'',
+           'An edge is a verified choke only if blocking it alone, from the original environment, makes Goal A unreachable within H = 8.','']
+    chokes=payload.get('verifiedStructuralChokes') or []
+    lines+=[f"{i}. {edge(r['actionId'])} — reachable after: {r['reachableAfter']}, ΔP(goal) {r['deltaPGoal']}, ΔV {r['deltaValue']}" for i,r in enumerate(chokes,1)] or ['No single-edge structural choke (NO_SINGLE_EDGE_STRUCTURAL_CHOKE).']
+    lines+=['','## Policy hotspots','','> '+HOTSPOT_WARNING,'']
+    for method,rows in (payload.get('policyHotspotsByMethod') or {}).items():
+        for h in rows[:3]:
+            lines.append(f"- {h['method']}: {edge(h['actionId'])} — occupancy {h['occupancy']}, verification {h['verificationClassification']}")
+    lines+=['','## Remediation sets','','| Method | Edges | Reachable after | Effective | Minimal | ΔP(goal) | ΔV |','|---|---|---|---|---|---|---|']
+    for row in payload.get('remediationSets') or []:
+        lines.append(f"| {row.get('methodLabel')} | {len(row.get('blockedEdgeIds') or [])} | {row.get('setReachableAfter')} | {row.get('setEffective')} | {row.get('setMinimal')} | {row.get('setDeltaPGoal')} | {row.get('setDeltaValue')} |")
+    return lines
+
+
+def _graph_export_summary(task,result):
+    """Task-graph provenance carried by every export (same snapshot check as the graph endpoint; fail-closed status)."""
+    facts,loaded=_snapshot(task)
+    built=build_task_graph(facts,loaded,result,task.get('entry'),task.get('target'),task.get('datasetSha256'))
+    counts=built.get('counts') or {}
+    return {'graph_contract':GRAPH_CONTRACT,'graph_provenance_status':built['provenanceStatus'],'graph_provenance_reason':built.get('reason'),
+            'graph_cache_key':built.get('cacheKey'),'graph_modeled_actions':counts.get('modeledActions'),
+            'graph_supporting_relations':counts.get('supportingRelations')}
+
+
 def _export_header(row,result):
     task=row['task']
     return {'mode':'demo','part_of_registered_615':False,'note':_DEMO_NOTE,'analysis_id':row['analysisId'],
@@ -934,7 +1194,12 @@ def _export_header(row,result):
             'horizon':result.get('horizon'),'d_star':result.get('d_star'),'manifest_seed':result.get('manifest_seed'),
             'q_seed':result.get('q_seed'),'episodes':result.get('episodes'),'q_sha256':result.get('q_sha256'),
             'cache_key':result.get('cache_key'),'demo_contract_version':result.get('demo_contract_version'),
-            'greedy_version':result.get('greedy_version'),'topology_greedy_version':result.get('topology_greedy_version'),
+            'greedy_version':result.get('greedy_version'),'method_set_contract':result.get('method_set_contract'),
+            **({'topology_greedy_version':result['topology_greedy_version']} if result.get('topology_greedy_version') else {}),
+            'methods':[m for m,_ in _method_labels(result)],
+            'verification_contract':(result.get('choke_verification') or {}).get('verificationContract'),
+            **_graph_export_summary(task,result),
+            'verification_status':(result.get('choke_verification') or {}).get('status') or _HISTORICAL_VERIFICATION,
             'method_labels':{m:label for m,label in _method_labels(result)}}
 
 
@@ -957,6 +1222,7 @@ def export(analysis_id:str,format:str='json'):
         for i,aid in enumerate(result.get('witness') or [],1):
             e=(result.get('actions') or {}).get(aid,{})
             lines.append(f"{i}. {e.get('type')}: {e.get('source')} → {e.get('target')} ({e.get('capability')})")
+        lines+=_verification_markdown(result)
         lines+=['','```json',json.dumps(result,indent=2,sort_keys=True),'```','']
         return Response('\n'.join(lines),media_type='text/markdown; charset=utf-8',
                         headers={'Content-Disposition':f'attachment; filename="demo_{analysis_id}.md"'})
@@ -964,7 +1230,9 @@ def export(analysis_id:str,format:str='json'):
         import csv,io
         identity=['mode','part_of_registered_615','dataset_sha256','entry','target','model_version','profile',
                   'selection_mode','selection_profile','selector_version','c5_config_sha256','horizon','analysis_id',
-                  'demo_contract_version','greedy_version','topology_greedy_version']
+                  'demo_contract_version','greedy_version','method_set_contract','topology_greedy_version','verification_contract',
+                  'graph_contract','graph_provenance_status']
+        identity=[k for k in identity if k in header]   # historical-only columns are omitted for current results
         fields=identity+['record','method','metric','value','step','action_id','action_type','source','target_node','capability']
         stream=io.StringIO(newline='');writer=csv.writer(stream,lineterminator='\n');writer.writerow(fields)
         base=[header[k] for k in identity]
@@ -980,6 +1248,9 @@ def export(analysis_id:str,format:str='json'):
         steps('dijkstra_path_step','dijkstra',result.get('dijkstra_path'))
         for m in _methods(result):
             steps('removed_by_occupancy',m,((result.get('remediation') or {}).get(m) or {}).get('removed'))
+        for record,method,metric,value,aid in _verification_rows(result):
+            e=actions.get(aid,{}) if aid else {}
+            writer.writerow([_cell(x) for x in base+[record,method,metric,value,'',aid or '',e.get('type'),e.get('source'),e.get('target'),e.get('capability')]])
         return Response(stream.getvalue(),media_type='text/csv; charset=utf-8',
                         headers={'Content-Disposition':f'attachment; filename="demo_{analysis_id}.csv"'})
     raise HTTPException(422,{'code':'bad_export_format'})

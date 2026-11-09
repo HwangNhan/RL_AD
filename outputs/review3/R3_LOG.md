@@ -754,3 +754,37 @@ So khớp số state DP, giá trị DP, số action hợp lệ ban đầu và **
 - **Phạm vi:** không train, không chạy episode, không chạy UAT, không đổi bằng chứng.
 - **Integrity:** đạt (`final_submission_v1/integrity_after.json`).
 - **Ghi chú:** mục này được thêm trong `final_delivery_v1`, vì lượt `final_submission_v1` chỉ được tạo tài liệu mới.
+
+## 2026-11-09 — Grounded V4 Task Graph (rl_goal_a_v4_task_graph_v1)
+- **Trạng thái:** `TASK_GRAPH_RELEASE_ACCEPTED`.
+- **Kết quả:** Graph tab dựng lại toàn bộ task graph từ snapshot (contract `grounded-v4-task-graph-v1`, fail-closed). Demo1: 5 action + 4 MemberOf, đủ hai nhánh. Demo2: 7 action + 4 MemberOf, overlay Q thấy bypass qua ALT.
+- **Gate:** ops 314 passed / 8 skipped; targeted 160 passed; Vitest 514/514; tsc, lint, build pass; browser UAT 1440/390 đạt.
+- **Integrity:** 3.113 file, 0 thay đổi; verify_release 615 OK.
+- **Chưa commit.**
+
+## 2026-11-09 — Demo V4: bỏ Topology Greedy (rl_goal_a_v4_four_methods_v1)
+- **Kết quả:** contract mới `goal-a-v4-demo-h8-four-methods-v2`, chỉ còn Q-learning, Dijkstra, Myopic Greedy v1 và DP. Job mới không gọi Topology Greedy (đã kiểm bằng spy và AST). Cache key mới.
+- **Job lịch sử:** vẫn mở được, có nhãn "Historical method — not part of the current Demo contract".
+- **Metric:** Demo1/Demo2 mới trùng hoàn toàn với job myopic-v1 (4 metric, `q_sha256`, chokes).
+- **Lỗi tìm thấy qua UAT:** race WinError 5 khi `os.replace` `progress.json`; đã sửa bằng retry.
+- **Gate:** ops 323 passed / 8 skipped; targeted 241 passed; Vitest 516/516; tsc, lint, build pass; browser UAT 1440/390 đạt.
+- **Integrity:** 3.113 file, 0 thay đổi.
+- **Chưa commit.**
+
+## 2026-11-09 — Chọn task V4 không cần SID (rl_goal_a_v4_task_selection_v1)
+- **Kết quả:** endpoint `task-profiles` (`goal-a-v4-task-profile-v1`, chỉ dùng topology).
+  - Automatic: thẻ task đề xuất kèm lý do đo được.
+  - Manual: mặc định chỉ hiện các cặp Reachable; có Preview trước khi Run; có cảnh báo task một tuyến và start nằm giữa tuyến; cặp không train được không có nút Train.
+- **Không đổi:** survey, selector, H=8, kết quả khoa học.
+- **Gate:** ops 323 passed / 8 skipped; targeted 202 passed; Vitest 527/527; tsc, lint, build pass; browser UAT Demo1/Demo2 ở 1440/390 đạt.
+- **Integrity:** 0/3.113 file thay đổi.
+- **Chưa commit.**
+
+## 2026-11-10 — Bốn phương pháp + sửa ràng buộc Automatic (rl_goal_a_v4_four_method_binding_v1)
+- **Trạng thái:** `FOUR_METHOD_AND_AUTOMATIC_BINDING_RELEASE_ACCEPTED`.
+- **Phần A:** method-set contract `goal-a-v4-demo-four-method-v1` có mặt trong result, cache key và export; cache cũ không hit; job lịch sử gắn nhãn historical.
+- **Phần B:** nút Automatic chỉ chạy recommendedTask; thẻ representative không còn đổi task; "Select alternative" ghi Manual. Sửa thêm lỗi header không hiện với job cache hit.
+- **UAT có POST thật:** card, POST và header khớp nhau. Demo1 chạy RLD1.ENTRY, Demo2 chạy RLD2.ENTRY.
+- **Gate:** ops 323 passed / 8 skipped; targeted 215 passed; Vitest 536/536; tsc, lint, build pass.
+- **Integrity:** 0/3.113 file thay đổi.
+- **Chưa commit.**

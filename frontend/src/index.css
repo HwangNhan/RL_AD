@@ -110,6 +110,13 @@
 .pair-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.6rem .75rem;border-top:1px solid var(--surface-border)}
 .pair-row:first-child{border-top:0}.pair-row>div{flex:1 1 16rem;min-width:0}.pair-row>button{flex:0 0 auto}
 .pair-row[data-status="reachable"]{border-left:3px solid var(--accent)}
+/* Task selection: badges, measured facts, selected row (wraps at 390 px; long names break anywhere) */
+.task-badges{display:flex;flex-wrap:wrap;gap:.35rem}
+.contract-badge.warning{border-color:var(--warning);color:var(--warning)}
+.task-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.35rem .9rem;margin:0;font-size:.75rem}
+.task-facts>div{min-width:0}.task-facts dt{color:var(--muted)}.task-facts dd{margin:0;font-weight:600;overflow-wrap:break-word}
+.task-facts>.task-facts-wide{grid-column:1/-1}
+.pair-row[data-selected="yes"]{background:var(--soft)}
 .archive-notice {display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 24px;font-size:12px;background:var(--surface-card,var(--surface-bg));border-bottom:1px solid var(--surface-border)}.archive-notice>span {flex:1 1 240px;min-width:0}
 .te-scope {display:none}.te-scope-holdout {border-left:4px solid #2a78d6}.te-scope-development {border-left:4px solid #8a4fc4}.te-scope-config,.te-scope-evidence {border-left:4px solid var(--accent)}
 .te-table {table-layout:auto;width:100%}.te-table th {white-space:normal;word-break:normal;overflow-wrap:normal;min-width:max-content}.te-table td {word-break:normal;overflow-wrap:break-word;max-width:none}.te-dense {min-width:1120px}.te-dense td {min-width:64px}.te-dense th {min-width:64px}
@@ -125,3 +132,15 @@
 .te-failure {padding:22px}.te-failure-list {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin-top:14px;font-size:13px}.te-failure-list dt {font-weight:600}.te-failure-list code {overflow-wrap:anywhere}
 .te-present {position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--surface-bg);color:var(--ink);outline:none}.te-present-bar {display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:12px 26px;background:var(--surface-panel);border-bottom:1px solid var(--surface-border);font-size:18px}.te-slide {flex:1;min-height:0;overflow:auto;padding:22px 34px 34px;max-width:1700px;width:100%;margin:0 auto}.te-slide .te-table th,.te-slide .te-table td {font-size:14px;padding:10px 12px}.te-slide .te-dense th,.te-slide .te-dense td {font-size:13px;padding:8px 10px}.te-slide .te-big {font-size:34px}.te-slide .te-scope,.te-slide .te-note {font-size:15px}.te-slide .te-chart figcaption,.te-slide h2 {font-size:18px}.te-slide .te-conclusions {font-size:17px}.te-slide .te-bar-row {font-size:14px}
 @media(max-width:650px){.te-actions {align-items:flex-start}.te-bar-row {grid-template-columns:minmax(90px,120px) minmax(40px,1fr) 52px}.te-slide {padding:14px}.te-present-bar {padding:10px 14px;font-size:15px}.te-field,.te-field input,.te-field select {width:100%}.te-filters>.te-field {flex:1 1 130px}}
+
+/* verified-choke contract: colour is never the only signal (every badge has text + symbol) */
+.vc-badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:600;line-height:1.7;border:1.5px solid;color:var(--ink);background:var(--soft);white-space:nowrap}
+.vc-verified{border-color:#16a34a}.vc-high{border-color:#2563eb}.vc-hotspot{border-color:#64748b}.vc-ineffective{border-color:#ea580c}.vc-inconclusive{border-color:#ca8a04}.vc-integrity{border-color:#dc2626}
+.vc-section{border:1px solid var(--surface-border);border-left:4px solid #64748b;border-radius:9px;padding:14px 16px;display:grid;gap:9px;min-width:0}
+.vc-section-verified{border-left-color:#16a34a}.vc-section-hotspot{border-left-color:#f97316}
+.vc-warning{border:1px solid #f97316;border-radius:7px;padding:8px 11px;background:var(--soft);color:var(--ink)}
+.vc-table th,.vc-table td{padding:4px 8px;vertical-align:top;text-align:center}.vc-table{min-width:640px}
+.vc-grid>*{min-width:0}.vc-grid li,.vc-section li{overflow-wrap:anywhere}
+.vc-table td,.vc-table th{white-space:nowrap}.vc-table .vc-long{white-space:normal;min-width:240px;max-width:460px;overflow-wrap:break-word}
+.vc-wrap{overflow-wrap:anywhere;min-width:0}
+.vc-section>*{min-width:0}.vc-table tbody th{color:var(--ink)}

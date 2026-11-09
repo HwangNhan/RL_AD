@@ -17,7 +17,12 @@ const surveyOf=(rows:ReturnType<typeof pair>[],notSurveyed=0)=>{const c=counts(r
     limits:{maxPairs:10000,maxStates:50000,horizon:8},representativesByProfile:candidates.length?{FULL_PROFILE:candidates.length}:{}},
   recommended:candidates[0]??null,representatives:candidates.slice(0,1),candidates,pairs:rows,contract:{modelVersion:'v4',profile:'FULL_PROFILE',horizon:8,reward:'C5 frozen',configSha256:'c'.repeat(64),episodes:50000}}}
 const survey=(entry='u',target='g')=>surveyOf([pair(entry,target,'reachable')])
-const TRAIN='Train and Compare · Q-learning / Dijkstra / Greedy'
+/** Task-profile response carrying the API recommendation of a survey (Automatic runs only this task). */
+const profilesOf=(value:ReturnType<typeof surveyOf>)=>({profileContract:'goal-a-v4-task-profile-v1',datasetSha256:'d'.repeat(64),horizon:8,usesQTableOrOutcomes:false,
+  recommended:value.recommended,profiles:[],ranking:[],summary:{reachablePairs:0,profiled:0,unavailable:0,notProfiled:0,complete:true}})
+const TRAIN='Train and Compare'
+const RUN='Run Recommended Task'
+const showNonTrainable=()=>fireEvent.click(screen.getByLabelText(/Show non-trainable pairs/))
 
 it('uploads a ZIP and selects endpoints in the isolated v4 flow',async()=>{
   const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(async (input)=>{
@@ -76,6 +81,7 @@ it('automatically submits the stable first v4 task without exposing manual selec
     if(url.endsWith('/upload'))return new Response(JSON.stringify({datasetId:'d'.repeat(64)}))
     if(url.includes('/endpoints'))return new Response(JSON.stringify({nodes:[{id:'a',name:'A',type:'User'},{id:'z',name:'Z',type:'Group'}],entries:['a'],targets:['z'],counts:{users:1}}))
     if(url.endsWith('/survey'))return new Response(JSON.stringify(survey('a','z')))
+    if(url.endsWith('/task-profiles'))return new Response(JSON.stringify(profilesOf(survey('a','z'))))
     if(url.endsWith('/grounded-v4')&&init?.method==='POST'){
       submitted=JSON.parse(String(init.body)) as Record<string,string>
       return new Response(JSON.stringify({analysisId:'1'.repeat(32),status:'queued'}))
@@ -90,12 +96,12 @@ it('automatically submits the stable first v4 task without exposing manual selec
   expect(screen.queryByLabelText('Start')).not.toBeInTheDocument()
   expect(screen.getByTestId('auto-contract-note')).toHaveTextContent('FULL_PROFILE, C5, H=8 and 50,000 episodes')
   expect(screen.getByTestId('auto-contract-note')).toHaveTextContent('does not change the FULL_PROFILE of the deep analysis')
-  fireEvent.click(await screen.findByRole('button',{name:TRAIN}))
+  fireEvent.click(await screen.findByRole('button',{name:RUN}))
   await waitFor(()=>expect(submitted).toEqual(expect.objectContaining({entry:'a',target:'z',selectionMode:'auto'})))
   fetcher.mockRestore()
 })
 
-it('manual mode lists surveyed pairs by name and a reachable row trains that pair directly',async()=>{
+it('manual mode lists surveyed pairs by name; selecting a reachable row opens its preview, which trains that pair',async()=>{
   let submitted:Record<string,string>|undefined
   const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(async (input,init)=>{
     const url=String(input)
@@ -110,9 +116,11 @@ it('manual mode lists surveyed pairs by name and a reachable row trains that pai
   fireEvent.change(screen.getByLabelText('ZIP SharpHound'),{target:{files:[new File(['x'],'x.zip',{type:'application/zip'})]}})
   fireEvent.click(screen.getByRole('button',{name:'Upload & Validate'}))
   fireEvent.click(await screen.findByRole('radio',{name:'Manual'}))
-  const row=await screen.findByRole('button',{name:'Train and Compare: U → G'})
+  const row=await screen.findByRole('button',{name:'Select: U → G'})
   expect(screen.getByTestId('pair-list')).toHaveTextContent('Reachable · d* 2')
   fireEvent.click(row)
+  expect(submitted).toBeUndefined()                       // selecting never starts a job
+  fireEvent.click(within(screen.getByTestId('task-preview')).getByRole('button',{name:TRAIN}))
   await waitFor(()=>expect(submitted).toEqual(expect.objectContaining({entry:'u',target:'g',selectionMode:'manual',selectionProfile:'FULL_PROFILE'})))
   fetcher.mockRestore()
 })
@@ -209,16 +217,20 @@ it('pairs beyond the survey cap are reported as not surveyed and coverage is par
   fetcher.mockRestore()
 })
 
-it('manual mode lists all four statuses, each with its own action',async()=>{
+it('manual mode shows reachable pairs only by default and all four statuses with the toggle, each with its own action',async()=>{
   const {fetcher}=await uploadWith(mixedSurvey())
   fireEvent.click(await screen.findByRole('radio',{name:'Manual'}))
   const list=await screen.findByTestId('pair-list')
+  expect(within(list).getAllByRole('listitem')).toHaveLength(1)
+  expect(screen.queryByLabelText('Status filter')).toBeNull()
+  showNonTrainable()
   expect(within(list).getAllByRole('listitem')).toHaveLength(4)
-  expect(within(list).getByRole('button',{name:'Train and Compare: R → G'})).toBeEnabled()
+  expect(within(list).getByRole('button',{name:'Select: R → G'})).toBeEnabled()
   expect(within(list).getByRole('button',{name:'View Verification: N → G'})).toBeEnabled()
   expect(within(list).getByRole('button',{name:'View Goal Membership: A → G'})).toBeEnabled()
   expect(within(list).getByRole('button',{name:'View Search Limit: I → G'})).toBeEnabled()
-  expect(within(list).getAllByRole('button',{name:/^Train and Compare/})).toHaveLength(1)
+  expect(within(list).queryAllByRole('button',{name:/Train/})).toHaveLength(0)       // nothing trains from the list
+  expect(within(list).getAllByText('Not trainable')).toHaveLength(3)
   fireEvent.change(screen.getByLabelText('Status filter'),{target:{value:'no_path_within_horizon'}})
   expect(within(list).getAllByRole('listitem')).toHaveLength(1)
   fetcher.mockRestore()
@@ -231,6 +243,7 @@ it.each([
 ])('%s explains the pair and sends no request that could create a job',async(button,heading,text)=>{
   const {fetcher,writes}=await uploadWith(mixedSurvey())
   fireEvent.click(await screen.findByRole('radio',{name:'Manual'}))
+  await screen.findByTestId('pair-list');showNonTrainable()
   fireEvent.click(await screen.findByRole('button',{name:button}))
   const panel=await screen.findByTestId('pair-explanation')
   expect(panel).toHaveTextContent(heading);expect(panel).toHaveTextContent(text);expect(panel).toHaveTextContent('H=8')
@@ -257,7 +270,9 @@ it('advanced start/target selection shows the surveyed status before any action'
   expect(writes).toEqual([])
   fireEvent.change(screen.getByLabelText('Start'),{target:{value:'r'}})
   expect(box).toHaveTextContent('Survey status: Reachable · d* 2')
-  fireEvent.click(within(box).getByRole('button',{name:TRAIN}))
+  fireEvent.click(within(box).getByRole('button',{name:'Preview Task'}))
+  expect(writes).toEqual([])
+  fireEvent.click(within(screen.getByTestId('task-preview')).getByRole('button',{name:TRAIN}))
   await waitFor(()=>expect(writes).toEqual(['POST /api/analysis/grounded-v4']))
   fetcher.mockRestore()
 })
@@ -284,6 +299,7 @@ it('paginates surveyed pairs 25 per page and searches by name or SID',async()=>{
   const {fetcher}=await uploadWith(surveyOf(rows))
   fireEvent.click(await screen.findByRole('radio',{name:'Manual'}))
   const list=await screen.findByTestId('pair-list')
+  showNonTrainable()
   expect(within(list).getAllByRole('listitem')).toHaveLength(25)
   expect(screen.getByTestId('pair-page-status')).toHaveTextContent('Showing 1–25 of 60 pairs · page 1 of 3')
   expect(screen.getByRole('button',{name:'Previous'})).toBeDisabled()
@@ -307,13 +323,14 @@ it('a backend refusal (409 task_not_trainable) is shown as not started, never as
     if(url.endsWith('/upload'))return new Response(JSON.stringify({datasetId:'d'.repeat(64)}))
     if(url.includes('/endpoints'))return new Response(JSON.stringify({nodes:[],entries:['u'],targets:['g'],counts:{users:1}}))
     if(url.endsWith('/survey'))return new Response(JSON.stringify(survey()))
+    if(url.endsWith('/task-profiles'))return new Response(JSON.stringify(profilesOf(survey())))
     if(url.endsWith('/grounded-v4')&&init?.method==='POST')return new Response(JSON.stringify({detail:{code:'task_not_trainable',trainingStarted:false,taskStatus:'no_path_within_horizon',horizon:8}}),{status:409})
     throw new Error('unexpected request '+url)
   })
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   fireEvent.change(screen.getByLabelText('ZIP SharpHound'),{target:{files:[new File(['x'],'x.zip',{type:'application/zip'})]}})
   fireEvent.click(screen.getByRole('button',{name:'Upload & Validate'}))
-  fireEvent.click(await screen.findByRole('button',{name:TRAIN}))
+  fireEvent.click(await screen.findByRole('button',{name:RUN}))
   expect(await screen.findByRole('alert')).toHaveTextContent('Training not started: the backend reports this pair as “No path within H=8” (H=8).')
   expect(screen.queryByTestId('demo-result')).toBeNull()
   fetcher.mockRestore()

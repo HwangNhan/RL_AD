@@ -1,33 +1,47 @@
-"""Upload-demo analysis contract goal-a-v4-demo-fixed-h8-myopic-v1.
+"""Upload-demo analysis contract goal-a-v4-demo-h8-four-methods-v2.
 
 Fixed horizon H = 8 and FULL_PROFILE for every method of a demo task, as announced by the task survey. d* is reported as
-the length of the shortest witness only; it never sets the horizon (the adaptive `analyze()` with H = d* + 1 is no longer
-used by the demo).
+the length of the shortest witness only; it never sets the horizon.
 
-Methods (all on the same facts, action mask, manifest, H = 8 and the environment's own C5 reward):
-- q, dijkstra, dp and topology_greedy come from `env.goal_a_v4.analysis.analyze_research` (locked research code, fixed
-  H = 8 builder), called unchanged. Its `greedy` is the historical TopologyGreedy with bounded reachability lookahead;
-  here it is reported as `topology_greedy` (TopologyGreedyLookahead).
-- greedy is MyopicGreedyV1: one-step expected immediate reward, no future value.
+Exactly four methods, all on the same facts, action mask, manifest, H = 8 and the environment's own C5 reward:
+- q          tabular Q-learning trained with the frozen C5 trainer (`goal_a_v3.training.train`, unchanged);
+- dijkstra   fixed fewest-hop plan (`goal_a_v3.baselines.shortest_path`, unchanged), stops at the first failure;
+- greedy     MyopicGreedyV1: one-step expected immediate reward, no future value;
+- dp         exact optimum (`goal_a_v3.exact.solve`, unchanged).
+
+The steps are the same calls, in the same order and with the same arguments, as the locked research analysis
+(`env.goal_a_v4.analysis._analyze_task`) — that function is not called here only because it also builds and evaluates
+the historical topology baseline, which is not part of this contract. Q/Dijkstra/DP numbers are therefore identical to
+the previous contract (tested against `analyze_research`).
+
+Previous contract goal-a-v4-demo-fixed-h8-myopic-v1 also reported a fifth, historical method; results of that contract
+stay readable through the API (labelled historical) but are never produced again.
 
 This module lives outside `env.goal_a_v4`, so the research model source digest is unchanged. Demo results are never
 written to research evidence and are not part of the 615 registered runs.
 """
-from rladpath.env.goal_a_v3 import baselines, choke, exact
-from rladpath.env.goal_a_v3.adapter import v3_edge_key
-from rladpath.env.goal_a_v3.reachability import bounded_shortest_distance
-from rladpath.env.goal_a_v4.analysis import analyze_research
-from rladpath.env.goal_a_v4.mdp import build_research_task, make_env, remove_edges
-from rladpath.env.goal_a_v4.task_profiles import FULL_PROFILE
+import hashlib
 
-DEMO_CONTRACT_VERSION = 'goal-a-v4-demo-fixed-h8-myopic-v1'
+from rladpath.env.goal_a_v3 import choke, exact, training
+from rladpath.env.goal_a_v3.adapter import v3_edge_key
+from rladpath.env.goal_a_v3.baselines import shortest_path
+from rladpath.env.goal_a_v3.reachability import bounded_shortest_distance
+from rladpath.env.goal_a_v4.analysis import model_source_digest
+from rladpath.env.goal_a_v4.mdp import build_research_task, make_env, remove_edges
+from rladpath.env.goal_a_v4.model import MODEL_VERSION
+from rladpath.env.goal_a_v4.task_profiles import FULL_PROFILE
+from rladpath.training.grounded_telemetry_v2 import q_sha256
+
+DEMO_CONTRACT_VERSION = 'goal-a-v4-demo-h8-four-methods-v2'
+# Earlier fixed-H8 contract (H = 8, Myopic Greedy = 'greedy'); its stored results are read, never produced.
+PREVIOUS_FIXED_H8_CONTRACT = 'goal-a-v4-demo-fixed-h8-myopic-v1'
+FIXED_H8_CONTRACTS = (DEMO_CONTRACT_VERSION, PREVIOUS_FIXED_H8_CONTRACT)
 DEMO_HORIZON = 8
 GREEDY_VERSION = 'myopic-greedy-v1'
-TOPOLOGY_GREEDY_VERSION = 'topology-greedy-lookahead-v1'
-# The historical Greedy of the 615 research runs, unchanged (bounded reachability lookahead over the topology).
-TopologyGreedyLookahead = baselines.Greedy
 edge_identity = v3_edge_key
-METHOD_KEYS = ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp')
+# Method-set contract of every new Demo job: the single source of the method list for analysis, API, cache and exports.
+METHOD_SET_CONTRACT = 'goal-a-v4-demo-four-method-v1'
+METHOD_KEYS = ('q', 'dijkstra', 'greedy', 'dp')
 
 
 class MyopicGreedyV1:
@@ -70,57 +84,113 @@ def _plain(result):
     return {k: v for k, v in result.items() if k not in ('choose', 'stats')}
 
 
-def _remediation(env, policy, dp, dp_metrics, dp_occupancy, budget, horizon):
-    """Same remediation definition as the research analysis, for one extra policy (orchestration only; every number
-    comes from the shared choke / exact / reachability modules)."""
-    occupancy = choke.exact_policy_occupancy(env, policy)['edge_attempt_occupancy']
-    selected, padding = choke.rank_edges(env, occupancy, budget)
-    after = remove_edges(env, selected)
-    post = _plain(exact.solve(after))
-    distance, _ = bounded_shortest_distance(after.base_env, horizon)
-    return {'removed': list(selected), 'padding': padding, 'delta_V': dp['value'] - post['value'],
-            'delta_P_goal': dp_metrics['p_goal'] - post['p_goal'],
-            'delta_P_detected': post['p_detected'] - dp_metrics['p_detected'],
-            'bounded_reachable': distance is not None,
-            'alternative_edge_coverage': choke.alternative_edge_coverage(env, dp_occupancy, selected)}
-
-
 def _contract():
     return {'demo_contract_version': DEMO_CONTRACT_VERSION, 'greedy_version': GREEDY_VERSION,
-            'topology_greedy_version': TOPOLOGY_GREEDY_VERSION, 'mode': 'demo', 'part_of_registered_615': False}
+            'method_set_contract': METHOD_SET_CONTRACT, 'methods': list(METHOD_KEYS), 'mode': 'demo', 'part_of_registered_615': False}
+
+
+def _research_fields(task, dataset_sha256):
+    """Identity fields `analyze_research` adds to its result (same values, same sources)."""
+    return {'dataset_sha256': dataset_sha256, 'profile': FULL_PROFILE, 'profile_sha256': task.get('profile_sha256'),
+            'model_sha256': model_source_digest(), 'horizon_sha256': hashlib.sha256(b'fixed-horizon:8').hexdigest(),
+            'value_equivalence_claimed': False}
+
+
+def _policies(env, task, dp, q_seed, hp, episodes, progress):
+    """DP, Dijkstra, Myopic Greedy and Q-learning on one environment, built exactly as the research analysis builds
+    DP / Dijkstra / Q (same calls, same order: DP, Dijkstra plan, then training)."""
+    horizon = task['horizon']
+    path = shortest_path(env)
+    if path is None:
+        raise RuntimeError('bounded witness exists but Dijkstra has no path')
+
+    def dijkstra(state):
+        if state.failed_actions:
+            return None
+        index = horizon - state.ad_state.remaining_steps
+        return path[index] if index < len(path) else None
+    myopic = MyopicGreedyV1(env)
+    progress('training')
+    table, telemetry = training.train(env, q_seed, hp, episodes)
+    view = training.TrainView(env)
+
+    def q_policy(state):
+        legal = view.legal_actions(state)
+        if not legal:
+            return None
+        row = table.get(env.decision_key(state), {})
+        return min(legal, key=lambda a: (-row.get(a, 0.0), a))
+    return path, table, telemetry, {'dp': dp['choose'], 'dijkstra': dijkstra, 'greedy': myopic, 'q': q_policy}
 
 
 def analyze_demo(facts, entry, target, *, dataset_sha256, manifest_seed, q_seed, hp, episodes, choke_budget=3,
-                 progress=lambda stage: None):
-    research = analyze_research(facts, entry, target, dataset_sha256=dataset_sha256, profile=FULL_PROFILE,
-                                manifest_seed=manifest_seed, q_seed=q_seed, hp=hp, episodes=episodes,
-                                choke_budget=choke_budget, progress=progress)
-    if research['status'] != 'complete':
-        return {**research, **_contract(), 'horizon': DEMO_HORIZON}
-    progress('myopic_greedy')
+                 progress=lambda stage: None, loaded=None, verify_chokes=True):
+    progress('topology')
     task = build_research_task(facts, entry, target, dataset_sha256=dataset_sha256, profile=FULL_PROFILE,
                                manifest_seed=manifest_seed)
-    if task['horizon'] != DEMO_HORIZON or research['horizon'] != DEMO_HORIZON:
+    if task['status'] != 'valid':
+        return {'status': task['status'], 'model_version': MODEL_VERSION, 'task': task,
+                **_research_fields(task, dataset_sha256), 'slice_claim': 'REGISTERED_EXPERIMENT_SLICE',
+                **_contract(), 'horizon': DEMO_HORIZON}
+    if task['horizon'] != DEMO_HORIZON:
         raise RuntimeError('demo contract requires H=8')
-    if task['manifest']['sha256'] != research['manifest_sha256'] or task['witness'] != research['witness']:
-        raise RuntimeError('MyopicGreedyV1 environment differs from the research analysis environment')
     env = make_env(facts, entry, target, task)
+    horizon = task['horizon']
+    progress('exact_dp')
     dp = exact.solve(env)
-    if abs(dp['value'] - research['metrics']['dp']['return']) > 1e-9:
-        raise RuntimeError('DP differs between the two builds of the same task')
-    myopic = MyopicGreedyV1(env)
-    metrics = _plain(exact.evaluate(env, myopic))
-    if metrics['return'] > dp['value'] + 1e-9:
+    path, table, telemetry, policies = _policies(env, task, dp, q_seed, hp, episodes, progress)
+    progress('evaluation')
+    metrics = {name: _plain(exact.evaluate(env, policy)) for name, policy in policies.items()}
+    if metrics['q']['return'] > dp['value'] + 1e-9:
+        raise RuntimeError('Q policy exceeds exact DP')
+    if metrics['greedy']['return'] > dp['value'] + 1e-9:
         raise RuntimeError('MyopicGreedyV1 exceeds exact DP')
-    dp_occupancy = choke.exact_policy_occupancy(env, dp['choose'])['edge_attempt_occupancy']
-    remediation = _remediation(env, myopic, dp, research['metrics']['dp'], dp_occupancy, choke_budget, DEMO_HORIZON)
-    result = dict(research)
-    result['metrics'] = {**{k: v for k, v in research['metrics'].items() if k != 'greedy'},
-                         'topology_greedy': research['metrics']['greedy'], 'greedy': metrics}
-    result['remediation'] = {**{k: v for k, v in research['remediation'].items() if k != 'greedy'},
-                             'topology_greedy': research['remediation']['greedy'], 'greedy': remediation}
+    dp_occ = choke.exact_policy_occupancy(env, dp['choose'])['edge_attempt_occupancy']
+    progress('remediation')
+    remediation = {}
+    for name, policy in policies.items():
+        occupancy = choke.exact_policy_occupancy(env, policy)['edge_attempt_occupancy']
+        selected, padding = choke.rank_edges(env, occupancy, choke_budget)
+        after = remove_edges(env, selected)
+        post = _plain(exact.solve(after))
+        distance, _ = bounded_shortest_distance(after.base_env, horizon)
+        remediation[name] = {'removed': list(selected), 'padding': padding, 'delta_V': dp['value'] - post['value'],
+                             'delta_P_goal': metrics['dp']['p_goal'] - post['p_goal'],
+                             'delta_P_detected': post['p_detected'] - metrics['dp']['p_detected'],
+                             'bounded_reachable': distance is not None,
+                             'alternative_edge_coverage': choke.alternative_edge_coverage(env, dp_occ, selected)}
+    result = {'status': 'complete', 'model_version': MODEL_VERSION, 'd_star': task['d_star'], 'horizon': horizon,
+              'witness': task['witness'], 'full_witness_replay': True, 'slice_certificate': task['slice_certificate'],
+              'actions': {a: dict(v) for a, v in env.actions_dict.items()}, 'dijkstra_path': path,
+              'manifest_sha256': task['manifest']['sha256'], 'q_sha256': q_sha256(table), 'metrics': metrics,
+              'remediation': remediation, 'q_seed': q_seed, 'manifest_seed': manifest_seed, 'episodes': episodes,
+              'termination_counts': telemetry.get('episode_end_reasons', {}), 'a3_used': False,
+              **_research_fields(task, dataset_sha256)}
+    if verify_chokes:
+        progress('choke_verification')
+        result['choke_verification'] = _verify_chokes(facts, entry, target, task, env, dp, policies, result,
+                                                      dataset_sha256=dataset_sha256, loaded=loaded, budget=choke_budget)
+        result['verification_contract'] = result['choke_verification']['verificationContract']
     result.update(_contract(), horizon=DEMO_HORIZON, profile=FULL_PROFILE,
                   slice_claim='UPLOAD_DEMO_SLICE_H8', value_equivalence_claimed=False,
-                  method_environment={'horizon': DEMO_HORIZON, 'manifest_sha256': research['manifest_sha256'],
+                  method_environment={'horizon': DEMO_HORIZON, 'manifest_sha256': task['manifest']['sha256'],
                                       'profile': FULL_PROFILE, 'reward': 'C5 frozen (environment reward, not re-implemented)'})
     return result
+
+
+def _verify_chokes(facts, entry, target, task, env, dp, policies, result, *, dataset_sha256, loaded, budget):
+    """Contract goal-a-v4-verified-choke-v1 on the same task build. Occupancy (the four methods) only describes the
+    policies; every classification comes from an independent exact counterfactual on the original environment."""
+    from . import goal_a_v4_verified_choke as vc
+    occupancy = vc.policy_occupancy(env, {m: policies[m] for m in ('dp', 'dijkstra', 'greedy', 'q')})
+    sets = {m: list(result['remediation'][m]['removed']) for m in METHOD_KEYS if m in result['remediation']}
+    recomputed = vc.top_k_sets(env, occupancy, budget)
+    if any(recomputed[m] != sets[m] for m in sets):
+        raise RuntimeError('recomputed occupancy ranking differs from the analysed remediation proposal')
+    ctx = vc.VerificationContext(facts, entry, target, task, env, profile=FULL_PROFILE, dataset_sha256=dataset_sha256,
+                                 model_digest=result.get('model_sha256'), loaded=loaded, budget_seconds=900,
+                                 per_check_seconds=300)
+    payload = vc.verify_task(ctx, occupancy=occupancy, remediation_sets=sets)
+    if abs(payload['baseline']['value'] - result['metrics']['dp']['return']) > 1e-9:
+        raise RuntimeError('verification baseline differs from the analysed DP value')
+    return payload

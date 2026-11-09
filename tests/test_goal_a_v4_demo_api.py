@@ -128,7 +128,10 @@ def test_cache_hit_does_not_spawn_trainer(tmp_path, monkeypatch):
     monkeypatch.setattr(api, '_spawn_worker', lambda directory: pytest.fail('cache hit must not spawn a trainer'))
     config_sha = hashlib.sha256((CODE_ROOT / 'configs/grounded_v2_c5_freeze.yaml').read_bytes()).hexdigest()
     key = api.make_cache_identity(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'], config_sha256=config_sha, source_sha256='b' * 64)
-    cached = {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': api.DEMO_CONTRACT_VERSION, 'witness': []}
+    cached = {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': api.DEMO_CONTRACT_VERSION,
+              'method_set_contract': api.METHOD_SET_CONTRACT, 'witness': [],
+              'verification_contract': api.VERIFICATION_CONTRACT,
+              'choke_verification': {'verificationContract': api.VERIFICATION_CONTRACT, 'horizon': 8}}
     api._write_json(tmp_path / 'cache' / key / 'result.json', cached)
     api._write_json(tmp_path / 'cache' / key / 'result.sha256.json', {'sha256': api._object_digest(cached)})
     response = api.start_job(api.StartRequest(datasetId='a' * 64, entry=S['entry'], target=S['target']))
@@ -139,20 +142,23 @@ def test_cache_hit_does_not_spawn_trainer(tmp_path, monkeypatch):
 
 def _det_graph_store(tmp_path, monkeypatch, facts, entry, target):
     """A deterministic demo store: one completed job over a monkeypatched synthetic snapshot, no training."""
-    from rladpath.env.goal_a_v4.mdp import build_task
+    from rladpath.env.goal_a_v4.mdp import build_research_task
+    from rladpath.env.goal_a_v4.task_profiles import FULL_PROFILE
     monkeypatch.setattr(api, '_store_root', lambda: tmp_path)
     monkeypatch.setattr(api, '_read_dataset', lambda dataset: {'loaded': {'synthetic': True}})
     monkeypatch.setattr(api, '_facts', lambda loaded: (facts, []))
     api._dataset_labels.cache_clear()
-    task = build_task(facts, entry, target, 7)
+    # the registry an H=8 demo job really trains on (the task graph re-derives and checks it)
+    task = build_research_task(facts, entry, target, dataset_sha256='a' * 64, profile=FULL_PROFILE, manifest_seed=7)
     assert task['status'] == 'valid'
     m = {'return': 1.0, 'p_goal': 0.5, 'p_detected': 0.1, 'expected_real_actions': float(task['d_star'])}
     result = {'status': 'complete', 'horizon': 8, 'd_star': task['d_star'], 'model_version': 'a3-capabilities-v4-goal-a-gpo',
               'demo_contract_version': api.DEMO_CONTRACT_VERSION, 'full_witness_replay': True,
               'witness': list(task['witness']), 'dijkstra_path': list(task['witness']),
               'actions': {a: dict(v) for a, v in task['actions'].items()},
-              'metrics': {k: dict(m) for k in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp')},
-              'remediation': {k: {'removed': list(task['witness'])[:1]} for k in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp')}}
+              'metrics': {k: dict(m) for k in ('q', 'dijkstra', 'greedy', 'dp')},
+              'remediation': {k: {'removed': list(task['witness'])[:1]} for k in ('q', 'dijkstra', 'greedy', 'dp')},
+              'manifest_seed': 7, 'manifest_sha256': task['manifest']['sha256']}
     job = 'a' * 32
     folder = tmp_path / 'jobs' / job
     api._write_json(folder / 'request.json', {'dataset_id': 'a' * 64, 'entry': entry, 'target': target, 'horizon': 8,
@@ -168,7 +174,7 @@ def test_graph_emits_supporting_memberof_from_the_pinned_snapshot(tmp_path, monk
     facts = demo1_like()
     job = _det_graph_store(tmp_path, monkeypatch, facts, ENTRY, T)
     g = api.graph(job)
-    assert g['graphSchemaVersion'] == 'grounded-v4-graph-membership-v1'
+    assert g['graphSchemaVersion'] == 'grounded-v4-task-graph-v1' and g['membershipSchemaVersion'] == 'grounded-v4-graph-membership-v1'
     assert g['provenanceStatus'] == 'complete' and g['membershipComplete'] is True
     # action edges carry no MemberOf; MemberOf lives only in contextEdges
     assert all(e['type'] != 'MEMBER_OF' for e in g['edges'])
@@ -184,5 +190,5 @@ def test_graph_emits_supporting_memberof_from_the_pinned_snapshot(tmp_path, monk
     assert witness['complete'] is True
     # MemberOf is not a choke candidate
     membership_ids = {e['id'] for e in g['contextEdges']}
-    for m in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp'):
+    for m in ('q', 'dijkstra', 'greedy', 'dp'):
         assert membership_ids.isdisjoint(set(g['overlays']['removed_by_occupancy'][m]))

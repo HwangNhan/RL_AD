@@ -42,3 +42,30 @@ def test_worker_executes_synthetic_model_with_short_fixture_budget(tmp_path,monk
     assert result['status']=='complete' and result['full_witness_replay'] is True
     assert result['episodes']==10 and len(result['q_sha256'])==64
     assert (tmp_path/'result.sha256.json').is_file()
+
+
+def test_progress_write_survives_a_concurrent_reader_holding_the_file(tmp_path):
+    """UAT 2026-11-09: a status poll that had progress.json open made os.replace fail (WinError 5) and killed a worker."""
+    import threading
+    import time
+    from rladpath.api import grounded_v4_api
+    target=tmp_path/'progress.json'
+    grounded_v4_api._write_json(target,{'stage':'training'})
+    handle=open(target,encoding='utf8')            # a reader holds the file, as the status endpoint does
+    threading.Timer(.2,handle.close).start()
+    started=time.monotonic()
+    grounded_v4_api._write_json(target,{'stage':'evaluation'})
+    assert json.loads(target.read_text(encoding='utf8'))=={'stage':'evaluation'} and time.monotonic()-started<2
+    assert not list(tmp_path.glob('.progress.json*.tmp'))
+
+
+def test_progress_write_gives_up_cleanly_when_the_target_stays_locked(tmp_path,monkeypatch):
+    from rladpath.api import grounded_v4_api
+    calls=[]
+    def denied(src,dst):
+        calls.append(1);raise PermissionError(5,'Access is denied')
+    monkeypatch.setattr(grounded_v4_api.os,'replace',denied)
+    monkeypatch.setattr(grounded_v4_api.time,'sleep',lambda s:None)
+    with pytest.raises(PermissionError):
+        grounded_v4_api._write_json(tmp_path/'progress.json',{'stage':'x'})
+    assert len(calls)==80 and not list(tmp_path.glob('*.tmp'))

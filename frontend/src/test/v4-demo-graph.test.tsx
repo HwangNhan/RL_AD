@@ -13,9 +13,11 @@ const result=(witness:string[])=>({status:'complete',d_star:2,horizon:4,witness,
   remediation:{q:{removed:['e3'],delta_V:1,delta_P_goal:.1,delta_P_detected:0,bounded_reachable:true},dp:{removed:['e1'],delta_V:2,delta_P_goal:.2,delta_P_detected:0,bounded_reachable:false},
     dijkstra:{removed:['e1','e2'],delta_V:2,delta_P_goal:.2,delta_P_detected:0,bounded_reachable:false},greedy:{removed:['e1','e2'],delta_V:2,delta_P_goal:.2,delta_P_detected:0,bounded_reachable:false}},
   q_sha256:'f'.repeat(64)})
+const taskGraph=(actions:number,relations:number,nodes:number)=>({graphContract:'grounded-v4-task-graph-v1',provenanceStatus:'complete',counts:{modeledActions:actions,supportingRelations:relations,verifiedChokes:0,nodes}})
 const graph=(id:string):DemoGraph=>({analysisId:id,mode:'demo',partOfRegistered615:false,note:'demo',datasetSha256:'c'.repeat(64),entry:'U',target:'T',horizon:4,
   nodes:[{id:'U',name:'U@LAB',type:'User'},{id:'G',name:'G@LAB',type:'Group'},{id:'T',name:'DOMAIN ADMINS@LAB',type:'Group'},{id:'S',name:'S@LAB',type:'User'}],
   edges:[{id:'e1',type:'ADD_MEMBER',source:'U',target:'G',capability:'GenericAll'},{id:'e2',type:'GRANT_RIGHT',source:'G',target:'T',capability:'WriteDacl'},{id:'e3',type:'KERBEROAST',source:'U',target:'S',capability:'hasspn'}],
+  taskGraph:taskGraph(3,0,4),provenanceStatus:'complete',
   overlays:{witness:['e1','e2'],dijkstra_path:['e1','e2'],removed_by_occupancy:{q:['e3'],dp:['e1'],dijkstra:['e1','e2'],greedy:['e1','e2']}},
   policyTraces:{q:null,dp:null,greedy:null,reason:'no step-by-step trajectory was saved'},stopIsEdge:false})
 
@@ -67,8 +69,8 @@ it('labels witness separately, offers only stored overlays and states that polic
   const labels=[...select.options].map(o=>o.textContent ?? '')
   expect(labels).toContain('Shortest Path (proof a path exists)')
   expect(labels.some(l=>/Path/i.test(l)&&/Q-learning/.test(l))).toBe(false)  // never a "Q path" built from the witness
-  expect(labels.filter(l=>/choke-point edges/.test(l))).toHaveLength(4)
-  expect([...select.querySelectorAll('optgroup')].map(g=>g.label)).toEqual(['Graph and Paths','Proposed Choke Points (edges to block)'])
+  expect(labels.filter(l=>/policy hotspot edges/.test(l))).toHaveLength(4)
+  expect([...select.querySelectorAll('optgroup')].map(g=>g.label)).toEqual(['Graph and Paths','Policy Hotspots (not verified chokes)'])
   expect(screen.getByTestId('overlay-hint').textContent).toMatch(/not the path of any method/)
   expect(screen.queryByTestId('policy-trace-note')).not.toBeInTheDocument()
   expect(within(screen.getByTestId('overlay-list')).getAllByRole('listitem')).toHaveLength(2)
@@ -165,7 +167,7 @@ const graphM=():DemoGraph=>({analysisId:ID_A,mode:'demo',partOfRegistered615:fal
   overlayContext:{witness:{supportingRelationIds:[`membership:${M_SVC}>${M_G}`],goalMembershipEdgeIds:[`membership:${M_DA}>${M_Dom}`],
     edgeIds:['a1','a2','a3',`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`],nodeIds:['entry',M_SVC,M_G,'WIN',M_DA,M_Dom],complete:true},
     dijkstra_path:{supportingRelationIds:[`membership:${M_SVC}>${M_G}`],goalMembershipEdgeIds:[`membership:${M_DA}>${M_Dom}`],edgeIds:[],nodeIds:[],complete:true}},
-  provenanceStatus:'complete',membershipComplete:true,
+  provenanceStatus:'complete',membershipComplete:true,taskGraph:taskGraph(3,2,6),
   overlays:{witness:['a1','a2','a3'],dijkstra_path:['a1','a2','a3'],removed_by_occupancy:{q:['a1'],dijkstra:['a1'],greedy:['a1'],topology_greedy:['a1'],dp:['a1']}},
   policyTraces:{q:null,dp:null,greedy:null,reason:'none'},stopIsEdge:false})
 
@@ -175,7 +177,11 @@ it('overlaysFor associates each path overlay with its supporting MemberOf edges,
   expect(witness.contextIds).toEqual([`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`])
   expect(o.find(x=>x.kind==='plan')!.contextIds).toEqual([`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`])
   expect(o.find(x=>x.key==='none')!.contextIds).toEqual([`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`])
-  expect(o.filter(x=>x.group==='choke').every(x=>x.contextIds.length===0)).toBe(true)  // MemberOf is never a choke edge
+  // MemberOf is never a choke/hotspot edge: it is never in an overlay's ids, only a supporting link that keeps the chain connected
+  for(const x of o.filter(y=>y.group==='choke')){
+    expect(x.ids.some(id=>id.startsWith('membership:'))).toBe(false)
+    const ends=new Set(graphM().edges.filter(e=>x.ids.includes(e.id)).flatMap(e=>[e.source,e.target]))
+    expect(x.contextIds.every(id=>{const c=graphM().contextEdges!.find(e=>e.id===id)!;return id.startsWith('membership:')&&(ends.has(c.source)||ends.has(c.target))})).toBe(true)}
 })
 
 it('the graph renders the MemberOf legend and separates action count from supporting-relation count',async()=>{
@@ -183,6 +189,6 @@ it('the graph renders the MemberOf legend and separates action count from suppor
   const overlay=overlaysFor(graphM()).find(x=>x.kind==='witness')!
   render(<V4DemoGraph graph={graphM()} overlay={overlay}/>)
   expect(screen.getByTestId('memberof-legend').textContent).toMatch(/MemberOf — Supporting AD relation — not an RL action/)
-  expect(screen.getByTestId('graph-edge-counts').textContent).toMatch(/3 actions · 2 MemberOf supporting relations/)
-  expect(screen.getByTestId('graph-edge-counts').textContent).toMatch(/does not change d\* or the action count/)
+  expect(screen.getByTestId('graph-edge-counts').textContent).toMatch(/3\/3 modeled actions displayed.*2\/2 MemberOf supporting relations displayed/)
+  expect(screen.getByTestId('graph-edge-counts').textContent).toMatch(/never changes d\* or the action count/)
 })

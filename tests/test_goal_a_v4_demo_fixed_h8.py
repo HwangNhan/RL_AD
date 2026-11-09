@@ -1,30 +1,39 @@
-"""Demo contract goal-a-v4-demo-fixed-h8-myopic-v1: fixed H=8 for every method, MyopicGreedyV1 as the main Greedy,
-the historical TopologyGreedy kept unchanged as `topology_greedy`. Synthetic data only; tiny episode counts."""
+"""Demo contract goal-a-v4-demo-h8-four-methods-v2: fixed H=8 for every method and exactly four methods
+(Q-learning, Dijkstra, MyopicGreedyV1, DP). The historical topology baseline is neither called nor reported for a new
+job; results of the earlier five-method contract stay readable and are labelled historical. Synthetic data only."""
 import ast
 import hashlib
 import inspect
 import json
+import re
 from pathlib import Path
 
 import pytest
 from fastapi import HTTPException
 
 from rladpath.api import grounded_v4_api, grounded_v4_worker
+from rladpath.api import goal_a_v4_verified_choke as vc
 from rladpath.api import grounded_v4_demo_analysis as demo
-from rladpath.env.goal_a_v3 import exact
+from rladpath.env.goal_a_v3 import baselines, exact
 from rladpath.env.goal_a_v3.model import STOP_ACTION_ID
 from rladpath.env.goal_a_v4.analysis import analyze, analyze_research
+from rladpath.env.goal_a_v4.mdp import build_research_task, make_env
 from rladpath.env.goal_a_v4.task_profiles import FULL_PROFILE
+from rladpath.experiment_v2 import traditional_baselines_v1
 from goal_a_v4_demo_fixtures import E, T, branch, chain
 from test_goal_a_v4_gpo import S, make_base
 
 HP = {'alpha': 0.5, 'gamma': 1.0, 'alpha_schedule': 'visit', 'epsilon_start': 1.0, 'epsilon_min': 0.4,
       'epsilon_decay': 0.9999389158169231, 'exploration': 'count_based', 'reverse_episode_replay': True, 'reverse_replay_passes': 1}
-METHODS = {'q', 'dijkstra', 'greedy', 'topology_greedy', 'dp'}
+METHODS = {'q', 'dijkstra', 'greedy', 'dp'}
+CONTRACT = 'goal-a-v4-demo-h8-four-methods-v2'
+PREVIOUS = 'goal-a-v4-demo-fixed-h8-myopic-v1'
+TOPOLOGY_METHOD = re.compile(r'topology[ _-]?greedy', re.I)   # the method; 'witness topology' is not it
+HISTORICAL_LABEL = 'Topology Greedy — historical method, not part of the current Demo contract.'
 
 
-def run(facts, entry=E, target=T, episodes=30):
-    return demo.analyze_demo(facts, entry, target, dataset_sha256='a' * 64, manifest_seed=7, q_seed=3, hp=HP, episodes=episodes)
+def run(facts, entry=E, target=T, episodes=30, **kw):
+    return demo.analyze_demo(facts, entry, target, dataset_sha256='a' * 64, manifest_seed=7, q_seed=3, hp=HP, episodes=episodes, **kw)
 
 
 # ------------------------------------------------------------------ 1-3: one fixed horizon, one environment
@@ -32,7 +41,7 @@ def run(facts, entry=E, target=T, episodes=30):
 def test_demo_result_horizon_is_8_whatever_d_star(d_star):
     result = run(chain(d_star))
     assert result['status'] == 'complete' and result['d_star'] == d_star and result['horizon'] == 8
-    assert result['demo_contract_version'] == demo.DEMO_CONTRACT_VERSION == 'goal-a-v4-demo-fixed-h8-myopic-v1'
+    assert result['demo_contract_version'] == demo.DEMO_CONTRACT_VERSION == CONTRACT
     assert result['profile'] == FULL_PROFILE and result['full_witness_replay'] is True
     # the adaptive research-free builder would have used d*+1: this is exactly what the demo no longer does
     assert analyze(chain(d_star), E, T, manifest_seed=7, q_seed=3, hp=HP, episodes=5)['horizon'] == d_star + 1
@@ -48,6 +57,8 @@ def test_survey_contract_horizon_equals_worker_result_horizon(tmp_path, monkeypa
     assert contract['horizon'] == result['horizon'] == demo.DEMO_HORIZON == 8
     assert contract['demoContractVersion'] == result['demo_contract_version']
     assert contract['greedyVersion'] == result['greedy_version'] == 'myopic-greedy-v1'
+    assert contract['methods'] == result['methods'] == ['q', 'dijkstra', 'greedy', 'dp']
+    assert not TOPOLOGY_METHOD.search(json.dumps(contract))
 
 
 def test_worker_calls_the_fixed_h8_demo_analysis_not_the_adaptive_one(tmp_path, monkeypatch):
@@ -69,7 +80,7 @@ def test_worker_calls_the_fixed_h8_demo_analysis_not_the_adaptive_one(tmp_path, 
     assert 'cap' not in seen and seen['episodes'] == 50000
 
 
-def test_all_five_methods_are_evaluated_on_the_same_manifest_facts_and_h8(monkeypatch):
+def test_exactly_four_methods_are_evaluated_on_the_same_manifest_facts_and_h8(monkeypatch):
     calls = []
     real = exact.evaluate
 
@@ -79,8 +90,8 @@ def test_all_five_methods_are_evaluated_on_the_same_manifest_facts_and_h8(monkey
     monkeypatch.setattr(exact, 'evaluate', spy)
     result = run(branch())
     assert set(result['metrics']) == METHODS and set(result['remediation']) == METHODS
-    # research analysis evaluates dp (its own choice), dijkstra, topology greedy and q; the demo adds myopic greedy
-    assert len(calls) == 5 and len(set(calls)) == 1
+    assert result['methods'] == ['q', 'dijkstra', 'greedy', 'dp']
+    assert len(calls) == 4 and len(set(calls)) == 1          # q, dijkstra, myopic greedy, dp — nothing else
     assert calls[0] == (8, result['manifest_sha256'], E, T, FULL_PROFILE)
     assert result['method_environment'] == {'horizon': 8, 'manifest_sha256': result['manifest_sha256'], 'profile': FULL_PROFILE,
                                             'reward': 'C5 frozen (environment reward, not re-implemented)'}
@@ -170,21 +181,70 @@ def test_stop_never_appears_as_an_edge_in_the_demo_result():
     assert STOP_ACTION_ID not in text and STOP_ACTION_ID not in result['actions']
 
 
-# ------------------------------------------------------------------ 10: historical TopologyGreedy unchanged
-def test_topology_greedy_is_the_unchanged_historical_baseline():
-    facts = branch()
+# ------------------------------------------------------------------ 10: the topology baseline is never called
+def _forbid_topology(monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError('the historical topology baseline was called by a new demo job')
+    monkeypatch.setattr(traditional_baselines_v1.TopologyGreedy, '__init__', boom)
+    monkeypatch.setattr(traditional_baselines_v1.TopologyGreedy, '__call__', boom)
+    monkeypatch.setattr(baselines.Greedy, '__init__', boom)
+    monkeypatch.setattr(baselines.Greedy, '__call__', boom)
+    monkeypatch.setattr(vc, 'deterministic_policies', boom)   # legacy helper that builds the topology baseline
+
+
+def test_spy_a_new_job_never_constructs_or_calls_the_topology_baseline(monkeypatch):
+    _forbid_topology(monkeypatch)
+    result = run(branch())                                     # full pipeline incl. choke verification
+    assert result['status'] == 'complete' and set(result['metrics']) == METHODS
+    v = result['choke_verification']
+    assert set(v['policyHotspotsByMethod']) == METHODS
+    assert [r['method'] for r in v['remediationSets']] == ['q', 'dijkstra', 'greedy', 'dp']
+    assert not TOPOLOGY_METHOD.search(json.dumps(result))
+
+
+def test_spy_the_worker_runs_the_four_method_pipeline_without_the_topology_baseline(tmp_path, monkeypatch):
+    _forbid_topology(monkeypatch)
+    monkeypatch.setattr(grounded_v4_worker, '_facts', lambda loaded: (branch(), []))
+    monkeypatch.setattr(grounded_v4_worker, '_source_digest', lambda: 'b' * 64)
+    monkeypatch.setattr(grounded_v4_worker.yaml, 'safe_load', lambda text: {'hyper_parameters': HP, 'episodes': 30})
+    data = {'datasetSha256': 'a' * 64, 'loaded': {}, 'loadedSha256': grounded_v4_api._object_digest({})}
+    (tmp_path / 'd.json').write_text(json.dumps(data), encoding='utf8')
+    result = grounded_v4_worker.execute({'dataset_path': str(tmp_path / 'd.json'), 'dataset_id': 'a' * 64, 'cache_key': 'k',
+                                         'entry': E, 'target': T}, tmp_path)
+    assert result['status'] == 'complete' and set(result['metrics']) == METHODS
+
+
+def test_new_pipeline_source_does_not_import_or_name_the_topology_baseline():
+    for module in (demo, grounded_v4_worker):
+        tree = ast.parse(Path(module.__file__).read_text(encoding='utf8'))
+        names = {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)} | {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+        imported = {a.name for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+        strings = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+        assert not ({'Greedy', 'TopologyGreedy', 'TopologyGreedyLookahead', 'deterministic_policies', 'analyze_research',
+                     '_analyze_task'} & (names | imported)), module.__name__
+        assert not any('topology_greedy' in s or 'TopologyGreedy' in s for s in strings[1:]), module.__name__   # [0] = docstring
+
+
+# ------------------------------------------------------------------ 11: Q / Dijkstra / Myopic / DP metrics unchanged
+@pytest.mark.parametrize('facts_fn', [branch, lambda: chain(3)])
+def test_q_dijkstra_dp_metrics_equal_the_locked_research_analysis_and_myopic_equals_its_previous_evaluation(facts_fn):
+    facts = facts_fn()
     research = analyze_research(facts, E, T, dataset_sha256='a' * 64, profile=FULL_PROFILE, manifest_seed=7, q_seed=3, hp=HP, episodes=30)
-    result = run(facts)
-    assert result['metrics']['topology_greedy'] == research['metrics']['greedy']
-    assert result['remediation']['topology_greedy'] == research['remediation']['greedy']
+    result = run(facts, verify_chokes=False)
     for m in ('q', 'dijkstra', 'dp'):
         assert result['metrics'][m] == research['metrics'][m] and result['remediation'][m] == research['remediation'][m]
-    assert result['q_sha256'] == research['q_sha256']
-    assert result['topology_greedy_version'] == demo.TOPOLOGY_GREEDY_VERSION == 'topology-greedy-lookahead-v1'
-    assert demo.TopologyGreedyLookahead is __import__('rladpath.env.goal_a_v3.baselines', fromlist=['Greedy']).Greedy
+    assert result['q_sha256'] == research['q_sha256'] and result['termination_counts'] == research['termination_counts']
+    for key in ('d_star', 'witness', 'dijkstra_path', 'manifest_sha256', 'actions', 'slice_certificate', 'model_sha256',
+                'profile_sha256', 'horizon_sha256', 'dataset_sha256'):
+        assert result[key] == research[key], key
+    # previous contract: Myopic evaluated exactly on a separate build of the same task
+    task = build_research_task(facts, E, T, dataset_sha256='a' * 64, profile=FULL_PROFILE, manifest_seed=7)
+    env = make_env(facts, E, T, task)
+    previous = {k: v for k, v in exact.evaluate(env, demo.MyopicGreedyV1(env)).items() if k not in ('choose', 'stats')}
+    assert result['metrics']['greedy'] == previous
 
 
-# ------------------------------------------------------------------ 11: cache identity pins the new contract
+# ------------------------------------------------------------------ 12: cache identity pins the new contract
 def _start_env(tmp_path, monkeypatch):
     monkeypatch.setattr(grounded_v4_api, '_store_root', lambda: tmp_path)
     monkeypatch.setattr(grounded_v4_api, '_read_dataset', lambda dataset: {'loaded': {}})
@@ -203,30 +263,52 @@ def _write_cache(root, key, result):
     grounded_v4_api._write_json(root / 'cache' / key / 'result.sha256.json', {'sha256': grounded_v4_api._object_digest(result)})
 
 
-def test_cache_identity_pins_contract_and_an_adaptive_horizon_result_is_never_a_hit(tmp_path, monkeypatch):
+def _key(config_sha, contract):
     from rladpath.api.grounded_v4_jobs import cache_key
     from rladpath.env.goal_a_v4.model import MODEL_VERSION
     from rladpath.env.goal_a_v4.task_profiles import PROFILE_VERSION, TaskIdentity, profile_digest
-    spawned, config_sha = _start_env(tmp_path, monkeypatch)
-    common = dict(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'], config_sha256=config_sha, source_sha256='b' * 64)
-    new = grounded_v4_api.make_cache_identity(**common)
     profile_sha = profile_digest(TaskIdentity('a' * 64, MODEL_VERSION, PROFILE_VERSION, FULL_PROFILE, S['entry'], S['target'], 8, 20261104))
-    legacy = cache_key(dataset_sha256='a' * 64, model_version=MODEL_VERSION, goal='DOMAIN_ADMIN_PRIVILEGE_V3', entry=S['entry'],
-                       target=S['target'], config_sha256=config_sha, source_sha256='b' * 64, horizon_cap=8, seed=1,
-                       manifest_seed=20261104, profile_sha256=profile_sha)
-    assert new != legacy
-    assert grounded_v4_api.demo_contract_identity() == {'demo_contract_version': 'goal-a-v4-demo-fixed-h8-myopic-v1', 'horizon': 8,
-        'profile': FULL_PROFILE, 'greedy_version': 'myopic-greedy-v1', 'topology_greedy_version': 'topology-greedy-lookahead-v1'}
-    _write_cache(tmp_path, legacy, {'cache_key': legacy, 'status': 'complete', 'horizon': 4, 'd_star': 4})   # old adaptive result
+    kw = dict(dataset_sha256='a' * 64, model_version=MODEL_VERSION, goal='DOMAIN_ADMIN_PRIVILEGE_V3', entry=S['entry'],
+              target=S['target'], config_sha256=config_sha, source_sha256='b' * 64, horizon_cap=8, seed=1,
+              manifest_seed=20261104, profile_sha256=profile_sha)
+    return cache_key(**kw) if contract is None else cache_key(**kw, contract=contract)
+
+
+PREVIOUS_IDENTITY = {'demo_contract_version': PREVIOUS, 'horizon': 8, 'profile': FULL_PROFILE, 'greedy_version': 'myopic-greedy-v1',
+                     'topology_greedy_version': 'topology-greedy-lookahead-v1', 'choke_verification_contract': 'goal-a-v4-verified-choke-v1'}
+
+
+def test_cache_identity_pins_the_four_method_contract_and_old_caches_never_hit(tmp_path, monkeypatch):
+    spawned, config_sha = _start_env(tmp_path, monkeypatch)
+    new = grounded_v4_api.make_cache_identity(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'],
+                                              config_sha256=config_sha, source_sha256='b' * 64)
+    assert grounded_v4_api.demo_contract_identity() == {'demo_contract_version': CONTRACT, 'horizon': 8, 'profile': FULL_PROFILE,
+        'greedy_version': 'myopic-greedy-v1', 'method_set_contract': 'goal-a-v4-demo-four-method-v1', 'methods': ['q', 'dijkstra', 'greedy', 'dp'],
+        'choke_verification_contract': 'goal-a-v4-verified-choke-v1'}
+    adaptive, previous = _key(config_sha, None), _key(config_sha, PREVIOUS_IDENTITY)
+    assert new == _key(config_sha, grounded_v4_api.demo_contract_identity()) and len({new, adaptive, previous}) == 3
+    _write_cache(tmp_path, adaptive, {'cache_key': adaptive, 'status': 'complete', 'horizon': 4, 'd_star': 4})
+    five = {'cache_key': previous, 'status': 'complete', 'horizon': 8, 'demo_contract_version': PREVIOUS,
+            'verification_contract': 'goal-a-v4-verified-choke-v1', 'topology_greedy_version': 'topology-greedy-lookahead-v1',
+            'choke_verification': {'verificationContract': 'goal-a-v4-verified-choke-v1', 'horizon': 8},
+            'metrics': {m: {'return': 1.0} for m in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp')}}
+    _write_cache(tmp_path, previous, five)
     result = grounded_v4_api.start_job(grounded_v4_api.StartRequest(datasetId='a' * 64, entry=S['entry'], target=S['target']))
     assert result['cache'] == 'miss' and spawned == [result['analysisId']]
     request = json.loads((tmp_path / 'jobs' / result['analysisId'] / 'request.json').read_text())
-    assert request['cache_key'] == new and request['demo_contract_version'] == demo.DEMO_CONTRACT_VERSION and request['horizon'] == 8
+    assert request['cache_key'] == new and request['demo_contract_version'] == CONTRACT and request['horizon'] == 8
+    assert request['methods'] == ['q', 'dijkstra', 'greedy', 'dp'] and 'topology_greedy_version' not in request
+
+
+_VERIFIED = {'verification_contract': 'goal-a-v4-verified-choke-v1',
+             'choke_verification': {'verificationContract': 'goal-a-v4-verified-choke-v1', 'horizon': 8}}
 
 
 @pytest.mark.parametrize('stored', [{'status': 'complete', 'horizon': 8},                                       # no version
-                                    {'status': 'complete', 'horizon': 4, 'demo_contract_version': 'goal-a-v4-demo-fixed-h8-myopic-v1'},
-                                    {'status': 'complete', 'horizon': 8, 'demo_contract_version': 'older-contract'}])
+                                    {'status': 'complete', 'horizon': 4, 'demo_contract_version': CONTRACT},
+                                    {'status': 'complete', 'horizon': 8, 'demo_contract_version': PREVIOUS, **_VERIFIED},
+                                    {'status': 'complete', 'horizon': 8, 'demo_contract_version': CONTRACT, **_VERIFIED,
+                                     'metrics': {m: {} for m in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp')}}])
 def test_a_cache_entry_without_the_current_contract_fails_closed(tmp_path, monkeypatch, stored):
     spawned, config_sha = _start_env(tmp_path, monkeypatch)
     key = grounded_v4_api.make_cache_identity(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'],
@@ -241,32 +323,73 @@ def test_a_current_contract_cache_entry_is_a_hit_without_a_worker(tmp_path, monk
     spawned, config_sha = _start_env(tmp_path, monkeypatch)
     key = grounded_v4_api.make_cache_identity(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'],
                                               config_sha256=config_sha, source_sha256='b' * 64)
-    _write_cache(tmp_path, key, {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': demo.DEMO_CONTRACT_VERSION})
+    _write_cache(tmp_path, key, {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': CONTRACT, **_VERIFIED,
+                                 'method_set_contract': 'goal-a-v4-demo-four-method-v1', 'metrics': {m: {} for m in METHODS}})
     result = grounded_v4_api.start_job(grounded_v4_api.StartRequest(datasetId='a' * 64, entry=S['entry'], target=S['target']))
     assert result['cache'] == 'hit' and spawned == []
 
 
-# ------------------------------------------------------------------ 12: history / export carry the contract
-def test_history_and_exports_state_horizon_and_both_greedy_versions(tmp_path, monkeypatch):
+# ------------------------------------------------------------------ 13: history / export, new and historical jobs
+def _store(tmp_path, monkeypatch, job, result, request=None):
     monkeypatch.setattr(grounded_v4_api, '_store_root', lambda: tmp_path)
-    result = run(branch())
-    job = 'c' * 32
+    # the graph is rebuilt from the job's snapshot: provide the synthetic snapshot the job ran on
+    monkeypatch.setattr(grounded_v4_api, '_read_dataset', lambda dataset: {'loaded': {}})
+    monkeypatch.setattr(grounded_v4_api, '_facts', lambda loaded: (branch(), []))
     folder = tmp_path / 'jobs' / job
-    grounded_v4_api._write_json(folder / 'request.json', {'dataset_id': 'a' * 64, 'entry': E, 'target': T, 'started': '2026-11-09T00:00:00+00:00'})
+    grounded_v4_api._write_json(folder / 'request.json', {'dataset_id': 'a' * 64, 'entry': E, 'target': T,
+                                                          'started': '2026-11-09T00:00:00+00:00', **(request or {})})
     grounded_v4_api._write_json(folder / 'result.json', result)
     grounded_v4_api._write_json(folder / 'result.sha256.json', {'sha256': grounded_v4_api._object_digest(result)})
     grounded_v4_api._write_json(folder / 'progress.json', {'stage': 'complete', 'cache': 'hit'})
+
+
+def test_new_job_api_graph_and_every_export_carry_exactly_four_methods(tmp_path, monkeypatch):
+    result = run(branch())
+    job = 'c' * 32
+    _store(tmp_path, monkeypatch, job, result, {'demo_contract_version': CONTRACT, 'methods': ['q', 'dijkstra', 'greedy', 'dp']})
     row = grounded_v4_api.history()['analyses'][0]
-    assert row['task']['horizon'] == 8 and row['task']['demoContractVersion'] == demo.DEMO_CONTRACT_VERSION
+    assert row['task']['horizon'] == 8 and row['task']['demoContractVersion'] == CONTRACT
+    status = grounded_v4_api.status(job)
     body = grounded_v4_api.export(job, 'json')
-    assert (body['horizon'], body['demo_contract_version'], body['greedy_version'], body['topology_greedy_version']) == (
-        8, 'goal-a-v4-demo-fixed-h8-myopic-v1', 'myopic-greedy-v1', 'topology-greedy-lookahead-v1')
+    assert (body['horizon'], body['demo_contract_version'], body['greedy_version']) == (8, CONTRACT, 'myopic-greedy-v1')
+    assert body['methods'] == ['q', 'dijkstra', 'greedy', 'dp'] and list(body['method_labels']) == ['q', 'dijkstra', 'greedy', 'dp']
     csv = grounded_v4_api.export(job, 'csv').body.decode()
     header = csv.splitlines()[0].split(',')
-    for column in ('horizon', 'demo_contract_version', 'greedy_version', 'topology_greedy_version'):assert column in header
-    assert ',metric,topology_greedy,return,' in csv and ',metric,greedy,return,' in csv
+    assert 'topology_greedy_version' not in header and ',metric,greedy,return,' in csv
     md = grounded_v4_api.export(job, 'md').body.decode()
-    assert '| horizon | `8` |' in md and 'myopic-greedy-v1' in md and '| Topology Greedy (historical lookahead) |' in md
-    assert '| Myopic Greedy |' in md
-    graph_methods = set(grounded_v4_api.graph(job)['overlays']['removed_by_occupancy'])
-    assert graph_methods == METHODS
+    assert '| horizon | `8` |' in md and '| Myopic Greedy |' in md
+    graph = grounded_v4_api.graph(job)
+    assert set(graph['overlays']['removed_by_occupancy']) == METHODS
+    for name, payload in (('status', status), ('history', row), ('json', body), ('csv', csv), ('md', md), ('graph', graph)):
+        text = payload if isinstance(payload, str) else json.dumps(payload)
+        assert not TOPOLOGY_METHOD.search(text), name
+
+
+def test_a_historical_five_method_job_still_opens_and_labels_its_topology_baseline_historical(tmp_path, monkeypatch):
+    current = run(branch())
+    historical = {**current, 'demo_contract_version': PREVIOUS, 'topology_greedy_version': 'topology-greedy-lookahead-v1',
+                  'metrics': {**current['metrics'], 'topology_greedy': current['metrics']['dijkstra']},
+                  'remediation': {**current['remediation'], 'topology_greedy': current['remediation']['dijkstra']}}
+    historical.pop('methods')
+    job = 'd' * 32
+    _store(tmp_path, monkeypatch, job, historical, {'demo_contract_version': PREVIOUS, 'topology_greedy_version': 'topology-greedy-lookahead-v1'})
+    status = grounded_v4_api.status(job)
+    assert status['status'] == 'completed' and status['task']['topologyGreedyVersion'] == 'topology-greedy-lookahead-v1'
+    assert status['result']['demo_contract_version'] == PREVIOUS          # never rewritten to the current contract
+    body = grounded_v4_api.export(job, 'json')
+    assert body['method_labels']['topology_greedy'] == HISTORICAL_LABEL
+    assert body['method_labels']['greedy'] == 'Myopic Greedy' and body['topology_greedy_version'] == 'topology-greedy-lookahead-v1'
+    md = grounded_v4_api.export(job, 'md').body.decode()
+    assert f'| {HISTORICAL_LABEL} | topology_greedy |' in md
+    csv = grounded_v4_api.export(job, 'csv').body.decode()
+    assert 'topology_greedy_version' in csv.splitlines()[0] and ',metric,topology_greedy,return,' in csv
+    graph = grounded_v4_api.graph(job)
+    assert graph['taskGraph']['provenanceStatus'] != 'GRAPH_PROVENANCE_UNAVAILABLE'
+    assert set(graph['overlays']['removed_by_occupancy']) == METHODS | {'topology_greedy'}
+
+
+def test_a_pre_h8_job_labels_its_greedy_as_the_historical_topology_baseline(tmp_path, monkeypatch):
+    old = {'status': 'complete', 'horizon': 4, 'd_star': 3, 'metrics': {m: {'return': 1.0} for m in ('q', 'dijkstra', 'greedy', 'dp')},
+           'remediation': {}, 'witness': [], 'actions': {}}
+    labels = dict(grounded_v4_api._method_labels(old))
+    assert labels['greedy'] == HISTORICAL_LABEL and labels['q'] == 'Q-learning'
