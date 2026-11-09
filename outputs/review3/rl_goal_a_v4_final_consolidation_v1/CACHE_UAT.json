@@ -1,0 +1,27 @@
+{
+ "contract": "goal-a-v4-demo-fixed-h8-myopic-v1",
+ "note": "Demo2 first run was an uncached cache miss (1 worker). Demo1 and the Demo2 re-run were cache hits (0 worker). No H=4 cache reused (contract-pinned key). Graph-membership module is not in the source digest, so prior-turn training caches stay valid.",
+ "demo1_cache_hit": {
+  "analysis_id": "718000dbda844beb91cbcaed224207c2",
+  "status": "completed  \u00b7 cache hit",
+  "part_of_registered_615": false
+ },
+ "demo2_cache_miss": {
+  "analysis_id": "8927dc65670c43dea02e553370ed7fef",
+  "termination_source": "completed",
+  "elapsed_seconds": 17.23101249994943,
+  "peak_rss_bytes": 77709312,
+  "peak_rss_mib": 74.1,
+  "exit_code": 0,
+  "horizon": 8
+ },
+ "demo2_cache_hit": {
+  "analysis_id": "6ca33f232c5547f8a791f7cff3a98a64",
+  "status": "completed  \u00b7 cache hit",
+  "part_of_registered_615": false
+ },
+ "workers_alive_after": [],
+ "page_writes_demo1": [
+  "POST /api/analysis/grounded-v4"
+ ]
+}

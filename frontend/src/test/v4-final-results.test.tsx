@@ -23,7 +23,8 @@ it('shows all five profiles and every method, numbers only, without win/loss wor
   await waitFor(()=>expect(screen.getByTestId('return-table')).toBeInTheDocument())
   const table=screen.getByTestId('return-table')
   for(const p of ['ACL','KERBEROS','GPO','MIXED','FULL']) expect(within(table).getByText(p)).toBeInTheDocument()
-  for(const m of ['Q','Dijkstra','Greedy','DP']) expect(within(table).getByRole('columnheader',{name:m})).toBeInTheDocument()
+  for(const m of ['Q','Dijkstra','Topology Greedy','DP']) expect(within(table).getByRole('columnheader',{name:m})).toBeInTheDocument()
+  expect(within(table).queryByRole('columnheader',{name:'Greedy'})).toBeNull()   // research 615 Greedy is the historical Topology Greedy
   expect(container.textContent).not.toMatch(VERDICT_WORDS)
   expect(screen.getByTestId('metric-definition').textContent).toMatch(/not a probability/)
 })

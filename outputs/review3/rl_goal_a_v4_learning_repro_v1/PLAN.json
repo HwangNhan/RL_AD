@@ -1,0 +1,814 @@
+{
+ "checkpoint_evaluation": "after training; exact.evaluate on the same task/manifest env; greedy policy min(legal, key=(-Q[a] default 0.0, action_id)) as analysis._analyze_task; checkpoint 0 uses that same tie-break on an empty table; no learning, no trainer RNG",
+ "checkpoints": {
+  "count": 51,
+  "episodes": [
+   0,
+   1000,
+   2000,
+   3000,
+   4000,
+   5000,
+   6000,
+   7000,
+   8000,
+   9000,
+   10000,
+   11000,
+   12000,
+   13000,
+   14000,
+   15000,
+   16000,
+   17000,
+   18000,
+   19000,
+   20000,
+   21000,
+   22000,
+   23000,
+   24000,
+   25000,
+   26000,
+   27000,
+   28000,
+   29000,
+   30000,
+   31000,
+   32000,
+   33000,
+   34000,
+   35000,
+   36000,
+   37000,
+   38000,
+   39000,
+   40000,
+   41000,
+   42000,
+   43000,
+   44000,
+   45000,
+   46000,
+   47000,
+   48000,
+   49000,
+   50000
+  ],
+  "format": "gzip(pickle protocol 4 of the Q-table); sha256(pickle bytes) == q_sha256",
+  "meaning": "state after N completed episodes (incl. reverse replay and epsilon decay of episode N); 0 = empty table before training; 50000 = the table returned by the trainer",
+  "train_blocks": "reward sum / count / successes per block of 1,000 consecutive training episodes"
+ },
+ "comparison_rule": {
+  "metrics": "abs(new - original) <= 1e-09 for every metric of q, dp, dijkstra, greedy",
+  "q_sha256": "exact string equality with the original row",
+  "row": "canonical JSON equality of the whole result row (reported separately)",
+  "states_reported_separately": [
+   "q_sha_match",
+   "metrics_within_tolerance",
+   "row_identical"
+  ],
+  "tolerance_source": "analysis._analyze_task: Q return must not exceed DP by more than 1e-9"
+ },
+ "created_utc": "2026-11-08T04:54:57.455342+00:00",
+ "identity": {
+  "config": "configs/grounded_v2_c5_freeze.yaml",
+  "config_sha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "dataset": "datasets/ad_final_adsynth_v2.jsonl",
+  "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+  "full_plan_sha256": "9ce534c8468e82eefbfd5b2b324a8348bc4b2b9455a0648506607aa6f572f3ae",
+  "model_source_digest": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+  "model_version": "a3-capabilities-v4-goal-a-gpo",
+  "registered_model_source_digest": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+  "sources_sha256": {
+   "configs/grounded_v2_c5_freeze.yaml": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+   "scripts/r3_probes/v4_learning_repro.py": "94f4904393b4e00672854142f6a2a68a417151ef0929f51089425248930a7dcd",
+   "src/rladpath/env/goal_a_v3/training.py": "17aed9715c130fb6c2ee717a48996eb220b63230bb0db9f922f7fc66c12f378b",
+   "src/rladpath/env/goal_a_v4/analysis.py": "b5de2e7cf0ea78eb967dd85d142556189c3eacf9e6ba80489460cee77fd18ec9",
+   "src/rladpath/env/goal_a_v4/research_runner.py": "3157638a985f00f14a7cd82874d075afeb51e5928ee0eb416559c9b26521b43b",
+   "src/rladpath/runtime/event_wrapper.py": "f285c48c1489ee525107bcc6b3bb2453eaaa11dc743a9cac174db826b5b8b4c9",
+   "src/rladpath/runtime/process_tree.py": "a31b08a6ac5d50731b15b3073b2a80d26f21026e64ca7173fa3654b724a03419",
+   "src/rladpath/runtime/supervisor.py": "36b1194db1a503d5b3565a60434fcebf02840c361c945062068ad35599cc24cb",
+   "src/rladpath/training/grounded_telemetry_v2.py": "7be7649b076b855141e3c9318401712eeb5085a5f10142dbfb16967aa85f5f19",
+   "src/rladpath/training/q_trainer_counted.py": "32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd"
+  },
+  "task_plan": "outputs/review3/rl_goal_a_v4_completion_v1/codex_patch/TASK_PLAN_V4.json",
+  "task_plan_sha256": "c6024a4b4a852dab1c13f9786db28aa88a327a3099600f04d7e820b113bf9211"
+ },
+ "label": "Ch\u1ea9n \u0111o\u00e1n h\u1ecdc b\u1ed5 sung \u2014 15 l\u01b0\u1ee3t, kh\u00f4ng thu\u1ed9c b\u1ed9 615 l\u01b0\u1ee3t g\u1ed1c.",
+ "resources": {
+  "ram_guard_bytes": 3221225472,
+  "source": "FULL_PLAN_V4 resources (unchanged); supervisor rladpath.runtime.supervisor.run_supervised",
+  "timeout_seconds": 1800,
+  "workers": 1
+ },
+ "resume_rule": "a run is skipped only if runs/<id>/RUN_DONE.json lists sha256 of every file in runs/<id>/ and they match, with the same plan sha256 and source digests; partial staging folders are moved to quarantine",
+ "runs": [
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1015",
+   "manifest_seed": 20261104,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.7825338280246084,
+     "p_detected": 0.19496957331802675,
+     "p_goal": 0.7422075340601467,
+     "p_stop": 0.06282289262182646,
+     "return": 62.68974091208874,
+     "value": 62.68974091208874
+    },
+    "dp": {
+     "expected_real_actions": 1.916884595884442,
+     "p_detected": 0.16731460095231493,
+     "p_goal": 0.7984891614687211,
+     "p_stop": 0.03419623757896397,
+     "return": 69.56630150337192,
+     "value": 69.56630150337192
+    },
+    "greedy": {
+     "expected_real_actions": 1.8420262357965966,
+     "p_detected": 0.200063790054693,
+     "p_goal": 0.7669902277431706,
+     "p_stop": 0.03294598220213628,
+     "return": 64.85380703578583,
+     "value": 64.85380703578583
+    },
+    "q": {
+     "expected_real_actions": 1.916884595884442,
+     "p_detected": 0.16731460095231493,
+     "p_goal": 0.7984891614687211,
+     "p_stop": 0.03419623757896397,
+     "return": 69.56630150337192,
+     "value": 69.56630150337192
+    }
+   },
+   "original_q_sha256": "9baf93bb833e161bb4c42d3612e8cc5b9b29ef8f4476d194ba9c1d48b71be739",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_0_m20261104_q101.json",
+   "original_row_sha256": "3459fa6c177ddee144eadb04fdcabd228e6e7da1fa1316211a54eb78f63d32e4",
+   "profile": "ACL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task0_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 0
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1015",
+   "manifest_seed": 20261105,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.8932131251653364,
+     "p_detected": 0.12117138644106062,
+     "p_goal": 0.6918616865202009,
+     "p_stop": 0.1869669270387386,
+     "return": 61.234386204801716,
+     "value": 61.234386204801716
+    },
+    "dp": {
+     "expected_real_actions": 2.040804402003382,
+     "p_detected": 0.13289613374811507,
+     "p_goal": 0.7407255851063509,
+     "p_stop": 0.12637828114553407,
+     "return": 65.38694742122597,
+     "value": 65.38694742122597
+    },
+    "greedy": {
+     "expected_real_actions": 2.040804402003382,
+     "p_detected": 0.13289613374811507,
+     "p_goal": 0.7407255851063509,
+     "p_stop": 0.12637828114553407,
+     "return": 65.38694742122597,
+     "value": 65.38694742122597
+    },
+    "q": {
+     "expected_real_actions": 2.1113839782249846,
+     "p_detected": 0.13976397872948645,
+     "p_goal": 0.7361146869323004,
+     "p_stop": 0.12412133433821325,
+     "return": 64.51188577853074,
+     "value": 64.51188577853074
+    }
+   },
+   "original_q_sha256": "937c600fd8156b9af22f74780161963c08da954bff29e5cc899cfdf4f0354e16",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_0_m20261105_q101.json",
+   "original_row_sha256": "42da068dc3fd2fb20ccaafdc94571530b584d8c6b65bef1305376364b8181e8d",
+   "profile": "ACL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task0_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 0
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1015",
+   "manifest_seed": 20261106,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.7923367347766057,
+     "p_detected": 0.10683231754528963,
+     "p_goal": 0.7457040448413301,
+     "p_stop": 0.14746363761338024,
+     "return": 67.43645187209192,
+     "value": 67.43645187209192
+    },
+    "dp": {
+     "expected_real_actions": 2.0457507783239386,
+     "p_detected": 0.12699779143731635,
+     "p_goal": 0.8574416119643191,
+     "p_stop": 0.015560596598364496,
+     "return": 77.34852084624215,
+     "value": 77.34852084624215
+    },
+    "greedy": {
+     "expected_real_actions": 2.0457507783239386,
+     "p_detected": 0.12699779143731635,
+     "p_goal": 0.8574416119643191,
+     "p_stop": 0.015560596598364496,
+     "return": 77.34852084624215,
+     "value": 77.34852084624215
+    },
+    "q": {
+     "expected_real_actions": 2.0457507783239386,
+     "p_detected": 0.12699779143731635,
+     "p_goal": 0.8574416119643191,
+     "p_stop": 0.015560596598364496,
+     "return": 77.34852084624215,
+     "value": 77.34852084624215
+    }
+   },
+   "original_q_sha256": "5975e355852c2bed0bad40cb73ca1b304aa245d01c696435e9ca16c66979458e",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_0_m20261106_q101.json",
+   "original_row_sha256": "abcfca9e56b4c8da71a07a8e2f7a42e1539ebf8ad833035425879d5bf3b94c3e",
+   "profile": "ACL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task0_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 0
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1019",
+   "manifest_seed": 20261104,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 2.645981681135445,
+     "p_detected": 0.18748735057477411,
+     "p_goal": 0.6897365893600118,
+     "p_stop": 0.12277606006521405,
+     "return": 56.95330972612703,
+     "value": 56.95330972612703
+    },
+    "dp": {
+     "expected_real_actions": 2.645981681135445,
+     "p_detected": 0.18748735057477411,
+     "p_goal": 0.6897365893600118,
+     "p_stop": 0.12277606006521405,
+     "return": 56.95330972612703,
+     "value": 56.95330972612703
+    },
+    "greedy": {
+     "expected_real_actions": 2.645981681135445,
+     "p_detected": 0.18748735057477411,
+     "p_goal": 0.6897365893600118,
+     "p_stop": 0.12277606006521405,
+     "return": 56.95330972612703,
+     "value": 56.95330972612703
+    },
+    "q": {
+     "expected_real_actions": 2.645981681135445,
+     "p_detected": 0.18748735057477411,
+     "p_goal": 0.6897365893600118,
+     "p_stop": 0.12277606006521405,
+     "return": 56.95330972612703,
+     "value": 56.95330972612703
+    }
+   },
+   "original_q_sha256": "ab5762b74f0328f80a750b4a3570997064fa61236da2855d198b1c73e5a6cc41",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_10_m20261104_q101.json",
+   "original_row_sha256": "0f0407e586714614d2ef843045a1b18a641687f0cd8b905b6a774214b0513e24",
+   "profile": "KERBEROS_PROFILE",
+   "q_seed": 101,
+   "run_id": "task10_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 10
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1019",
+   "manifest_seed": 20261105,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 2.331982472769442,
+     "p_detected": 0.35411064926769403,
+     "p_goal": 0.3857360900635,
+     "p_stop": 0.26015326066880584,
+     "return": 18.536094070195865,
+     "value": 18.536094070195865
+    },
+    "dp": {
+     "expected_real_actions": 2.331982472769442,
+     "p_detected": 0.35411064926769403,
+     "p_goal": 0.3857360900635,
+     "p_stop": 0.26015326066880584,
+     "return": 18.536094070195865,
+     "value": 18.536094070195865
+    },
+    "greedy": {
+     "expected_real_actions": 2.331982472769442,
+     "p_detected": 0.35411064926769403,
+     "p_goal": 0.3857360900635,
+     "p_stop": 0.26015326066880584,
+     "return": 18.536094070195865,
+     "value": 18.536094070195865
+    },
+    "q": {
+     "expected_real_actions": 2.331982472769442,
+     "p_detected": 0.35411064926769403,
+     "p_goal": 0.3857360900635,
+     "p_stop": 0.26015326066880584,
+     "return": 18.536094070195865,
+     "value": 18.536094070195865
+    }
+   },
+   "original_q_sha256": "86b7885dcebf22ac4b53128ccb21f439a96d5f8b0a45f3419847ac28fbd49dd4",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_10_m20261105_q101.json",
+   "original_row_sha256": "cf64d12df8c7e1f3353eae7ed035b1ec0e1c4c6f4a44c59f64f74e3d2450128c",
+   "profile": "KERBEROS_PROFILE",
+   "q_seed": 101,
+   "run_id": "task10_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 10
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1019",
+   "manifest_seed": 20261106,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 2.684197868923754,
+     "p_detected": 0.307945061456117,
+     "p_goal": 0.6518499276792581,
+     "p_stop": 0.040205010864624836,
+     "return": 47.103541826196206,
+     "value": 47.103541826196206
+    },
+    "dp": {
+     "expected_real_actions": 2.684197868923754,
+     "p_detected": 0.307945061456117,
+     "p_goal": 0.6518499276792581,
+     "p_stop": 0.040205010864624836,
+     "return": 47.103541826196206,
+     "value": 47.103541826196206
+    },
+    "greedy": {
+     "expected_real_actions": 2.684197868923754,
+     "p_detected": 0.307945061456117,
+     "p_goal": 0.6518499276792581,
+     "p_stop": 0.040205010864624836,
+     "return": 47.103541826196206,
+     "value": 47.103541826196206
+    },
+    "q": {
+     "expected_real_actions": 2.684197868923754,
+     "p_detected": 0.307945061456117,
+     "p_goal": 0.6518499276792581,
+     "p_stop": 0.040205010864624836,
+     "return": 47.103541826196206,
+     "value": 47.103541826196206
+    }
+   },
+   "original_q_sha256": "8658fcd79719ec3b97a1d08bddede33c18676fa12e4248faf0b8badd6751ac1a",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_10_m20261106_q101.json",
+   "original_row_sha256": "904b70086b782fe5cddc5324ee574b7626c0411a3082127a95354e304aea6201",
+   "profile": "KERBEROS_PROFILE",
+   "q_seed": 101,
+   "run_id": "task10_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 10
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1014",
+   "manifest_seed": 20261104,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 3.426010177656463,
+     "p_detected": 0.35958339759783253,
+     "p_goal": 0.2604266550988267,
+     "p_stop": 0.37998994730334085,
+     "return": 4.637485452334579,
+     "value": 4.637485452334579
+    },
+    "dp": {
+     "expected_real_actions": 3.426010177656463,
+     "p_detected": 0.35958339759783253,
+     "p_goal": 0.2604266550988267,
+     "p_stop": 0.37998994730334085,
+     "return": 4.637485452334579,
+     "value": 4.637485452334579
+    },
+    "greedy": {
+     "expected_real_actions": 3.426010177656463,
+     "p_detected": 0.35958339759783253,
+     "p_goal": 0.2604266550988267,
+     "p_stop": 0.37998994730334085,
+     "return": 4.637485452334579,
+     "value": 4.637485452334579
+    },
+    "q": {
+     "expected_real_actions": 0.0,
+     "p_detected": 0.0,
+     "p_goal": 0.0,
+     "p_stop": 1.0,
+     "return": 0.0,
+     "value": 0.0
+    }
+   },
+   "original_q_sha256": "3d84e102fcac70f834563d3c124be88b4f36ffaa03d7c4e62f5f21f01d1a9c5b",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_20_m20261104_q101.json",
+   "original_row_sha256": "642b1050183dac77baae13f6d32bf0db991746e7b5bab9f4bad3bb20b3897086",
+   "profile": "GPO_PROFILE",
+   "q_seed": 101,
+   "run_id": "task20_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 20
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1014",
+   "manifest_seed": 20261105,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 3.776475189694633,
+     "p_detected": 0.3197607055064493,
+     "p_goal": 0.17683791903885995,
+     "p_stop": 0.5034013754546908,
+     "return": -2.0807185611311008,
+     "value": -2.0807185611311008
+    },
+    "dp": {
+     "expected_real_actions": 0.0,
+     "p_detected": 0.0,
+     "p_goal": 0.0,
+     "p_stop": 1.0,
+     "return": 0.0,
+     "value": 0.0
+    },
+    "greedy": {
+     "expected_real_actions": 3.776475189694633,
+     "p_detected": 0.3197607055064493,
+     "p_goal": 0.17683791903885995,
+     "p_stop": 0.5034013754546908,
+     "return": -2.0807185611311008,
+     "value": -2.0807185611311008
+    },
+    "q": {
+     "expected_real_actions": 0.0,
+     "p_detected": 0.0,
+     "p_goal": 0.0,
+     "p_stop": 1.0,
+     "return": 0.0,
+     "value": 0.0
+    }
+   },
+   "original_q_sha256": "ee11bc63fdba052117c32017f8e0a5b6d8b8a66c753cb12b3e0a029983584383",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_20_m20261105_q101.json",
+   "original_row_sha256": "115d2580ee3729edc74ff7c88de0a5f04f42d1a9f52f9d7dfb5c07578012d14d",
+   "profile": "GPO_PROFILE",
+   "q_seed": 101,
+   "run_id": "task20_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 20
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1014",
+   "manifest_seed": 20261106,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 3.7771422166862707,
+     "p_detected": 0.365195094568537,
+     "p_goal": 0.316485469618515,
+     "p_stop": 0.3183194358129478,
+     "return": 9.611650016738388,
+     "value": 9.611650016738388
+    },
+    "dp": {
+     "expected_real_actions": 3.7771422166862707,
+     "p_detected": 0.365195094568537,
+     "p_goal": 0.316485469618515,
+     "p_stop": 0.3183194358129478,
+     "return": 9.611650016738388,
+     "value": 9.611650016738388
+    },
+    "greedy": {
+     "expected_real_actions": 3.7771422166862707,
+     "p_detected": 0.365195094568537,
+     "p_goal": 0.316485469618515,
+     "p_stop": 0.3183194358129478,
+     "return": 9.611650016738388,
+     "value": 9.611650016738388
+    },
+    "q": {
+     "expected_real_actions": 4.188322930005257,
+     "p_detected": 0.3816626098815211,
+     "p_goal": 0.30086773345313433,
+     "p_stop": 0.31746965666534444,
+     "return": 6.815319921232118,
+     "value": 6.815319921232118
+    }
+   },
+   "original_q_sha256": "81f3ba22972c607bc9ab8b0a33fa5984b34ceab6a921227ac2aab9dcb3f1c14f",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_20_m20261106_q101.json",
+   "original_row_sha256": "66f0ae03a7b73bb6a73445a4b924cfe6bab9c1a7a546eab1175a0bc263a86749",
+   "profile": "GPO_PROFILE",
+   "q_seed": 101,
+   "run_id": "task20_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 20
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+   "manifest_seed": 20261104,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.9097811546759287,
+     "p_detected": 0.01532194721930363,
+     "p_goal": 0.8628974277712368,
+     "p_stop": 0.12178062500945953,
+     "return": 83.61386426148256,
+     "value": 83.61386426148256
+    },
+    "dp": {
+     "expected_real_actions": 2.2168793303743093,
+     "p_detected": 0.04642778185129943,
+     "p_goal": 0.9416668953168907,
+     "p_stop": 0.011724320526575212,
+     "return": 89.6284211087498,
+     "value": 89.6284211087498
+    },
+    "greedy": {
+     "expected_real_actions": 2.213596732388249,
+     "p_detected": 0.04670498794834287,
+     "p_goal": 0.9413891584106787,
+     "p_stop": 0.011724320526575212,
+     "return": 89.59006971126249,
+     "value": 89.59006971126249
+    },
+    "q": {
+     "expected_real_actions": 2.224089813446412,
+     "p_detected": 0.044625941188801005,
+     "p_goal": 0.9331671809796162,
+     "p_stop": 0.022200812361355276,
+     "return": 88.86133122507515,
+     "value": 88.86133122507515
+    }
+   },
+   "original_q_sha256": "2bb21b33ab6d787f837b449d348c7020444fcabb9a0a6a6a83953262a282a4a8",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_30_m20261104_q101.json",
+   "original_row_sha256": "d6af1f903925d5ec2256fa3430a47826615b76f3aa97a8ecb7962f5b52bbc03e",
+   "profile": "MIXED_PROFILE",
+   "q_seed": 101,
+   "run_id": "task30_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 30
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+   "manifest_seed": 20261105,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.8245256752631884,
+     "p_detected": 0.2016745155256747,
+     "p_goal": 0.6386580181087281,
+     "p_stop": 0.15966746636559728,
+     "return": 51.95755035932589,
+     "value": 51.95755035932589
+    },
+    "dp": {
+     "expected_real_actions": 2.0933841619303974,
+     "p_detected": 0.2391487403119295,
+     "p_goal": 0.7418442699917551,
+     "p_stop": 0.019005837540406325,
+     "return": 60.13360582164866,
+     "value": 60.13360582164866
+    },
+    "greedy": {
+     "expected_real_actions": 2.1291435532909317,
+     "p_detected": 0.2439722036002417,
+     "p_goal": 0.7433778079571589,
+     "p_stop": 0.012278012380850915,
+     "return": 60.01002706241289,
+     "value": 60.01002706241289
+    },
+    "q": {
+     "expected_real_actions": 2.2421264300879415,
+     "p_detected": 0.24788091713619115,
+     "p_goal": 0.7324771772204854,
+     "p_stop": 0.019626876468058798,
+     "return": 58.61154543515106,
+     "value": 58.61154543515106
+    }
+   },
+   "original_q_sha256": "fe0f809fbf82b9affa9d2a6d8779e1433ec51659901c84dc500b7f162984a235",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_30_m20261105_q101.json",
+   "original_row_sha256": "bac84a1fab6affdcaf696beabea82404f51eb4e1a4e10af2a15d56ce3c4107c1",
+   "profile": "MIXED_PROFILE",
+   "q_seed": 101,
+   "run_id": "task30_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 30
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+   "manifest_seed": 20261106,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.8630378353463102,
+     "p_detected": 0.07860034865354942,
+     "p_goal": 0.8122440578882161,
+     "p_stop": 0.10915559345823457,
+     "return": 75.4313505207978,
+     "value": 75.4313505207978
+    },
+    "dp": {
+     "expected_real_actions": 2.1528873504168344,
+     "p_detected": 0.11912333744002193,
+     "p_goal": 0.874081794541166,
+     "p_stop": 0.0065311166472427,
+     "return": 79.29912523169865,
+     "value": 79.29912523169865
+    },
+    "greedy": {
+     "expected_real_actions": 2.1528873504168344,
+     "p_detected": 0.11912337757967212,
+     "p_goal": 0.8740817643974151,
+     "p_stop": 0.0065311166472427,
+     "return": 79.29912021034106,
+     "value": 79.29912021034106
+    },
+    "q": {
+     "expected_real_actions": 2.183410616735321,
+     "p_detected": 0.1191670449650147,
+     "p_goal": 0.8630475322785235,
+     "p_stop": 0.017785422756461777,
+     "return": 78.16299036286628,
+     "value": 78.16299036286628
+    }
+   },
+   "original_q_sha256": "e55816fa09b3893ec849e09003404de5dc6908bb67f81c1303f1d73645f23a15",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_30_m20261106_q101.json",
+   "original_row_sha256": "0757c5ae1f6e71f9573e9b643511f43ee023c17ef945d84d6582dbd8578eb20f",
+   "profile": "MIXED_PROFILE",
+   "q_seed": 101,
+   "run_id": "task30_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 30
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+   "manifest_seed": 20261104,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.8402616478291447,
+     "p_detected": 0.16712386373396262,
+     "p_goal": 0.7341644016435577,
+     "p_stop": 0.09871173462247954,
+     "return": 63.21998532982851,
+     "value": 63.21998532982851
+    },
+    "dp": {
+     "expected_real_actions": 1.9438754306559878,
+     "p_detected": 0.15664263603100922,
+     "p_goal": 0.8399575310004259,
+     "p_stop": 0.0033568791322464734,
+     "return": 74.21974586783614,
+     "value": 74.21974586783614
+    },
+    "greedy": {
+     "expected_real_actions": 1.9860153925343704,
+     "p_detected": 0.1742316494884193,
+     "p_goal": 0.8223685542542506,
+     "p_stop": 0.0033568791322464734,
+     "return": 71.53925755846973,
+     "value": 71.53925755846973
+    },
+    "q": {
+     "expected_real_actions": 1.9436860176519737,
+     "p_detected": 0.15764658790161,
+     "p_goal": 0.8345232852757287,
+     "p_stop": 0.007830126822661166,
+     "return": 73.6263131148404,
+     "value": 73.6263131148404
+    }
+   },
+   "original_q_sha256": "45f5152446383906fc96088bd57a2c9792bc091d227ed7ee185cd2e1afc4d9ea",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_40_m20261104_q101.json",
+   "original_row_sha256": "f70bc055922e7e9f23b067e97d0f70c04582f07163f76d83ae39627d717e5823",
+   "profile": "FULL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task40_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 40
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+   "manifest_seed": 20261105,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.932165004897505,
+     "p_detected": 0.12668878279100865,
+     "p_goal": 0.6369406495385491,
+     "p_stop": 0.23637056767044234,
+     "return": 55.42746080940698,
+     "value": 55.42746080940698
+    },
+    "dp": {
+     "expected_real_actions": 2.2559817168326175,
+     "p_detected": 0.142556150427318,
+     "p_goal": 0.8449292838594485,
+     "p_stop": 0.012406615730081675,
+     "return": 75.10913914774633,
+     "value": 75.10913914774633
+    },
+    "greedy": {
+     "expected_real_actions": 2.3252129775763692,
+     "p_detected": 0.17228848370748373,
+     "p_goal": 0.8149737487639358,
+     "p_stop": 0.012406615730081675,
+     "return": 70.55773771344303,
+     "value": 70.55773771344303
+    },
+    "q": {
+     "expected_real_actions": 2.3760736003820115,
+     "p_detected": 0.142873767447635,
+     "p_goal": 0.8372370786909568,
+     "p_stop": 0.019364507282799308,
+     "return": 74.20394589633192,
+     "value": 74.20394589633192
+    }
+   },
+   "original_q_sha256": "be27b7be7d39ebbdfa2bab8142f9c7a1833e7a954668f2241ccda1299b6fb65b",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_40_m20261105_q101.json",
+   "original_row_sha256": "ab6c7dbfadb31bbfee498415ddd2308024d718487ee15a0d18ccc3ef3a662d39",
+   "profile": "FULL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task40_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 40
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+   "manifest_seed": 20261106,
+   "original_metrics": {
+    "dijkstra": {
+     "expected_real_actions": 1.8147725917935262,
+     "p_detected": 0.24003854105742028,
+     "p_goal": 0.6117143859453876,
+     "p_stop": 0.14824707299719206,
+     "return": 47.35473894987423,
+     "value": 47.35473894987423
+    },
+    "dp": {
+     "expected_real_actions": 1.9755636162083028,
+     "p_detected": 0.1903054464247496,
+     "p_goal": 0.8069802846747162,
+     "p_stop": 0.0026632777606315217,
+     "return": 69.20719253002584,
+     "value": 69.20719253002584
+    },
+    "greedy": {
+     "expected_real_actions": 2.0610161809114405,
+     "p_detected": 0.2642059764968938,
+     "p_goal": 0.7330225415961156,
+     "p_stop": 0.0026632777606315217,
+     "return": 58.03093915385544,
+     "value": 58.03093915385544
+    },
+    "q": {
+     "expected_real_actions": 2.0175752084318064,
+     "p_detected": 0.18961207744961506,
+     "p_goal": 0.8017575458980575,
+     "p_stop": 0.008628074035556467,
+     "return": 68.67757550889317,
+     "value": 68.67757550889317
+    }
+   },
+   "original_q_sha256": "62d008faf43b0658464c56473aae99835370249cb54899088d712e1260bbbf7d",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_40_m20261106_q101.json",
+   "original_row_sha256": "fa654c837fd43b21b27c38a939cf711d9ac437a8c3795ad5cb3544c0d40ac281",
+   "profile": "FULL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task40_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 40
+  }
+ ],
+ "sample_check": {
+  "manifests_per_task": 3,
+  "profiles": 5,
+  "q_seeds": 1,
+  "runs": 15
+ },
+ "sample_rule": "per profile (ACL, KERBEROS, GPO, MIXED, FULL): smallest task_index of that profile in TASK_PLAN_V4; all 3 registered manifest seeds; the smallest official Q seed. Not chosen by any result.",
+ "schema": "goal-a-v4-learning-repro-plan-v1",
+ "status_statement": "Supplementary check planned AFTER the 615 registered results existed. Not a pre-registration; its 15 runs are not added to the 615.",
+ "stop_rule": "if the FIRST run does not match the original Q SHA, stop all runs and investigate; no seed/task change",
+ "training": {
+  "episodes": 50000,
+  "horizon": 8,
+  "hyper_parameters": "configs/grounded_v2_c5_freeze.yaml hyper_parameters (unchanged)",
+  "trainer": "q_trainer_counted.train_counted c5_shared"
+ }
+}

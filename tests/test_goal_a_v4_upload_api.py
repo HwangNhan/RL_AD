@@ -294,7 +294,8 @@ def test_completed_cache_history_and_exports_survive_process_state_reset(tmp_pat
     monkeypatch.setattr(grounded_v4_api,'_WORKERS',{})
     config_sha=hashlib.sha256((CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml').read_bytes()).hexdigest()
     key=grounded_v4_api.make_cache_identity(dataset_sha256='a'*64,entry=S['entry'],target=S['target'],config_sha256=config_sha,source_sha256='b'*64)
-    cached={'cache_key':key,'status':'complete','witness':['edge'],'actions':{'edge':{'id':'edge','type':'ADD_MEMBER','source':'u','target':'g','capability':'AddMember'}}}
+    # a cache entry of the current demo contract (fixed H=8); entries without it fail closed (test_goal_a_v4_demo_fixed_h8)
+    cached={'cache_key':key,'status':'complete','horizon':8,'demo_contract_version':grounded_v4_api.DEMO_CONTRACT_VERSION,'witness':['edge'],'actions':{'edge':{'id':'edge','type':'ADD_MEMBER','source':'u','target':'g','capability':'AddMember'}}}
     folder=tmp_path/'cache'/key
     grounded_v4_api._write_json(folder/'result.json',cached)
     grounded_v4_api._write_json(folder/'result.sha256.json',{'sha256':grounded_v4_api._object_digest(cached)})

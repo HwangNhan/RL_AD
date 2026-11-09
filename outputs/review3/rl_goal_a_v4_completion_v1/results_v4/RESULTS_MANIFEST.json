@@ -1,0 +1,35 @@
+{
+ "a3_used": false,
+ "config_sha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+ "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+ "decisions_by_profile": {
+  "ACL_PROFILE": "Q_ADVANTAGE_CONFIRMED",
+  "FULL_PROFILE": "Q_ADVANTAGE_CONFIRMED",
+  "GPO_PROFILE": "RULE_NOT_MET(p>=0.05)",
+  "KERBEROS_PROFILE": "BASELINE_ADVANTAGE_CONFIRMED",
+  "MIXED_PROFILE": "Q_ADVANTAGE_CONFIRMED"
+ },
+ "files": {
+  "CHOKE_RESULTS_V4.csv": "3c5c54fca0ce76fdde31b0b982a3f15ba9251f0c2c9e0b5745ab23d15b03c03b",
+  "FINAL_METRICS_V4.csv": "04af95ce87e025efeabcd3cc7ee22d800bb744f6ac9f68ff542817d02a090ded",
+  "FULL_COMPARISON_V4.csv": "d21e9bc9830fe554390b7c741653c77cec89645db89b56d61e3029f614a86ab3",
+  "REMEDIATION_RESULTS_V4.csv": "4d6a7127e85493bb78ced4ec03e456ed00e5ad10743a904a310d690746b43058",
+  "REPRODUCIBILITY_V4.json": "9bac015837d00aa33fcaec037d0c4779de6769998a8a752fa28e2dd80a9c25e9",
+  "STATISTICAL_TESTS_V4.csv": "33df10e10b251c7a54ac8f0c1af60561ced5a0359cd39c510fc31815b0772278",
+  "TASK_RESULTS_V4.csv": "e74f98f99f925b6df53fa7b239700ccf9a52a70de31913700018aef170ea3417",
+  "TRAINING_HISTORY_V4.csv": "d74dc6cdff386ee599e928fed862df00b9e36a569babb4fdab44e251f9b5a6a6"
+ },
+ "invariants": {
+  "duplicates": 0,
+  "nan_inf": 0,
+  "no_replay": 0,
+  "q_over_dp": 0,
+  "stop_as_edge": 0
+ },
+ "model_sha256": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+ "plan_sha256": "c6024a4b4a852dab1c13f9786db28aa88a327a3099600f04d7e820b113bf9211",
+ "runs": 615,
+ "schema": "goal-a-v4-results-manifest-v1",
+ "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+ "value_equivalence_claimed": false
+}

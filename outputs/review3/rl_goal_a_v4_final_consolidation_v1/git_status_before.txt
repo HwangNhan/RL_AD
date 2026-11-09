@@ -1,0 +1,21 @@
+ M frontend/src/components/grounded-v4/V4ResultTabs.tsx
+ M frontend/src/components/research-v4-descriptive.tsx
+ M frontend/src/components/research-v4-sections.tsx
+ M frontend/src/pages/GroundedV4Page.tsx
+ M frontend/src/pages/PresentationV4Page.tsx
+ M frontend/src/pages/V4ReportsPage.tsx
+ M frontend/src/services/grounded-v4-demo.ts
+ M frontend/src/services/rl-final-v4.ts
+ M frontend/src/test/v4-final-results.test.tsx
+ M scripts/run_rl_goal_a_v4_ops_release_tests.py
+ M src/rladpath/api/grounded_v4_api.py
+ M src/rladpath/api/grounded_v4_jobs.py
+ M src/rladpath/api/grounded_v4_worker.py
+ M tests/test_goal_a_v4_monitor_failure.py
+ M tests/test_goal_a_v4_upload_api.py
+ M tests/test_goal_a_v4_worker.py
+?? frontend/src/services/v4-demo-methods.ts
+?? frontend/src/test/v4-demo-fixed-h8.test.tsx
+?? src/rladpath/api/grounded_v4_demo_analysis.py
+?? tests/goal_a_v4_demo_fixtures.py
+?? tests/test_goal_a_v4_demo_fixed_h8.py

@@ -1,0 +1,13 @@
+{
+ "episodes_per_run": 50000,
+ "episodes_total": 30750000,
+ "learning_curve_available": false,
+ "learning_curve_note": "rows store only final Q SHA and termination totals; no per-episode checkpoints were saved",
+ "runs_complete": 615,
+ "termination_totals": {
+  "dead_end": 0,
+  "goal": 7267657,
+  "horizon": 8956,
+  "terminal_failure": 23473387
+ }
+}

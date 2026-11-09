@@ -10,7 +10,7 @@ def test_worker_keeps_no_path_as_valid_status(tmp_path,monkeypatch):
     dataset.write_text(json.dumps({'datasetSha256':'a'*64,'loadedSha256':_object_digest(loaded),'loaded':loaded}))
     request={'dataset_id':'a'*64,'dataset_path':str(dataset),'entry':'u','target':'g','cache_key':'b'*64}
     monkeypatch.setattr(grounded_v4_worker,'facts_from_sharphound',lambda data:object())
-    monkeypatch.setattr(grounded_v4_worker,'analyze',lambda *a,**k:{'status':'no_path_within_horizon','task':{'horizon_limit':8}})
+    monkeypatch.setattr(grounded_v4_worker,'analyze_demo',lambda *a,**k:{'status':'no_path_within_horizon','task':{'horizon_limit':8}})
     result=grounded_v4_worker.execute(request,tmp_path)
     assert result['status']=='no_path_within_horizon'
     assert json.loads((tmp_path/'result.json').read_text())['status']=='no_path_within_horizon'
@@ -21,7 +21,7 @@ def test_worker_rejects_changed_config_before_analysis(tmp_path,monkeypatch):
     loaded={'users':[]}; dataset=tmp_path/'dataset.json'
     dataset.write_text(json.dumps({'datasetSha256':'a'*64,'loadedSha256':_object_digest(loaded),'loaded':loaded}))
     request={'dataset_id':'a'*64,'dataset_path':str(dataset),'entry':'u','target':'g','cache_key':'b'*64,'config_sha256':'0'*64}
-    monkeypatch.setattr(grounded_v4_worker,'analyze',lambda *a,**k:pytest.fail('analysis must not run'))
+    monkeypatch.setattr(grounded_v4_worker,'analyze_demo',lambda *a,**k:pytest.fail('analysis must not run'))
     with pytest.raises(ValueError,match='config'):grounded_v4_worker.execute(request,tmp_path)
 
 

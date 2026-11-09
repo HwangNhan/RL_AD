@@ -7,8 +7,8 @@ import sys
 import traceback
 
 import yaml
-from rladpath.env.goal_a_v4.analysis import analyze
 from rladpath.env.goal_a_v4.facts import facts_from_sharphound
+from .grounded_v4_demo_analysis import analyze_demo
 from .grounded_v4_sharphound_policy import tolerate_dangling_base_containment
 from rladpath.paths import CODE_ROOT
 from .grounded_v4_api import _object_digest, _write_json, _source_digest
@@ -34,8 +34,9 @@ def execute(request, directory):
     def progress(stage):_write_json(directory/'progress.json',{'stage':stage})
     progress('parsing')
     facts,topology_warnings=_facts(data['loaded'])
-    result=analyze(facts,request['entry'],request['target'],manifest_seed=20261104,q_seed=1,
-                   hp=config['hyper_parameters'],episodes=config['episodes'],cap=8,progress=progress)
+    # Demo contract goal-a-v4-demo-fixed-h8-myopic-v1: fixed H=8 (no d*+1), FULL_PROFILE, MyopicGreedyV1 + TopologyGreedy.
+    result=analyze_demo(facts,request['entry'],request['target'],dataset_sha256=request['dataset_id'],manifest_seed=20261104,
+                        q_seed=1,hp=config['hyper_parameters'],episodes=config['episodes'],progress=progress)
     result.update(datasetSha256=request['dataset_id'],datasetSource='user_upload',cache_key=request['cache_key'],
                   topology_warnings=topology_warnings)
     _write_json(directory/'result.json',result)

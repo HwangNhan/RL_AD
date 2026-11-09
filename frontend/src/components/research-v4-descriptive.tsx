@@ -27,7 +27,7 @@ export function DescriptiveSection({d}:{d:FinalResultsV4}){
     <div className="overflow-x-auto">
       <table className="min-w-full text-sm border-collapse" data-testid="descriptive-diff-table">
         <thead><tr className="border-b">
-          {['Profile','Q − Dijkstra (Return)','Tasks +/0/−','Q − Greedy (Return)','Tasks +/0/−'].map((h,index)=><th key={`${h}-${index}`} className={th}>{h}</th>)}
+          {['Profile','Q − Dijkstra (Return)','Tasks +/0/−','Q − Topology Greedy (Return)','Tasks +/0/−'].map((h,index)=><th key={`${h}-${index}`} className={th}>{h}</th>)}
         </tr></thead>
         <tbody>{profiles.map(p=>{const x=t.profiles[p].differences;return <tr key={p} className="border-b" data-profile={p}>
           <td className="py-1 pr-3 font-medium">{profileName(p)}</td>

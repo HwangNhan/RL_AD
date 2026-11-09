@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {Download,FileText,RefreshCw} from 'lucide-react'
+import {demoMethods} from '@/services/v4-demo-methods'
 
 /** Reports for the Goal A v4 workflow: one downloadable report per completed analysis, plus a summary of the selected one. */
 type Row={analysisId:string;status:string;cache?:string;task?:{datasetSha256?:string;sourceZipName?:string;entry?:string;entryName?:string;
@@ -8,14 +9,12 @@ type Row={analysisId:string;status:string;cache?:string;task?:{datasetSha256?:st
 type Metrics={return:number;p_goal:number;p_detected:number;expected_real_actions:number}
 type Edge={type:string;source:string;target:string;capability:string}
 type Remediation={removed:string[];delta_V:number;delta_P_goal:number;delta_P_detected?:number;bounded_reachable?:boolean}
-type Result={status:string;d_star?:number;horizon?:number;episodes?:number;q_sha256?:string;actions?:Record<string,Edge>;
+type Result={status:string;demo_contract_version?:string;d_star?:number;horizon?:number;episodes?:number;q_sha256?:string;actions?:Record<string,Edge>;
   metrics?:Record<string,Metrics>;remediation?:Record<string,Remediation>}
 type Detail={analysisId:string;status:string;result?:Result}
 type Graph={nodes:{id:string;name:string}[]}
 
 const api='/api/analysis/grounded-v4'
-const METHODS=['q','dijkstra','greedy','dp'] as const
-const LABEL:Record<string,string>={q:'Q-learning',dijkstra:'Dijkstra',greedy:'Greedy',dp:'DP (optimal reference)'}
 const num=(v?:number|null,d=4)=>v===undefined||v===null?'—':v.toLocaleString('en-US',{maximumFractionDigits:d})
 const when=(v?:string)=>{if(!v)return '—';const t=new Date(v);return Number.isNaN(t.getTime())?v:t.toLocaleString('en-US')}
 const short=(v?:string)=>v?v.slice(0,12)+'…':'—'
@@ -93,14 +92,14 @@ export default function V4ReportsPage(){
           <div><small>Q-table SHA-256</small><strong title={result.q_sha256}>{short(result.q_sha256)}</strong></div></div>
         <div><h3 className="font-semibold">1. Attacker Outcome per Method</h3>
           <div className="overflow-x-auto"><table className="text-sm" aria-label="Method comparison"><thead><tr><th className="text-left pr-3">Method</th><th className="pr-3">Expected Return</th><th className="pr-3">P(goal)</th><th className="pr-3">P(detected)</th><th>Expected Actions</th></tr></thead>
-            <tbody>{METHODS.map(m=>{const x=result.metrics?.[m];return <tr key={m}><th className="text-left pr-3">{LABEL[m]}</th><td className="pr-3">{num(x?.return)}</td><td className="pr-3">{num(x?.p_goal)}</td><td className="pr-3">{num(x?.p_detected)}</td><td>{num(x?.expected_real_actions,3)}</td></tr>})}</tbody></table></div></div>
+            <tbody>{demoMethods(result.demo_contract_version).map(({key:m,label})=>{const x=result.metrics?.[m];return <tr key={m}><th className="text-left pr-3">{label}</th><td className="pr-3">{num(x?.return)}</td><td className="pr-3">{num(x?.p_goal)}</td><td className="pr-3">{num(x?.p_detected)}</td><td>{num(x?.expected_real_actions,3)}</td></tr>})}</tbody></table></div></div>
         <div><h3 className="font-semibold">2. Proposed Choke Points (Q-learning)</h3>
           <p className="text-sm text-neutral">The edges the Q-learning policy uses most. Blocking them is the remediation proposal.</p>
           <ol className="text-sm list-decimal pl-5">{(result.remediation?.q?.removed??[]).map(id=>{const e=result.actions?.[id]
             return <li key={id}>{e?`${e.type}: ${name(e.source)} → ${name(e.target)} (${e.capability})`:id}</li>})}</ol></div>
         <div><h3 className="font-semibold">3. Effect of Blocking (re-solved with DP)</h3>
           <div className="overflow-x-auto"><table className="text-sm" aria-label="Remediation effect"><thead><tr><th className="text-left pr-3">Proposal From</th><th className="pr-3">ΔV</th><th className="pr-3">ΔP(goal)</th><th className="pr-3">ΔP(detected)</th><th>Target Still Reachable</th></tr></thead>
-            <tbody>{METHODS.filter(m=>result.remediation?.[m]).map(m=>{const r=result.remediation![m];return <tr key={m}><th className="text-left pr-3">{LABEL[m]}</th><td className="pr-3">{num(r.delta_V)}</td><td className="pr-3">{num(r.delta_P_goal)}</td><td className="pr-3">{num(r.delta_P_detected)}</td><td>{r.bounded_reachable===undefined?'—':r.bounded_reachable?'Yes':'No'}</td></tr>})}</tbody></table></div></div>
+            <tbody>{demoMethods(result.demo_contract_version).filter(({key})=>result.remediation?.[key]).map(({key:m,label})=>{const r=result.remediation![m];return <tr key={m}><th className="text-left pr-3">{label}</th><td className="pr-3">{num(r.delta_V)}</td><td className="pr-3">{num(r.delta_P_goal)}</td><td className="pr-3">{num(r.delta_P_detected)}</td><td>{r.bounded_reachable===undefined?'—':r.bounded_reachable?'Yes':'No'}</td></tr>})}</tbody></table></div></div>
         <Link className="secondary-button" to={`/data/${encodeURIComponent(row.analysisId)}`}>Open Full Analysis with Graph</Link>
       </>}
     </section>}

@@ -9,7 +9,7 @@ type Slide={title:string;body:ReactNode}
 function descriptiveSlide(d:FinalResultsV4):Slide{
   const t=d.descriptiveTable
   const profiles=PROFILE_ORDER.filter(p=>t?.profiles[p])
-  return {title:'Descriptive Statistics by Task',body:t?<><div className="scroll"><table><thead><tr><th>Profile</th><th>Tasks/Jobs/Runs</th>{METHODS.map(m=><th key={m}>{METHOD_LABEL[m]} Mean [min, max]</th>)}<th>Q − Dijkstra +/0/−</th><th>Q − Greedy +/0/−</th></tr></thead>
+  return {title:'Descriptive Statistics by Task',body:t?<><div className="scroll"><table><thead><tr><th>Profile</th><th>Tasks/Jobs/Runs</th>{METHODS.map(m=><th key={m}>{METHOD_LABEL[m]} Mean [min, max]</th>)}<th>Q − Dijkstra +/0/−</th><th>Q − Topology Greedy +/0/−</th></tr></thead>
     <tbody>{profiles.map(p=>{const b=t.profiles[p],x=b.differences;return <tr key={p}><td>{profileName(p)}</td><td>{b.n_tasks}/{b.n_jobs}/{b.n_runs}</td>
       {METHODS.map(m=><td key={m}>{fmt(b.return[m].mean)} [{fmt(b.return[m].min)}, {fmt(b.return[m].max)}]</td>)}
       <td>{x.q_minus_dijkstra.tasks_positive}/{x.q_minus_dijkstra.tasks_zero}/{x.q_minus_dijkstra.tasks_negative}</td>

@@ -114,15 +114,75 @@ def test_bad_export_format_and_unknown_job(store):
     assert e.value.status_code == 404
 
 
-def test_cache_hit_does_not_spawn_trainer(store):
-    root, job_id, request = store
-    if not (root / 'cache' / request['cache_key']).is_dir():
-        pytest.skip('cached result for this job not present')
-    expected = api.make_cache_identity(dataset_sha256=request['dataset_id'], entry=request['entry'], target=request['target'],
-                                       config_sha256=request['config_sha256'], source_sha256=api._source_digest())
-    if expected != request['cache_key']:
-        pytest.skip('stored cache key belongs to a different source digest')
-    response = api.start_job(api.StartRequest(datasetId=request['dataset_id'], entry=request['entry'], target=request['target']))
+def test_cache_hit_does_not_spawn_trainer(tmp_path, monkeypatch):
+    # Deterministic: a current-contract cache entry under the computed identity is served without a worker. No real
+    # store job is used, so this never skips on a source-digest mismatch.
+    import hashlib
+    from rladpath.paths import CODE_ROOT
+    from test_goal_a_v4_gpo import S, make_base
+    monkeypatch.setattr(api, '_store_root', lambda: tmp_path)
+    monkeypatch.setattr(api, '_read_dataset', lambda dataset: {'loaded': {}})
+    monkeypatch.setattr(api, 'facts_from_sharphound', lambda loaded: make_base().gpo_facts)
+    monkeypatch.setattr(api, '_source_digest', lambda: 'b' * 64)
+    monkeypatch.setattr(api, '_WORKERS', {})
+    monkeypatch.setattr(api, '_spawn_worker', lambda directory: pytest.fail('cache hit must not spawn a trainer'))
+    config_sha = hashlib.sha256((CODE_ROOT / 'configs/grounded_v2_c5_freeze.yaml').read_bytes()).hexdigest()
+    key = api.make_cache_identity(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'], config_sha256=config_sha, source_sha256='b' * 64)
+    cached = {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': api.DEMO_CONTRACT_VERSION, 'witness': []}
+    api._write_json(tmp_path / 'cache' / key / 'result.json', cached)
+    api._write_json(tmp_path / 'cache' / key / 'result.sha256.json', {'sha256': api._object_digest(cached)})
+    response = api.start_job(api.StartRequest(datasetId='a' * 64, entry=S['entry'], target=S['target']))
     assert response['cache'] == 'hit' and response['status'] == 'completed'
-    new_dir = root / 'jobs' / response['analysisId']
+    new_dir = tmp_path / 'jobs' / response['analysisId']
     assert not (new_dir / 'worker.json').exists() and not (new_dir / 'stdout.log').exists()
+
+
+def _det_graph_store(tmp_path, monkeypatch, facts, entry, target):
+    """A deterministic demo store: one completed job over a monkeypatched synthetic snapshot, no training."""
+    from rladpath.env.goal_a_v4.mdp import build_task
+    monkeypatch.setattr(api, '_store_root', lambda: tmp_path)
+    monkeypatch.setattr(api, '_read_dataset', lambda dataset: {'loaded': {'synthetic': True}})
+    monkeypatch.setattr(api, '_facts', lambda loaded: (facts, []))
+    api._dataset_labels.cache_clear()
+    task = build_task(facts, entry, target, 7)
+    assert task['status'] == 'valid'
+    m = {'return': 1.0, 'p_goal': 0.5, 'p_detected': 0.1, 'expected_real_actions': float(task['d_star'])}
+    result = {'status': 'complete', 'horizon': 8, 'd_star': task['d_star'], 'model_version': 'a3-capabilities-v4-goal-a-gpo',
+              'demo_contract_version': api.DEMO_CONTRACT_VERSION, 'full_witness_replay': True,
+              'witness': list(task['witness']), 'dijkstra_path': list(task['witness']),
+              'actions': {a: dict(v) for a, v in task['actions'].items()},
+              'metrics': {k: dict(m) for k in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp')},
+              'remediation': {k: {'removed': list(task['witness'])[:1]} for k in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp')}}
+    job = 'a' * 32
+    folder = tmp_path / 'jobs' / job
+    api._write_json(folder / 'request.json', {'dataset_id': 'a' * 64, 'entry': entry, 'target': target, 'horizon': 8,
+                                              'demo_contract_version': api.DEMO_CONTRACT_VERSION, 'started': '2026-11-09T00:00:00+00:00'})
+    api._write_json(folder / 'result.json', result)
+    api._write_json(folder / 'result.sha256.json', {'sha256': api._object_digest(result)})
+    api._write_json(folder / 'progress.json', {'stage': 'complete', 'cache': 'hit'})
+    return job
+
+
+def test_graph_emits_supporting_memberof_from_the_pinned_snapshot(tmp_path, monkeypatch):
+    from goal_a_v4_membership_fixtures import DA, ENTRY, G, SVC, T, demo1_like
+    facts = demo1_like()
+    job = _det_graph_store(tmp_path, monkeypatch, facts, ENTRY, T)
+    g = api.graph(job)
+    assert g['graphSchemaVersion'] == 'grounded-v4-graph-membership-v1'
+    assert g['provenanceStatus'] == 'complete' and g['membershipComplete'] is True
+    # action edges carry no MemberOf; MemberOf lives only in contextEdges
+    assert all(e['type'] != 'MEMBER_OF' for e in g['edges'])
+    context = {(e['source'], e['target']): e for e in g['contextEdges']}
+    assert set(context) == {(SVC, G), (DA, T)}
+    for e in g['contextEdges']:
+        assert e['isAction'] is False and e['type'] == 'MEMBER_OF' and e['edgeClass'] == 'supporting_relation'
+    node_ids = {n['id'] for n in g['nodes']}
+    assert {SVC, G, DA, T} <= node_ids                                  # intermediate group + goal group are drawn
+    witness = g['overlayContext']['witness']
+    assert witness['supportingRelationIds'] == [context[(SVC, G)]['id']]
+    assert witness['goalMembershipEdgeIds'] == [context[(DA, T)]['id']]
+    assert witness['complete'] is True
+    # MemberOf is not a choke candidate
+    membership_ids = {e['id'] for e in g['contextEdges']}
+    for m in ('q', 'dijkstra', 'greedy', 'topology_greedy', 'dp'):
+        assert membership_ids.isdisjoint(set(g['overlays']['removed_by_occupancy'][m]))

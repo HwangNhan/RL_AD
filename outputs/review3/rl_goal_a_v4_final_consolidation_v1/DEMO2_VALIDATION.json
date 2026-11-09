@@ -1,0 +1,106 @@
+{
+ "zip": "Demo2_BloodHound.zip",
+ "sha256": "0cd16471577e4219febbd61dd717d97a8fa34048df923a9e06946c124a477232",
+ "bytes": 42412,
+ "dataset_identity": {
+  "entry": "S-1-5-21-1466586123-1960960237-480500863-1184",
+  "target": "S-1-5-21-1466586123-1960960237-480500863-512",
+  "da": "S-1-5-21-1466586123-1960960237-480500863-1188"
+ },
+ "d_star_original": 3,
+ "witness_original": [
+  {
+   "type": "RLD2.ENTRY@AD.RLADPATH.COM",
+   "action": "CONTROL_OBJECT",
+   "target": "RLD2.ALT@AD.RLADPATH.COM"
+  },
+  {
+   "type": "GG_RLD2_W02_ADM@AD.RLADPATH.COM",
+   "action": "ADMIN_ACCESS",
+   "target": "RLAD-WIN02.AD.RLADPATH.COM"
+  },
+  {
+   "type": "RLAD-WIN02.AD.RLADPATH.COM",
+   "action": "SESSION_CREDENTIAL_ACCESS",
+   "target": "RLD2.DA@AD.RLADPATH.COM"
+  }
+ ],
+ "supporting_membership": [
+  {
+   "source": "RLD2.ALT@AD.RLADPATH.COM",
+   "target": "GG_RLD2_W02_ADM@AD.RLADPATH.COM",
+   "roles": [
+    "permission"
+   ],
+   "origin": "snapshot"
+  },
+  {
+   "source": "RLD2.DA@AD.RLADPATH.COM",
+   "target": "DOMAIN ADMINS@AD.RLADPATH.COM",
+   "roles": [
+    "goal"
+   ],
+   "origin": "snapshot"
+  }
+ ],
+ "provenance_status": "complete",
+ "cuts": {
+  "E2_remove_acl_ops_to_svc": {
+   "removed": {
+    "source": "rld2.ops",
+    "target": "rld2.svc",
+    "relation": "GenericAll"
+   },
+   "d_star_before": 3,
+   "status_after": "valid",
+   "d_star_after": 3,
+   "reachable_after": true,
+   "witness_after": [
+    {
+     "type": "RLD2.ENTRY@AD.RLADPATH.COM",
+     "action": "CONTROL_OBJECT",
+     "target": "RLD2.ALT@AD.RLADPATH.COM"
+    },
+    {
+     "type": "GG_RLD2_W02_ADM@AD.RLADPATH.COM",
+     "action": "ADMIN_ACCESS",
+     "target": "RLAD-WIN02.AD.RLADPATH.COM"
+    },
+    {
+     "type": "RLAD-WIN02.AD.RLADPATH.COM",
+     "action": "SESSION_CREDENTIAL_ACCESS",
+     "target": "RLD2.DA@AD.RLADPATH.COM"
+    }
+   ],
+   "alt_block": [
+    {
+     "source": "RLD2.ALT@AD.RLADPATH.COM",
+     "target": "GG_RLD2_W02_ADM@AD.RLADPATH.COM",
+     "roles": [
+      "permission"
+     ]
+    },
+    {
+     "source": "RLD2.DA@AD.RLADPATH.COM",
+     "target": "DOMAIN ADMINS@AD.RLADPATH.COM",
+     "roles": [
+      "goal"
+     ]
+    }
+   ]
+  },
+  "E3_remove_session_WIN02_to_da": {
+   "removed": {
+    "source": "RLAD-WIN02",
+    "target": "rld2.da",
+    "relation": "HasSession"
+   },
+   "d_star_before": 3,
+   "status_after": "no_path_within_horizon",
+   "d_star_after": null,
+   "reachable_after": false,
+   "searched_states": 1,
+   "witness_after": []
+  }
+ }
+}

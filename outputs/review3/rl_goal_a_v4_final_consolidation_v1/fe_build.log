@@ -1,0 +1,23 @@
+
+> rl-adpath-frontend@0.1.0 build
+> tsc -b && vite build
+
+[36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 1671 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.67 kB │ gzip:   0.39 kB
+dist/assets/index-B8yDun5t.css                 68.95 kB │ gzip:  13.50 kB
+dist/assets/rolldown-runtime-CbXtAM7H.js        0.58 kB │ gzip:   0.36 kB
+dist/assets/UnifiedResultGraph-Wgnqkp80.js      6.93 kB │ gzip:   2.87 kB
+dist/assets/AttackGraphPage-BdJ_kB8M.js        15.80 kB │ gzip:   5.69 kB
+dist/assets/graph-layout-BU6VPuVR.js          122.12 kB │ gzip:  32.85 kB
+dist/assets/index-CRyUnBIF.js               1,237.91 kB │ gzip: 359.37 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 681ms[39m

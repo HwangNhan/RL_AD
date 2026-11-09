@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import {V4DemoGraph} from '@/components/grounded-v4/V4DemoGraph'
 import {OVERLAY_GROUP_LABEL,type DemoGraph,type Overlay} from '@/services/grounded-v4-demo'
+import {demoMethods,isCurrentDemoContract} from '@/services/v4-demo-methods'
 
 export type V4Metrics={return:number;p_goal:number;p_detected:number;expected_real_actions:number}
 export type V4Edge={type:string;source:string;target:string;capability:string;scope_path?:string[]}
@@ -8,16 +9,13 @@ export type V4Remediation={removed:string[];padding?:number;delta_V:number;delta
 export type V4Result={status:string;d_star?:number;horizon?:number;witness?:string[];actions?:Record<string,V4Edge>;
   metrics?:Record<string,V4Metrics>;remediation?:Record<string,V4Remediation>;dijkstra_path?:string[];
   q_sha256?:string;datasetSha256?:string;full_witness_replay?:boolean;model_version?:string;manifest_sha256?:string;
-  q_seed?:number;manifest_seed?:number;episodes?:number;termination_counts?:Record<string,number>}
+  q_seed?:number;manifest_seed?:number;episodes?:number;termination_counts?:Record<string,number>;
+  demo_contract_version?:string;greedy_version?:string;topology_greedy_version?:string}
 export type V4TaskInfo={datasetSha256?:string|null;configSha256?:string;profile?:string;selectionMode?:string;selectionProfile?:string;selectorVersion?:string}
 
 type Tab='overview'|'graph'|'learning'|'choke'|'comparison'|'risk'|'remediation'|'evidence'
 const TABS:[Tab,string][]=[['overview','Overview'],['graph','Graph'],['learning','Learning Process'],['choke','Choke Points'],
   ['comparison','Comparison'],['risk','Risk Matrix'],['remediation','Remediation'],['evidence','Evidence']]
-const METHODS=['q','dijkstra','greedy','dp'] as const
-const METHOD_LABEL:Record<string,string>={q:'Q-learning',dijkstra:'Dijkstra',greedy:'Greedy',dp:'DP'}
-const ROLE:Record<string,string>={q:'Learned policy (C5 frozen)',dijkstra:'Baseline: fixed fewest-step plan, stops at the first failure',
-  greedy:'Baseline: next step chosen from topology only',dp:'Exact optimum with full knowledge — upper bound, not a competitor'}
 const TERMINATION:Record<string,string>={goal:'Reached the target',terminal_failure:'Ended by failure or detection',horizon:'Ran out of steps',dead_end:'No legal action left'}
 const number=(v:number|undefined|null,d=4)=>v===undefined||v===null?'—':v.toLocaleString('en-US',{maximumFractionDigits:d})
 const short=(v?:string|null)=>v?v.slice(0,12)+'…':'—'
@@ -27,6 +25,8 @@ type Props={analysisId:string;result:V4Result;task?:V4TaskInfo;graph:DemoGraph|n
 
 export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,overlay,onOverlay,label,exportBase}:Props){
   const [tab,setTab]=useState<Tab>('overview')
+  const methods=demoMethods(result.demo_contract_version);const current=isCurrentDemoContract(result.demo_contract_version)
+  const METHODS=methods.map(m=>m.key);const METHOD_LABEL=Object.fromEntries(methods.map(m=>[m.key,m.label]))
   const edgeText=(id:string)=>{const e=result.actions?.[id];return e?`${e.type}: ${label(e.source)} → ${label(e.target)} (${e.capability})`:id}
   const q=result.metrics?.q,dp=result.metrics?.dp,qChoke=result.remediation?.q
   const types=Object.values(result.actions??{}).reduce<Record<string,{count:number;caps:Set<string>}>>((acc,e)=>{
@@ -38,7 +38,7 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
     </nav>
 
     {tab==='overview'&&<section className="space-y-3" data-testid="tab-overview">
-      <div className="dataset-summary-grid"><div><small>Shortest Path Length (d*)</small><strong>{result.d_star}</strong></div><div><small>Horizon</small><strong>{result.horizon}</strong></div>
+      <div className="dataset-summary-grid"><div><small>Shortest Path Length (d*)</small><strong>{result.d_star}</strong></div><div><small>Horizon</small><strong>H = {result.horizon}</strong></div>
         <div><small>Witness Replay</small><strong>{result.full_witness_replay?'Passed':'Failed'}</strong></div><div><small>Model</small><strong>{result.model_version}</strong></div></div>
       <div className="dataset-summary-grid"><div><small>Q-learning Return</small><strong>{number(q?.return)}</strong></div><div><small>Q-learning P(goal)</small><strong>{number(q?.p_goal)}</strong></div>
         <div><small>Q-learning P(detected)</small><strong>{number(q?.p_detected)}</strong></div><div><small>Optimal (DP) Return</small><strong>{number(dp?.return)}</strong></div></div>
@@ -46,6 +46,7 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
         <ol className="text-sm list-decimal pl-5">{qChoke.removed.map(id=><li key={id}>{edgeText(id)}</li>)}</ol>
         <p className="text-sm mt-1">Blocking these edges lowers the optimal attacker's P(goal) by {number(qChoke.delta_P_goal)}{qChoke.bounded_reachable===false?'; the target is then unreachable within the horizon':''}.</p>
         <button type="button" className="secondary-button mt-2" onClick={()=>show('removed:q')}>Show on Graph</button></div>}
+      {!current&&<p className="notice warning text-sm" data-testid="legacy-contract">This analysis was made before the fixed-horizon demo contract: it used H = {result.horizon} (d* + 1), and its Greedy is the historical Topology Greedy. Run the task again for H = 8 and Myopic Greedy.</p>}
       <p className="text-xs text-neutral">Expected return is in reward units (−1 per step, +100 at the target, −50 when detected), evaluated exactly over every outcome branch.</p>
     </section>}
 
@@ -83,9 +84,10 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
     </section>}
 
     {tab==='comparison'&&<section className="space-y-3" data-testid="tab-comparison">
+      <p className="text-sm" data-testid="comparison-horizon"><strong>Horizon = {result.horizon}</strong>{current?' for every method: same facts, action mask, manifest and C5 frozen reward.':' (analysis made before the fixed-H8 demo contract).'}</p>
       <div className="overflow-x-auto"><table className="text-sm" aria-label="Algorithm comparison">
         <thead><tr><th className="pr-3 text-left">Method</th><th className="pr-3 text-left">Role</th><th className="pr-3">Expected Return ↑</th><th className="pr-3">P(goal) ↑</th><th className="pr-3">P(detected) ↓</th><th>Expected Actions</th></tr></thead>
-        <tbody>{METHODS.map(name=>{const m=result.metrics?.[name];return <tr key={name}><th className="pr-3 text-left">{METHOD_LABEL[name]}</th><td className="pr-3 text-xs">{ROLE[name]}</td><td className="pr-3">{number(m?.return)}</td><td className="pr-3">{number(m?.p_goal)}</td><td className="pr-3">{number(m?.p_detected)}</td><td>{number(m?.expected_real_actions)}</td></tr>})}</tbody></table></div>
+        <tbody>{methods.map(({key:name,label:methodLabel,role})=>{const m=result.metrics?.[name];return <tr key={name}><th className="pr-3 text-left">{methodLabel}</th><td className="pr-3 text-xs">{role}</td><td className="pr-3">{number(m?.return)}</td><td className="pr-3">{number(m?.p_goal)}</td><td className="pr-3">{number(m?.p_detected)}</td><td>{number(m?.expected_real_actions)}</td></tr>})}</tbody></table></div>
       <p className="text-xs text-neutral">All methods are evaluated exactly on the same task and the same probabilities. When the task has a single route, every method takes it and the numbers are identical.</p>
     </section>}
 
@@ -114,6 +116,9 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
         <div><dt>Model</dt><dd>{result.model_version??'—'} · {task?.profile??'FULL_PROFILE'}</dd></div>
         <div><dt>Task Selection</dt><dd>{task?.selectionMode==='auto'?'Automatic':'Manual'} · {task?.selectionProfile?.replace('_PROFILE','')??'—'}{task?.selectorVersion?` · ${task.selectorVersion}`:''}</dd></div>
         <div><dt>Witness Replay</dt><dd>{result.full_witness_replay?'Passed':'Failed'}</dd></div>
+        <div><dt>Horizon</dt><dd>H = {result.horizon}</dd></div>
+        <div><dt>Demo Contract</dt><dd className="break-all">{result.demo_contract_version??'— (before the fixed-H8 contract)'}</dd></div>
+        <div><dt>Greedy Versions</dt><dd className="break-all">{current?`Myopic Greedy ${result.greedy_version} · Topology Greedy ${result.topology_greedy_version}`:'Topology Greedy (historical lookahead) only'}</dd></div>
       </dl>
       <p className="text-xs text-neutral">Uploaded-dataset analyses are demo results; they are not part of the 615 registered research runs.</p>
       <div className="inline-actions">{(['md','csv','json'] as const).map(format=><a className="secondary-button" key={format} href={`${exportBase}/${analysisId}/export?format=${format}`}>Export {format.toUpperCase()}</a>)}</div>

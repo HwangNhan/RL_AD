@@ -146,4 +146,43 @@ it('overlaysFor never turns the witness into a method path',()=>{
   const o=overlaysFor(graph(ID_A))
   expect(o.map(x=>x.kind)).toEqual(['none','witness','plan','occupancy','occupancy','occupancy','occupancy'])
   expect(o.find(x=>x.kind==='plan')!.label).toMatch(/Dijkstra/)
+  expect(o.every(x=>x.contextIds.length===0)).toBe(true)   // no supporting edges when the payload has none
+})
+
+// A demo1-shaped graph with supporting MemberOf relations (schema grounded-v4-graph-membership-v1).
+const M_SVC='svc', M_G='G', M_DA='da', M_Dom='DA'
+const memberEdge=(member:string,group:string)=>({id:`membership:${member}>${group}`,type:'MEMBER_OF' as const,source:member,target:group,
+  capability:'MemberOf' as const,edgeClass:'supporting_relation' as const,isAction:false as const,datasetSha256:'c'.repeat(64),
+  edgeKey:'0123456789abcdef',origin:'snapshot' as const})
+const graphM=():DemoGraph=>({analysisId:ID_A,mode:'demo',partOfRegistered615:false,note:'demo',graphSchemaVersion:'grounded-v4-graph-membership-v1',
+  datasetSha256:'c'.repeat(64),entry:'entry',target:M_Dom,horizon:8,demoContractVersion:'goal-a-v4-demo-fixed-h8-myopic-v1',
+  nodes:[{id:'entry',name:'entry',type:'User'},{id:M_SVC,name:'svc',type:'User'},{id:M_G,name:'GG_W02_ADM',type:'Group'},
+    {id:'WIN',name:'WIN02',type:'Computer'},{id:M_DA,name:'da',type:'User'},{id:M_Dom,name:'DOMAIN ADMINS',type:'Group'}],
+  edges:[{id:'a1',type:'CONTROL_OBJECT',source:'entry',target:M_SVC,capability:'GenericAll'},
+    {id:'a2',type:'ADMIN_ACCESS',source:M_G,target:'WIN',capability:'AdminTo'},
+    {id:'a3',type:'SESSION_CREDENTIAL_ACCESS',source:'WIN',target:M_DA,capability:'HasSession'}],
+  contextEdges:[memberEdge(M_SVC,M_G),memberEdge(M_DA,M_Dom)],
+  overlayContext:{witness:{supportingRelationIds:[`membership:${M_SVC}>${M_G}`],goalMembershipEdgeIds:[`membership:${M_DA}>${M_Dom}`],
+    edgeIds:['a1','a2','a3',`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`],nodeIds:['entry',M_SVC,M_G,'WIN',M_DA,M_Dom],complete:true},
+    dijkstra_path:{supportingRelationIds:[`membership:${M_SVC}>${M_G}`],goalMembershipEdgeIds:[`membership:${M_DA}>${M_Dom}`],edgeIds:[],nodeIds:[],complete:true}},
+  provenanceStatus:'complete',membershipComplete:true,
+  overlays:{witness:['a1','a2','a3'],dijkstra_path:['a1','a2','a3'],removed_by_occupancy:{q:['a1'],dijkstra:['a1'],greedy:['a1'],topology_greedy:['a1'],dp:['a1']}},
+  policyTraces:{q:null,dp:null,greedy:null,reason:'none'},stopIsEdge:false})
+
+it('overlaysFor associates each path overlay with its supporting MemberOf edges, and choke overlays with none',()=>{
+  const o=overlaysFor(graphM())
+  const witness=o.find(x=>x.kind==='witness')!
+  expect(witness.contextIds).toEqual([`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`])
+  expect(o.find(x=>x.kind==='plan')!.contextIds).toEqual([`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`])
+  expect(o.find(x=>x.key==='none')!.contextIds).toEqual([`membership:${M_SVC}>${M_G}`,`membership:${M_DA}>${M_Dom}`])
+  expect(o.filter(x=>x.group==='choke').every(x=>x.contextIds.length===0)).toBe(true)  // MemberOf is never a choke edge
+})
+
+it('the graph renders the MemberOf legend and separates action count from supporting-relation count',async()=>{
+  const {V4DemoGraph}=await import('@/components/grounded-v4/V4DemoGraph')
+  const overlay=overlaysFor(graphM()).find(x=>x.kind==='witness')!
+  render(<V4DemoGraph graph={graphM()} overlay={overlay}/>)
+  expect(screen.getByTestId('memberof-legend').textContent).toMatch(/MemberOf — Supporting AD relation — not an RL action/)
+  expect(screen.getByTestId('graph-edge-counts').textContent).toMatch(/3 actions · 2 MemberOf supporting relations/)
+  expect(screen.getByTestId('graph-edge-counts').textContent).toMatch(/does not change d\* or the action count/)
 })

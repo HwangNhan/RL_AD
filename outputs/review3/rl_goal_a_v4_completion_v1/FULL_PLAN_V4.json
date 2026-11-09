@@ -1,0 +1,45 @@
+{
+  "a3_used": false,
+  "choke_budget": 3,
+  "config_sha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "dataset": "datasets/ad_final_adsynth_v2.jsonl",
+  "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+  "episodes": 50000,
+  "exact_statement": "DP is exact within the registered experiment slice; no full-graph value equivalence is claimed.",
+  "horizon": 8,
+  "jobs": 123,
+  "manifest_seeds": [
+    20261104,
+    20261105,
+    20261106
+  ],
+  "model_source_digest": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+  "model_version": "a3-capabilities-v4-goal-a-gpo",
+  "profile_version": "goal-a-v4-task-profiles-v1",
+  "q_over_dp_invariant": "Q return must be <= DP within 1e-9 for every run",
+  "q_runs": 615,
+  "q_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "resources": {
+    "per_run_peak_gate_bytes": 2899102924,
+    "ram_guard_bytes": 3221225472,
+    "timeout_seconds": 1800,
+    "worker_count": 8,
+    "worker_formula": "floor(available_RAM/(1.5*measured_peak)); measured_peak~53MB; capped 8"
+  },
+  "resume_rule": "atomic row + per-row sha256 marker; valid rows skipped; partial/invalid quarantined; never rerun a valid row",
+  "risk_model": "per-edge pf,pd ~ Uniform(0,0.2) simulation coefficients (NOT MITRE probabilities); reward/C5 frozen unchanged",
+  "schema": "goal-a-v4-full-plan-v1",
+  "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+  "source_lock_sha256": "faa1940a15f4d72c140cdc10e81340f2affdf2d13f214bd5156468858d6cfc14",
+  "statistical_rules": "see PRE_REGISTERED_STATISTICS.md; per-profile and (if pre-registered) aggregate; states Q_ADVANTAGE_CONFIRMED / BASELINE_ADVANTAGE_CONFIRMED / RULE_NOT_MET",
+  "task_count": 41,
+  "task_plan": "outputs/review3/rl_goal_a_v4_completion_v1/codex_patch/TASK_PLAN_V4.json",
+  "task_plan_sha256": "c6024a4b4a852dab1c13f9786db28aa88a327a3099600f04d7e820b113bf9211",
+  "value_equivalence_claimed": false
+}

@@ -1,0 +1,56 @@
+{
+ "sourceFolder": "C:\\Users\\NguyenNhan\\Downloads\\Ban_giao_sua_MemberOf_ML\\datasets",
+ "note": "Two demo ZIPs plus per-demo ticket/collection reference docs. ZIPs are read-only; never modified.",
+ "files": [
+  {
+   "path": "Demo1/collection.json",
+   "bytes": 3049,
+   "sha256": "ab6979c5a079a4776477353ad16a21fb2efbd6d58066368fb0380ea6679f5f99"
+  },
+  {
+   "path": "Demo1/Demo1_BloodHound.zip",
+   "bytes": 41630,
+   "sha256": "ffd4c550433b8bd7a74a5743e697bd068bf0e4c173f2226096f5e78a3643b480"
+  },
+  {
+   "path": "Demo1/ticket.json",
+   "bytes": 2201,
+   "sha256": "b64c38fc10d6b0b123bf78204c6f53b30dd25a6a220d23c7d5731d4149cadb68"
+  },
+  {
+   "path": "Demo2/collection.json",
+   "bytes": 3612,
+   "sha256": "f17f6f19b1f672d2c8bcbe7fe0ef0a7304f377392fb926c15e373e5811f0c3f9"
+  },
+  {
+   "path": "Demo2/Demo2_BloodHound.zip",
+   "bytes": 42412,
+   "sha256": "0cd16471577e4219febbd61dd717d97a8fa34048df923a9e06946c124a477232"
+  },
+  {
+   "path": "Demo2/ticket.json",
+   "bytes": 2279,
+   "sha256": "f4505c2c77b9dbab07f032fdc69450301999746fb836bee69463e542783c90c3"
+  }
+ ],
+ "demo1": {
+  "zip": "Demo1/Demo1_BloodHound.zip",
+  "sha256": "ffd4c550433b8bd7a74a5743e697bd068bf0e4c173f2226096f5e78a3643b480",
+  "bytes": 41630,
+  "mappingBasis": "folder Demo1 + ticket.json Demo=Demo1, RunId d059c3f6, EntrySID ...-1178, GoalSID ...-512; README SHA ffd4c550",
+  "entrySID": "S-1-5-21-1466586123-1960960237-480500863-1178",
+  "goalSID": "S-1-5-21-1466586123-1960960237-480500863-512",
+  "daSID": "S-1-5-21-1466586123-1960960237-480500863-1181"
+ },
+ "demo2": {
+  "zip": "Demo2/Demo2_BloodHound.zip",
+  "sha256": "0cd16471577e4219febbd61dd717d97a8fa34048df923a9e06946c124a477232",
+  "bytes": 42412,
+  "mappingBasis": "folder Demo2 + ticket.json Demo=Demo2, RunId 5f1b1e9d, EntrySID ...-1184, GoalSID ...-512; README SHA 0cd16471",
+  "entrySID": "S-1-5-21-1466586123-1960960237-480500863-1184",
+  "goalSID": "S-1-5-21-1466586123-1960960237-480500863-512",
+  "daSID": "S-1-5-21-1466586123-1960960237-480500863-1188"
+ },
+ "shaBeforeAfter": "recorded before UAT; re-verified after UAT in FINAL_HANDOFF (unchanged)",
+ "zipModified": false
+}

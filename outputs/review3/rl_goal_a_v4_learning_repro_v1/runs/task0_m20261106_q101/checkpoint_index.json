@@ -1,0 +1,1637 @@
+{
+ "every": 1000,
+ "plan_sha256": "a794e0ddbb52ab6bea5f016ad57ca19e14cfff49943f5246a20d830bf5abd2a0",
+ "records": [
+  {
+   "block_episodes": 0,
+   "block_reward_sum": 0,
+   "block_successes": 0,
+   "episode": 0,
+   "epsilon_next_episode": 1.0,
+   "file": "ep_00000.pkl.gz",
+   "pickle_bytes": 5,
+   "q_sha256": "926248e52d1fa532c317e37da24ed652ae64110f8219cb5e061668bd3091f048",
+   "q_states": 0,
+   "rng_state_sha256": {
+    "choice_rng": "b1315b6ab0537e91ce745738aa791c55bfbab9fea4fcfe07ab71cfa6cf2aa6bd",
+    "outcome_rng": "6b4e4f2321119f72847bd9d3574efff2db769f818c250cf7166fa76d7ef82fba",
+    "rng": "ff553c1f1a658c64e077cfab22433de4259d11472ba44477d00759caa0ecb391"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 0,
+    "episodes_completed": 0,
+    "episodes_started": 1,
+    "online_q_updates": 0,
+    "replay_q_updates": 0,
+    "successful_episodes": 0
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 19738.0,
+   "block_successes": 262,
+   "episode": 1000,
+   "epsilon_next_episode": 0.9407422865561115,
+   "file": "ep_01000.pkl.gz",
+   "pickle_bytes": 1480,
+   "q_sha256": "2ca4576f68d36c73f24e7b7d75a2fbe13c7a29529f9c322930ea553ac28ef693",
+   "q_states": 18,
+   "rng_state_sha256": {
+    "choice_rng": "0b271ced5670dc389ec31ef3dbbc83b6897c1ab89d1051e6e618e846869eab1b",
+    "outcome_rng": "2ca2e515aec666fa210e86063f19a449b54aec8ff98c2e4a972f1205cf728abd",
+    "rng": "4eb0b3f45869863fb5122640bf619b919c2340a9e2ad8c133ec8204b6f8fd049"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 1998,
+    "episodes_completed": 1000,
+    "episodes_started": 1001,
+    "online_q_updates": 1998,
+    "replay_q_updates": 1998,
+    "successful_episodes": 262
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 20687.0,
+   "block_successes": 267,
+   "episode": 2000,
+   "epsilon_next_episode": 0.8849960497148213,
+   "file": "ep_02000.pkl.gz",
+   "pickle_bytes": 1574,
+   "q_sha256": "6e09ba0f68a84b0049de93d12a4096ee7a4dc1b2d4ab7766c14c00099cb902d9",
+   "q_states": 20,
+   "rng_state_sha256": {
+    "choice_rng": "d09023e97ff7f8699fdb727741fbff5faecf2ff5cd859ea8dca24310f5be2d84",
+    "outcome_rng": "a3cd9a415cf72254c25432d1f331a50d9bc601d3b2561c7e90045ccc8fab0623",
+    "rng": "ee2c4cf0ec4275e905a911db876979dedab5bf68a8483ffa1aa7c6d7c9649ae2"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 4001,
+    "episodes_completed": 2000,
+    "episodes_started": 2001,
+    "online_q_updates": 4001,
+    "replay_q_updates": 4001,
+    "successful_episodes": 529
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 20779.0,
+   "block_successes": 268,
+   "episode": 3000,
+   "epsilon_next_episode": 0.832553207401847,
+   "file": "ep_03000.pkl.gz",
+   "pickle_bytes": 1664,
+   "q_sha256": "c84ab6d7e3afaafc9a40662562315023008b8063a6940625f4adbef5f93427e9",
+   "q_states": 22,
+   "rng_state_sha256": {
+    "choice_rng": "514311859ecba29ebf757b0f9d0c6a4e12f0b1198d32fd57662d9e992e3138ed",
+    "outcome_rng": "678a37f8701440f0b19e3d1f0f980d28134ddb4aac0e77d55a4c8bb58faed77a",
+    "rng": "73e7efed9428bac6185ad4c5fd797f333650c99ea7433e0f87737bc321d93385"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 6011,
+    "episodes_completed": 3000,
+    "episodes_started": 3001,
+    "online_q_updates": 6011,
+    "replay_q_updates": 6011,
+    "successful_episodes": 797
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 21270.0,
+   "block_successes": 269,
+   "episode": 4000,
+   "epsilon_next_episode": 0.7832180080108391,
+   "file": "ep_04000.pkl.gz",
+   "pickle_bytes": 1768,
+   "q_sha256": "4bb258dd1ca965f0a6f331f4b0147aa64f0239d2d1a32b6188c3f026b943ecc2",
+   "q_states": 24,
+   "rng_state_sha256": {
+    "choice_rng": "4bd63f1c92604b5add75730f02e09e402a6d680ad51ad4e7b537fbd8742aee66",
+    "outcome_rng": "40a14716f7d4490a898817dbf8614f5bc8d8956247367a3efde806a16c342bd5",
+    "rng": "59af7d820acc7e401bcb27ae8bb1572ae3173d82f44b060776c333be06415206"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 8037,
+    "episodes_completed": 4000,
+    "episodes_started": 4001,
+    "online_q_updates": 8037,
+    "replay_q_updates": 8037,
+    "successful_episodes": 1066
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 22961.0,
+   "block_successes": 282,
+   "episode": 5000,
+   "epsilon_next_episode": 0.7368062997280402,
+   "file": "ep_05000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "d448f0b334a9a4d0491d783c8ce9cc76b4b35638d8714ee9fdcf815d93e61c3e",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "499d5433f09c2d9ef95ba4a76ab3d6a97168a843cbaa310ba597d06a30b19571",
+    "outcome_rng": "ef016d9c219cc240e6b4559f7f4fe9de0e20705c5c195095869dca6fc32c3b06",
+    "rng": "6c030d7a03ab3b2aadaa8821f7350568e7be52d8283387239a9bc4c3569c3150"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 10067,
+    "episodes_completed": 5000,
+    "episodes_started": 5001,
+    "online_q_updates": 10067,
+    "replay_q_updates": 10067,
+    "successful_episodes": 1348
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 21629.0,
+   "block_successes": 275,
+   "episode": 6000,
+   "epsilon_next_episode": 0.6931448431551043,
+   "file": "ep_06000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "ed8b523b2a84a971a1b3efaf9ffdac81028538b3abbc591f2dc28380896ed29e",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "4f89abd26c161bc3acf2fc4ab225ac80f883640963c1d6a23e5125d8d2ad4d76",
+    "outcome_rng": "d9b8c73b597b583ba3a72554f89bbff67192e8f919cfc42616c103b5ca4e5b11",
+    "rng": "9e9a1abe9ae3403163c894251930df390fd3ec45bf8b2e8ad6cfa49cf9ab11ae"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 12073,
+    "episodes_completed": 6000,
+    "episodes_started": 6001,
+    "online_q_updates": 12073,
+    "replay_q_updates": 12073,
+    "successful_episodes": 1623
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 16996.0,
+   "block_successes": 244,
+   "episode": 7000,
+   "epsilon_next_episode": 0.6520706646643101,
+   "file": "ep_07000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "45524fd466df1e9be513a33d306017ae2905acd844ab30f8a33b0ef561bf6913",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "95a1bb68552dc715b5501b58a45af9332ab0c15003fd5cfe03e208d433958de5",
+    "outcome_rng": "8aa613141f3d25391ae835e0f9dbf9624766d520fb649d3780d1221034dab8f7",
+    "rng": "ae640a30e7d699ed005947eba3b009783bce79349d04eb481c912afaee166d6d"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 14062,
+    "episodes_completed": 7000,
+    "episodes_started": 7001,
+    "online_q_updates": 14062,
+    "replay_q_updates": 14062,
+    "successful_episodes": 1867
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 25169.0,
+   "block_successes": 308,
+   "episode": 8000,
+   "epsilon_next_episode": 0.6134304480724658,
+   "file": "ep_08000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "70774f198bf3bea4df6de314bad390271783bcfa04f790aa4461a8d7c1556902",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "f018edb23b74a341dfbb9a987a5b5860a46e51f4dad472241d6964e7921d3e15",
+    "outcome_rng": "2b12e91b1d526a4ceff0fd00f80e957f65a7af3a20276805d39ea3d6caff1931",
+    "rng": "4da1919c0bd3963c31c1def419371af39805f48ab779b87bf00feee63bc1f183"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 16101,
+    "episodes_completed": 8000,
+    "episodes_started": 8001,
+    "online_q_updates": 16101,
+    "replay_q_updates": 16101,
+    "successful_episodes": 2175
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 16174.0,
+   "block_successes": 232,
+   "episode": 9000,
+   "epsilon_next_episode": 0.5770799623628331,
+   "file": "ep_09000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "7fd6715408d977bb8d85ad123927c3ae7ff2b57bab2dcd1073ed0abd15c1ebe4",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "bc168cb5d1f820151cd206f4a5009e57422c57fb5c6730b886f4a627f277ac2c",
+    "outcome_rng": "08366340a8634c506aa64141e7bef17a6d270bce4fd0f9de0323ea46c934a02a",
+    "rng": "c9bf629fcec8fdc9f560695454b1099d397c1900c33922fc68b3b4daf35d5707"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 18132,
+    "episodes_completed": 9000,
+    "episodes_started": 9001,
+    "online_q_updates": 18132,
+    "replay_q_updates": 18132,
+    "successful_episodes": 2407
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 19496.0,
+   "block_successes": 263,
+   "episode": 10000,
+   "epsilon_next_episode": 0.5428835233189256,
+   "file": "ep_10000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "489850d64366171287934a1da2c017389c65a52654223921a5e51b2845f36132",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "28fc1e36672a60039d889a5ef6fa4d8debad6d88ba9d5d7768a29b16ff8ce556",
+    "outcome_rng": "519ad9aede447f621fc1c52a46de9dd286acbb9308bc3ea927469590e49828ad",
+    "rng": "4ae9625ec23632e2db737582b981a7322d56591fc9c0d5923f39197803aac6d3"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 20114,
+    "episodes_completed": 10000,
+    "episodes_started": 10001,
+    "online_q_updates": 20114,
+    "replay_q_updates": 20114,
+    "successful_episodes": 2670
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 24009.0,
+   "block_successes": 296,
+   "episode": 11000,
+   "epsilon_next_episode": 0.5107134870606824,
+   "file": "ep_11000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "dd7ef36e6a12f773d903a8917071e4f6c5ab4621f43646df80fea634be0d929f",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "abe9c537dbb43566a838d62942ec86ecc9da2781fbdc67674990a09f20e505e2",
+    "outcome_rng": "a2d2558a9945fe5aed3c9b5e2da37a93745b683ee2e85d5b704d608f54e78c56",
+    "rng": "193333b8e4f9e08932b7e8db1e2afdfbcdea41ee239e9494e4f55bbf81c44743"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 22176,
+    "episodes_completed": 11000,
+    "episodes_started": 11001,
+    "online_q_updates": 22176,
+    "replay_q_updates": 22176,
+    "successful_episodes": 2966
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 28470.0,
+   "block_successes": 349,
+   "episode": 12000,
+   "epsilon_next_episode": 0.48044977359251223,
+   "file": "ep_12000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "5e9f10c3863edb08f8efd5db98992e4bf4c776c3844b34d3e0361ca34f88f7f0",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "12908956e29ce48dacaadb341eee6b27c4b8217cdba966256b149b44a65b3602",
+    "outcome_rng": "cc273e87ddde0f096113c56de5841a4379ded2a1c8917b63a9470de4512911be",
+    "rng": "f5e2c3afcdfb7bb8a9fef6ab8c920440f574f66d5e73f6e02d9a10239bcdcb64"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 24157,
+    "episodes_completed": 12000,
+    "episodes_started": 12001,
+    "online_q_updates": 24157,
+    "replay_q_updates": 24157,
+    "successful_episodes": 3315
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 29609.0,
+   "block_successes": 367,
+   "episode": 13000,
+   "epsilon_next_episode": 0.45197941858478674,
+   "file": "ep_13000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "3a778ec0aa2d2c379f7077fa55c0215f9c2685eb8389a83b5372e0905d5f3ce5",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "83c2c187eaa1da3850f163a2b1c891e0459b14bd6794c58300ff47f94f895e50",
+    "outcome_rng": "a7e1830a6e28bfbc06cbb6c7a1acd06fc2b59f52efea7cc66ee4e26cd243e134",
+    "rng": "c90baf8f2f4cc22da0ea363b0e093db11e3997ae612b7a9d58fd62e8c184791e"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 26169,
+    "episodes_completed": 13000,
+    "episodes_started": 13001,
+    "online_q_updates": 26169,
+    "replay_q_updates": 26169,
+    "successful_episodes": 3682
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 31161.0,
+   "block_successes": 381,
+   "episode": 14000,
+   "epsilon_next_episode": 0.42519615171575514,
+   "file": "ep_14000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "8894b895b642380933847453d18c4af6da86b6be72367b267df714d1687ea78d",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "90232323c3393ee51101554d18164d9c4bf8ec9f895fd8b43b50d21de2b57a70",
+    "outcome_rng": "7d3725868400eca6309d5d9df8fa2b0a7a8159e129bb63e25a51e69a6f9fe921",
+    "rng": "2d2ed9d963312f27fa77400f4971d2685ba788fa32646442c598e63351449e73"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 28219,
+    "episodes_completed": 14000,
+    "episodes_started": 14001,
+    "online_q_updates": 28219,
+    "replay_q_updates": 28219,
+    "successful_episodes": 4063
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 39170.0,
+   "block_successes": 463,
+   "episode": 15000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_15000.pkl.gz",
+   "pickle_bytes": 1820,
+   "q_sha256": "e066966252d2846a5940935ec7d959703a429e9a76b6614ef29cfe3741941561",
+   "q_states": 25,
+   "rng_state_sha256": {
+    "choice_rng": "2d4d1cfc29c1d214e740d83c975b3352125945b014f229599fe20cb505fd755a",
+    "outcome_rng": "d2954552e2a96a23f7eb0d644a4a6895bb000c4423a42ddc321c6ef800bea84b",
+    "rng": "1cfc6c21002e1a6490df43392af5b3e096693424d686e69369d0f8eb66f600bf"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 30276,
+    "episodes_completed": 15000,
+    "episodes_started": 15001,
+    "online_q_updates": 30276,
+    "replay_q_updates": 30276,
+    "successful_episodes": 4526
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 40249.0,
+   "block_successes": 466,
+   "episode": 16000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_16000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "666bea9a0b9014e96fa9a5624793cd0b61ecd47a275a190cf68f86f1db3ab8fd",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "33523be65656bc6b7726c1131c7c0bb970ea88a1d63edc4c6c50d440f1695336",
+    "outcome_rng": "8ad3b0c270a1e68a7bdceafece8cd06e9f74acdd74552aba94143af453a5c5e2",
+    "rng": "47089ae11b5f48244bd032d0063456bac91d5ebd4ae8adb088dac489e7c2a4a3"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 32367,
+    "episodes_completed": 16000,
+    "episodes_started": 16001,
+    "online_q_updates": 32367,
+    "replay_q_updates": 32367,
+    "successful_episodes": 4992
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 36025.0,
+   "block_successes": 440,
+   "episode": 17000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_17000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "a640d58db2e2d3a39e35131e59b6a20dc2aa86bae48de5588df35c061b71844a",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "b923bf4c613e4cfd4d06fa8594f003910af788d66964b338b3088ca2ff2a50f3",
+    "outcome_rng": "1e68e1822981d5a204ce7cccd54671c09d2ebd13004be1cacc0d579bab31415b",
+    "rng": "167d9cf50cc57b4b4c6ab0ff18c2b7fe32493b8f77c93d37b6b4196a7912986f"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 34425,
+    "episodes_completed": 17000,
+    "episodes_started": 17001,
+    "online_q_updates": 34425,
+    "replay_q_updates": 34425,
+    "successful_episodes": 5432
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 28049.0,
+   "block_successes": 339,
+   "episode": 18000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_18000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "5039ff6e71789f7db60864265d66f77cda27de56fc6dbdf3758bf3af9dd77a70",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "070d74e9f3afbbaf05e96145fdf46091d242ffc0f2836172c564f6f8090b1e91",
+    "outcome_rng": "e29d87b99c55fcf6e3b088ddd47b32e5feffcf8d2dc6dea697e9a558f80daa47",
+    "rng": "ff693e7eaec61e07a279e7629c8d4737021198f654f293d84a62ea809321d0b1"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 36500,
+    "episodes_completed": 18000,
+    "episodes_started": 18001,
+    "online_q_updates": 36500,
+    "replay_q_updates": 36500,
+    "successful_episodes": 5771
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 40198.0,
+   "block_successes": 467,
+   "episode": 19000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_19000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "865b03b5b16ce552c2b0a7ae07972dff9429b02c8c0002d238e567a68c598d51",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "df28bf71fdb196d2d74caa031dcacc96d5ab4df9b9ebf9e59727cc7d33e3600d",
+    "outcome_rng": "4d8c7aa0ce0069ac31a858dc401eb8a7422349839b1b40b4ae0717c940345642",
+    "rng": "d2c325b5209f5a5c9eb7f5f30adbd2006df0195f8160c3815e6f50c250d46fd9"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 38435,
+    "episodes_completed": 19000,
+    "episodes_started": 19001,
+    "online_q_updates": 38435,
+    "replay_q_updates": 38435,
+    "successful_episodes": 6238
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 41390.0,
+   "block_successes": 482,
+   "episode": 20000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_20000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "00db3101f56763409f310f4afd620ec40e1b2dc69d0d08360f8592b092c06dbb",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "774745a87bfe312f6fd747f241611fb1b6a9477f8c3403d3e364d15da2744758",
+    "outcome_rng": "8c38dd17b7be560dbd415280a58ff2b669661d34c9001616ed1c4cc24e03bd47",
+    "rng": "fb151e5569e221ae7bf493001324a2268461956af65ff25383dd10883b14e36a"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 40561,
+    "episodes_completed": 20000,
+    "episodes_started": 20001,
+    "online_q_updates": 40561,
+    "replay_q_updates": 40561,
+    "successful_episodes": 6720
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 37113.0,
+   "block_successes": 442,
+   "episode": 21000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_21000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "e762553881c2327cd2b64681a57a82daf6c1bf3b931011ff8414eba90273e867",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "d760b5a9c083741723eed2b00c16cd91f427f9c19cca82c94c990ecb825952ab",
+    "outcome_rng": "39df72dafc475ebe5dd633eaf5ccbe99e269e14ba5301e72cd14dd3d2db781b4",
+    "rng": "f4519d28d4187b76826a239a44c840e8ec998ddb5f29d77aab361a45c0076097"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 42596,
+    "episodes_completed": 21000,
+    "episodes_started": 21001,
+    "online_q_updates": 42596,
+    "replay_q_updates": 42596,
+    "successful_episodes": 7162
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 39828.0,
+   "block_successes": 472,
+   "episode": 22000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_22000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "e80bcf3a2c7ef1163002fd6887ee43f17e403de2804398a78bd67031cc2905f0",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "b4c954001f9c95604bd8f20025fce50cc75c6d4907e33a36e72389629bd9e558",
+    "outcome_rng": "88e776491b0456144adfa1e7604035ad80eea3b9088db472ab08c6a1bd6ac895",
+    "rng": "7b39ec636ad213df96f6d07137383b83226659dbfca2b582e56094c818e9ad48"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 44682,
+    "episodes_completed": 22000,
+    "episodes_started": 22001,
+    "online_q_updates": 44682,
+    "replay_q_updates": 44682,
+    "successful_episodes": 7634
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38639.0,
+   "block_successes": 465,
+   "episode": 23000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_23000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "82f71e1b3ce772324032b3472836687a0dc1ddb3de7203f8f5243d0fd3bc3bd6",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "82c31bb1dcf9c76e4ab88c00cbfbc2850c9f2b175363948f5771010859bfdf70",
+    "outcome_rng": "c25b630047364792930d4faa8f60f68363d36163684c6fc73b3d0c05965ff8b5",
+    "rng": "600627c09db22e80f494ab77c798b61cbc2c450feb8b4537a5391b09901d7505"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 46754,
+    "episodes_completed": 23000,
+    "episodes_started": 23001,
+    "online_q_updates": 46754,
+    "replay_q_updates": 46754,
+    "successful_episodes": 8099
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 40092.0,
+   "block_successes": 465,
+   "episode": 24000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_24000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "be05d848f47aa838bea09f843a70b18622fb9c78b13d981596604ddc6de7ddc9",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "c2cf693351d379a86a15f4c62b61df1162e51b848f0b5e2df4de2540284a08da",
+    "outcome_rng": "651090204f9ccde0aec7a9290b658795d962913c39a9c1be1cbf2cda184b6171",
+    "rng": "4d0a46f940ac4331e7dffd2c98129299cc01c5055d470c3c1696b519b467f767"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 48852,
+    "episodes_completed": 24000,
+    "episodes_started": 24001,
+    "online_q_updates": 48852,
+    "replay_q_updates": 48852,
+    "successful_episodes": 8564
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 34480.0,
+   "block_successes": 414,
+   "episode": 25000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_25000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "bd5dc9dd50beb635f487d8e99f02d4966cdc65e765c26d9f52eb6170af91cf66",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "e124f3938a4860f1b01dd7b9e97b7eb5e9eb7a82e09ef1cd0575805e24d4cdfc",
+    "outcome_rng": "b1bc97f947b9d6f74d16cfb0c9693ed781bf04df5647d1f4d4b243e284b6379f",
+    "rng": "ab0a2e27c883b70d645a9fe67ecfb1dfc389bd6b8bf264a196eb9ac33c5f38a9"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 50850,
+    "episodes_completed": 25000,
+    "episodes_started": 25001,
+    "online_q_updates": 50850,
+    "replay_q_updates": 50850,
+    "successful_episodes": 8978
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 36655.0,
+   "block_successes": 435,
+   "episode": 26000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_26000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "55e156e85998ccae646fa032f220ac9164b15883f5a1a7d32a533bdb442bf8a5",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "c2ad626d7db912a83c61b1c82f8916feda175591345d16630af2d0e6b0298db1",
+    "outcome_rng": "c399f6f0833e668673b381b65443460e79e932a2198c71b2d2bfdecb3dc1439d",
+    "rng": "063e3288b9bca96a2d94a322bfb527a6e7fc76b992ecc616441b8ba2f8979316"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 52854,
+    "episodes_completed": 26000,
+    "episodes_started": 26001,
+    "online_q_updates": 52854,
+    "replay_q_updates": 52854,
+    "successful_episodes": 9413
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 23456.0,
+   "block_successes": 285,
+   "episode": 27000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_27000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "c511b3eecd428ab9d24d1ac48299734cda61635591f4b2545e4a86d05896cd9b",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "f72b0def67dc8c60e758858d2d165d477df51a28e86610dae9f9467582edb4c8",
+    "outcome_rng": "16676373a64e01c46d27f3964304be9a748e985926e6f948c2e04bb558726378",
+    "rng": "fa71902035713fabedf1d82d8df468c136a3e628d04e282ca11739ff6d2ca292"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 54788,
+    "episodes_completed": 27000,
+    "episodes_started": 27001,
+    "online_q_updates": 54788,
+    "replay_q_updates": 54788,
+    "successful_episodes": 9698
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38412.0,
+   "block_successes": 451,
+   "episode": 28000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_28000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "bc87bb8f5661efc7644e18c6905b7e882426b28a13e81523ae67e8c903aa3d05",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "fa2757299e5193b745924c4d54a31ae578f2afa8856238117a3ce6dd483091f3",
+    "outcome_rng": "d3d35583565d07c4662087ef3c934db5883c62d5f8601390bdc7a3e5a526c990",
+    "rng": "287d932cc417866f7c46a22137814bbe58d36efba6a41af42da681515470df5b"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 56823,
+    "episodes_completed": 28000,
+    "episodes_started": 28001,
+    "online_q_updates": 56823,
+    "replay_q_updates": 56823,
+    "successful_episodes": 10149
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 37194.0,
+   "block_successes": 446,
+   "episode": 29000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_29000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "cd3b21b201f91f3cc0ced700eb55dccd838e19b658b9b1b8a9533a860bb7402d",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "e795b69a7517df59ab7df79eb3303c8c72d5599b301ef6b0e5c252bc48ed25fd",
+    "outcome_rng": "7d3f9baaab783adf74a1503e951ea7d54db50ae7ec4edbb55984da730827cfa0",
+    "rng": "83407e85d16eeb136ae9084ee8f1dde07619cb97576ffb98392a9eac204b053a"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 58867,
+    "episodes_completed": 29000,
+    "episodes_started": 29001,
+    "online_q_updates": 58867,
+    "replay_q_updates": 58867,
+    "successful_episodes": 10595
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 32475.0,
+   "block_successes": 405,
+   "episode": 30000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_30000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "66a45976a336cdb89a1a41e8630742e6c80ce50a8b983f90c8cdcf072e8edd91",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "f6343a4cd7f8802867d8805ce27c7b771c609d6b7942a0055c1a55ec9e4837d3",
+    "outcome_rng": "4a486b7a50018002b150d3a633e517c8de4c65ab78eae1389d5a2c1610f92b63",
+    "rng": "ed1bf2a909c4ffab9a2a08399176fd0a0c5691bf8cd220c84f0bf38f7e7d325b"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 60908,
+    "episodes_completed": 30000,
+    "episodes_started": 30001,
+    "online_q_updates": 60908,
+    "replay_q_updates": 60908,
+    "successful_episodes": 11000
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38331.0,
+   "block_successes": 447,
+   "episode": 31000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_31000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "791dd988af5dd1212ebf35c1a1cc11a5c645146c2723f116840fc598795b979a",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "c99c7da044660300ec566a475bc435960a3cafc26639f6500a9e226639980a6a",
+    "outcome_rng": "fd7b96f3a6ed61c3dea393a1678b04e606b00723078a7b60da8db060e9962235",
+    "rng": "de2107fb6fd900696af1c72d96461d1245536f90fa453463e879d110bd580b76"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 62985,
+    "episodes_completed": 31000,
+    "episodes_started": 31001,
+    "online_q_updates": 62985,
+    "replay_q_updates": 62985,
+    "successful_episodes": 11447
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38419.0,
+   "block_successes": 459,
+   "episode": 32000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_32000.pkl.gz",
+   "pickle_bytes": 1860,
+   "q_sha256": "4f7447566f644a4d7a3609ffca437251ce4b75119467142a73e51c220edba1b7",
+   "q_states": 26,
+   "rng_state_sha256": {
+    "choice_rng": "e3eb1b1147152a3a675caefe68bb914d965f7752745a39fbc3d38211865a9c72",
+    "outcome_rng": "734e934b4e2cdc15f5e98108dbb4b5242f0d095e379de0292bc99da44b8e7c40",
+    "rng": "1419c4a04dd13c053a88f9edfc9fda38cc5d8ed0c022f12d77fa6b9765ffa9e0"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 65040,
+    "episodes_completed": 32000,
+    "episodes_started": 32001,
+    "online_q_updates": 65040,
+    "replay_q_updates": 65040,
+    "successful_episodes": 11906
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38411.0,
+   "block_successes": 457,
+   "episode": 33000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_33000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "8bbe0d6363c46de888225da0c63cfac1b1084aacc0d1c2efc6a29aa0e633b413",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "2551ec16ba01183713bdf7332e43f604d1cd50632245cedc50bc0d31b7eaee37",
+    "outcome_rng": "ea9e1696f9e160afae7a6332e4324628e2c4a91993c5a7f5100c7a2665a45973",
+    "rng": "91a08b41cbd5b462641adf3fe93e94daed7d89591d27670cc7adf12ce91b14f3"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 67109,
+    "episodes_completed": 33000,
+    "episodes_started": 33001,
+    "online_q_updates": 67109,
+    "replay_q_updates": 67109,
+    "successful_episodes": 12363
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 37386.0,
+   "block_successes": 448,
+   "episode": 34000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_34000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "b7f1f4497a500dad7e030b2a983950bacf2b1a6935a0df40a4da0d7866ea696d",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "5f19835a2e2382e5653840c53f6f83e3cc0d2f6525c46eba57dc894a330c0523",
+    "outcome_rng": "7610eba1b4c8dc13769b659ef513176155480a81b00a2facbf462785ec7409e2",
+    "rng": "2b65626aaeecde628ab1b6c24f28188d9dcd10287072df0db40055adf5e42dfc"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 69159,
+    "episodes_completed": 34000,
+    "episodes_started": 34001,
+    "online_q_updates": 69159,
+    "replay_q_updates": 69159,
+    "successful_episodes": 12811
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 20842.0,
+   "block_successes": 282,
+   "episode": 35000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_35000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "738097e283c2e571dd57bf28c0e730186495d1feb468ae048173cca6ae54ad62",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "8ad8184d3fd752971659bdd0627eb2b6c4b32c479d8753c9e00d7bcb267330ee",
+    "outcome_rng": "0c35837f9951b5d3cc9043190b5101e215ba62f72337eb9664a44139fde26cc2",
+    "rng": "d42d7adc84bd392aba36112e182fd838bb52b9804e93eb93906ec58fb05a38cb"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 71319,
+    "episodes_completed": 35000,
+    "episodes_started": 35001,
+    "online_q_updates": 71319,
+    "replay_q_updates": 71319,
+    "successful_episodes": 13093
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 22542.0,
+   "block_successes": 296,
+   "episode": 36000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_36000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "ab1d3aa5be05c7ec9f1a9302b86cab9a646f80d62c4b82b7ce5e1b7d50404983",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "91e146048a097cdf155ec3a0ac7b52df3e2346f38824c4100cf6458917e552da",
+    "outcome_rng": "def1e1d210f5f63aa619040c7788dfae055bd7b6a222e7e44a1f2f6bab9130de",
+    "rng": "00826d51d2124ef92e6a3d915b5a5f3f3b0377b58842f8c816cb66c4686172a9"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 73624,
+    "episodes_completed": 36000,
+    "episodes_started": 36001,
+    "online_q_updates": 73624,
+    "replay_q_updates": 73624,
+    "successful_episodes": 13389
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 13565.0,
+   "block_successes": 198,
+   "episode": 37000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_37000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "5c691f1723d8b8746e3a67545831a4efbfe8a720a6848112ac7645b9583ca777",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "e77521bf2d7fa6d9c274110fd512cd489ffe861664109f3e3f29e48cc42a2470",
+    "outcome_rng": "95a1c9ea41cb4755aa9411f0f9ef1e9c6ff9c4a4363400152de6f7ee73548841",
+    "rng": "f93fbc147be54f49aa9dc23cef5d734d09b925c2a54d8735021053a0bb112d31"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 75612,
+    "episodes_completed": 37000,
+    "episodes_started": 37001,
+    "online_q_updates": 75612,
+    "replay_q_updates": 75612,
+    "successful_episodes": 13587
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 27222.0,
+   "block_successes": 334,
+   "episode": 38000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_38000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "dc5be1d24f76578b2c25fb2f4393f65831d6f96d69c1906beed7a2cc92688c31",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "c08a68a0ae5ea88b45b95c2916982f31e500fbe6b5ea98566c26f3b1831328c3",
+    "outcome_rng": "a2ca2edc5a54c4eed544c0bf4e6171fd10bacf556a89a4c9dd94862c4ce0bcb5",
+    "rng": "fcea1e4b6c0ba2be007ef601a8f4d73e32d18330f879f9603af879dd605d3a1c"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 77560,
+    "episodes_completed": 38000,
+    "episodes_started": 38001,
+    "online_q_updates": 77560,
+    "replay_q_updates": 77560,
+    "successful_episodes": 13921
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 39375.0,
+   "block_successes": 464,
+   "episode": 39000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_39000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "423457500bcf157b3065c1ef82467592a779ce2b8c36ebf8e080e9052523bca7",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "402c4046f461d4f86bac4dd917a3c3e6594375b1b5c6840f81dd447b24857f63",
+    "outcome_rng": "63a65fb6f18f6db47958b842345256e5c34da0af63453548e8a38932922945e3",
+    "rng": "370532d4031517b03a0b55ba974b40e6f087876ff97c28252744b0cfe9e69648"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 79664,
+    "episodes_completed": 39000,
+    "episodes_started": 39001,
+    "online_q_updates": 79664,
+    "replay_q_updates": 79664,
+    "successful_episodes": 14385
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 36028.0,
+   "block_successes": 437,
+   "episode": 40000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_40000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "991bc99fc1f556b5c06fda14d8c09a5ac8b8d7cfea789314bdb7fb31a13ec4cf",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "15392b05f49ee0921b5fd9c582cbe4bac29c408f29f2a3427aa6265e5ee1f6fc",
+    "outcome_rng": "d4ccabfe2383d22b1fcf7c5254ed56a8ac8a1a55c8c2d05a892a64f06a1bd2f3",
+    "rng": "ee6823f888cbacc0acbac3bd0dec4633355391c0648a912b5577918cdf2968c6"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 81779,
+    "episodes_completed": 40000,
+    "episodes_started": 40001,
+    "online_q_updates": 81779,
+    "replay_q_updates": 81779,
+    "successful_episodes": 14822
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 41822.0,
+   "block_successes": 483,
+   "episode": 41000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_41000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "b4920906eadfbd0d15e31489d49fa35b8bf0f28e908032350a0862f66b50dcda",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "98ba9249e93d647a857d02fe94824dd484343677fb16623cec3016d69839c24d",
+    "outcome_rng": "caccbdfd99732a28082366ae8eceed0fedfac4b34b604c85872bf688db67ab6d",
+    "rng": "0ba5a629be797bbbc95a0a5b78bc8384a051772ed32c560ed3e0ed88f0e93090"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 83878,
+    "episodes_completed": 41000,
+    "episodes_started": 41001,
+    "online_q_updates": 83878,
+    "replay_q_updates": 83878,
+    "successful_episodes": 15305
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38495.0,
+   "block_successes": 458,
+   "episode": 42000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_42000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "69b93299c004b1e16c4c862f3adada03fbd5d3f4f008e71de4fc23e1a900753d",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "84432fff043487ff5e264d6141012e1d3015ad138ca1b493bc950688d3a59820",
+    "outcome_rng": "93c7dcda9cc59f67f9b7d2e3fd33099010bfdf200271b76c29cfb4ebc15e1110",
+    "rng": "337ce150e4baa9989fba55126ce343ac37c4c42def9d7c0ee23e62298ce74437"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 85962,
+    "episodes_completed": 42000,
+    "episodes_started": 42001,
+    "online_q_updates": 85962,
+    "replay_q_updates": 85962,
+    "successful_episodes": 15763
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 37651.0,
+   "block_successes": 446,
+   "episode": 43000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_43000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "55f370b91738c0788fa9a6e5fe71d696f65236f6c54d3e93b8c1b3df98c8054a",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "df3e3d2cc9f681cffae3dc9d5450dabad8163f76735e474aa56e5347187a216d",
+    "outcome_rng": "5d5511f8dbdd66181f277633dfbd8bc20a979d08c7e58fa0694d14cac815961f",
+    "rng": "bd86bd9f280c64c18062b1311f903283b01bc5651228cca354f80d89b8d0d170"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 88008,
+    "episodes_completed": 43000,
+    "episodes_started": 43001,
+    "online_q_updates": 88008,
+    "replay_q_updates": 88008,
+    "successful_episodes": 16209
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38758.0,
+   "block_successes": 461,
+   "episode": 44000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_44000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "3d2af392a921d7e150abaa3d1e24e78040a012b5a579fe4d16d2799781f91a2b",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "9fcf39e3a9e41896357c653c64a578ea3431b6965dff02b049e58ac62f5d28ff",
+    "outcome_rng": "03b38d8f82a67b509e58405aea1862de721682e20bc762b9e1dfb9205bdd69a6",
+    "rng": "88f4972d45e654209678f3854a8172ad0473cfeb75c1ef332e17c1737c0d150b"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 90075,
+    "episodes_completed": 44000,
+    "episodes_started": 44001,
+    "online_q_updates": 90075,
+    "replay_q_updates": 90075,
+    "successful_episodes": 16670
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 42020.0,
+   "block_successes": 487,
+   "episode": 45000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_45000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "abe9c1ed686ace196912a4691d76ea11fb75cae240f2797bdd222d012a236ca6",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "118d0a36b55df38b673a79dc0c80de2d066b8d9ebd6a590ffd82dce294676203",
+    "outcome_rng": "a9d029654c3d3937ebc1169527105cc250c0c6953d64fe9d12e42e2d15e3d768",
+    "rng": "25b6595d54fb8514235010012915a435ccb29e69bb5b5de5723c3d5b71705cef"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 92168,
+    "episodes_completed": 45000,
+    "episodes_started": 45001,
+    "online_q_updates": 92168,
+    "replay_q_updates": 92168,
+    "successful_episodes": 17157
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 37267.0,
+   "block_successes": 444,
+   "episode": 46000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_46000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "04312af78326fec7382b1e9ccabc62bc871349d9af36b958366a13054c5bd87c",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "97c62260fd991b80387c6de6b8be6e6933e5cb22bf5c5fccf6e9b9970e23018a",
+    "outcome_rng": "ed128f32539eb91b2a159d213eb6384e250b3670ac9c24067f1035459a7a9cc9",
+    "rng": "68de517f03cf54b19156fd1c4070ed6ba6c2f85ef666ffc2daa839f0e775cad1"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 94247,
+    "episodes_completed": 46000,
+    "episodes_started": 46001,
+    "online_q_updates": 94247,
+    "replay_q_updates": 94247,
+    "successful_episodes": 17601
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 28077.0,
+   "block_successes": 343,
+   "episode": 47000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_47000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "b37bb654933e281ac5fb40863d9952a8cb10bca1a08175baf43fab7e988625c5",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "bfe41a9d1252142d0204bb1b8ab328c60a43dbf717455590e6d3b13e3b2415dc",
+    "outcome_rng": "33f461add27b31aca42f4363fc0991246a0d34f58352b7a620b63aad7fa81e1e",
+    "rng": "b9f56ad9e2a07da3f4167d19092cfe0ea2f0a6c27b02c3fdcaae9d21ee6c310f"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 96180,
+    "episodes_completed": 47000,
+    "episodes_started": 47001,
+    "online_q_updates": 96180,
+    "replay_q_updates": 96180,
+    "successful_episodes": 17944
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38903.0,
+   "block_successes": 462,
+   "episode": 48000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_48000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "bd7af39b1d0962092d4e63b1750328994362b50f5fcc582f3004dcbdaa175135",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "bea9f8c056fa14f6530a6d2928c46b62efe5ec5e1dda1c127f2ac777eaa0afbb",
+    "outcome_rng": "a0636687b164d648810d200872174fcdcfed71291aa7404721dec8099d006bda",
+    "rng": "6918a9ee2d3ac895eca6f5b20a50a2094c7f439a3fc5b78f31cfb1cbf5c5ee6a"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 98252,
+    "episodes_completed": 48000,
+    "episodes_started": 48001,
+    "online_q_updates": 98252,
+    "replay_q_updates": 98252,
+    "successful_episodes": 18406
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 40607.0,
+   "block_successes": 479,
+   "episode": 49000,
+   "epsilon_next_episode": 0.4,
+   "file": "ep_49000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "9f588d2c1dac955b0c46aef494be3a1cb6aeaa40f24bf9ebfd786f7882bed4d5",
+   "q_states": 27,
+   "rng_state_sha256": {
+    "choice_rng": "1935a3329258b69a9b04394c8a8a5272ddf520dbab7d75895d72776df037c484",
+    "outcome_rng": "13b801a3e52725b4fc40c73fd148c6f3b85c0cb332ab9e73ae2e2f4aa4922b20",
+    "rng": "364f4548f60514a544d2cbee47a9187710bcacfd6bb534b66130875d0435ebfd"
+   },
+   "source": "trainer frame at the start of the next episode",
+   "totals": {
+    "environment_steps": 100354,
+    "episodes_completed": 49000,
+    "episodes_started": 49001,
+    "online_q_updates": 100354,
+    "replay_q_updates": 100354,
+    "successful_episodes": 18885
+   }
+  },
+  {
+   "block_episodes": 1000,
+   "block_reward_sum": 38308.0,
+   "block_successes": 452,
+   "episode": 50000,
+   "epsilon_next_episode": null,
+   "file": "ep_50000.pkl.gz",
+   "pickle_bytes": 1902,
+   "q_sha256": "5975e355852c2bed0bad40cb73ca1b304aa245d01c696435e9ca16c66979458e",
+   "q_states": 27,
+   "rng_state_sha256": null,
+   "source": "table returned by the trainer",
+   "totals": {
+    "environment_steps": 102439,
+    "episodes_completed": 50000,
+    "episodes_started": 50000,
+    "online_q_updates": 102439,
+    "replay_q_updates": 102439,
+    "successful_episodes": 19337
+   }
+  }
+ ],
+ "run_id": "task0_m20261106_q101",
+ "training": {
+  "blocks": [
+   {
+    "end": 1000,
+    "episodes": 1000,
+    "reward_sum": 19738.0,
+    "start": 0,
+    "successes": 262
+   },
+   {
+    "end": 2000,
+    "episodes": 1000,
+    "reward_sum": 20687.0,
+    "start": 1000,
+    "successes": 267
+   },
+   {
+    "end": 3000,
+    "episodes": 1000,
+    "reward_sum": 20779.0,
+    "start": 2000,
+    "successes": 268
+   },
+   {
+    "end": 4000,
+    "episodes": 1000,
+    "reward_sum": 21270.0,
+    "start": 3000,
+    "successes": 269
+   },
+   {
+    "end": 5000,
+    "episodes": 1000,
+    "reward_sum": 22961.0,
+    "start": 4000,
+    "successes": 282
+   },
+   {
+    "end": 6000,
+    "episodes": 1000,
+    "reward_sum": 21629.0,
+    "start": 5000,
+    "successes": 275
+   },
+   {
+    "end": 7000,
+    "episodes": 1000,
+    "reward_sum": 16996.0,
+    "start": 6000,
+    "successes": 244
+   },
+   {
+    "end": 8000,
+    "episodes": 1000,
+    "reward_sum": 25169.0,
+    "start": 7000,
+    "successes": 308
+   },
+   {
+    "end": 9000,
+    "episodes": 1000,
+    "reward_sum": 16174.0,
+    "start": 8000,
+    "successes": 232
+   },
+   {
+    "end": 10000,
+    "episodes": 1000,
+    "reward_sum": 19496.0,
+    "start": 9000,
+    "successes": 263
+   },
+   {
+    "end": 11000,
+    "episodes": 1000,
+    "reward_sum": 24009.0,
+    "start": 10000,
+    "successes": 296
+   },
+   {
+    "end": 12000,
+    "episodes": 1000,
+    "reward_sum": 28470.0,
+    "start": 11000,
+    "successes": 349
+   },
+   {
+    "end": 13000,
+    "episodes": 1000,
+    "reward_sum": 29609.0,
+    "start": 12000,
+    "successes": 367
+   },
+   {
+    "end": 14000,
+    "episodes": 1000,
+    "reward_sum": 31161.0,
+    "start": 13000,
+    "successes": 381
+   },
+   {
+    "end": 15000,
+    "episodes": 1000,
+    "reward_sum": 39170.0,
+    "start": 14000,
+    "successes": 463
+   },
+   {
+    "end": 16000,
+    "episodes": 1000,
+    "reward_sum": 40249.0,
+    "start": 15000,
+    "successes": 466
+   },
+   {
+    "end": 17000,
+    "episodes": 1000,
+    "reward_sum": 36025.0,
+    "start": 16000,
+    "successes": 440
+   },
+   {
+    "end": 18000,
+    "episodes": 1000,
+    "reward_sum": 28049.0,
+    "start": 17000,
+    "successes": 339
+   },
+   {
+    "end": 19000,
+    "episodes": 1000,
+    "reward_sum": 40198.0,
+    "start": 18000,
+    "successes": 467
+   },
+   {
+    "end": 20000,
+    "episodes": 1000,
+    "reward_sum": 41390.0,
+    "start": 19000,
+    "successes": 482
+   },
+   {
+    "end": 21000,
+    "episodes": 1000,
+    "reward_sum": 37113.0,
+    "start": 20000,
+    "successes": 442
+   },
+   {
+    "end": 22000,
+    "episodes": 1000,
+    "reward_sum": 39828.0,
+    "start": 21000,
+    "successes": 472
+   },
+   {
+    "end": 23000,
+    "episodes": 1000,
+    "reward_sum": 38639.0,
+    "start": 22000,
+    "successes": 465
+   },
+   {
+    "end": 24000,
+    "episodes": 1000,
+    "reward_sum": 40092.0,
+    "start": 23000,
+    "successes": 465
+   },
+   {
+    "end": 25000,
+    "episodes": 1000,
+    "reward_sum": 34480.0,
+    "start": 24000,
+    "successes": 414
+   },
+   {
+    "end": 26000,
+    "episodes": 1000,
+    "reward_sum": 36655.0,
+    "start": 25000,
+    "successes": 435
+   },
+   {
+    "end": 27000,
+    "episodes": 1000,
+    "reward_sum": 23456.0,
+    "start": 26000,
+    "successes": 285
+   },
+   {
+    "end": 28000,
+    "episodes": 1000,
+    "reward_sum": 38412.0,
+    "start": 27000,
+    "successes": 451
+   },
+   {
+    "end": 29000,
+    "episodes": 1000,
+    "reward_sum": 37194.0,
+    "start": 28000,
+    "successes": 446
+   },
+   {
+    "end": 30000,
+    "episodes": 1000,
+    "reward_sum": 32475.0,
+    "start": 29000,
+    "successes": 405
+   },
+   {
+    "end": 31000,
+    "episodes": 1000,
+    "reward_sum": 38331.0,
+    "start": 30000,
+    "successes": 447
+   },
+   {
+    "end": 32000,
+    "episodes": 1000,
+    "reward_sum": 38419.0,
+    "start": 31000,
+    "successes": 459
+   },
+   {
+    "end": 33000,
+    "episodes": 1000,
+    "reward_sum": 38411.0,
+    "start": 32000,
+    "successes": 457
+   },
+   {
+    "end": 34000,
+    "episodes": 1000,
+    "reward_sum": 37386.0,
+    "start": 33000,
+    "successes": 448
+   },
+   {
+    "end": 35000,
+    "episodes": 1000,
+    "reward_sum": 20842.0,
+    "start": 34000,
+    "successes": 282
+   },
+   {
+    "end": 36000,
+    "episodes": 1000,
+    "reward_sum": 22542.0,
+    "start": 35000,
+    "successes": 296
+   },
+   {
+    "end": 37000,
+    "episodes": 1000,
+    "reward_sum": 13565.0,
+    "start": 36000,
+    "successes": 198
+   },
+   {
+    "end": 38000,
+    "episodes": 1000,
+    "reward_sum": 27222.0,
+    "start": 37000,
+    "successes": 334
+   },
+   {
+    "end": 39000,
+    "episodes": 1000,
+    "reward_sum": 39375.0,
+    "start": 38000,
+    "successes": 464
+   },
+   {
+    "end": 40000,
+    "episodes": 1000,
+    "reward_sum": 36028.0,
+    "start": 39000,
+    "successes": 437
+   },
+   {
+    "end": 41000,
+    "episodes": 1000,
+    "reward_sum": 41822.0,
+    "start": 40000,
+    "successes": 483
+   },
+   {
+    "end": 42000,
+    "episodes": 1000,
+    "reward_sum": 38495.0,
+    "start": 41000,
+    "successes": 458
+   },
+   {
+    "end": 43000,
+    "episodes": 1000,
+    "reward_sum": 37651.0,
+    "start": 42000,
+    "successes": 446
+   },
+   {
+    "end": 44000,
+    "episodes": 1000,
+    "reward_sum": 38758.0,
+    "start": 43000,
+    "successes": 461
+   },
+   {
+    "end": 45000,
+    "episodes": 1000,
+    "reward_sum": 42020.0,
+    "start": 44000,
+    "successes": 487
+   },
+   {
+    "end": 46000,
+    "episodes": 1000,
+    "reward_sum": 37267.0,
+    "start": 45000,
+    "successes": 444
+   },
+   {
+    "end": 47000,
+    "episodes": 1000,
+    "reward_sum": 28077.0,
+    "start": 46000,
+    "successes": 343
+   },
+   {
+    "end": 48000,
+    "episodes": 1000,
+    "reward_sum": 38903.0,
+    "start": 47000,
+    "successes": 462
+   },
+   {
+    "end": 49000,
+    "episodes": 1000,
+    "reward_sum": 40607.0,
+    "start": 48000,
+    "successes": 479
+   },
+   {
+    "end": 50000,
+    "episodes": 1000,
+    "reward_sum": 38308.0,
+    "start": 49000,
+    "successes": 452
+   }
+  ],
+  "environment_steps": 102439,
+  "episode_returns_sha256": "a9fee95cfdf496318e0f62227503d446729686e0cd4329d99c290885333d286e",
+  "episode_returns_sum": 1595602.0,
+  "episodes": 50000,
+  "total_q_updates": 204878
+ }
+}

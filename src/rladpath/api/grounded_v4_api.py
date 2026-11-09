@@ -40,6 +40,9 @@ from . import goal_a_v4_learning
 from .goal_a_v4_descriptive import descriptive_table
 from .grounded_v4_intake import inspect_upload_bytes
 from .grounded_v4_jobs import cache_key, classify_termination
+from .grounded_v4_demo_analysis import (DEMO_CONTRACT_VERSION, DEMO_HORIZON, GREEDY_VERSION, METHOD_KEYS,
+                                        TOPOLOGY_GREEDY_VERSION)
+from .grounded_v4_graph_membership import membership_provenance
 
 router=APIRouter()
 _SHA=re.compile(r'^[0-9a-f]{64}$')
@@ -193,7 +196,7 @@ def _source_digest():
       'src/rladpath/training/grounded_telemetry_v2.py','src/rladpath/experiment_v2/traditional_baselines_v1.py',
       'src/rladpath/experiment_v2/choke_ranking_v1.py','src/rladpath/graph/capability_graph.py',
       'src/rladpath/actions/action_model.py','src/rladpath/api/grounded_v4_worker.py',
-      'src/rladpath/api/grounded_v4_sharphound_policy.py')]
+      'src/rladpath/api/grounded_v4_sharphound_policy.py','src/rladpath/api/grounded_v4_demo_analysis.py')]
     return _object_digest({p.relative_to(CODE_ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))})
 
 
@@ -201,11 +204,18 @@ def _object_digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf8')).hexdigest()
 
 
+def demo_contract_identity():
+    """Pinned in every demo cache key: a result of another contract (e.g. the adaptive H=d*+1 demo) is never a hit."""
+    return {'demo_contract_version':DEMO_CONTRACT_VERSION,'horizon':DEMO_HORIZON,'profile':'FULL_PROFILE',
+            'greedy_version':GREEDY_VERSION,'topology_greedy_version':TOPOLOGY_GREEDY_VERSION}
+
+
 def make_cache_identity(*,dataset_sha256,entry,target,config_sha256,source_sha256):
     profile_sha=profile_digest(TaskIdentity(dataset_sha256,MODEL_VERSION,PROFILE_VERSION,FULL_PROFILE,entry,target,8,20261104))
     return cache_key(dataset_sha256=dataset_sha256,model_version=MODEL_VERSION,goal='DOMAIN_ADMIN_PRIVILEGE_V3',
                      entry=entry,target=target,config_sha256=config_sha256,source_sha256=source_sha256,
-                     horizon_cap=8,seed=1,manifest_seed=20261104,profile_sha256=profile_sha)
+                     horizon_cap=DEMO_HORIZON,seed=1,manifest_seed=20261104,profile_sha256=profile_sha,
+                     contract=demo_contract_identity())
 
 
 def _store_root():
@@ -345,7 +355,8 @@ def task_survey(dataset_id:str):
         raise HTTPException(422,{'code':'dataset_unreadable','message':str(error)}) from error
     config=CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml'
     value.update(datasetSha256=dataset_id,topologyWarnings=warnings,contract={'modelVersion':MODEL_VERSION,'profile':'FULL_PROFILE','horizon':8,
-      'reward':'C5 frozen','configSha256':hashlib.sha256(config.read_bytes()).hexdigest(),'episodes':50000})
+      'reward':'C5 frozen','configSha256':hashlib.sha256(config.read_bytes()).hexdigest(),'episodes':50000,
+      'demoContractVersion':DEMO_CONTRACT_VERSION,'greedyVersion':GREEDY_VERSION,'topologyGreedyVersion':TOPOLOGY_GREEDY_VERSION})
     _write_json(cache,value);return value
 
 
@@ -381,6 +392,9 @@ def _cached(key):
     if not directory.is_dir():return None
     result=_verified_result(directory)
     if result is None or result.get('cache_key')!=key:raise HTTPException(409,{'code':'cache_corrupt'})
+    # fail closed: an entry under a contract key must carry the current demo contract and H=8
+    if result.get('demo_contract_version')!=DEMO_CONTRACT_VERSION or result.get('horizon')!=DEMO_HORIZON:
+        raise HTTPException(409,{'code':'cache_corrupt','reason':'demo_contract_mismatch'})
     return result
 
 
@@ -709,6 +723,8 @@ def start_job(req:StartRequest):
         request={'dataset_id':req.datasetId,'dataset_path':str(_dataset_path(req.datasetId)),
                  'entry':req.entry,'target':req.target,'cache_key':identity,'config_sha256':config_sha,'source_sha256':source_sha,
                  'selection_mode':req.selectionMode,'manifest_seed':20261104,'q_seed':1,'episodes':50000,
+                 'horizon':DEMO_HORIZON,'demo_contract_version':DEMO_CONTRACT_VERSION,'greedy_version':GREEDY_VERSION,
+                 'topology_greedy_version':TOPOLOGY_GREEDY_VERSION,
                  'selection_profile':req.selectionProfile,'selector_version':req.selectorVersion,
                  'entry_name':names.get(req.entry),'target_name':names.get(req.target),'source_zip_name':data.get('sourceZipName'),
                  'started':datetime.now(timezone.utc).isoformat()}
@@ -751,6 +767,7 @@ def _labels(dataset_id):
 
 def _task_identity(directory):
     request=_request_record(directory)
+    stored=_verified_result(directory) or {}
     dataset_id=request.get('dataset_id')
     names,_=_labels(dataset_id) if isinstance(dataset_id,str) and _SHA.fullmatch(dataset_id) else ({},{})
     entry=request.get('entry');target=request.get('target')
@@ -761,7 +778,12 @@ def _task_identity(directory):
             'selectionProfile':request.get('selection_profile'),'selectorVersion':request.get('selector_version'),
             'configSha256':request.get('config_sha256'),'profile':'FULL_PROFILE','modelVersion':MODEL_VERSION,
             'started':request.get('started'),'manifestSeed':request.get('manifest_seed'),'qSeed':request.get('q_seed'),
-            'episodes':request.get('episodes')}
+            'episodes':request.get('episodes'),
+            # None for analyses made before the fixed-H8 contract: their 'greedy' is the historical TopologyGreedy
+            'horizon':request.get('horizon') or stored.get('horizon'),
+            'demoContractVersion':request.get('demo_contract_version') or stored.get('demo_contract_version'),
+            'greedyVersion':request.get('greedy_version') or stored.get('greedy_version'),
+            'topologyGreedyVersion':request.get('topology_greedy_version') or stored.get('topology_greedy_version')}
 
 
 @router.get('/api/analysis/grounded-v4/{analysis_id}')
@@ -827,6 +849,20 @@ def _completed(analysis_id):
     return row,result
 
 
+def _membership_block(task,result):
+    """Supporting-MemberOf provenance from the snapshot pinned by the analysis' dataset SHA. Fail-closed: a missing or
+    unreadable snapshot yields provenanceStatus 'snapshot_unavailable' and no fabricated edge."""
+    dataset_sha=task.get('datasetSha256')
+    if not (isinstance(dataset_sha,str) and _SHA.fullmatch(dataset_sha)):
+        return membership_provenance(None,{},result,task.get('entry'),task.get('target'),dataset_sha),{}
+    try:
+        data=_read_dataset(dataset_sha);facts,_=_facts(data['loaded'])   # _read_dataset re-verifies the content digest
+        loaded=data['loaded']
+    except (HTTPException,ValueError,KeyError,TypeError):
+        facts,loaded=None,{}
+    return membership_provenance(facts,loaded,result,task.get('entry'),task.get('target'),dataset_sha),loaded
+
+
 @router.get('/api/analysis/grounded-v4/{analysis_id}/graph')
 def graph(analysis_id:str):
     """Read-only presentation adapter over a stored result + its stored upload. Never retrains, never edits the model."""
@@ -834,25 +870,45 @@ def graph(analysis_id:str):
     task=row['task'];names,types=_labels(task['datasetSha256'] or '')
     actions=result.get('actions') or {}
     if _STOP_ACTION_ID in actions:raise HTTPException(500,{'code':'stop_in_action_manifest'})
+    membership,_=_membership_block(task,result)
     edges=[];node_ids=set(x for x in (task['entry'],task['target']) if x)
     for aid,edge in sorted(actions.items()):
         scope=[x for x in (edge.get('scope_path') or []) if isinstance(x,str)]
         edges.append({'id':aid,'type':edge.get('type'),'source':edge.get('source'),'target':edge.get('target'),
                       'capability':edge.get('capability'),'scope_path':scope})
         node_ids.update(x for x in (edge.get('source'),edge.get('target')) if isinstance(x,str))
+    node_ids.update(membership['contextNodeIds'])
     known=set(actions)
     def ids(values):return [x for x in (values or []) if x in known and x!=_STOP_ACTION_ID]
-    removed={m:ids((result.get('remediation') or {}).get(m,{}).get('removed')) for m in ('q','dp','dijkstra','greedy')}
+    removed={m:ids((result.get('remediation') or {}).get(m,{}).get('removed')) for m in _methods(result)}
     return {'analysisId':analysis_id,'mode':'demo','partOfRegistered615':False,'note':_DEMO_NOTE,
+            'graphSchemaVersion':membership['graphSchemaVersion'],
             'datasetSha256':task['datasetSha256'],'entry':task['entry'],'target':task['target'],'horizon':result.get('horizon'),
+            'demoContractVersion':result.get('demo_contract_version'),
             'nodes':[{'id':n,'name':names.get(n) or n,'type':types.get(n,'Unknown')} for n in sorted(node_ids)],
-            'edges':edges,
+            'edges':edges,'contextEdges':membership['contextEdges'],
+            'overlayContext':membership['overlayContext'],'provenanceStatus':membership['provenanceStatus'],
+            'membershipComplete':membership['membershipComplete'],
             'overlays':{'witness':ids(result.get('witness')),'dijkstra_path':ids(result.get('dijkstra_path')),
                         'removed_by_occupancy':removed},
             'policyTraces':{'q':None,'dp':None,'greedy':None,
                             'reason':'The stored result keeps the Q-table SHA-256 and exact-evaluation metrics only; no step-by-step '
                                      'Q, DP or Greedy trajectory was saved, so no per-method path is drawn for them.'},
             'stopIsEdge':False}
+
+
+def _methods(result):
+    """Method keys present in a stored result, in display order (older results have no 'topology_greedy')."""
+    present=set(result.get('metrics') or {})|set(result.get('remediation') or {})
+    return [m for m in METHOD_KEYS if m in present]
+
+
+def _method_labels(result):
+    """Before the fixed-H8 contract, 'greedy' WAS the historical TopologyGreedy: label it so, never as Myopic."""
+    current=result.get('demo_contract_version')==DEMO_CONTRACT_VERSION
+    names={'q':'Q-learning','dijkstra':'Dijkstra','dp':'DP','topology_greedy':'Topology Greedy (historical lookahead)',
+           'greedy':'Myopic Greedy' if current else 'Topology Greedy (historical lookahead)'}
+    return [(m,names[m]) for m in _methods(result)]
 
 
 _FORMULA_PREFIX=('=','+','-','@','\t','\r')
@@ -877,7 +933,9 @@ def _export_header(row,result):
             'c5_config_sha256':task.get('configSha256'),
             'horizon':result.get('horizon'),'d_star':result.get('d_star'),'manifest_seed':result.get('manifest_seed'),
             'q_seed':result.get('q_seed'),'episodes':result.get('episodes'),'q_sha256':result.get('q_sha256'),
-            'cache_key':result.get('cache_key')}
+            'cache_key':result.get('cache_key'),'demo_contract_version':result.get('demo_contract_version'),
+            'greedy_version':result.get('greedy_version'),'topology_greedy_version':result.get('topology_greedy_version'),
+            'method_labels':{m:label for m,label in _method_labels(result)}}
 
 
 @router.get('/api/analysis/grounded-v4/{analysis_id}/export')
@@ -890,11 +948,11 @@ def export(analysis_id:str,format:str='json'):
         return {**result,**header}
     if format=='md':
         lines=['# Uploaded task — demo result','','> '+_DEMO_NOTE,'','| Field | Value |','|---|---|']
-        lines+=[f'| {k} | `{str(v).replace("|","/")}` |' for k,v in header.items() if k!='note']
-        lines+=['','| Method | Expected return | P(goal) | P(detected) |','|---|---|---|---|']
-        for m in ('q','dijkstra','greedy','dp'):
+        lines+=[f'| {k} | `{str(v).replace("|","/")}` |' for k,v in header.items() if k not in ('note','method_labels')]
+        lines+=['','| Method | Key | Expected return | P(goal) | P(detected) | Expected actions |','|---|---|---|---|---|---|']
+        for m,label in _method_labels(result):
             x=(result.get('metrics') or {}).get(m,{})
-            lines.append(f"| {m} | {x.get('return')} | {x.get('p_goal')} | {x.get('p_detected')} |")
+            lines.append(f"| {label} | {m} | {x.get('return')} | {x.get('p_goal')} | {x.get('p_detected')} | {x.get('expected_real_actions')} |")
         lines+=['','## Witness topology (existence proof, not a policy)','']
         for i,aid in enumerate(result.get('witness') or [],1):
             e=(result.get('actions') or {}).get(aid,{})
@@ -905,11 +963,12 @@ def export(analysis_id:str,format:str='json'):
     if format=='csv':
         import csv,io
         identity=['mode','part_of_registered_615','dataset_sha256','entry','target','model_version','profile',
-                  'selection_mode','selection_profile','selector_version','c5_config_sha256','horizon','analysis_id']
+                  'selection_mode','selection_profile','selector_version','c5_config_sha256','horizon','analysis_id',
+                  'demo_contract_version','greedy_version','topology_greedy_version']
         fields=identity+['record','method','metric','value','step','action_id','action_type','source','target_node','capability']
         stream=io.StringIO(newline='');writer=csv.writer(stream,lineterminator='\n');writer.writerow(fields)
         base=[header[k] for k in identity]
-        for m in ('q','dijkstra','greedy','dp'):
+        for m in _methods(result):
             for metric,value in sorted(((result.get('metrics') or {}).get(m) or {}).items()):
                 writer.writerow([_cell(x) for x in base+['metric',m,metric,value,'','','','','','']])
         actions=result.get('actions') or {}
@@ -919,7 +978,7 @@ def export(analysis_id:str,format:str='json'):
                 writer.writerow([_cell(x) for x in base+[record,method,'','',i,aid,e.get('type'),e.get('source'),e.get('target'),e.get('capability')]])
         steps('witness_step','',result.get('witness'))
         steps('dijkstra_path_step','dijkstra',result.get('dijkstra_path'))
-        for m in ('q','dp','dijkstra','greedy'):
+        for m in _methods(result):
             steps('removed_by_occupancy',m,((result.get('remediation') or {}).get(m) or {}).get('removed'))
         return Response(stream.getvalue(),media_type='text/csv; charset=utf-8',
                         headers={'Content-Disposition':f'attachment; filename="demo_{analysis_id}.csv"'})

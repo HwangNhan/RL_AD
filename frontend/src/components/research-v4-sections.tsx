@@ -28,7 +28,7 @@ export function ResearchSections({d}:{d:FinalResultsV4}){
       <div className="overflow-x-auto">
         <table className="min-w-full text-sm border-collapse" data-testid="return-table">
           <thead><tr className="border-b">
-            {['Profile','Tasks','Jobs','Runs','Q','Dijkstra','Greedy','DP','Best Baseline','Q − Best Baseline','Q − Dijkstra','Q − Greedy','DP − Q'].map(h=><th key={h} className={th}>{h}</th>)}
+            {['Profile','Tasks','Jobs','Runs','Q','Dijkstra','Topology Greedy','DP','Best Baseline','Q − Best Baseline','Q − Dijkstra','Q − Topology Greedy','DP − Q'].map(h=><th key={h} className={th}>{h}</th>)}
           </tr></thead>
           <tbody>
             {rows.map(p=>{const m=d.perProfile[p];return <tr key={p} className="border-b" data-profile={p}>

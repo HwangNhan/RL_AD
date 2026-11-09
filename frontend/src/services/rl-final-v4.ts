@@ -1,6 +1,7 @@
 export type MethodKey = 'q' | 'dijkstra' | 'greedy' | 'dp'
 export const METHODS: MethodKey[] = ['q', 'dijkstra', 'greedy', 'dp']
-export const METHOD_LABEL: Record<MethodKey, string> = { q: 'Q-learning', dijkstra: 'Dijkstra', greedy: 'Greedy', dp: 'DP' }
+// Research 615: `greedy` is the historical TopologyGreedy (bounded reachability lookahead), not a one-step Greedy.
+export const METHOD_LABEL: Record<MethodKey, string> = { q: 'Q-learning', dijkstra: 'Dijkstra', greedy: 'Topology Greedy', dp: 'DP' }
 
 export type ProfileDescriptive = {
   n_tasks: number

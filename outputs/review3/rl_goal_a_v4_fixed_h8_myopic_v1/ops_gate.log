@@ -1,0 +1,10 @@
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+.............................................................ssss....... [ 69%]
+....................................s.......ssss........................ [ 92%]
+........................                                                 [100%]
+Workspace profile: 16 historical-data/config modules + 1 cases delegated to external archive regression; not counted as passed.
+Run: python scripts/run_legacy_regression.py --output-dir PATH_OUTSIDE_REPOSITORY
+303 passed, 9 skipped in 105.86s (0:01:45)
+ops gate: 37 modules; replaced {'test_rl_goal_a_v3_worker_observability.py': 'test_runtime_supervisor.py'}
+exit=0

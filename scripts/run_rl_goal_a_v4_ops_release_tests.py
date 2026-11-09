@@ -23,7 +23,8 @@ REPLACED = {'test_rl_goal_a_v3_worker_observability.py': 'test_runtime_superviso
 ADDED = ('test_runtime_supervisor.py', 'test_goal_a_v4_worker_memory_tree.py', 'test_goal_a_v4_monitor_failure.py',
          'test_goal_a_v4_spawn_failure.py', 'test_goal_a_v4_learning_repro.py', 'test_goal_a_v4_learning_paths.py',
          'test_goal_a_v4_results_api.py',
-         'test_goal_a_v4_demo_api.py', 'test_goal_a_v4_integrity_paths.py', 'test_run_app_check.py')
+         'test_goal_a_v4_demo_api.py', 'test_goal_a_v4_integrity_paths.py', 'test_run_app_check.py',
+         'test_goal_a_v4_demo_fixed_h8.py', 'test_goal_a_v4_selector.py', 'test_goal_a_v4_graph_membership.py')
 MODULES = tuple(name for name in historical.MODULES if name not in REPLACED) + ADDED
 
 

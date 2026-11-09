@@ -1,0 +1,62 @@
+{
+ "zip": "Demo1_BloodHound.zip",
+ "sha256": "ffd4c550433b8bd7a74a5743e697bd068bf0e4c173f2226096f5e78a3643b480",
+ "bytes": 41630,
+ "dataset_identity": {
+  "entry": "S-1-5-21-1466586123-1960960237-480500863-1178",
+  "target": "S-1-5-21-1466586123-1960960237-480500863-512",
+  "da": "S-1-5-21-1466586123-1960960237-480500863-1181"
+ },
+ "d_star_original": 3,
+ "witness_original": [
+  {
+   "type": "RLD1.ENTRY@AD.RLADPATH.COM",
+   "action": "CONTROL_OBJECT",
+   "target": "RLD1.SVC@AD.RLADPATH.COM"
+  },
+  {
+   "type": "GG_RLD1_W02_ADM@AD.RLADPATH.COM",
+   "action": "ADMIN_ACCESS",
+   "target": "RLAD-WIN02.AD.RLADPATH.COM"
+  },
+  {
+   "type": "RLAD-WIN02.AD.RLADPATH.COM",
+   "action": "SESSION_CREDENTIAL_ACCESS",
+   "target": "RLD1.DA@AD.RLADPATH.COM"
+  }
+ ],
+ "supporting_membership": [
+  {
+   "source": "RLD1.SVC@AD.RLADPATH.COM",
+   "target": "GG_RLD1_W02_ADM@AD.RLADPATH.COM",
+   "roles": [
+    "permission"
+   ],
+   "origin": "snapshot"
+  },
+  {
+   "source": "RLD1.DA@AD.RLADPATH.COM",
+   "target": "DOMAIN ADMINS@AD.RLADPATH.COM",
+   "roles": [
+    "goal"
+   ],
+   "origin": "snapshot"
+  }
+ ],
+ "provenance_status": "complete",
+ "cuts": {
+  "E1_remove_session_WIN02_to_da": {
+   "removed": {
+    "source": "RLAD-WIN02",
+    "target": "rld1.da",
+    "relation": "HasSession"
+   },
+   "d_star_before": 3,
+   "status_after": "no_path_within_horizon",
+   "d_star_after": null,
+   "reachable_after": false,
+   "searched_states": 1,
+   "witness_after": []
+  }
+ }
+}

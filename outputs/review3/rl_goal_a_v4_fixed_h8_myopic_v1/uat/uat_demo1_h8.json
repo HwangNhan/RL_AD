@@ -1,0 +1,394 @@
+{
+ "miss_1440": {
+  "deep_contract": "Deep Analysis Contract\na3-capabilities-v4-goal-a-gpo · FULL_PROFILE · C5 frozen · H=8 · 50,000 episodes · e499e2b52522…\nHorizon = 8 for every method · goal-a-v4-demo-fixed-h8-myopic-v1 · Greedy myopic-greedy-v1 · Topology Greedy topology-greedy-lookahead-v1",
+  "auto_note": "Train and Compare runs one deep analysis with FULL_PROFILE, C5, H=8 and 50,000 episodes, then evaluates Q-learning, Dijkstra, Myopic Greedy, Topology Greedy (historical lookahead) and DP on the same H=8 task. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the FULL_PROFILE of the deep analysis.",
+  "auto_cards": [
+   "ACL | RLD1.ENTRY@AD.RLADPATH.COM → DOMAIN ADMINS@AD.RLADPATH.COM | d* 3 · CONTROL_OBJECT → ADMIN_ACCESS → SESSION_CREDENTIAL_ACCESS",
+   "FULL | DUNG.USER@AD.RLADPATH.COM → DOMAIN ADMINS@AD.RLADPATH.COM | d* 2 · ADMIN_ACCESS → SESSION_CREDENTIAL_ACCESS"
+  ],
+  "manual_row": [
+   "RLD1.ENTRY@AD.RLADPATH.COM | → DOMAIN ADMINS@AD.RLADPATH.COM | Reachable · d* 3 · 9 state(s) searched · CONTROL_OBJECT → ADMIN_ACCESS → SESSION_CREDENTIAL_ACCESS · ACL | Train and Compare"
+  ],
+  "completed": true,
+  "browser_seconds": 53.9,
+  "status_line": "completed  · cache miss",
+  "analysis_id": "3a91fc344a954f2b874d763400833559",
+  "workers_spawned": 1,
+  "new_job_dirs": [
+   "3a91fc344a954f2b874d763400833559"
+  ],
+  "overview": "Shortest Path Length (d*)\n3\nHorizon\nH = 8\nWitness Replay\nPassed\nModel\na3-capabilities-v4-goal-a-gpo\nQ-learning Return\n56.4938\nQ-learning P(goal)\n0.716\nQ-learning P(detected)\n0.243\nOptimal (DP) Return\n56.4938\nProposed Choke Points (Q-learning)\nCONTROL_OBJECT: RLD1.ENTRY@AD.RLADPATH.COM → RLD1.SVC@AD.RLADPATH.COM (GenericAll)\nADMIN_ACCESS: GG_RLD1_W02_ADM@AD.RLADPATH.COM → RLAD-WIN02.AD.RLADPATH.COM (AdminTo)\nSESSION_CREDENTIAL_ACCESS: RLAD-WIN02.AD.RLADPATH.COM → RLD1.DA@AD.RLADPATH.COM (HasSession)\n\nBlocking these edges lowers the optimal attacker's P(goal) by 0.716; the target is then unreachable within the horizon.\n\nShow on Graph\n\nExpected return is in reward units (−1 per step, +100 at the target, −50 when detected), evaluated exactly over every outcome branch.",
+  "comparison": {
+   "horizon_line": "Horizon = 8 for every method: same facts, action mask, manifest and C5 frozen reward.",
+   "rows": [
+    [
+     "Q-learning",
+     "Learned long-term policy — C5 frozen",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "Dijkstra",
+     "Fixed fewest-step plan",
+     "50.3272",
+     "0.6169",
+     "0.1795",
+     "2.3916"
+    ],
+    [
+     "Myopic Greedy",
+     "Chooses the highest immediate expected reward; no future value",
+     "56.4031",
+     "0.716",
+     "0.2446",
+     "2.9654"
+    ],
+    [
+     "Topology Greedy (historical lookahead)",
+     "Historical topology-distance lookahead baseline",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "DP",
+     "Exact optimum within the evaluated model/slice — upper bound",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ]
+   ]
+  },
+  "overflow": {
+   "overflowing_containers": [],
+   "offscreen_elements": []
+  },
+  "evidence": "Analysis ID\n3a91fc344a954f2b874d763400833559\nDataset SHA-256\nffd4c550433b8bd7a74a5743e697bd068bf0e4c173f2226096f5e78a3643b480\nQ-table SHA-256\n5f8ab2de1c9ce99f72ca11fe004eb7822b2640b9eed8e172ecf1241b17b4a00b\nManifest SHA-256\n23a522680692e6537d56a4f586cd242a5ad2a246d33267e458ea8afbf2bce334\nC5 Config SHA-256\ne499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af\nModel\na3-capabilities-v4-goal-a-gpo · FULL_PROFILE\nTask Selection\nManual · ACL · goal-a-v4-topology-selector-v1\nWitness Replay\nPassed\nHorizon\nH = 8\nDemo Contract\ngoal-a-v4-demo-fixed-h8-myopic-v1\nGreedy Versions\nMyopic Greedy myopic-greedy-v1 · Topology Greedy topology-greedy-lookahead-v1\n\nUploaded-dataset analyses are demo results; they are not part of the 615 registered research runs.\n\nExport MDExport CSVExport JSON",
+  "verdict_hits": [],
+  "page": {
+   "errors": [],
+   "writes": [
+    "POST /api/analysis/grounded-v4"
+   ]
+  }
+ },
+ "hit_390": {
+  "deep_contract": "Deep Analysis Contract\na3-capabilities-v4-goal-a-gpo · FULL_PROFILE · C5 frozen · H=8 · 50,000 episodes · e499e2b52522…\nHorizon = 8 for every method · goal-a-v4-demo-fixed-h8-myopic-v1 · Greedy myopic-greedy-v1 · Topology Greedy topology-greedy-lookahead-v1",
+  "auto_note": "Train and Compare runs one deep analysis with FULL_PROFILE, C5, H=8 and 50,000 episodes, then evaluates Q-learning, Dijkstra, Myopic Greedy, Topology Greedy (historical lookahead) and DP on the same H=8 task. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the FULL_PROFILE of the deep analysis.",
+  "auto_cards": [
+   "ACL | RLD1.ENTRY@AD.RLADPATH.COM → DOMAIN ADMINS@AD.RLADPATH.COM | d* 3 · CONTROL_OBJECT → ADMIN_ACCESS → SESSION_CREDENTIAL_ACCESS",
+   "FULL | DUNG.USER@AD.RLADPATH.COM → DOMAIN ADMINS@AD.RLADPATH.COM | d* 2 · ADMIN_ACCESS → SESSION_CREDENTIAL_ACCESS"
+  ],
+  "manual_row": [
+   "RLD1.ENTRY@AD.RLADPATH.COM | → DOMAIN ADMINS@AD.RLADPATH.COM | Reachable · d* 3 · 9 state(s) searched · CONTROL_OBJECT → ADMIN_ACCESS → SESSION_CREDENTIAL_ACCESS · ACL | Train and Compare"
+  ],
+  "completed": true,
+  "status_line": "completed  · cache hit",
+  "analysis_id": "ce8b635cc81542e5ad170f378e77002d",
+  "workers_spawned": 0,
+  "comparison": {
+   "horizon_line": "Horizon = 8 for every method: same facts, action mask, manifest and C5 frozen reward.",
+   "rows": [
+    [
+     "Q-learning",
+     "Learned long-term policy — C5 frozen",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "Dijkstra",
+     "Fixed fewest-step plan",
+     "50.3272",
+     "0.6169",
+     "0.1795",
+     "2.3916"
+    ],
+    [
+     "Myopic Greedy",
+     "Chooses the highest immediate expected reward; no future value",
+     "56.4031",
+     "0.716",
+     "0.2446",
+     "2.9654"
+    ],
+    [
+     "Topology Greedy (historical lookahead)",
+     "Historical topology-distance lookahead baseline",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "DP",
+     "Exact optimum within the evaluated model/slice — upper bound",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ]
+   ]
+  },
+  "overflow_result": {
+   "overflowing_containers": [],
+   "offscreen_elements": []
+  },
+  "remediation_rows": [
+   "Q-learning",
+   "Dijkstra",
+   "Myopic Greedy",
+   "Topology Greedy (historical lookahead)",
+   "DP"
+  ],
+  "overflow_remediation": {
+   "overflowing_containers": [],
+   "offscreen_elements": []
+  },
+  "page": {
+   "errors": [],
+   "writes": [
+    "POST /api/analysis/grounded-v4"
+   ]
+  }
+ },
+ "history_390": {
+  "lists_miss": true,
+  "lists_hit": true,
+  "overflow": {
+   "overflowing_containers": [],
+   "offscreen_elements": []
+  },
+  "reopened_comparison": {
+   "horizon_line": "Horizon = 8 for every method: same facts, action mask, manifest and C5 frozen reward.",
+   "rows": [
+    [
+     "Q-learning",
+     "Learned long-term policy — C5 frozen",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "Dijkstra",
+     "Fixed fewest-step plan",
+     "50.3272",
+     "0.6169",
+     "0.1795",
+     "2.3916"
+    ],
+    [
+     "Myopic Greedy",
+     "Chooses the highest immediate expected reward; no future value",
+     "56.4031",
+     "0.716",
+     "0.2446",
+     "2.9654"
+    ],
+    [
+     "Topology Greedy (historical lookahead)",
+     "Historical topology-distance lookahead baseline",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "DP",
+     "Exact optimum within the evaluated model/slice — upper bound",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ]
+   ]
+  },
+  "overflow_reopened": {
+   "overflowing_containers": [],
+   "offscreen_elements": []
+  },
+  "page": {
+   "errors": [],
+   "writes": []
+  }
+ },
+ "history_1440": {
+  "lists_miss": true,
+  "lists_hit": true,
+  "overflow": {
+   "overflowing_containers": [],
+   "offscreen_elements": []
+  },
+  "reopened_comparison": {
+   "horizon_line": "Horizon = 8 for every method: same facts, action mask, manifest and C5 frozen reward.",
+   "rows": [
+    [
+     "Q-learning",
+     "Learned long-term policy — C5 frozen",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "Dijkstra",
+     "Fixed fewest-step plan",
+     "50.3272",
+     "0.6169",
+     "0.1795",
+     "2.3916"
+    ],
+    [
+     "Myopic Greedy",
+     "Chooses the highest immediate expected reward; no future value",
+     "56.4031",
+     "0.716",
+     "0.2446",
+     "2.9654"
+    ],
+    [
+     "Topology Greedy (historical lookahead)",
+     "Historical topology-distance lookahead baseline",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ],
+    [
+     "DP",
+     "Exact optimum within the evaluated model/slice — upper bound",
+     "56.4938",
+     "0.716",
+     "0.243",
+     "2.9537"
+    ]
+   ]
+  },
+  "overflow_reopened": {
+   "overflowing_containers": [],
+   "offscreen_elements": []
+  },
+  "page": {
+   "errors": [],
+   "writes": []
+  }
+ },
+ "api": {
+  "miss": {
+   "status": "completed",
+   "cache": "miss",
+   "partOfRegistered615": false,
+   "task": {
+    "datasetSha256": "ffd4c550433b8bd7a74a5743e697bd068bf0e4c173f2226096f5e78a3643b480",
+    "entry": "S-1-5-21-1466586123-1960960237-480500863-1178",
+    "target": "S-1-5-21-1466586123-1960960237-480500863-512",
+    "entryName": "RLD1.ENTRY@AD.RLADPATH.COM",
+    "targetName": "DOMAIN ADMINS@AD.RLADPATH.COM",
+    "sourceZipName": "Demo1_BloodHound.zip",
+    "selectionMode": "manual",
+    "selectionProfile": "ACL_PROFILE",
+    "selectorVersion": "goal-a-v4-topology-selector-v1",
+    "configSha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+    "profile": "FULL_PROFILE",
+    "modelVersion": "a3-capabilities-v4-goal-a-gpo",
+    "started": "2026-11-09T03:57:07.724911+00:00",
+    "manifestSeed": 20261104,
+    "qSeed": 1,
+    "episodes": 50000,
+    "horizon": 8,
+    "demoContractVersion": "goal-a-v4-demo-fixed-h8-myopic-v1",
+    "greedyVersion": "myopic-greedy-v1",
+    "topologyGreedyVersion": "topology-greedy-lookahead-v1"
+   }
+  },
+  "hit": {
+   "status": "completed",
+   "cache": "hit",
+   "partOfRegistered615": false
+  },
+  "same_result": true
+ },
+ "exports": {
+  "json": {
+   "status": 200,
+   "bytes": 9221,
+   "has": {
+    "goal-a-v4-demo-fixed-h8-myopic-v1": true,
+    "myopic-greedy-v1": true,
+    "topology-greedy-lookahead-v1": true
+   },
+   "horizon_8": true
+  },
+  "csv": {
+   "status": 200,
+   "bytes": 28245,
+   "has": {
+    "goal-a-v4-demo-fixed-h8-myopic-v1": true,
+    "myopic-greedy-v1": true,
+    "topology-greedy-lookahead-v1": true
+   },
+   "horizon_8": true
+  },
+  "md": {
+   "status": 200,
+   "bytes": 12748,
+   "has": {
+    "goal-a-v4-demo-fixed-h8-myopic-v1": true,
+    "myopic-greedy-v1": true,
+    "topology-greedy-lookahead-v1": true
+   },
+   "horizon_8": true
+  }
+ },
+ "miss_exit": {
+  "elapsed_seconds": 51.95165649999399,
+  "exit_code": 0,
+  "guard_action": null,
+  "leftover_stop": {
+   "exited_after_terminate": [],
+   "killed": [],
+   "requested": [],
+   "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+   "incomplete_samples": 0,
+   "samples": 152
+  },
+  "peak_rss_bytes": 78368768,
+  "process_identity": {
+   "members_seen": [
+    {
+     "create_time": 1794196627.7580953,
+     "name": "python.exe",
+     "pid": 16420,
+     "ppid": 44808
+    },
+    {
+     "create_time": 1794196627.7795663,
+     "name": "conhost.exe",
+     "pid": 71412,
+     "ppid": 16420
+    }
+   ],
+   "spawned_create_time": 1794196627.7580953,
+   "spawned_pid": 16420
+  },
+  "termination_source": "completed",
+  "tree_stop": null
+ },
+ "hit_job_files": [
+  "progress.json",
+  "request.json",
+  "result.json",
+  "result.sha256.json"
+ ],
+ "workers_seen_total": 1,
+ "workers_alive_after": []
+}

@@ -1,0 +1,2525 @@
+{
+  "a3_used": false,
+  "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+  "horizon": 8,
+  "manifest_seeds": [
+    20261104,
+    20261105,
+    20261106
+  ],
+  "model_version": "a3-capabilities-v4-goal-a-gpo",
+  "profile_version": "goal-a-v4-task-profiles-v1",
+  "schema": "goal-a-v4-task-plan-v1",
+  "selection": "sorted SID, first valid under frozen profile rule",
+  "tasks": [
+    {
+      "action_count": 4,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.02723190002143383,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1015",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 3,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "b09fd8acf76f1a68cff321ebdc9b6c2bb6650bd5f58912862d6a8306a75c0411",
+      "profile_sha256_by_manifest": {
+        "20261104": "b09fd8acf76f1a68cff321ebdc9b6c2bb6650bd5f58912862d6a8306a75c0411",
+        "20261105": "3b6174d1eef6948239be99969cdc1d04a78f2edb965f22cfc030356ea27b3ffb",
+        "20261106": "3fac55ddeb2458c70949d233f39aa1ff27094a074c25fd4450d640dbc6448bfc"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 6,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "e5b6e2eedb2c3cde2affe8c627730f3541d5e1e5",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "ForceChangePassword",
+          "id": "e5b6e2eedb2c3cde2affe8c627730f3541d5e1e5",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1015",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 26,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.12442169999121688,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1021",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 5,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "3df6e4bef227856eb9faf826f1adc5ab1d38c7541fda62faa8156c5b61b7d61d",
+      "profile_sha256_by_manifest": {
+        "20261104": "3df6e4bef227856eb9faf826f1adc5ab1d38c7541fda62faa8156c5b61b7d61d",
+        "20261105": "abc8dfbaedb0b0dd462945eb1fb2fb0f54d29ce91954d1026f26e62f1d2c1655",
+        "20261106": "35907e18de4c28bbc44d3b3d6a66919b42c274ec3812a4d4cd7599e354e9b13e"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 341,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "8075992ece1cc77d9924578682e685ac847cdd1b",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "8075992ece1cc77d9924578682e685ac847cdd1b",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1021",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 4,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.020518500008620322,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1033",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 4,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "d080fd99c31946848ffbc6a17bbfede6d1caba365ad266575b881ac658dbe2b9",
+      "profile_sha256_by_manifest": {
+        "20261104": "d080fd99c31946848ffbc6a17bbfede6d1caba365ad266575b881ac658dbe2b9",
+        "20261105": "61de381062d6a548a78ecad0fa1e9d37ce6d08055cb62c8d3c1201c1813cd85e",
+        "20261106": "aa9a91be7700c8434c219c309f6d3faca0ae80df8722edf651ca92c3472469cc"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 6,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "d0a80d685f559eafee6b628eca3b8ff8cbf1a7f6",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "d0a80d685f559eafee6b628eca3b8ff8cbf1a7f6",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1033",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 26,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.09464660001685843,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1041",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 7,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "1332ab02cc8e6ac41b59d9f1d78388b4c1c5b1f1e2e416f9e0e12c1133a50211",
+      "profile_sha256_by_manifest": {
+        "20261104": "1332ab02cc8e6ac41b59d9f1d78388b4c1c5b1f1e2e416f9e0e12c1133a50211",
+        "20261105": "7a80b91f91d72f8203852b6723941cb579edf03d17c8497c77badef55484c333",
+        "20261106": "ddee184fbca2e3a3ade5468038058a8fa48f339de6797aad9db459ac4836a535"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 341,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "3c09036655123de18b759d721cb187d2a8c81a50",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "3c09036655123de18b759d721cb187d2a8c81a50",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1041",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 26,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.10040500000468455,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1045",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 7,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "895aa881e9853e6e36cbf2f57005e1d75949583dc42fd88c170c25ad96b6336b",
+      "profile_sha256_by_manifest": {
+        "20261104": "895aa881e9853e6e36cbf2f57005e1d75949583dc42fd88c170c25ad96b6336b",
+        "20261105": "fc8791740c561a4598f3186f4ae5030f0957b29842e1ceb69a6152cbfa95972c",
+        "20261106": "6c7df240bd74850107ce910464c90db15727693e2ad9582ee70663ba9cfabf47"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 341,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "fd49abd9bfd05fd18261072fc3a587ef83b0052f",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "fd49abd9bfd05fd18261072fc3a587ef83b0052f",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1045",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.017855999991297722,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1053",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 2,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "a87c53fcaf82c214c0e6d5e48b868e236835f07e640210968ce6e7c11ce9f51a",
+      "profile_sha256_by_manifest": {
+        "20261104": "a87c53fcaf82c214c0e6d5e48b868e236835f07e640210968ce6e7c11ce9f51a",
+        "20261105": "15e43b348b2f5d20aceb3647e88afeff22faeb8d1b3272a3cf93ebef0a870392",
+        "20261106": "dfd6546ae66dcf5d0f94bfa4d4fa847b0c7d5b0902bca2bf1d467eb51b9efaf9"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 3,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "6a2742a7fef9441c3ab390a41f5cf20896dfd9a0",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "ForceChangePassword",
+          "id": "6a2742a7fef9441c3ab390a41f5cf20896dfd9a0",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1053",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.01751710000098683,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1063",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 2,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "e3813274d759ec2a77a672bbeb816338f62495a96ca6fde61cee617d593b54bc",
+      "profile_sha256_by_manifest": {
+        "20261104": "e3813274d759ec2a77a672bbeb816338f62495a96ca6fde61cee617d593b54bc",
+        "20261105": "3d1a5fbc20cd3d697d6e49ca97bcf197e95610fa91642a355ee1134e04b3f56d",
+        "20261106": "bd7e9da5d9999dd104827de3bf8d3d453ee3387b8f0bb4ff0fe6d693ad1a75c9"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 3,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "ce68cae09418a335af42a992d69d272a6ca20848",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "ForceChangePassword",
+          "id": "ce68cae09418a335af42a992d69d272a6ca20848",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1063",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.018675100000109524,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1071",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 2,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "5758bdf58c0bfc85c379d7b316f5561e4ea8b3dfc41618c6d6a24317093564ab",
+      "profile_sha256_by_manifest": {
+        "20261104": "5758bdf58c0bfc85c379d7b316f5561e4ea8b3dfc41618c6d6a24317093564ab",
+        "20261105": "f54ca49ce22f654c84e1ec13490682f61b8168a37d02ea4e7d2e527c8ffe2457",
+        "20261106": "a0cedf49c758f63e96b6510db5d5327548b9dff3c14db9da76ce5e60535193dd"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 3,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "a5703f5b3d9bf3138e10a5427de9c9db85e91c26",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "ForceChangePassword",
+          "id": "a5703f5b3d9bf3138e10a5427de9c9db85e91c26",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1071",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.0178060999896843,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1086",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 2,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "cc9b663ba0b70d76bc5ba218dff23e3d75eeedd79fad436d41978369e2677b8b",
+      "profile_sha256_by_manifest": {
+        "20261104": "cc9b663ba0b70d76bc5ba218dff23e3d75eeedd79fad436d41978369e2677b8b",
+        "20261105": "c8fbd4a9b9d8216cd9998f1b01588dd8b2ff6919d9c7148d5b934c515679e3b1",
+        "20261106": "15bdcb0b62b314ef05bba6550dfe05a7f75cad0e2fc647ff0421ec382624db9e"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 3,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "ccddbc3b3c5c73a7e6b56098e1d7e6ccbb3ba5d5",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "ccddbc3b3c5c73a7e6b56098e1d7e6ccbb3ba5d5",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1086",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.017240399989532307,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1087",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 2,
+      "profile": "ACL_PROFILE",
+      "profile_sha256": "3ddd817f5aca2810a11a4d15fe61eba39da3abadd99f713f3f9e17fdaa087905",
+      "profile_sha256_by_manifest": {
+        "20261104": "3ddd817f5aca2810a11a4d15fe61eba39da3abadd99f713f3f9e17fdaa087905",
+        "20261105": "0879b571563b892e93714448299845f44c464edc2e60febf8f9709ef4e5a89c6",
+        "20261106": "7e1500d1270ff0838ffa07095aa3af5412462f7e42afcb8f49a7e62d8cbb0da2"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 3,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "6cb3e258bf98106a19f1d146cfefeb146b9caa89",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "6cb3e258bf98106a19f1d146cfefeb146b9caa89",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1087",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.018053700012387708,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1019",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 3,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "2ce6ed7bd311d9305041cc4be8844d52fdf93e2917177ffc641a5e9abc5506b5",
+      "profile_sha256_by_manifest": {
+        "20261104": "2ce6ed7bd311d9305041cc4be8844d52fdf93e2917177ffc641a5e9abc5506b5",
+        "20261105": "75843238fdaac6d6dfc876bd08a2b013a0948aa32d60fea6097eb610eb737a4e",
+        "20261106": "d75db30938923aadbb2308357a9d2bb8c638930fd778914191f876459d7f542b"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 4,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "8d1d6570eaf3333b05ce318f6f19568ad687fbf9",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "8d1d6570eaf3333b05ce318f6f19568ad687fbf9",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1019",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 5,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.021547999989707023,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1035",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 8,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "f4726c2688b025ec9b9cc0974926d7c8b5e3d45e2bd96c1bb77cc570fb1029fc",
+      "profile_sha256_by_manifest": {
+        "20261104": "f4726c2688b025ec9b9cc0974926d7c8b5e3d45e2bd96c1bb77cc570fb1029fc",
+        "20261105": "c66246d6b12d0ddd73b8a9f39ac65d831517f793ff7bc7d4baca37023ebf2f7c",
+        "20261106": "6f95e6620e515e103930e50cb64c895450cff7dc8ffcf3be51b9aa229f9f915b"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 12,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "53bbaf5f714c5eeffe78ac27860f78137125d478",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "53bbaf5f714c5eeffe78ac27860f78137125d478",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1035",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 7,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.030278699996415526,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1036",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 20,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "5cf9941c08883ef33f61e53c7034c345d951239612b2d4f50a67ca59b3c19725",
+      "profile_sha256_by_manifest": {
+        "20261104": "5cf9941c08883ef33f61e53c7034c345d951239612b2d4f50a67ca59b3c19725",
+        "20261105": "dd5d23267d8c675c83b7fb3a6400c782e3a51221a3aa2ab020342a3e3e7951e2",
+        "20261106": "561f7775e75c8c8dea349d086ef6a641dd749ccfb262e3d1c660821ba9ffffb3"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 52,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "95f84c3276c7f0029fedf4834cd6b7dfab74a46e",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "95f84c3276c7f0029fedf4834cd6b7dfab74a46e",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1036",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 5,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.03232689999276772,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1037",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 8,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "676857d4567190edb96a254fcd3c01eacda60132a8749d1b662de8cc42372565",
+      "profile_sha256_by_manifest": {
+        "20261104": "676857d4567190edb96a254fcd3c01eacda60132a8749d1b662de8cc42372565",
+        "20261105": "fa309dccbd1c478e8d20f92000db11d3d15c554a12b628c3a91e313526e1ba1b",
+        "20261106": "efdaaa3b591bbb50c20c3808cc0d7b301bbd2dab3e410d532fd73b4b982a3649"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 12,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "1d5876dcdbd95d84398cb573c1caee434c99975d",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "1d5876dcdbd95d84398cb573c1caee434c99975d",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1037",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 7,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.030640400014817715,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1044",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 20,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "f59254360a9db4ca2558f23f92b4dc0e9e52e28f200bb2930c923db421d14829",
+      "profile_sha256_by_manifest": {
+        "20261104": "f59254360a9db4ca2558f23f92b4dc0e9e52e28f200bb2930c923db421d14829",
+        "20261105": "6249db67c52534c9ec47faf788e24c70a066db8ed9c60dbbe632e0936d074876",
+        "20261106": "99ba4648574dd70d3f282ddb3835b20c7160be1eaf5b3cd08305baf5d30444ac"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 52,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "655766e515602f5597f587dc4a2b123c89ccf8b9",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "655766e515602f5597f587dc4a2b123c89ccf8b9",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1044",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.017420399992261082,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1050",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 3,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "9b395ad171411dfda603555c8784b2717fac2d1ba1f14f875f7c26dbc9e7ed65",
+      "profile_sha256_by_manifest": {
+        "20261104": "9b395ad171411dfda603555c8784b2717fac2d1ba1f14f875f7c26dbc9e7ed65",
+        "20261105": "35d7b7f494a215d24d10963cd443eb37525525f025e7f0e8bf4f5cf932bf9192",
+        "20261106": "0c2571c55c9b0c32bff5b6db0c6cef7b0fcb441f8707f29cab20ebfdfc2b37ac"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 4,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "8faaaf0f89776d339ba696ad34b4c8e4c15a6fb8",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "8faaaf0f89776d339ba696ad34b4c8e4c15a6fb8",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1050",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.01758339998195879,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1056",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 3,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "e8e165bce98f67532cc0c9e4169d9053520f353d76894449d727fbebbe0ff403",
+      "profile_sha256_by_manifest": {
+        "20261104": "e8e165bce98f67532cc0c9e4169d9053520f353d76894449d727fbebbe0ff403",
+        "20261105": "7cbd97e9f437a32a788c471beb9dd8065655e5949946d0385f9f7f488ef2d788",
+        "20261106": "60df20fd70d8466850ec9d4e346111e85c69236758ba0b7ae26c3358aa8e0648"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 4,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "031793d95822ca73bd5c1a2a8b20b0defef57413",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "031793d95822ca73bd5c1a2a8b20b0defef57413",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1056",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.01807279998320155,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1066",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 3,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "7f2cd44cce49efc5b7edf5cc4ca916ad4f9cb27cdb90c3593ced809340834c45",
+      "profile_sha256_by_manifest": {
+        "20261104": "7f2cd44cce49efc5b7edf5cc4ca916ad4f9cb27cdb90c3593ced809340834c45",
+        "20261105": "16411e5cb002df34d5cae5cf56ea4bbef8dbd67afed6d75fa693edf593d64b41",
+        "20261106": "385af08b9ac9cbe831dfd869bf3e7fe730ea0b58abc207c8ab724994385b19a0"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 4,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "4e79754e89ea2769d1c9f66038d4fc401a1a3b04",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "4e79754e89ea2769d1c9f66038d4fc401a1a3b04",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1066",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.01720709999790415,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1069",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 3,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "75b7250ca8aa05c8cf767c706a2139e9fdb917d937899e2b28e972769de2d840",
+      "profile_sha256_by_manifest": {
+        "20261104": "75b7250ca8aa05c8cf767c706a2139e9fdb917d937899e2b28e972769de2d840",
+        "20261105": "561e6476151275216c6b057c87ca6dda2bd28558f66d7b8ea316abe366c18d30",
+        "20261106": "7837553b8c7c4cb8690238145f813372d3a7a4591e586d337c91bfed78899f9d"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 4,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "c89995911585e725dcd5b229d56c0d18a7d52e27",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "c89995911585e725dcd5b229d56c0d18a7d52e27",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1069",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 3,
+      "d_star": 3,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.01709639999899082,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1085",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 3,
+      "profile": "KERBEROS_PROFILE",
+      "profile_sha256": "82a73b519bdf02d510335814f2d94de1f28c82d6d485ed6cf0017c296dff0613",
+      "profile_sha256_by_manifest": {
+        "20261104": "82a73b519bdf02d510335814f2d94de1f28c82d6d485ed6cf0017c296dff0613",
+        "20261105": "e97a2b4a35adbfd1db8c4f42e08f96179b9c805b5634413e080104f9e0fc97ca",
+        "20261106": "e9b398ff348f59e847a911ed3ef27acdee40af8e635bf5c972f44e8b7cd74b93"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 4,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "eda8b4b0461e4c74c3d2d0d33fd45ba2ce3545a8",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "hasspn",
+          "id": "eda8b4b0461e4c74c3d2d0d33fd45ba2ce3545a8",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1085",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "KERBEROAST"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "KERBEROAST",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 7,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.02243610000004992,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1014",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 12,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "1768ae2143de873887d93fa91b6d20c290bb87b8458f7fd0893913a7c99695f0",
+      "profile_sha256_by_manifest": {
+        "20261104": "1768ae2143de873887d93fa91b6d20c290bb87b8458f7fd0893913a7c99695f0",
+        "20261105": "8eed36e134eb031ffe6c2381f075f9239ce054f702e493dea36081916dafc3fe",
+        "20261106": "c5d8c6fa07a1ee79e22dad293927faaf599e8fc98b0d90672abe29ebe9e95f5d"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 14,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "25d42f707d14b1b00012dea9924d329c12a78f2a",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "25d42f707d14b1b00012dea9924d329c12a78f2a",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1014",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 7,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.018633399973623455,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1017",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 12,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "0a90d10e210c1c40e8653ad8c993b9ffb772eeda75e2d207713b3a9ada334485",
+      "profile_sha256_by_manifest": {
+        "20261104": "0a90d10e210c1c40e8653ad8c993b9ffb772eeda75e2d207713b3a9ada334485",
+        "20261105": "4270ac0ced1a3118d4f9b7608c3c1ed1c9045848067cd6282ba31640fed0d72d",
+        "20261106": "344d02232a522b7dd465c70e263cb26bda08346408c628f4fcc29e62a30b7a79"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 14,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "9670852d449469b10a275c84552234fcc26202db",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "9670852d449469b10a275c84552234fcc26202db",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1017",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 12,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.03953479998745024,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1018",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 46,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "59efabe27fe42e844ba9e3377dec1d7a96d131137bcc0d1e4ef89c41a4fa1f55",
+      "profile_sha256_by_manifest": {
+        "20261104": "59efabe27fe42e844ba9e3377dec1d7a96d131137bcc0d1e4ef89c41a4fa1f55",
+        "20261105": "621bd713183d2cc4423d0ee33e2b3b67362ea7d180b9a0e31720bb6ea3c9cda6",
+        "20261106": "7fbc3c709479eaf43c87451a067b47a0fca971aa1ed64b5bf79c71f807009642"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 61,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "2e9d11b143014fbc6f5f9568ba75fee187b5e313",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "2e9d11b143014fbc6f5f9568ba75fee187b5e313",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1018",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 8,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.018919599999208003,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1043",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 17,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "2a3052aa215eeb996c487c531a1442a0815827fae0d3805e5e7c7277ca0e0def",
+      "profile_sha256_by_manifest": {
+        "20261104": "2a3052aa215eeb996c487c531a1442a0815827fae0d3805e5e7c7277ca0e0def",
+        "20261105": "9350e9a4e00fbb629769229fc41f81c898e34e597d8e69a2deff9a730d7c386a",
+        "20261106": "08402fee7f6f9577080a91eaeaec66540a44a4793f8a49bc55375d442872373f"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 20,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "3997c36dcf9f4f2a69253ffe89e5065bb12112dc",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "3997c36dcf9f4f2a69253ffe89e5065bb12112dc",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1043",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 6,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.01810200000181794,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1072",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 6,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "2e06e487e58fd4c1ba29dbac87ca7e3ac6761d3ddf4280ec6162cd815fa79d8e",
+      "profile_sha256_by_manifest": {
+        "20261104": "2e06e487e58fd4c1ba29dbac87ca7e3ac6761d3ddf4280ec6162cd815fa79d8e",
+        "20261105": "c05c8f40c44e4391c9591e16d7218e67a53964fdf8fd587942d652c370e14182",
+        "20261106": "9f089c51f5b15a2036d10a12c98d0dcdb6f574a43da1a16cff648d5fe7c43ed7"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 7,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "0fa01afe22321dd243429a5fe0d6a008d75bcc6c",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "0fa01afe22321dd243429a5fe0d6a008d75bcc6c",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1072",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 6,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.021981800004141405,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1080",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 6,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "beea01ba1bcc5a89ee47a64db0c3214bef125e860de1ec2c8e7a31259f3f82ab",
+      "profile_sha256_by_manifest": {
+        "20261104": "beea01ba1bcc5a89ee47a64db0c3214bef125e860de1ec2c8e7a31259f3f82ab",
+        "20261105": "3ff490d82a98e274b70d57b8015ecf138b573af6fd611707dccd201bdb202065",
+        "20261106": "ba9ac96916176291aef339540a3e6803215b7f40b31cf5f9f762fa9072e6cfd2"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 7,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "59f8191f94c21662dee272f9f57d4a222a4e3ee4",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "59f8191f94c21662dee272f9f57d4a222a4e3ee4",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1080",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 6,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.028850700007751584,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1081",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 6,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "f9f8dbad1ef6324e86effa8b8aa32bca3b1553076716dc6634fffbc5b8c1599b",
+      "profile_sha256_by_manifest": {
+        "20261104": "f9f8dbad1ef6324e86effa8b8aa32bca3b1553076716dc6634fffbc5b8c1599b",
+        "20261105": "3222c9b424094f3057717de9e357b1e3c5bc0f5ea8e21e5aac6a490636144876",
+        "20261106": "c9dc2c54ff59da6e94a61e4d7830bc02af83e38b87fee95f0f96cc4b792f3fd1"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 7,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "420f07a1b5de60831ad029826f6c42618d4d53dd",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "420f07a1b5de60831ad029826f6c42618d4d53dd",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1081",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 6,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.03486829999019392,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1088",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 6,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "c51e34fde631bf624a1374a7040f227e244c180b0fa4a7c324698d7a66a719a5",
+      "profile_sha256_by_manifest": {
+        "20261104": "c51e34fde631bf624a1374a7040f227e244c180b0fa4a7c324698d7a66a719a5",
+        "20261105": "2dfd39896ee27414a9f86cdf3624ab1010588e57b47eec6237e988a6fad3d704",
+        "20261106": "3c7d8126585d4412bf9b3a353514f786dba1c103ce63a04e302dd78fc677bd41"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 7,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "1ed7e4a2a87fc3c4ebed01347e66de3deb83c97b",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "1ed7e4a2a87fc3c4ebed01347e66de3deb83c97b",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1088",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 6,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.022434900020016357,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1094",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 6,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "a974e17a7acb46f10f83a951c316dc55d89a204571ccb4b50c1ed94ad07c7ff7",
+      "profile_sha256_by_manifest": {
+        "20261104": "a974e17a7acb46f10f83a951c316dc55d89a204571ccb4b50c1ed94ad07c7ff7",
+        "20261105": "47977a08cc841c97d5abd012b52a7fadffb6a0ebb6578bfcaaece8620becca10",
+        "20261106": "9faabe7f93393566e800d8803c82a60aa445a14fb45e8533ae0407498193948b"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 7,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "7d33e397797f1fa82d14785a63865577789c0cf1",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "7d33e397797f1fa82d14785a63865577789c0cf1",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1094",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 6,
+      "d_star": 6,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.017438800015952438,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1096",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 6,
+      "profile": "GPO_PROFILE",
+      "profile_sha256": "2a34df1fdcbbde7999bf9eb22113a8246c3b6cd70666414bfcfc2045d7deb842",
+      "profile_sha256_by_manifest": {
+        "20261104": "2a34df1fdcbbde7999bf9eb22113a8246c3b6cd70666414bfcfc2045d7deb842",
+        "20261105": "06cafc52c075a27895dcdf879fdc14ac0809a34e276773683a2e533677eda860",
+        "20261106": "1827daa4fbc3162abfc26394f73a049a556fd0773494cf3710fa5e1f940f44bd"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 7,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "597b1e6215799335da2e228786b792938da8055a",
+        "cc3369f37ebc831539a2677e6579588d5a914108",
+        "eaf7a3098487b431f4d2b25356021b497b84a00c",
+        "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+        "eafe27bd22a334d1240e3faa82566a93664370be",
+        "04c412f5efba6804cdeca2769c953968521f020f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericWrite",
+          "id": "597b1e6215799335da2e228786b792938da8055a",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1096",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "CONTROL_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "cc3369f37ebc831539a2677e6579588d5a914108",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "type": "MODIFY_GPO"
+        },
+        {
+          "capability": "RestrictedGroups",
+          "id": "eaf7a3098487b431f4d2b25356021b497b84a00c",
+          "scope_path": [
+            "S-1-5-21-883232822-274137685-4173207997-7226ff88-f269-422d-88c1-b8ad215548ab",
+            "S-1-5-21-883232822-274137685-4173207997-7518d1f2-902e-42d7-b7ea-572981829187",
+            "S-1-5-21-883232822-274137685-4173207997-1148"
+          ],
+          "source": "S-1-5-21-883232822-274137685-4173207997-1b073d50-f1a5-44d5-8d50-e113c4b5ee4b",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "type": "GPO_APPLY_HOST"
+        },
+        {
+          "capability": "HasSession",
+          "id": "ebd1fd9bdbcdef86f2923bbf1ecc19a5fd3f2749",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1148",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "type": "SESSION_CREDENTIAL_ACCESS"
+        },
+        {
+          "capability": "WriteDacl",
+          "id": "eafe27bd22a334d1240e3faa82566a93664370be",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "GRANT_RIGHT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "capability": "GenericAll",
+          "id": "04c412f5efba6804cdeca2769c953968521f020f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "permission_holder": "ATTACKER_GRANT",
+          "permission_mode": "attacker_grant",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1125",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_GPO",
+        "MODIFY_GPO",
+        "GPO_APPLY_HOST",
+        "SESSION_CREDENTIAL_ACCESS",
+        "GRANT_RIGHT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 14,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.02543169999262318,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 11,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "10c10f396865df57ac26914722913d9ff1417bc140cdda160c1802846e5a6e9f",
+      "profile_sha256_by_manifest": {
+        "20261104": "10c10f396865df57ac26914722913d9ff1417bc140cdda160c1802846e5a6e9f",
+        "20261105": "b380fa5afafcb71b9ddb40981f00a49110a022e4d96ea543c5c5cc190aae0d8e",
+        "20261106": "568f5addba99ba13f281ad05b9116e0aa61ee9f01f1ee506a7bffc119a18f3a5"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 125,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "db214d9935c02c7b1576579399c7e27f38cbba63",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "db214d9935c02c7b1576579399c7e27f38cbba63",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1030",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.02633559997775592,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1031",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 4,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "894ccb8eabc12ce3022cdb26435ec46e74016542933a2d9726c02455fa34c474",
+      "profile_sha256_by_manifest": {
+        "20261104": "894ccb8eabc12ce3022cdb26435ec46e74016542933a2d9726c02455fa34c474",
+        "20261105": "ddb7552c69a042e9aed73cdfcd1b2be6cfc8beffad21d693d7a54a857252d722",
+        "20261106": "d6c6c401bf313e0955cbf10fcf54611ec4d1e3b0b84ef8e1928e4511f34c1cc0"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "abab426c8032bcbbc1506ba43dff7bcd49c56397",
+        "13b063fa4b643690b4bb84358935aafc53a7d97a"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "abab426c8032bcbbc1506ba43dff7bcd49c56397",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1031",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1031",
+          "capability": "AddMember",
+          "id": "13b063fa4b643690b4bb84358935aafc53a7d97a",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1031",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1031",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.02127120000659488,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1047",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 5,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "5b7ddbeaa9ec496c551ea822cd5eccb8177f73b52974327e2d14509476821ea2",
+      "profile_sha256_by_manifest": {
+        "20261104": "5b7ddbeaa9ec496c551ea822cd5eccb8177f73b52974327e2d14509476821ea2",
+        "20261105": "a552110e1a87e31db43d78c12254b6619a9d07a3127e3e1301ccb663ac78e05e",
+        "20261106": "8e930ef16c3a2f8300d39bbd41569e23e59950470861dbc4972c289da2966bf9"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "61a768850353d0874bab16056a6becc9622c5dcf",
+        "d08aa74b008bc06bb5a605c78cfbd13ce1aa9653"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "61a768850353d0874bab16056a6becc9622c5dcf",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1047",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1047",
+          "capability": "AddMember",
+          "id": "d08aa74b008bc06bb5a605c78cfbd13ce1aa9653",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1047",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1047",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.020257099997252226,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1060",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 7,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "1873c4c487ff63cdab3b4c5eda513d398db73496a86991a8bc4bf616871ac041",
+      "profile_sha256_by_manifest": {
+        "20261104": "1873c4c487ff63cdab3b4c5eda513d398db73496a86991a8bc4bf616871ac041",
+        "20261105": "a9406bab83a66ef6454c13e56aebb8159476a29a49ca4237039cb97e93a9a5cd",
+        "20261106": "71587057f4eb43092e7fcf9fb3a0b9a3633d9121981129b98466d78581dad320"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "af7aa5834e753515274ed104ab65b9140cf2d432",
+        "f34b8c69ad44fdb008fa90ae462b39e7ce007a8f"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "af7aa5834e753515274ed104ab65b9140cf2d432",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1060",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1060",
+          "capability": "AddMember",
+          "id": "f34b8c69ad44fdb008fa90ae462b39e7ce007a8f",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1060",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1060",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.020393400016473606,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1067",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 9,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "019ced19eaaab20b806176366f6074a6fd46aeb47166fc2d3012b95bedac767c",
+      "profile_sha256_by_manifest": {
+        "20261104": "019ced19eaaab20b806176366f6074a6fd46aeb47166fc2d3012b95bedac767c",
+        "20261105": "84028645486bb68906561f2d100e8575b1ba727089b8d9a782076cb7ab825183",
+        "20261106": "8de06462e2b46f98f39309ae7b4ca4e80e3d90f253854bae9a7dd2bf5a51fb4f"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "2870486000cb3178b35768f61e207bb4df4190e6",
+        "a109f683a8cf2789c9fcb8a42d686c8b6ea5a3ac"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "2870486000cb3178b35768f61e207bb4df4190e6",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1067",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1067",
+          "capability": "AddMember",
+          "id": "a109f683a8cf2789c9fcb8a42d686c8b6ea5a3ac",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1067",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1067",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.028812000004108995,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1073",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 9,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "3604d8931696b420b7cc7faab138a7b4bb577182d3dde12be661c5ebe7d0c28a",
+      "profile_sha256_by_manifest": {
+        "20261104": "3604d8931696b420b7cc7faab138a7b4bb577182d3dde12be661c5ebe7d0c28a",
+        "20261105": "aca5545779068363a2472d672f4e036b992d101fe187b18b216d29a3b32a52f8",
+        "20261106": "498f2c1903df07a4fb432d5f770c02272b5f4fd6bc9eb62289fdab0b2c25ea3a"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "aa14e7bf44860b5a99e071761145ec3801994d2f",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "aa14e7bf44860b5a99e071761145ec3801994d2f",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1073",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.020445799978915602,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1074",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 5,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "4077a874d3d7388462471f4afdc1487d3f2a34f0344dbd4f9f78dd4680a628db",
+      "profile_sha256_by_manifest": {
+        "20261104": "4077a874d3d7388462471f4afdc1487d3f2a34f0344dbd4f9f78dd4680a628db",
+        "20261105": "fa693de28d53ee8350a46f79c3ca8bd2ec87338088a5f444cd1545a9c61ee088",
+        "20261106": "d29a17931dfbc539fd87d27a162e4d0b9e6036fd36c85cf7e2e058baefc6b029"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "5143ccd003cfcd29c26beeb86dfef267c9a6c587",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "5143ccd003cfcd29c26beeb86dfef267c9a6c587",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1074",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.02160939999157563,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1075",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 5,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "c0c716f688ef39a14416b927f3dce8eca05590f6a424b93dced1cc71f19c3abf",
+      "profile_sha256_by_manifest": {
+        "20261104": "c0c716f688ef39a14416b927f3dce8eca05590f6a424b93dced1cc71f19c3abf",
+        "20261105": "59ae17266d4d4894e82a97340111b2e310ec22c8a1a665fdf8f08819f06d0e9b",
+        "20261106": "8b67850726255e15b228fc513423ff06faa06d7fab0a7e42eb0549d08426bbf9"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "33418ac14dc6141eef86b04d9ffeecaa4ee8d482",
+        "7240afb371e5ec6498a6732bdae52f4a2bea8095"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "33418ac14dc6141eef86b04d9ffeecaa4ee8d482",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1075",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1075",
+          "capability": "AddMember",
+          "id": "7240afb371e5ec6498a6732bdae52f4a2bea8095",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1075",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1075",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.02862179998192005,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1078",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 4,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "b6725f6c883d10a96151de9ac2df59edeca25de18f44f52f63f61e8e9045bc68",
+      "profile_sha256_by_manifest": {
+        "20261104": "b6725f6c883d10a96151de9ac2df59edeca25de18f44f52f63f61e8e9045bc68",
+        "20261105": "5d3e99c17ba6d31815305aa67fcbc7832534aeab2e99f5ac9d7fd1f809876caa",
+        "20261106": "cd8a6f4b657941f1c4c9675f99e893eacf37c60de6ce640871706451c384c70c"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "d8fe6d5514e980523044be1f4df900a30b97d4e5",
+        "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "d8fe6d5514e980523044be1f4df900a30b97d4e5",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1078",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "capability": "AddMember",
+          "id": "b76298cbefa4225f8bdb2d8f28e97091d1ed2e15",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 13,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.022038499999325722,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1098",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 6,
+      "profile": "MIXED_PROFILE",
+      "profile_sha256": "d595aa2605c934cc7349939c116f532fef6b475f8a6d8bb81f17af0f6bf2eda3",
+      "profile_sha256_by_manifest": {
+        "20261104": "d595aa2605c934cc7349939c116f532fef6b475f8a6d8bb81f17af0f6bf2eda3",
+        "20261105": "ba720082a5ecda92931a33bd2b3caf0400774fd386f8b7f85bd1bfc2d547695e",
+        "20261106": "98e4ea5a06cb1cffdb64279ef60976ea18dbe9b234ec348c8783834c0869430e"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 64,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "5946be000c281009c2c3ec6f2249ef9abe44deef",
+        "1c403e23fdfdd9a2167abc8abb2e4d9332b4feea"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "5946be000c281009c2c3ec6f2249ef9abe44deef",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1098",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1098",
+          "capability": "AddMember",
+          "id": "1c403e23fdfdd9a2167abc8abb2e4d9332b4feea",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1098",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1098",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    },
+    {
+      "action_count": 14,
+      "d_star": 2,
+      "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+      "elapsed_seconds": 0.03648189999512397,
+      "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+      "full_replay": true,
+      "horizon": 8,
+      "planner_states": 8,
+      "profile": "FULL_PROFILE",
+      "profile_sha256": "e4fa8f2d75e0d3932869d1a35d2abfd0a6b37462895a784ae76dcd500cd7e783",
+      "profile_sha256_by_manifest": {
+        "20261104": "e4fa8f2d75e0d3932869d1a35d2abfd0a6b37462895a784ae76dcd500cd7e783",
+        "20261105": "8ca8df7b3c9d70ee70107cbb3fc919d9f04fe03a6cc27659d445c4a2c64c6af0",
+        "20261106": "96bcd5fbfa28474c45fe423d79290bf4be871e6775d4fd32631176cc42f72b9e"
+      },
+      "slice_claim": "REGISTERED_EXPERIMENT_SLICE",
+      "target": "S-1-5-21-883232822-274137685-4173207997-512",
+      "universe_states": 125,
+      "value_equivalence_claimed": false,
+      "witness": [
+        "7dc33c5d1fb5044e61b284e19d39c6e761ce4be2",
+        "44042c845ab15275696e59fb4cc46dbdbcfdffae"
+      ],
+      "witness_actions": [
+        {
+          "capability": "GenericAll",
+          "id": "7dc33c5d1fb5044e61b284e19d39c6e761ce4be2",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1026",
+          "target": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "type": "CONTROL_OBJECT"
+        },
+        {
+          "actor": "S-1-5-21-883232822-274137685-4173207997-1026",
+          "capability": "AddMember",
+          "id": "44042c845ab15275696e59fb4cc46dbdbcfdffae",
+          "member": "S-1-5-21-883232822-274137685-4173207997-1026",
+          "permission_holder": "S-1-5-21-883232822-274137685-4173207997-1114",
+          "permission_mode": "direct",
+          "source": "S-1-5-21-883232822-274137685-4173207997-1026",
+          "target": "S-1-5-21-883232822-274137685-4173207997-512",
+          "type": "ADD_MEMBER"
+        }
+      ],
+      "witness_types": [
+        "CONTROL_OBJECT",
+        "ADD_MEMBER"
+      ]
+    }
+  ]
+}

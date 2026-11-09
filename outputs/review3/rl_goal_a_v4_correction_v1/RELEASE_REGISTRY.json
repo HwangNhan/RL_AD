@@ -1,0 +1,44 @@
+{
+ "amendment": "outputs/review3/rl_goal_a_v4_correction_v1/AMENDMENT.md",
+ "full_plan_sha256": "9ce534c8468e82eefbfd5b2b324a8348bc4b2b9455a0648506607aa6f572f3ae",
+ "historical": {
+  "dir": "outputs/review3/rl_goal_a_v4_completion_v1/results_v4",
+  "manifest": "RESULTS_MANIFEST.json",
+  "manifest_sha256": "e3219c3c970f75cf2bbf53f311424c3683d8aa4b8a913ae2fd83caaa935f7c40",
+  "required_files": [
+   "CHOKE_RESULTS_V4.csv",
+   "FINAL_METRICS_V4.csv",
+   "FULL_COMPARISON_V4.csv",
+   "REMEDIATION_RESULTS_V4.csv",
+   "REPRODUCIBILITY_V4.json",
+   "STATISTICAL_TESTS_V4.csv",
+   "TASK_RESULTS_V4.csv",
+   "TRAINING_HISTORY_V4.csv"
+  ],
+  "result_version": "goal-a-v4-original",
+  "role": "locked original aggregation; verified for traceability; its statistics and decision labels are superseded by correction-1 and not displayed"
+ },
+ "purpose": "Controlled release anchor for the Goal A V4 research API. Its own SHA-256 is pinned in src/rladpath/api/goal_a_v4_integrity.py; it pins each results manifest and the exact required file set.",
+ "schema": "goal-a-v4-release-registry-v1",
+ "served": {
+  "dir": "outputs/review3/rl_goal_a_v4_correction_v1/corrected_results",
+  "manifest": "CORRECTED_RESULTS_MANIFEST.json",
+  "manifest_sha256": "fb7378db86e512dd0a2f0b2828f4d510b8e5ff59c427c3025a27815eaeb5bc98",
+  "required_files": [
+   "DIAGNOSTICS.json",
+   "INVARIANTS.json",
+   "JOB_TABLE.csv",
+   "PROFILE_DESCRIPTIVE.csv",
+   "REMEDIATION_SUMMARY.csv",
+   "REPRODUCIBILITY.json",
+   "ROW_INDEX.csv",
+   "RUN_TABLE.csv",
+   "STATISTICAL_TESTS_CORRECTED.csv",
+   "TASK_TABLE.csv"
+  ],
+  "result_version": "goal-a-v4-correction-1",
+  "role": "served numbers: descriptive metrics + post-hoc corrected statistics"
+ },
+ "served_result_version": "goal-a-v4-correction-1",
+ "source_lock_sha256": "faa1940a15f4d72c140cdc10e81340f2affdf2d13f214bd5156468858d6cfc14"
+}

@@ -1,0 +1,153 @@
+{
+ "mode": "demo",
+ "part_of_registered_615": false,
+ "dataset": "Demo1_BloodHound.zip",
+ "dataset_sha256": "ffd4c550433b8bd7a74a5743e697bd068bf0e4c173f2226096f5e78a3643b480",
+ "entry": "RLD1.ENTRY@AD.RLADPATH.COM",
+ "target": "DOMAIN ADMINS@AD.RLADPATH.COM",
+ "entry_sid": "S-1-5-21-1466586123-1960960237-480500863-1178",
+ "target_sid": "S-1-5-21-1466586123-1960960237-480500863-512",
+ "demo_contract_version": "goal-a-v4-demo-fixed-h8-myopic-v1",
+ "greedy_version": "myopic-greedy-v1",
+ "topology_greedy_version": "topology-greedy-lookahead-v1",
+ "profile": "FULL_PROFILE",
+ "d_star": 3,
+ "horizon": 8,
+ "episodes": 50000,
+ "q_seed": 1,
+ "manifest_seed": 20261104,
+ "reward": "C5 frozen",
+ "manifest_sha256": "23a522680692e6537d56a4f586cd242a5ad2a246d33267e458ea8afbf2bce334",
+ "q_sha256": "5f8ab2de1c9ce99f72ca11fe004eb7822b2640b9eed8e172ecf1241b17b4a00b",
+ "full_witness_replay": true,
+ "witness": [
+  {
+   "type": "CONTROL_OBJECT",
+   "source": "S-1-5-21-1466586123-1960960237-480500863-1178",
+   "target": "S-1-5-21-1466586123-1960960237-480500863-1180"
+  },
+  {
+   "type": "ADMIN_ACCESS",
+   "source": "S-1-5-21-1466586123-1960960237-480500863-1177",
+   "target": "S-1-5-21-1466586123-1960960237-480500863-1104"
+  },
+  {
+   "type": "SESSION_CREDENTIAL_ACCESS",
+   "source": "S-1-5-21-1466586123-1960960237-480500863-1104",
+   "target": "S-1-5-21-1466586123-1960960237-480500863-1181"
+  }
+ ],
+ "methods": {
+  "q": {
+   "label": "Q-learning",
+   "return": 56.49379483016093,
+   "p_goal": 0.7159598742597573,
+   "p_detected": 0.24296955911560777,
+   "expected_real_actions": 2.9537146400344128,
+   "p_stop": 0.04107056662463498,
+   "choke_edges": [
+    "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+    "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+    "3f9844815a0217c0d6bf649971933c103b433cdf"
+   ],
+   "delta_V": 56.49379483016093,
+   "delta_P_goal": 0.7159598742597573
+  },
+  "dijkstra": {
+   "label": "Dijkstra",
+   "return": 50.32723682354225,
+   "p_goal": 0.6169485416241877,
+   "p_detected": 0.17952117419445934,
+   "expected_real_actions": 2.391558629153552,
+   "p_stop": 0.203530284181353,
+   "choke_edges": [
+    "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+    "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+    "3f9844815a0217c0d6bf649971933c103b433cdf"
+   ],
+   "delta_V": 56.49379483016093,
+   "delta_P_goal": 0.7159598742597573
+  },
+  "greedy": {
+   "label": "Myopic Greedy (myopic-greedy-v1)",
+   "return": 56.40308268909762,
+   "p_goal": 0.7159598742597573,
+   "p_detected": 0.2445503969792344,
+   "expected_real_actions": 2.9653848879163838,
+   "p_stop": 0.03948972876100835,
+   "choke_edges": [
+    "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+    "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+    "3f9844815a0217c0d6bf649971933c103b433cdf"
+   ],
+   "delta_V": 56.49379483016093,
+   "delta_P_goal": 0.7159598742597573
+  },
+  "topology_greedy": {
+   "label": "Topology Greedy (historical lookahead, topology-greedy-lookahead-v1)",
+   "return": 56.49379483016093,
+   "p_goal": 0.7159598742597573,
+   "p_detected": 0.24296955911560777,
+   "expected_real_actions": 2.9537146400344128,
+   "p_stop": 0.04107056662463498,
+   "choke_edges": [
+    "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+    "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+    "3f9844815a0217c0d6bf649971933c103b433cdf"
+   ],
+   "delta_V": 56.49379483016093,
+   "delta_P_goal": 0.7159598742597573
+  },
+  "dp": {
+   "label": "DP",
+   "return": 56.49379483016093,
+   "p_goal": 0.7159598742597573,
+   "p_detected": 0.24296955911560777,
+   "expected_real_actions": 2.9537146400344128,
+   "p_stop": 0.04107056662463498,
+   "choke_edges": [
+    "daa4ea0d40f375b0326e107a723a3dbe0db00c43",
+    "0f9a8bd44bc2708a4209257095c48d22a7bd74b5",
+    "3f9844815a0217c0d6bf649971933c103b433cdf"
+   ],
+   "delta_V": 56.49379483016093,
+   "delta_P_goal": 0.7159598742597573
+  }
+ },
+ "checks": {
+  "q_le_dp": true,
+  "myopic_le_dp": true,
+  "topology_le_dp": true,
+  "dp_minus_q": 0.0
+ },
+ "run": {
+  "cache_miss_analysis_id": "3a91fc344a954f2b874d763400833559",
+  "cache_miss_status": "completed  · cache miss",
+  "worker_elapsed_seconds": 51.95165649999399,
+  "browser_seconds_click_to_completed": 53.9,
+  "peak_rss_bytes": 78368768,
+  "peak_rss_mib": 74.7,
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "exit_code": 0,
+  "termination_source": "completed",
+  "workers_spawned_on_miss": 1,
+  "cache_hit_analysis_id": "ce8b635cc81542e5ad170f378e77002d",
+  "cache_hit_status": "completed  · cache hit",
+  "workers_spawned_on_hit": 0,
+  "hit_job_files": [
+   "progress.json",
+   "request.json",
+   "result.json",
+   "result.sha256.json"
+  ],
+  "hit_result_identical": true,
+  "worker_processes_alive_after": [],
+  "production_guards": "unchanged (MEMORY_LIMIT_BYTES 3 GiB, TIMEOUT_SECONDS 1800)"
+ },
+ "previous_adaptive_job_for_same_task": {
+  "analysis_id": "6cf6fc9ef8a843929de02ac496d6b2ff",
+  "d_star": 3,
+  "horizon": 4,
+  "return_all_four_methods": 50.327
+ }
+}

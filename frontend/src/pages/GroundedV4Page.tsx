@@ -18,7 +18,7 @@ type Survey={selectorVersion:string;surveySchema?:string;usesQTableOrOutcomes:fa
     limits?:{maxPairs:number;maxStates:number;horizon:number};representativesByProfile:Record<string,number>};
   topologyWarnings?:{code:string;objectIdentifier:string;parentIdentifier:string;parentType:string;objectName?:string|null}[];
   recommended:SurveyCandidate|null;representatives:SurveyCandidate[];candidates:SurveyCandidate[];pairs?:SurveyPair[];
-  contract:{modelVersion:string;profile:string;horizon:number;reward:string;configSha256:string;episodes:number}}
+  contract:{modelVersion:string;profile:string;horizon:number;reward:string;configSha256:string;episodes:number;demoContractVersion?:string;greedyVersion?:string;topologyGreedyVersion?:string}}
 type AnalysisResult=V4Result
 type SelectionMode='auto'|'manual'
 type JobTask=DemoTask&{selectionMode?:SelectionMode;selectionProfile?:string;selectorVersion?:string;configSha256?:string;profile?:string;modelVersion?:string}
@@ -261,7 +261,7 @@ export default function GroundedV4Page(){
           <p className="text-sm mt-1">SharpHound exported these containers with a parent that is not in the ZIP. The missing containment link is left out; no node or edge is invented, and the ZIP is unchanged.</p>
           <ul className="text-xs list-disc pl-5 mt-1">{survey.topologyWarnings!.map(w=><li key={w.objectIdentifier}>{w.objectName??w.objectIdentifier} → missing {w.parentType} parent <code>{w.parentIdentifier}</code></li>)}</ul>
         </details>}
-        <div className="notice"><strong>Deep Analysis Contract</strong><div>{survey.contract.modelVersion} · {survey.contract.profile} · {survey.contract.reward} · H={survey.contract.horizon} · {survey.contract.episodes.toLocaleString('en-US')} episodes · {short(survey.contract.configSha256)}</div></div>
+        <div className="notice"><strong>Deep Analysis Contract</strong><div>{survey.contract.modelVersion} · {survey.contract.profile} · {survey.contract.reward} · H={survey.contract.horizon} · {survey.contract.episodes.toLocaleString('en-US')} episodes · {short(survey.contract.configSha256)}</div>{survey.contract.demoContractVersion&&<div className="text-xs break-all" data-testid="demo-contract">Horizon = {survey.contract.horizon} for every method · {survey.contract.demoContractVersion} · Greedy {survey.contract.greedyVersion} · Topology Greedy {survey.contract.topologyGreedyVersion}</div>}</div>
       </>}
       <fieldset className="space-y-3" data-testid="v4-task-selector"><legend>Task Selection Mode</legend>
         <div className="task-mode-options">
@@ -276,7 +276,7 @@ export default function GroundedV4Page(){
                 <strong className="ml-2">{row.profile.replace('_PROFILE','')}</strong><span className="block text-sm mt-1 break-all">{row.entryName} → {row.targetName}</span>
                 <small className="block text-neutral break-words">d* {row.dStar} · {row.actionTypes.join(' → ')}</small>
               </label>)}</div>
-            <p className="text-xs text-neutral" data-testid="auto-contract-note">Train and Compare runs one deep analysis with {survey!.contract.profile}, C5, H={survey!.contract.horizon} and {survey!.contract.episodes.toLocaleString('en-US')} episodes, then evaluates Q-learning, Dijkstra, Greedy and DP. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the {survey!.contract.profile} of the deep analysis.</p>
+            <p className="text-xs text-neutral" data-testid="auto-contract-note">Train and Compare runs one deep analysis with {survey!.contract.profile}, C5, H={survey!.contract.horizon} and {survey!.contract.episodes.toLocaleString('en-US')} episodes, then evaluates Q-learning, Dijkstra, Myopic Greedy, Topology Greedy (historical lookahead) and DP on the same H={survey!.contract.horizon} task. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the {survey!.contract.profile} of the deep analysis.</p>
           </>}
           {noModelledPath&&<section className="notice" data-testid="no-modelled-path">
             <h3 className="text-lg font-semibold">No modelled path to Goal A found within H={survey!.horizon}</h3>

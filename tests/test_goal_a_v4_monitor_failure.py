@@ -214,7 +214,8 @@ def test_process_outside_job_is_not_stopped(env, monkeypatch):
 # ---------- normal behaviour unchanged ----------
 def test_success_publishes_complete_cache_only(env, monkeypatch):
     key = 'c' * 64
-    result = {'cache_key': key, 'status': 'complete', 'witness': []}
+    # a result of the current demo contract (fixed H=8); _cached refuses entries without it
+    result = {'cache_key': key, 'status': 'complete', 'witness': [], 'horizon': 8, 'demo_contract_version': api.DEMO_CONTRACT_VERSION}
     (env['dir'] / 'request.json').write_text(json.dumps({'cache_key': key}), encoding='utf-8')
     (env['dir'] / 'result.json').write_text(json.dumps(result), encoding='utf-8')
     (env['dir'] / 'result.sha256.json').write_text(json.dumps({'sha256': api._object_digest(result)}), encoding='utf-8')
