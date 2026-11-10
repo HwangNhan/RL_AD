@@ -41,10 +41,12 @@ export function TaskReasons({profile}:{profile?:TaskProfile|null}){
 }
 
 type PreviewProps={entryName:string;targetName:string;dStar:number|null;actionTypes:string[];profile?:TaskProfile|null;
-  selectorProfile?:string|null;busy:boolean;onTrain:()=>void;label:(id:string)=>string;horizon:number}
+  selectorProfile?:string|null;busy:boolean;onTrain:()=>void;label:(id:string)=>string;horizon:number
+  /** Known resource-gate refusal of this pair: Train and Compare is disabled; topology and verification stay available. */
+  resourceBlocked?:string|null}
 
 /** Preview of a reachable pair before anything runs: status, d*, topology summary, purpose, warnings. */
-export function TaskPreview({entryName,targetName,dStar,actionTypes,profile,selectorProfile,busy,onTrain,label,horizon}:PreviewProps){
+export function TaskPreview({entryName,targetName,dStar,actionTypes,profile,selectorProfile,busy,onTrain,label,horizon,resourceBlocked}:PreviewProps){
   const [verify,setVerify]=useState(false)
   const p=profile?.status==='reachable'?profile:null
   return <section className="notice space-y-2" data-testid="task-preview" aria-label="Task preview">
@@ -59,8 +61,9 @@ export function TaskPreview({entryName,targetName,dStar,actionTypes,profile,sele
     <TaskFacts profile={profile} dStar={dStar} actionTypes={actionTypes} selectorProfile={selectorProfile} showDStar={false}/>
     <TaskReasons profile={profile}/>
     <TaskWarnings profile={profile}/>
+    {resourceBlocked&&<p className="notice warning text-sm" data-testid="resource-blocked">This task exceeds the exact-comparison resource budget of the Demo ({resourceBlocked}). It is not trained; its topology and verification remain available.</p>}
     <div className="inline-actions">
-      <button type="button" className="primary-button" disabled={busy} onClick={onTrain}>Train and Compare</button>
+      <button type="button" className="primary-button" disabled={busy||!!resourceBlocked} onClick={onTrain}>Train and Compare</button>
       <button type="button" className="secondary-button" aria-expanded={verify} onClick={()=>setVerify(v=>!v)}>View Verification</button>
     </div>
     {verify&&<div className="text-sm space-y-1" data-testid="reachable-verification">

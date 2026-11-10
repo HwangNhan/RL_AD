@@ -14,8 +14,20 @@ export type TaskProfile={entry:string;entryName?:string|null;target:string;targe
 /** The selector's recommended task as the API returns it with the profiles (unchanged selector output). */
 export type RecommendedTask={entry:string;entryName:string;target:string;targetName:string;profile:string;dStar:number
   witness:string[];actionTypes:string[];features:string[];reason:string}
+/** Selector v2 (goal-a-v4-topology-selector-v2): ranking by pre-training topology features, bound to the resource gate. */
+export const SELECTOR_V2='goal-a-v4-topology-selector-v2'
+export const RESOURCE_OK='RESOURCE_OK'
+export const RESOURCE_EXCEEDED='RESOURCE_LIMIT_EXCEEDED'
+export type ResourceEstimate={status:string;stage?:string|null;observedStates?:number|null;observedStatesLowerBound?:number|null
+  observedActions?:number|null;stateLimit?:number|null;actionLimit?:number|null;exact?:boolean|null}
+export type RecTask={entry:string;entryName?:string|null;target:string;targetName?:string|null;selectorProfile:string
+  lexicographicRank:number;features:Record<string,unknown>&{dStar:number};recommendationReasons:string[];resourceStatus:string
+  resourceEstimate?:ResourceEstimate|null;reason?:string;stage?:string}
+export type Recommendation={selectorContract:string;resourceGateContract:string;budgetVersion:string;datasetSha256:string
+  status:'RECOMMENDED'|'NO_RECOMMENDABLE_TASK';recommendedTask:RecTask|null;alternatives:RecTask[];rejected:RecTask[]
+  candidates:number;gateChecks:number}
 export type TaskProfiles={profileContract:string;datasetSha256:string;horizon:number;usesQTableOrOutcomes:false
-  recommended?:RecommendedTask|null
+  recommended?:RecommendedTask|null;recommendation?:Recommendation
   profiles:TaskProfile[];ranking:{entry:string;target:string}[]
   summary:{reachablePairs:number;profiled:number;unavailable:number;notProfiled:number;complete:boolean;seconds?:number}}
 

@@ -295,7 +295,7 @@ def test_completed_cache_history_and_exports_survive_process_state_reset(tmp_pat
     config_sha=hashlib.sha256((CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml').read_bytes()).hexdigest()
     key=grounded_v4_api.make_cache_identity(dataset_sha256='a'*64,entry=S['entry'],target=S['target'],config_sha256=config_sha,source_sha256='b'*64)
     # a cache entry of the current demo contract (fixed H=8); entries without it fail closed (test_goal_a_v4_demo_fixed_h8)
-    cached={'cache_key':key,'status':'complete','horizon':8,'demo_contract_version':grounded_v4_api.DEMO_CONTRACT_VERSION,'method_set_contract':grounded_v4_api.METHOD_SET_CONTRACT,'verification_contract':grounded_v4_api.VERIFICATION_CONTRACT,'choke_verification':{'verificationContract':grounded_v4_api.VERIFICATION_CONTRACT,'horizon':8},'witness':['edge'],'actions':{'edge':{'id':'edge','type':'ADD_MEMBER','source':'u','target':'g','capability':'AddMember'}}}
+    cached={'cache_key':key,'status':'complete','horizon':8,'demo_contract_version':grounded_v4_api.DEMO_CONTRACT_VERSION,'method_set_contract':grounded_v4_api.METHOD_SET_CONTRACT,'q_policy_contract':grounded_v4_api.Q_POLICY_CONTRACT,'verification_contract':grounded_v4_api.VERIFICATION_CONTRACT,'choke_verification':{'verificationContract':grounded_v4_api.VERIFICATION_CONTRACT,'horizon':8},'witness':['edge'],'actions':{'edge':{'id':'edge','type':'ADD_MEMBER','source':'u','target':'g','capability':'AddMember'}}}
     folder=tmp_path/'cache'/key
     grounded_v4_api._write_json(folder/'result.json',cached)
     grounded_v4_api._write_json(folder/'result.sha256.json',{'sha256':grounded_v4_api._object_digest(cached)})

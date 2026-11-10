@@ -85,14 +85,19 @@ def test_exactly_four_methods_are_evaluated_on_the_same_manifest_facts_and_h8(mo
     real = exact.evaluate
 
     def spy(env, policy, **kw):
-        calls.append((env.max_steps, env.manifest_sha256, env.entry_node, env.target_node, env.profile))
+        calls.append((env.max_steps, env.manifest_sha256, env.entry_node, env.target_node, env.profile,
+                      'q' if isinstance(policy, qp._Chooser) else id(policy)))
         return real(env, policy, **kw)
     monkeypatch.setattr(exact, 'evaluate', spy)
+    from rladpath.api import grounded_v4_q_policy as qp
     result = run(branch())
     assert set(result['metrics']) == METHODS and set(result['remediation']) == METHODS
     assert result['methods'] == ['q', 'dijkstra', 'greedy', 'dp']
-    assert len(calls) == 4 and len(set(calls)) == 1          # q, dijkstra, myopic greedy, dp — nothing else
-    assert calls[0] == (8, result['manifest_sha256'], E, T, FULL_PROFILE)
+    # exactly three non-Q policies (dijkstra, myopic greedy, dp) — nothing else; every other evaluation is the canonical Q
+    # policy (its metrics, the determinism re-check and the learning checkpoints of the diagnostics)
+    others = {c[-1] for c in calls if c[-1] != 'q'}
+    assert len(others) == 3 and sum(1 for c in calls if c[-1] != 'q') == 3
+    assert {c[:-1] for c in calls} == {(8, result['manifest_sha256'], E, T, FULL_PROFILE)}
     assert result['method_environment'] == {'horizon': 8, 'manifest_sha256': result['manifest_sha256'], 'profile': FULL_PROFILE,
                                             'reward': 'C5 frozen (environment reward, not re-implemented)'}
     for m in METHODS:
@@ -284,6 +289,7 @@ def test_cache_identity_pins_the_four_method_contract_and_old_caches_never_hit(t
                                               config_sha256=config_sha, source_sha256='b' * 64)
     assert grounded_v4_api.demo_contract_identity() == {'demo_contract_version': CONTRACT, 'horizon': 8, 'profile': FULL_PROFILE,
         'greedy_version': 'myopic-greedy-v1', 'method_set_contract': 'goal-a-v4-demo-four-method-v1', 'methods': ['q', 'dijkstra', 'greedy', 'dp'],
+        'q_policy_contract': demo.Q_POLICY_CONTRACT,
         'choke_verification_contract': 'goal-a-v4-verified-choke-v1'}
     adaptive, previous = _key(config_sha, None), _key(config_sha, PREVIOUS_IDENTITY)
     assert new == _key(config_sha, grounded_v4_api.demo_contract_identity()) and len({new, adaptive, previous}) == 3
@@ -324,7 +330,8 @@ def test_a_current_contract_cache_entry_is_a_hit_without_a_worker(tmp_path, monk
     key = grounded_v4_api.make_cache_identity(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'],
                                               config_sha256=config_sha, source_sha256='b' * 64)
     _write_cache(tmp_path, key, {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': CONTRACT, **_VERIFIED,
-                                 'method_set_contract': 'goal-a-v4-demo-four-method-v1', 'metrics': {m: {} for m in METHODS}})
+                                 'method_set_contract': 'goal-a-v4-demo-four-method-v1', 'q_policy_contract': demo.Q_POLICY_CONTRACT,
+                                 'metrics': {m: {} for m in METHODS}})
     result = grounded_v4_api.start_job(grounded_v4_api.StartRequest(datasetId='a' * 64, entry=S['entry'], target=S['target']))
     assert result['cache'] == 'hit' and spawned == []
 

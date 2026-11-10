@@ -42,8 +42,9 @@ from .grounded_v4_intake import inspect_upload_bytes
 from .grounded_v4_jobs import cache_key, classify_termination
 from .goal_a_v4_verified_choke import HOTSPOT_WARNING, VERIFICATION_CONTRACT
 from .grounded_v4_task_graph import GRAPH_CONTRACT, UNAVAILABLE as TASK_GRAPH_UNAVAILABLE, build_task_graph
+from . import grounded_v4_resource_gate as resource_gate
 from .grounded_v4_demo_analysis import (DEMO_CONTRACT_VERSION, DEMO_HORIZON, FIXED_H8_CONTRACTS, GREEDY_VERSION,
-                                        METHOD_KEYS, METHOD_SET_CONTRACT)
+                                        METHOD_KEYS, METHOD_SET_CONTRACT, Q_POLICY_CONTRACT)
 from .grounded_v4_graph_membership import membership_provenance
 
 router=APIRouter()
@@ -212,7 +213,7 @@ def demo_contract_identity():
     fixed-H8 demo) is never a hit."""
     return {'demo_contract_version':DEMO_CONTRACT_VERSION,'horizon':DEMO_HORIZON,'profile':'FULL_PROFILE',
             'greedy_version':GREEDY_VERSION,'method_set_contract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS),
-            'choke_verification_contract':VERIFICATION_CONTRACT}
+            'q_policy_contract':Q_POLICY_CONTRACT,'choke_verification_contract':VERIFICATION_CONTRACT}
 
 
 def make_cache_identity(*,dataset_sha256,entry,target,config_sha256,source_sha256):
@@ -384,9 +385,10 @@ PROFILE_BUDGET_SECONDS=120
 
 
 def _profile_source_digest():
-    from . import grounded_v4_selector,grounded_v4_task_profile
-    return _object_digest({Path(m.__file__).name:hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()
-                           for m in (grounded_v4_selector,grounded_v4_task_profile)})
+    from . import grounded_v4_recommender,grounded_v4_selector,grounded_v4_task_profile
+    return _object_digest({**{Path(m.__file__).name:hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()
+                              for m in (grounded_v4_selector,grounded_v4_task_profile,grounded_v4_recommender,resource_gate)},
+                           'budget':resource_gate.BUDGET})
 
 
 def _rank_key(row):
@@ -429,9 +431,20 @@ def task_profiles(dataset_id:str):
         row['selectorProfiles']=sorted({c['profile'] for c in survey.get('candidates') or []
                                         if c['entry']==row['entry'] and c['target']==row['target']})
     ranking=[{'entry':r['entry'],'target':r['target']} for r in sorted(profiled,key=_rank_key)]
+    # Selector v2: rank every reachable surveyed pair by pre-training features, then bind to the resource gate
+    from .grounded_v4_recommender import recommend
+    by_pair={(r['entry'],r['target']):r for r in rows}
+    candidates=[{'entry':p['entry'],'entryName':p.get('entryName'),'target':p['target'],'targetName':p.get('targetName'),
+                 'status':p.get('status'),'profile':by_pair.get((p['entry'],p['target']))} for p in survey.get('pairs') or []]
+    recommendation=recommend(candidates,lambda r:_resource_gate(dataset_id,facts,r['entry'],r['target']))
+    rt=recommendation['recommendedTask']
     complete=all(r.get('status')!='not_profiled' for r in rows)
     value={'profileContract':PROFILE_CONTRACT,'datasetSha256':dataset_id,'horizon':8,'usesQTableOrOutcomes':False,
-           'selectorVersion':survey.get('selectorVersion'),'recommended':survey.get('recommended'),
+           'selectorVersion':survey.get('selectorVersion'),'recommendation':{**recommendation,'datasetSha256':dataset_id},
+           # the task Automatic runs (selector v2); None when no candidate passes the resource gate
+           'recommended':None if rt is None else {'entry':rt['entry'],'entryName':rt['entryName'],'target':rt['target'],
+               'targetName':rt['targetName'],'profile':rt['selectorProfile'],'dStar':rt['features']['dStar'],
+               'selectorContract':recommendation['selectorContract'],'resourceStatus':rt['resourceStatus']},
            'profiles':rows,'ranking':ranking,
            'summary':{'reachablePairs':len(rows),'profiled':len(profiled),
                       'unavailable':sum(r.get('status')=='profile_unavailable' for r in rows),
@@ -479,6 +492,8 @@ def _cached(key):
     # no silent fallback: an entry under this key must carry exactly the current method-set contract and its methods
     if result.get('method_set_contract')!=METHOD_SET_CONTRACT:
         raise HTTPException(409,{'code':'cache_corrupt','reason':'method_set_contract_mismatch'})
+    if result.get('q_policy_contract')!=Q_POLICY_CONTRACT:
+        raise HTTPException(409,{'code':'cache_corrupt','reason':'q_policy_contract_mismatch'})
     if (set(result.get('metrics') or {})|set(result.get('remediation') or {}))-set(METHOD_KEYS):
         raise HTTPException(409,{'code':'cache_corrupt','reason':'method_set_mismatch'})
     verification=result.get('choke_verification')
@@ -788,6 +803,34 @@ def _trainable_preflight(facts,entry,target,horizon=8):
     return None
 
 
+def resource_gate_key(dataset_id,entry,target):
+    """Identity of a resource-gate decision: dataset, pair, task identity, H, profile, model digest, selector contract,
+    gate contract and budget version. Any change gives another key (a stale decision is never reused)."""
+    from rladpath.env.goal_a_v4.analysis import model_source_digest
+    from .grounded_v4_recommender import SELECTOR_CONTRACT
+    identity=profile_digest(TaskIdentity(dataset_id,MODEL_VERSION,PROFILE_VERSION,FULL_PROFILE,entry,target,8,20261104))
+    return resource_gate.gate_cache_key(dataset_sha256=dataset_id,entry=entry,target=target,task_identity=identity,horizon=8,
+        profile=FULL_PROFILE,model_digest=model_source_digest(),selector_contract=SELECTOR_CONTRACT,
+        gate_contract=resource_gate.RESOURCE_GATE_CONTRACT,budget_version=resource_gate.BUDGET['budgetVersion'])
+
+
+def _resource_gate(dataset_id,facts,entry,target):
+    """Gate decision for one pair, cached under resource_gates/<key>.json. A cached file is trusted only if its key,
+    contract and budget version all match; RESOURCE_UNKNOWN (cancelled) is never cached."""
+    key=resource_gate_key(dataset_id,entry,target)
+    path=_store_root()/'resource_gates'/f'{key}.json'
+    if path.is_file():
+        try:
+            cached=json.loads(path.read_text(encoding='utf8'))
+            if (cached.get('key')==key and cached.get('resourceGateContract')==resource_gate.RESOURCE_GATE_CONTRACT
+                    and cached.get('budgetVersion')==resource_gate.BUDGET['budgetVersion']):
+                return cached
+        except (OSError,ValueError):pass
+    gate={**resource_gate.check_task(facts,entry,target),'key':key}
+    if gate['status']!=resource_gate.UNKNOWN:_write_json(path,gate)
+    return gate
+
+
 @router.post('/api/analysis/grounded-v4',status_code=202)
 def start_job(req:StartRequest):
     data=_read_dataset(req.datasetId)
@@ -800,6 +843,11 @@ def start_job(req:StartRequest):
     refusal=_trainable_preflight(facts,req.entry,req.target)
     if refusal is not None:
         raise HTTPException(409,{'code':'task_not_trainable','trainingStarted':False,**refusal})
+    # Same FULL_PROFILE task build as the worker, under the Demo operational budget: no job folder, worker or history row
+    # for a task the worker could not build within it. Manual and Automatic go through the same gate.
+    gate=_resource_gate(req.datasetId,facts,req.entry,req.target)
+    if not gate.get('trainable'):
+        raise HTTPException(409,resource_gate.structured_error(gate))
     config=CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml';config_sha=hashlib.sha256(config.read_bytes()).hexdigest()
     source_sha=_source_digest()
     identity=make_cache_identity(dataset_sha256=req.datasetId,entry=req.entry,target=req.target,config_sha256=config_sha,source_sha256=source_sha)
@@ -814,8 +862,10 @@ def start_job(req:StartRequest):
                  'entry':req.entry,'target':req.target,'cache_key':identity,'config_sha256':config_sha,'source_sha256':source_sha,
                  'selection_mode':req.selectionMode,'manifest_seed':20261104,'q_seed':1,'episodes':50000,
                  'horizon':DEMO_HORIZON,'demo_contract_version':DEMO_CONTRACT_VERSION,'greedy_version':GREEDY_VERSION,
-                 'method_set_contract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS),
+                 'method_set_contract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS),'q_policy_contract':Q_POLICY_CONTRACT,
                  'selection_profile':req.selectionProfile,'selector_version':req.selectorVersion,
+                 'resource_gate':{k:gate.get(k) for k in ('resourceGateContract','budgetVersion','status','stage','observedStates',
+                                                          'observedActions','stateLimit','actionLimit','seconds')},
                  'entry_name':names.get(req.entry),'target_name':names.get(req.target),'source_zip_name':data.get('sourceZipName'),
                  'started':datetime.now(timezone.utc).isoformat()}
         _write_json(directory/'request.json',request)
@@ -1195,6 +1245,7 @@ def _export_header(row,result):
             'q_seed':result.get('q_seed'),'episodes':result.get('episodes'),'q_sha256':result.get('q_sha256'),
             'cache_key':result.get('cache_key'),'demo_contract_version':result.get('demo_contract_version'),
             'greedy_version':result.get('greedy_version'),'method_set_contract':result.get('method_set_contract'),
+            'q_policy_contract':result.get('q_policy_contract'),
             **({'topology_greedy_version':result['topology_greedy_version']} if result.get('topology_greedy_version') else {}),
             'methods':[m for m,_ in _method_labels(result)],
             'verification_contract':(result.get('choke_verification') or {}).get('verificationContract'),
@@ -1222,6 +1273,12 @@ def export(analysis_id:str,format:str='json'):
         for i,aid in enumerate(result.get('witness') or [],1):
             e=(result.get('actions') or {}).get(aid,{})
             lines.append(f"{i}. {e.get('type')}: {e.get('source')} → {e.get('target')} ({e.get('capability')})")
+        diag=result.get('q_diagnostics') or {}
+        if diag:
+            lines+=['','## Q-learning diagnostics (measured)','',f"Policy contract `{diag.get('policyContract')}` · filter `{diag.get('filterContract')}`",'',
+                    '| Training episode end | Episodes |','|---|---|']+[f'| {k} | {v} |' for k,v in (diag.get('episodeEnds') or {}).items()]
+            lines+=['',f"Unseen-state fallbacks: {(diag.get('fallback') or {}).get('fallback_unseen_state')} of {(diag.get('fallback') or {}).get('decisions')} decisions; "
+                    f"P(reaching an unseen state) {diag.get('unseenStateRate')}"]
         lines+=_verification_markdown(result)
         lines+=['','```json',json.dumps(result,indent=2,sort_keys=True),'```','']
         return Response('\n'.join(lines),media_type='text/markdown; charset=utf-8',
@@ -1230,7 +1287,7 @@ def export(analysis_id:str,format:str='json'):
         import csv,io
         identity=['mode','part_of_registered_615','dataset_sha256','entry','target','model_version','profile',
                   'selection_mode','selection_profile','selector_version','c5_config_sha256','horizon','analysis_id',
-                  'demo_contract_version','greedy_version','method_set_contract','topology_greedy_version','verification_contract',
+                  'demo_contract_version','greedy_version','method_set_contract','q_policy_contract','topology_greedy_version','verification_contract',
                   'graph_contract','graph_provenance_status']
         identity=[k for k in identity if k in header]   # historical-only columns are omitted for current results
         fields=identity+['record','method','metric','value','step','action_id','action_type','source','target_node','capability']

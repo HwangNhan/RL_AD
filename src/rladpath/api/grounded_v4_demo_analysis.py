@@ -4,7 +4,9 @@ Fixed horizon H = 8 and FULL_PROFILE for every method of a demo task, as announc
 the length of the shortest witness only; it never sets the horizon.
 
 Exactly four methods, all on the same facts, action mask, manifest, H = 8 and the environment's own C5 reward:
-- q          tabular Q-learning trained with the frozen C5 trainer (`goal_a_v3.training.train`, unchanged);
+- q          tabular Q-learning: the locked trainer with the C5 hyper-parameters (grounded_v4_q_policy.train; with the C5
+             training filter its table is bit-identical to `goal_a_v3.training.train`), evaluated through the canonical policy
+             of Q_POLICY_CONTRACT;
 - dijkstra   fixed fewest-hop plan (`goal_a_v3.baselines.shortest_path`, unchanged), stops at the first failure;
 - greedy     MyopicGreedyV1: one-step expected immediate reward, no future value;
 - dp         exact optimum (`goal_a_v3.exact.solve`, unchanged).
@@ -22,7 +24,7 @@ written to research evidence and are not part of the 615 registered runs.
 """
 import hashlib
 
-from rladpath.env.goal_a_v3 import choke, exact, training
+from rladpath.env.goal_a_v3 import choke, exact
 from rladpath.env.goal_a_v3.adapter import v3_edge_key
 from rladpath.env.goal_a_v3.baselines import shortest_path
 from rladpath.env.goal_a_v3.reachability import bounded_shortest_distance
@@ -31,6 +33,8 @@ from rladpath.env.goal_a_v4.mdp import build_research_task, make_env, remove_edg
 from rladpath.env.goal_a_v4.model import MODEL_VERSION
 from rladpath.env.goal_a_v4.task_profiles import FULL_PROFILE
 from rladpath.training.grounded_telemetry_v2 import q_sha256
+
+from . import grounded_v4_q_policy as qp
 
 DEMO_CONTRACT_VERSION = 'goal-a-v4-demo-h8-four-methods-v2'
 # Earlier fixed-H8 contract (H = 8, Myopic Greedy = 'greedy'); its stored results are read, never produced.
@@ -42,6 +46,10 @@ edge_identity = v3_edge_key
 # Method-set contract of every new Demo job: the single source of the method list for analysis, API, cache and exports.
 METHOD_SET_CONTRACT = 'goal-a-v4-demo-four-method-v1'
 METHOD_KEYS = ('q', 'dijkstra', 'greedy', 'dp')
+# Canonical Q policy of new Demo jobs (grounded_v4_q_policy.CONTRACTS). Promotion of another contract needs the locked
+# experiment of outputs/review3/rl_goal_a_v4_qpolicy_v2_experiment/ to pass its promotion criteria.
+Q_POLICY_CONTRACT = qp.C5_CONTRACT
+Q_CHECKPOINTS = (1000, 5000, 10000, 25000)
 
 
 class MyopicGreedyV1:
@@ -86,7 +94,7 @@ def _plain(result):
 
 def _contract():
     return {'demo_contract_version': DEMO_CONTRACT_VERSION, 'greedy_version': GREEDY_VERSION,
-            'method_set_contract': METHOD_SET_CONTRACT, 'methods': list(METHOD_KEYS), 'mode': 'demo', 'part_of_registered_615': False}
+            'method_set_contract': METHOD_SET_CONTRACT, 'methods': list(METHOD_KEYS), 'q_policy_contract': Q_POLICY_CONTRACT, 'mode': 'demo', 'part_of_registered_615': False}
 
 
 def _research_fields(task, dataset_sha256):
@@ -111,16 +119,18 @@ def _policies(env, task, dp, q_seed, hp, episodes, progress):
         return path[index] if index < len(path) else None
     myopic = MyopicGreedyV1(env)
     progress('training')
-    table, telemetry = training.train(env, q_seed, hp, episodes)
-    view = training.TrainView(env)
-
-    def q_policy(state):
-        legal = view.legal_actions(state)
-        if not legal:
-            return None
-        row = table.get(env.decision_key(state), {})
-        return min(legal, key=lambda a: (-row.get(a, 0.0), a))
+    contract = qp.CONTRACTS[Q_POLICY_CONTRACT]
+    table, telemetry = qp.train(env, q_seed, hp, episodes, filter_mode=contract['trainingFilter'],
+                                checkpoints=[c for c in Q_CHECKPOINTS if c <= episodes] + [episodes])
+    # one canonical Q policy for evaluation, remediation occupancy, verification occupancy and diagnostics
+    q_policy = qp.make_policy(env, table, Q_POLICY_CONTRACT, trials=telemetry['actionTrials'])
     return path, table, telemetry, {'dp': dp['choose'], 'dijkstra': dijkstra, 'greedy': myopic, 'q': q_policy}
+
+
+def _termination_counts(ends):
+    """The C5 trainer's end-reason keys (goal / terminal_failure / dead_end / horizon) from the finer Demo classification."""
+    return {'goal': ends['goal'], 'terminal_failure': ends['detected'] + ends['failure_other'] + ends['stop'],
+            'dead_end': ends['dead_end'], 'horizon': ends['horizon']}
 
 
 def analyze_demo(facts, entry, target, *, dataset_sha256, manifest_seed, q_seed, hp, episodes, choke_budget=3,
@@ -164,8 +174,13 @@ def analyze_demo(facts, entry, target, *, dataset_sha256, manifest_seed, q_seed,
               'actions': {a: dict(v) for a, v in env.actions_dict.items()}, 'dijkstra_path': path,
               'manifest_sha256': task['manifest']['sha256'], 'q_sha256': q_sha256(table), 'metrics': metrics,
               'remediation': remediation, 'q_seed': q_seed, 'manifest_seed': manifest_seed, 'episodes': episodes,
-              'termination_counts': telemetry.get('episode_end_reasons', {}), 'a3_used': False,
+              'termination_counts': _termination_counts(telemetry['episodeEnds']), 'a3_used': False,
               **_research_fields(task, dataset_sha256)}
+    fresh = qp.make_policy(env, table, Q_POLICY_CONTRACT, trials=telemetry['actionTrials'])
+    if _plain(exact.evaluate(env, fresh)) != metrics['q']:
+        raise RuntimeError('canonical Q policy is not deterministic')
+    result['q_policy_contract'] = Q_POLICY_CONTRACT
+    result['q_diagnostics'] = qp.diagnostics(env, table, telemetry, fresh, contract=Q_POLICY_CONTRACT)
     if verify_chokes:
         progress('choke_verification')
         result['choke_verification'] = _verify_chokes(facts, entry, target, task, env, dp, policies, result,

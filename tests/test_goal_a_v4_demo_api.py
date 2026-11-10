@@ -129,7 +129,7 @@ def test_cache_hit_does_not_spawn_trainer(tmp_path, monkeypatch):
     config_sha = hashlib.sha256((CODE_ROOT / 'configs/grounded_v2_c5_freeze.yaml').read_bytes()).hexdigest()
     key = api.make_cache_identity(dataset_sha256='a' * 64, entry=S['entry'], target=S['target'], config_sha256=config_sha, source_sha256='b' * 64)
     cached = {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': api.DEMO_CONTRACT_VERSION,
-              'method_set_contract': api.METHOD_SET_CONTRACT, 'witness': [],
+              'method_set_contract': api.METHOD_SET_CONTRACT, 'q_policy_contract': api.Q_POLICY_CONTRACT, 'witness': [],
               'verification_contract': api.VERIFICATION_CONTRACT,
               'choke_verification': {'verificationContract': api.VERIFICATION_CONTRACT, 'horizon': 8}}
     api._write_json(tmp_path / 'cache' / key / 'result.json', cached)

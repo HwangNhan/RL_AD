@@ -4,6 +4,7 @@ import {afterEach,expect,it,vi} from 'vitest'
 import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import GroundedV4Page from '@/pages/GroundedV4Page'
+import {recommendationOf} from './fixtures/recommendation'
 
 const D='S-1-5-21-31313131-42424242-53535353'
 const DA=`${D}-512`
@@ -26,7 +27,10 @@ const profiles=(k:DsKey)=>{const {rec,alt,id}=DS[k];const p=(t:Task,routes:numbe
   dStar:t.dStar,modeledActions:5,routeCount:routes,decisionPoints:routes-1,bypassRoutes:routes-1,sharedActions:[],actionTypes:['CONTROL_OBJECT'],techniqueFamilies:['ACL'],
   complexity:routes>1?'Branched':'Simple',purposes:routes>1?['policy_comparison']:['simple_demonstration'],reasons:['measured'],intermediateOf:[],selectorProfiles:[t.profile]})
   return {profileContract:'goal-a-v4-task-profile-v1',datasetSha256:id,horizon:8,usesQTableOrOutcomes:false,selectorVersion:'goal-a-v4-topology-selector-v1',
-    recommended:cand(rec),profiles:[p(rec,2),p(alt,1)],ranking:[{entry:rec.entry,target:DA},{entry:alt.entry,target:DA}],
+    recommended:cand(rec),profiles:[p(rec,2),p(alt,1)],
+    // selector v2: the recommendation, and the FULL representative only as an alternative
+    recommendation:recommendationOf(id,{entry:rec.entry,entryName:rec.name,target:DA,targetName:'DOMAIN ADMINS@LAB',profile:rec.profile,dStar:rec.dStar},
+      [{entry:alt.entry,entryName:alt.name,target:DA,targetName:'DOMAIN ADMINS@LAB',profile:alt.profile,dStar:alt.dStar}]),ranking:[{entry:rec.entry,target:DA},{entry:alt.entry,target:DA}],
     summary:{reachablePairs:2,profiled:2,unavailable:0,notProfiled:0,complete:true}}}
 
 type Gate={promise:Promise<void>;open:()=>void}
@@ -67,7 +71,7 @@ it('Run Recommended Task posts the recommended task, not the FULL representative
   expect(screen.getByTestId('recommended-task')).toHaveTextContent('START.TWO@LAB → DOMAIN ADMINS@LAB')
   fireEvent.click(runButton())
   await waitFor(()=>expect(posts).toHaveLength(1))
-  expect(posts[0]).toEqual({datasetId:DS.two.id,entry:DS.two.rec.entry,target:DA,selectionMode:'auto',selectionProfile:'ACL_PROFILE',selectorVersion:'goal-a-v4-topology-selector-v1'})
+  expect(posts[0]).toEqual({datasetId:DS.two.id,entry:DS.two.rec.entry,target:DA,selectionMode:'auto',selectionProfile:'ACL_PROFILE',selectorVersion:'goal-a-v4-topology-selector-v2'})
 })
 
 it('clicking a representative card without choosing it as an alternative never changes the Automatic task',async()=>{

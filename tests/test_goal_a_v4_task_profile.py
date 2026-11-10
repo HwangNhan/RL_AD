@@ -83,7 +83,10 @@ def test_endpoint_profiles_every_reachable_pair_ranks_them_and_flags_mid_route_s
     value = grounded_v4_api.task_profiles('a' * 64)
     reachable = [p for p in survey['pairs'] if p['status'] == 'reachable']
     assert value['usesQTableOrOutcomes'] is False and value['summary']['profiled'] == len(reachable) and value['summary']['complete']
-    assert value['recommended'] == survey['recommended']                     # the selector's choice is unchanged
+    # selector v2 (goal-a-v4-topology-selector-v2) owns the recommendation; the survey (selector v1) itself is unchanged
+    rt = value['recommendation']['recommendedTask']
+    assert value['recommended']['entry'] == rt['entry'] and value['recommended']['profile'] == rt['selectorProfile']
+    assert value['recommendation']['selectorContract'] == 'goal-a-v4-topology-selector-v2'
     rows = {(r['entry'], r['target']): r for r in value['profiles']}
     top = rows[(value['ranking'][0]['entry'], value['ranking'][0]['target'])]
     assert top['entry'] == E and tp.POLICY in top['purposes']

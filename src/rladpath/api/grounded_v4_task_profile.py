@@ -17,7 +17,7 @@ from rladpath.env.goal_a_v4.slice import build_goal_slice
 
 from .grounded_v4_selector import _features
 
-PROFILE_CONTRACT = 'goal-a-v4-task-profile-v1'
+PROFILE_CONTRACT = 'goal-a-v4-task-profile-v2'   # v2 adds the selector-v2 features; v1 fields unchanged
 MAX_ROUTE_STATES = 20000
 HORIZON = 8
 SIMPLE, BRANCHED, MULTI = 'Simple', 'Branched', 'Multi-technique'
@@ -127,12 +127,26 @@ def task_profile(facts, entry, target, *, horizon=HORIZON, max_states=MAX_ROUTE_
     complexity, purposes, reasons = classify(d_star=len(witness), route_count=len(representative), decisions=decisions,
                                              shared=len(shared), bypass=len(bypass), families=families)
 
+    start = base.initial_state()
+    first = {a for r in routes for a in r if a in set(base.get_available_actions(start))}
+    groups, todo = set(), list(facts.base.member_of.get(entry, ()))
+    while todo:                                   # transitive static group memberships of the start
+        g = todo.pop()
+        if g not in groups:
+            groups.add(g)
+            todo.extend(facts.base.member_of.get(g, ()))
+
     def view(a):
         x = acts[a]
         return {'id': a, 'type': x.get('type'), 'source': x.get('source'), 'target': x.get('target')}
     return {'profileContract': PROFILE_CONTRACT, 'status': 'reachable', 'horizon': horizon, 'dStar': len(witness),
             'modeledActions': len(seen_actions), 'routeCount': len(representative), 'actionRouteCount': len(routes),
             'countsAreLowerBounds': capped,
+            # selector-v2 features (pre-training only); estimates are lower bounds of the worker's FULL_PROFILE universe
+            'distinctFirstActionCount': len(first), 'branchPointCount': decisions, 'sharedSuffixCount': len(shared),
+            'techniqueTypeCount': len({acts[a].get('type') for a in union}),
+            'initialPrivilegeCount': 1 + len(groups),
+            'estimatedStateCount': len({state.key() for state in explored.values()}), 'estimatedActionCount': len(seen_actions),
             'routeActions': len(union), 'decisionPoints': decisions, 'bypassRoutes': len(bypass),
             'sharedActions': [view(a) for a in sorted(shared, key=lambda a: (order.get(a, len(order)), a))],
             'actionTypes': sorted({acts[a].get('type') for a in union}), 'techniqueFamilies': families,

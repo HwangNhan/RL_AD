@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {V4DemoGraph} from '@/components/grounded-v4/V4DemoGraph'
 import {OVERLAY_GROUP_LABEL,OVERLAY_GROUPS,HISTORICAL_VERIFICATION,type DemoGraph,type Overlay} from '@/services/grounded-v4-demo'
 import {V4ChokeVerification,ClassBadge,type V4Verification} from '@/components/grounded-v4/V4ChokeVerification'
+import {V4QDiagnostics,type QDiagnostics} from '@/components/grounded-v4/V4QDiagnostics'
 import {demoMethods,isCurrentDemoContract,isFixedH8Contract,HISTORICAL_TOPOLOGY_LABEL} from '@/services/v4-demo-methods'
 
 export type V4Metrics={return:number;p_goal:number;p_detected:number;expected_real_actions:number}
@@ -11,7 +12,7 @@ export type V4Result={status:string;d_star?:number;horizon?:number;witness?:stri
   metrics?:Record<string,V4Metrics>;remediation?:Record<string,V4Remediation>;dijkstra_path?:string[];
   q_sha256?:string;datasetSha256?:string;full_witness_replay?:boolean;model_version?:string;manifest_sha256?:string;
   q_seed?:number;manifest_seed?:number;episodes?:number;termination_counts?:Record<string,number>;
-  demo_contract_version?:string;greedy_version?:string;topology_greedy_version?:string;method_set_contract?:string;methods?:string[];
+  demo_contract_version?:string;greedy_version?:string;topology_greedy_version?:string;method_set_contract?:string;methods?:string[];q_policy_contract?:string;q_diagnostics?:QDiagnostics;
   choke_verification?:V4Verification;verification_contract?:string}
 export type V4TaskInfo={datasetSha256?:string|null;configSha256?:string;profile?:string;selectionMode?:string;selectionProfile?:string;selectorVersion?:string}
 
@@ -83,6 +84,7 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
           <tbody>{Object.entries(result.termination_counts).map(([key,value])=>{const total=Object.values(result.termination_counts!).reduce((a,b)=>a+b,0)
             return <tr key={key}><th className="text-left pr-3">{TERMINATION[key]??key}</th><td className="pr-3">{value.toLocaleString('en-US')}</td><td>{total?(100*value/total).toFixed(1)+'%':'—'}</td></tr>})}</tbody></table></div>
         <p className="text-xs text-neutral">These counts include exploration during training, so they are not the success rate of the final policy. The final policy is evaluated exactly in the Comparison tab.</p></>}
+      {result.q_diagnostics&&<V4QDiagnostics d={result.q_diagnostics} actionText={edgeText}/>}
     </section>}
 
     {tab==='choke'&&<section className="space-y-3" data-testid="tab-choke">
@@ -128,6 +130,7 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
         <div><dt>Witness Replay</dt><dd>{result.full_witness_replay?'Passed':'Failed'}</dd></div>
         <div><dt>Horizon</dt><dd>H = {result.horizon}</dd></div>
         <div><dt>Demo Contract</dt><dd className="break-all">{result.demo_contract_version??'— (before the fixed-H8 contract)'}</dd></div>
+        <div><dt>Q Policy Contract</dt><dd className="break-all" data-testid="q-policy-contract">{result.q_policy_contract??'— (before the Q-policy contract)'}</dd></div>
         <div><dt>Method Set</dt><dd className="break-all" data-testid="method-set-contract">{result.method_set_contract??'— (made before the method-set contract)'}</dd></div>
         <div><dt>Greedy Versions</dt><dd className="break-all">{`Myopic Greedy ${fixed?result.greedy_version??'—':'—'}`}{result.topology_greedy_version||!fixed?` · ${HISTORICAL_TOPOLOGY_LABEL}${result.topology_greedy_version?` (${result.topology_greedy_version})`:''}`:''}</dd></div>
       </dl>

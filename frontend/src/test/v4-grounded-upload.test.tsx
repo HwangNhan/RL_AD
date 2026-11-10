@@ -2,6 +2,7 @@ import {expect,it,vi} from 'vitest'
 import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
 import GroundedV4Page from '@/pages/GroundedV4Page'
+import {recommendationOf} from './fixtures/recommendation'
 
 type Status='reachable'|'no_path_within_horizon'|'goal_already_satisfied'|'inconclusive'
 const pair=(entry:string,target:string,status:Status,extra:Record<string,unknown>={})=>({entry,entryName:entry.toUpperCase(),target,targetName:target.toUpperCase(),status,horizon:8,
@@ -19,7 +20,8 @@ const surveyOf=(rows:ReturnType<typeof pair>[],notSurveyed=0)=>{const c=counts(r
 const survey=(entry='u',target='g')=>surveyOf([pair(entry,target,'reachable')])
 /** Task-profile response carrying the API recommendation of a survey (Automatic runs only this task). */
 const profilesOf=(value:ReturnType<typeof surveyOf>)=>({profileContract:'goal-a-v4-task-profile-v1',datasetSha256:'d'.repeat(64),horizon:8,usesQTableOrOutcomes:false,
-  recommended:value.recommended,profiles:[],ranking:[],summary:{reachablePairs:0,profiled:0,unavailable:0,notProfiled:0,complete:true}})
+  recommended:value.recommended,profiles:[],ranking:[],
+  recommendation:recommendationOf('d'.repeat(64),value.recommended&&{...value.recommended,dStar:value.recommended.dStar}),summary:{reachablePairs:0,profiled:0,unavailable:0,notProfiled:0,complete:true}})
 const TRAIN='Train and Compare'
 const RUN='Run Recommended Task'
 const showNonTrainable=()=>fireEvent.click(screen.getByLabelText(/Show non-trainable pairs/))

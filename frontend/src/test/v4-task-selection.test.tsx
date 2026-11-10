@@ -5,6 +5,7 @@ import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/r
 import {MemoryRouter} from 'react-router-dom'
 import GroundedV4Page from '@/pages/GroundedV4Page'
 import {INTERMEDIATE_WARNING,SINGLE_ROUTE_WARNING,type TaskProfile} from '@/services/v4-task-profiles'
+import {recommendationOf} from './fixtures/recommendation'
 
 const D='S-1-5-21-4242424242-1717171717-909090909'
 const E=`${D}-1100`,M=`${D}-1101`,S=`${D}-1102`,N=`${D}-1103`,G=`${D}-1104`,I=`${D}-1105`,DA=`${D}-512`
@@ -28,6 +29,7 @@ const profile=(entry:string,extra:Partial<TaskProfile>):TaskProfile=>({entry,ent
   reasons:['only one representative route: every method has to gain the same privileges'],witness:[act('a1','CONTROL_OBJECT',entry,M),act('a2','ADD_MEMBER',M,DA)],
   intermediateOf:[],selectorProfiles:['FULL_PROFILE'],...extra})
 const profiles=(scenario?:TaskProfile['scenario'])=>({profileContract:'goal-a-v4-task-profile-v1',datasetSha256:'d'.repeat(64),horizon:8,usesQTableOrOutcomes:false,recommended,
+  recommendation:recommendationOf('d'.repeat(64),{entry:E,entryName:NAMES[E],target:DA,targetName:NAMES[DA],profile:'ACL_PROFILE',dStar:3}),
   profiles:[profile(E,{dStar:3,modeledActions:5,routeCount:2,actionRouteCount:2,decisionPoints:1,bypassRoutes:1,complexity:'Branched',
       purposes:['policy_comparison','choke_analysis'],sharedActions:[act('a2','ADD_MEMBER',M,DA)],selectorProfiles:['ACL_PROFILE','FULL_PROFILE'],
       reasons:['2 representative route(s) and 1 decision point(s) where actions lead to different routes; d* = 3 ≥ 3','2 routes converge on 1 shared action(s); 1 route(s) avoid part of the shortest route'],scenario}),

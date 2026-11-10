@@ -63,7 +63,7 @@ def test_a_current_four_method_cache_entry_hits_without_a_worker(tmp_path, monke
     spawned, config_sha = _start_env(tmp_path, monkeypatch)
     key = _key(config_sha)
     _write_cache(tmp_path, key, {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': demo.DEMO_CONTRACT_VERSION,
-                                 'method_set_contract': METHOD_SET, **_VERIFIED, 'metrics': {m: {} for m in FOUR}})
+                                 'method_set_contract': METHOD_SET, 'q_policy_contract': demo.Q_POLICY_CONTRACT, **_VERIFIED, 'metrics': {m: {} for m in FOUR}})
     res = grounded_v4_api.start_job(grounded_v4_api.StartRequest(datasetId='a' * 64, entry=S['entry'], target=S['target']))
     assert res['cache'] == 'hit' and spawned == []
 
@@ -129,7 +129,7 @@ def test_automatic_then_manual_on_the_same_task_share_the_scientific_cache_and_k
     assert first['cache'] == 'miss' and spawned == [first['analysisId']]
     # the worker publishes the result under the scientific key (selection mode is not part of it)
     result = {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': demo.DEMO_CONTRACT_VERSION,
-              'method_set_contract': METHOD_SET, **_VERIFIED, 'metrics': {m: {'return': 1.0} for m in FOUR}, 'witness': [], 'actions': {}}
+              'method_set_contract': METHOD_SET, 'q_policy_contract': demo.Q_POLICY_CONTRACT, **_VERIFIED, 'metrics': {m: {'return': 1.0} for m in FOUR}, 'witness': [], 'actions': {}}
     _write_cache(tmp_path, key, result)
     for name in ('result.json', 'result.sha256.json'):
         (tmp_path / 'jobs' / first['analysisId'] / name).write_text((tmp_path / 'cache' / key / name).read_text())
@@ -150,7 +150,7 @@ def test_a_start_response_carries_the_task_header_of_the_current_request_also_on
     spawned, config_sha = _start_env(tmp_path, monkeypatch)
     key = _key(config_sha)
     _write_cache(tmp_path, key, {'cache_key': key, 'status': 'complete', 'horizon': 8, 'demo_contract_version': demo.DEMO_CONTRACT_VERSION,
-                                 'method_set_contract': METHOD_SET, **_VERIFIED, 'metrics': {m: {} for m in FOUR}})
+                                 'method_set_contract': METHOD_SET, 'q_policy_contract': demo.Q_POLICY_CONTRACT, **_VERIFIED, 'metrics': {m: {} for m in FOUR}})
     res = grounded_v4_api.start_job(grounded_v4_api.StartRequest(datasetId='a' * 64, entry=S['entry'], target=S['target'],
                                                                  selectionMode=mode, selectionProfile='ACL_PROFILE'))
     assert res['cache'] == 'hit' and spawned == []

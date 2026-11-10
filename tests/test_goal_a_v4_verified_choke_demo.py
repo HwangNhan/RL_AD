@@ -109,7 +109,7 @@ def test_h8_cache_entry_without_verification_fails_closed(tmp_path, monkeypatch)
     monkeypatch.setattr(api, '_store_root', lambda: tmp_path)
     # a current entry in every respect except the verification payload
     stored = {'cache_key': 'k', 'status': 'complete', 'horizon': 8, 'demo_contract_version': api.DEMO_CONTRACT_VERSION,
-              'method_set_contract': api.METHOD_SET_CONTRACT}
+              'method_set_contract': api.METHOD_SET_CONTRACT, 'q_policy_contract': api.Q_POLICY_CONTRACT}
     api._write_json(tmp_path / 'cache' / 'k' / 'result.json', stored)
     api._write_json(tmp_path / 'cache' / 'k' / 'result.sha256.json', {'sha256': api._object_digest(stored)})
     with pytest.raises(HTTPException) as error:
