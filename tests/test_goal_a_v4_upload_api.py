@@ -90,7 +90,8 @@ def test_start_job_uses_isolated_v4_cache_and_frozen_parameters(tmp_path,monkeyp
     result=grounded_v4_api.start_job(grounded_v4_api.StartRequest(datasetId='a'*64,entry=S['entry'],target=S['target']))
     assert result['status']=='queued' and len(result['analysisId'])==32
     request=json.loads((tmp_path/'jobs'/result['analysisId']/'request.json').read_text())
-    assert request['manifest_seed']==20261104 and request['episodes']==50000
+    # episodes = the Q-policy contract's budget (T2 production 200,000; t2_engineering_release_v1), not a fixed 50,000
+    assert request['manifest_seed']==20261104 and request['episodes']==grounded_v4_api.qp.training_contract(grounded_v4_api.Q_POLICY_CONTRACT)['episodes']==200000
     assert request['selection_mode']=='manual'
     assert str(tmp_path) in request['dataset_path']
 

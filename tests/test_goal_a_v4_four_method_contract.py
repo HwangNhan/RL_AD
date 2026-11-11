@@ -74,11 +74,13 @@ def test_every_export_of_a_new_job_records_the_method_set_contract_and_only_four
     _store(tmp_path, monkeypatch, job, result, {'demo_contract_version': demo.DEMO_CONTRACT_VERSION, 'method_set_contract': METHOD_SET})
     body = grounded_v4_api.export(job, 'json')
     assert body['method_set_contract'] == METHOD_SET and body['methods'] == FOUR
+    import csv as csv_module
+    import io
     csv = grounded_v4_api.export(job, 'csv').body.decode()
-    header = csv.splitlines()[0].split(',')
+    rows = list(csv_module.reader(io.StringIO(csv)))   # RFC 4180 parsing: T2 text fields contain quoted commas
+    header = rows[0]
     assert 'method_set_contract' in header
-    assert {line.split(',')[header.index('method')] for line in csv.splitlines()[1:]
-            if line.split(',')[header.index('record')] == 'metric'} == set(FOUR)
+    assert {row[header.index('method')] for row in rows[1:] if row[header.index('record')] == 'metric'} == set(FOUR)
     md = grounded_v4_api.export(job, 'md').body.decode()
     assert f'| method_set_contract | `{METHOD_SET}` |' in md
     status = grounded_v4_api.status(job)

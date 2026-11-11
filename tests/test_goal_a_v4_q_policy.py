@@ -166,17 +166,18 @@ def test_a_new_job_result_and_every_export_carry_the_q_policy_contract_and_diagn
     from rladpath.api import grounded_v4_api
     from test_goal_a_v4_demo_fixed_h8 import _store, run
     result = run(branch())
-    assert result['q_policy_contract'] == demo.Q_POLICY_CONTRACT == qp.C5_CONTRACT
+    # new jobs: the T2 production contract (rl_goal_a_v4_t2_engineering_release_v1; before: C5)
+    assert result['q_policy_contract'] == demo.Q_POLICY_CONTRACT == qp.T2_PRODUCTION_CONTRACT
     d = result['q_diagnostics']
-    assert d['policyContract'] == qp.C5_CONTRACT and sum(d['episodeEnds'].values()) == result['episodes']
+    assert d['policyContract'] == qp.T2_PRODUCTION_CONTRACT and sum(d['episodeEnds'].values()) == result['episodes']
     assert set(d['checkpoints']) and all(isinstance(k, str) and int(k) <= result['episodes'] for k in d['checkpoints'])
     job = '5' * 32
     _store(tmp_path, monkeypatch, job, result, {'demo_contract_version': demo.DEMO_CONTRACT_VERSION})
     body = grounded_v4_api.export(job, 'json')
-    assert body['q_policy_contract'] == qp.C5_CONTRACT and body['q_diagnostics']['policyContract'] == qp.C5_CONTRACT
+    assert body['q_policy_contract'] == qp.T2_PRODUCTION_CONTRACT and body['q_diagnostics']['policyContract'] == qp.T2_PRODUCTION_CONTRACT
     assert 'q_policy_contract' in grounded_v4_api.export(job, 'csv').body.decode().splitlines()[0]
     md = grounded_v4_api.export(job, 'md').body.decode()
-    assert '## Q-learning diagnostics (measured)' in md and f'| q_policy_contract | `{qp.C5_CONTRACT}` |' in md
+    assert '## Q-learning diagnostics (measured)' in md and f'| q_policy_contract | `{qp.T2_PRODUCTION_CONTRACT}` |' in md
 
 
 def test_a_new_demo_result_survives_the_worker_digest_round_trip(tmp_path):
@@ -190,3 +191,60 @@ def test_a_new_demo_result_survives_the_worker_digest_round_trip(tmp_path):
     grounded_v4_worker._write_json(tmp_path / 'result.sha256.json', {'sha256': grounded_v4_worker._object_digest(result)})
     assert grounded_v4_api._verified_result(tmp_path) is not None             # exactly the supervisor's read path
     assert json.loads(json.dumps(result)) == result                           # JSON-stable: no int keys, tuples or NaN
+
+
+# ------------------------------------------------------------------ closure v1: instrumentation must never change training
+def test_instrumentation_on_or_off_gives_the_same_q_table_and_metrics():
+    """Checkpoint snapshots and the training-view counters only read: the Q table (SHA) and the exact metrics of the policy
+    are identical with checkpoints on or off, and identical to the plain C5 trainer."""
+    env = env_of(branch())
+    plain, _ = training.train(env, 3, HP, 120)
+    off, _ = qp.train(env, 3, HP, 120, filter_mode='c5')
+    on, tel = qp.train(env, 3, HP, 120, filter_mode='c5', checkpoints=(10, 60, 120))
+    assert q_sha256(plain) == q_sha256(off) == q_sha256(on)
+    assert set(tel['checkpoints']) == {10, 60, 120} and q_sha256(tel['checkpoints'][120]) == q_sha256(on)
+    m_off = exact.evaluate(env, qp.make_policy(env, off, qp.C5_CONTRACT))
+    m_on = exact.evaluate(env, qp.make_policy(env, on, qp.C5_CONTRACT))
+    assert {k: m_off[k] for k in ('return', 'p_goal', 'p_detected')} == {k: m_on[k] for k in ('return', 'p_goal', 'p_detected')}
+
+
+def test_a_diagnostics_exception_never_loses_the_job_or_changes_its_result(monkeypatch):
+    """Robustness: diagnostics run after training and evaluation; if they fail, the job still completes with identical
+    metrics and Q SHA, and q_diagnostics says 'unavailable' with the error type only (no traceback)."""
+    from test_goal_a_v4_demo_fixed_h8 import run
+    normal = run(branch())
+
+    def boom(*a, **k):
+        raise RuntimeError('diagnostics failed at C:/secret/path')
+    monkeypatch.setattr(qp, 'diagnostics', boom)
+    broken = run(branch())
+    assert broken['status'] == 'complete'
+    assert broken['q_sha256'] == normal['q_sha256'] and broken['metrics'] == normal['metrics']
+    assert broken['q_diagnostics'] == {'schema': qp.DIAGNOSTICS_SCHEMA, 'status': 'unavailable', 'errorType': 'RuntimeError'}
+    def strip(r):  # q_diagnostics differ by design; the verifier's wall-clock runtimeSeconds differs between any two runs
+        out = {k: v for k, v in r.items() if k != 'q_diagnostics'}
+        out['choke_verification'] = {**out['choke_verification'], 'coverage': {k: v for k, v in out['choke_verification']['coverage'].items() if k != 'runtimeSeconds'}}
+        return out
+    assert strip(broken) == strip(normal)
+
+
+def test_diagnostics_v2_report_coverage_margins_and_checkpoint_gaps():
+    env = env_of(branch())
+    table, tel = qp.train(env, 3, HP, 80, filter_mode='c5', checkpoints=(40, 80))
+    choose = qp.make_policy(env, table, qp.C5_CONTRACT)
+    m = exact.evaluate(env, choose)
+    dp = exact.solve(env)['value']
+    d = qp.diagnostics(env, table, tel, choose, contract=qp.C5_CONTRACT, dp_value=dp)
+    assert d['schema'] == qp.DIAGNOSTICS_SCHEMA == 'goal-a-v4-q-diagnostics-v2' and d['status'] == 'complete'
+    cov = d['coverage']
+    assert cov['exact'] is True and 0 < cov['visitedStates'] <= cov['reachableDecisionStates']
+    assert 0 <= cov['stateCoverage'] <= 1 and 0 <= cov['stateActionCoverage'] <= 1
+    assert cov['validStateActionPairs'] >= cov['visitedValidPairs'] and cov['unvisitedValidPairs'] == cov['validStateActionPairs'] - cov['visitedValidPairs']
+    assert cov['visitsPerState']['min'] <= cov['visitsPerState']['median'] <= cov['visitsPerState']['max']
+    dec = d['decisions']
+    assert dec['seenState'] + dec['unseenState'] == dec['total'] == d['fallback']['decisions'] and dec['unseenState'] == d['fallback']['fallback_unseen_state']
+    assert dec['qTies'] >= 0 and (dec['marginMedian'] is None or dec['marginMedian'] >= 0)
+    assert d['stopEpisodeShare'] == pytest.approx(d['episodeEnds']['stop'] / 80)
+    for c in d['checkpoints'].values():
+        assert c['dp_minus_q'] >= -1e-9 and len(c['qSha256']) == 64 and 0 <= c['fallbackRate'] <= 1
+    assert d['checkpoints']['80']['qSha256'] == q_sha256(table) and d['checkpoints']['80']['return'] == pytest.approx(m['return'])

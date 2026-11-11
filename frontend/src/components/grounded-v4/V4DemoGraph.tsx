@@ -5,6 +5,7 @@ import {Maximize2,Minimize2,Crosshair,Expand} from 'lucide-react'
 import {NODE_COLOR,EDGE_COLOR,nodeColor,edgeColor,MEMBEROF_COLOR,MEMBEROF_LEGEND,OVERLAY_MARK_COLOR,ROLE_COLOR,
   taskGraphAvailable,type DemoGraph,type Overlay} from '@/services/grounded-v4-demo'
 import {buildTaskGraphElements,type GraphView} from '@/components/grounded-v4/v4-task-graph-view'
+import {TOOLTIP_STYLE,tooltipBox} from './graph-tooltip'
 
 cytoscape.use(fcose)
 
@@ -33,12 +34,6 @@ function layoutFor(view:GraphView,root:string,nodeCount:number):cytoscape.Layout
   // Small task graphs: a directed layered layout from the entry keeps every branch readable and deterministic.
   if(view==='path'||nodeCount<=60)return {name:'breadthfirst',directed:true,roots:root?[root]:undefined,padding:40,spacingFactor:view==='path'?1.6:1.25,animate:false} as cytoscape.LayoutOptions
   return {name:'fcose',padding:40,animate:false,nodeRepulsion:()=>9000,idealEdgeLength:()=>90,nodeSeparation:120,randomize:false} as cytoscape.LayoutOptions
-}
-
-/** Keeps the tooltip inside the graph frame (rendered coordinates are relative to the frame). */
-function tooltipBox(t:{x:number;y:number},width:number,height:number){
-  const maxWidth=Math.max(160,Math.min(360,width-16))
-  return {maxWidth,left:Math.max(8,Math.min(t.x+12,width-maxWidth-8)),top:Math.max(8,Math.min(t.y+12,height-140))}
 }
 
 export function V4DemoGraph({graph,overlay}:{graph:DemoGraph;overlay:Overlay}){
@@ -75,7 +70,7 @@ function VerifiedTaskGraph({graph,overlay}:{graph:DemoGraph;overlay:Overlay}){
       <button type="button" className="secondary-button" onClick={fitOverlay} disabled={!hasOverlay}><Crosshair size={14}/> Zoom to Overlay</button><button type="button" className="secondary-button" onClick={fitAll}><Expand size={14}/> Fit All</button>
       <button type="button" className="secondary-button" onClick={()=>setLarge(v=>!v)} aria-pressed={large}>{large?<Minimize2 size={14}/>:<Maximize2 size={14}/>} {large?'Normal Size':'Enlarge'}</button></div>
     <div style={{position:'relative',minWidth:0,maxWidth:'100%',overflow:'hidden'}} data-testid="task-graph-shell"><div ref={host} style={{height:large?'85vh':620,width:'100%',maxWidth:'100%',borderRadius:8,border:'1px solid #334155',background:'#0b1020'}} role="img" aria-label={`Task graph: ${totals.nodes??graph.nodes.length} nodes, ${totals.modeledActions} modeled actions, ${totals.supportingRelations} MemberOf relations; overlay: ${overlay.label}`}/>
-      {tooltip&&<div role="tooltip" data-testid="graph-tooltip" style={{position:'absolute',...tooltipBox(tooltip,host.current?.clientWidth??360,host.current?.clientHeight??620),whiteSpace:'pre-line',background:'#0f172a',color:'#f8fafc',border:'1px solid #475569',borderRadius:6,padding:8,zIndex:50,fontSize:12}}>{tooltip.text}</div>}</div>
+      {tooltip&&<div role="tooltip" data-testid="graph-tooltip" style={{position:'absolute',...tooltipBox(tooltip,host.current?.clientWidth??360,host.current?.clientHeight??620),...TOOLTIP_STYLE}}>{tooltip.text}</div>}</div>
     <p className="text-xs text-neutral" data-testid="graph-edge-counts">{built.displayedActions}/{totals.modeledActions} modeled actions displayed · {built.displayedMemberships}/{totals.supportingRelations} MemberOf supporting relations displayed. MemberOf is not an action and never changes d* or the action count.</p>
     <p className="text-xs text-neutral">Scroll to zoom, drag to pan, and hover a node or edge for details.{effectiveView==='focus'?' Non-overlay edges are faded; related bypass edges remain visible.':''}</p>
     {renderError&&<p className="text-xs" role="status">Graph rendering is unavailable. The verified task graph data remains available.</p>}

@@ -77,7 +77,8 @@ def test_worker_calls_the_fixed_h8_demo_analysis_not_the_adaptive_one(tmp_path, 
     grounded_v4_worker.execute({'dataset_path': str(tmp_path / 'd.json'), 'dataset_id': 'a' * 64, 'cache_key': 'k',
                                 'entry': S['entry'], 'target': S['target']}, tmp_path)
     assert seen['dataset_sha256'] == 'a' * 64 and seen['manifest_seed'] == 20261104 and seen['q_seed'] == 1
-    assert 'cap' not in seen and seen['episodes'] == 50000
+    # the episode budget is the Q-policy contract's (T2 production: 200,000), not the C5 config's (t2_engineering_release_v1)
+    assert 'cap' not in seen and seen['episodes'] == demo.demo_episodes() == 200000
 
 
 def test_exactly_four_methods_are_evaluated_on_the_same_manifest_facts_and_h8(monkeypatch):
@@ -232,9 +233,15 @@ def test_new_pipeline_source_does_not_import_or_name_the_topology_baseline():
 
 # ------------------------------------------------------------------ 11: Q / Dijkstra / Myopic / DP metrics unchanged
 @pytest.mark.parametrize('facts_fn', [branch, lambda: chain(3)])
-def test_q_dijkstra_dp_metrics_equal_the_locked_research_analysis_and_myopic_equals_its_previous_evaluation(facts_fn):
+def test_q_dijkstra_dp_metrics_equal_the_locked_research_analysis_and_myopic_equals_its_previous_evaluation(facts_fn, monkeypatch):
+    # equivalence with the locked research pipeline (the 615's trainer) is a property of the visit-schedule contracts: pin C5
+    # (the T2 production default has no research counterpart; t2_engineering_release_v1)
+    monkeypatch.setattr(demo, 'Q_POLICY_CONTRACT', demo.qp.C5_CONTRACT)
     facts = facts_fn()
-    research = analyze_research(facts, E, T, dataset_sha256='a' * 64, profile=FULL_PROFILE, manifest_seed=7, q_seed=3, hp=HP, episodes=30)
+    # the research analysis with the hyper-parameters of the Demo's Q-policy training contract (K1: alpha coefficient 0.1)
+    from rladpath.api import grounded_v4_q_policy as qp
+    q_hp = qp.resolve_hyperparameters(demo.Q_POLICY_CONTRACT, HP)
+    research = analyze_research(facts, E, T, dataset_sha256='a' * 64, profile=FULL_PROFILE, manifest_seed=7, q_seed=3, hp=q_hp, episodes=30)
     result = run(facts, verify_chokes=False)
     for m in ('q', 'dijkstra', 'dp'):
         assert result['metrics'][m] == research['metrics'][m] and result['remediation'][m] == research['remediation'][m]
@@ -290,7 +297,9 @@ def test_cache_identity_pins_the_four_method_contract_and_old_caches_never_hit(t
     assert grounded_v4_api.demo_contract_identity() == {'demo_contract_version': CONTRACT, 'horizon': 8, 'profile': FULL_PROFILE,
         'greedy_version': 'myopic-greedy-v1', 'method_set_contract': 'goal-a-v4-demo-four-method-v1', 'methods': ['q', 'dijkstra', 'greedy', 'dp'],
         'q_policy_contract': demo.Q_POLICY_CONTRACT,
-        'choke_verification_contract': 'goal-a-v4-verified-choke-v1'}
+        'choke_verification_contract': 'goal-a-v4-verified-choke-v1', 'reward_contract': 'C5 Frozen',
+        'q_training': {'alphaSchedule': 'staged-c5-50k-k1-150k-v1', 'phaseBoundary': 50000, 'phase1AlphaCoefficient': 0.5,
+                       'phase2AlphaCoefficient': 0.1, 'episodes': 200000}}   # T2 production default (t2_engineering_release_v1)
     adaptive, previous = _key(config_sha, None), _key(config_sha, PREVIOUS_IDENTITY)
     assert new == _key(config_sha, grounded_v4_api.demo_contract_identity()) and len({new, adaptive, previous}) == 3
     _write_cache(tmp_path, adaptive, {'cache_key': adaptive, 'status': 'complete', 'horizon': 4, 'd_star': 4})

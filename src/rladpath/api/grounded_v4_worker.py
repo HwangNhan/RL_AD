@@ -8,6 +8,7 @@ import traceback
 
 import yaml
 from rladpath.env.goal_a_v4.facts import facts_from_sharphound
+from . import grounded_v4_demo_analysis as demo_analysis
 from .grounded_v4_demo_analysis import analyze_demo
 from .grounded_v4_sharphound_policy import tolerate_dangling_base_containment
 from rladpath.paths import CODE_ROOT
@@ -35,8 +36,9 @@ def execute(request, directory):
     progress('parsing')
     facts,topology_warnings=_facts(data['loaded'])
     # Demo contract goal-a-v4-demo-h8-four-methods-v2: fixed H=8, FULL_PROFILE; Q-learning, Dijkstra, MyopicGreedyV1, DP.
+    # The episode budget is the Q-policy contract's (T2 200,000), not the C5 config's 50,000 (which would stop T2 in phase 1).
     result=analyze_demo(facts,request['entry'],request['target'],dataset_sha256=request['dataset_id'],manifest_seed=20261104,
-                        q_seed=1,hp=config['hyper_parameters'],episodes=config['episodes'],progress=progress,
+                        q_seed=1,hp=config['hyper_parameters'],episodes=demo_analysis.demo_episodes(),progress=progress,
                         loaded=data['loaded'])
     result.update(datasetSha256=request['dataset_id'],datasetSource='user_upload',cache_key=request['cache_key'],
                   topology_warnings=topology_warnings)

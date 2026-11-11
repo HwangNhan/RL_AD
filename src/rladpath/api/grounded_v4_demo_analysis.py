@@ -4,9 +4,9 @@ Fixed horizon H = 8 and FULL_PROFILE for every method of a demo task, as announc
 the length of the shortest witness only; it never sets the horizon.
 
 Exactly four methods, all on the same facts, action mask, manifest, H = 8 and the environment's own C5 reward:
-- q          tabular Q-learning: the locked trainer with the C5 hyper-parameters (grounded_v4_q_policy.train; with the C5
-             training filter its table is bit-identical to `goal_a_v3.training.train`), evaluated through the canonical policy
-             of Q_POLICY_CONTRACT;
+- q          tabular Q-learning: grounded_v4_q_policy.train with the hyper-parameters of the training contract of
+             Q_POLICY_CONTRACT (C5), resolved from the frozen C5 config (grounded_v4_q_policy.resolve_hyperparameters),
+             evaluated through the canonical policy of Q_POLICY_CONTRACT. The reward is the C5 Frozen environment reward for every method;
 - dijkstra   fixed fewest-hop plan (`goal_a_v3.baselines.shortest_path`, unchanged), stops at the first failure;
 - greedy     MyopicGreedyV1: one-step expected immediate reward, no future value;
 - dp         exact optimum (`goal_a_v3.exact.solve`, unchanged).
@@ -46,10 +46,19 @@ edge_identity = v3_edge_key
 # Method-set contract of every new Demo job: the single source of the method list for analysis, API, cache and exports.
 METHOD_SET_CONTRACT = 'goal-a-v4-demo-four-method-v1'
 METHOD_KEYS = ('q', 'dijkstra', 'greedy', 'dp')
-# Canonical Q policy of new Demo jobs (grounded_v4_q_policy.CONTRACTS). Promotion of another contract needs the locked
-# experiment of outputs/review3/rl_goal_a_v4_qpolicy_v2_experiment/ to pass its promotion criteria.
-Q_POLICY_CONTRACT = qp.C5_CONTRACT
-Q_CHECKPOINTS = (1000, 5000, 10000, 25000)
+# Canonical Q policy of new Demo jobs (grounded_v4_q_policy.CONTRACTS / training_contract): T2 Staged, production contract
+# goal-a-v4-demo-q-policy-t2-staged-v1 (200,000 episodes: 0.5/sqrt(n) for episodes 1-50,000, then 0.1/sqrt(n); C5 Frozen
+# reward), released by the engineering decision rl_goal_a_v4_t2_engineering_release_v1 (post-hoc, with a published limitation;
+# development-frozen, no fresh confirmatory holdout). C5, K1, K4 and the experimental T2 stay readable contracts; historical
+# jobs keep their own policy. The 615 registered runs are C5 and unchanged.
+Q_POLICY_CONTRACT = qp.T2_PRODUCTION_CONTRACT
+# 50,000 is the end of C5 / K1 / K4 training and the T2 phase boundary (a T2 job records its C5-phase table there)
+Q_CHECKPOINTS = (1000, 5000, 10000, 25000, 50000)
+
+
+def demo_episodes(contract=None):
+    """Episode budget of a Demo job: the training contract's own (C5 / K1 / K4 50,000; T2 200,000), never the C5 config's."""
+    return qp.training_contract(Q_POLICY_CONTRACT if contract is None else contract)['episodes']
 
 
 class MyopicGreedyV1:
@@ -94,7 +103,8 @@ def _plain(result):
 
 def _contract():
     return {'demo_contract_version': DEMO_CONTRACT_VERSION, 'greedy_version': GREEDY_VERSION,
-            'method_set_contract': METHOD_SET_CONTRACT, 'methods': list(METHOD_KEYS), 'q_policy_contract': Q_POLICY_CONTRACT, 'mode': 'demo', 'part_of_registered_615': False}
+            'method_set_contract': METHOD_SET_CONTRACT, 'methods': list(METHOD_KEYS), 'q_policy_contract': Q_POLICY_CONTRACT,
+            'reward_contract': qp.REWARD_CONTRACT, 'mode': 'demo', 'part_of_registered_615': False}
 
 
 def _research_fields(task, dataset_sha256):
@@ -120,11 +130,12 @@ def _policies(env, task, dp, q_seed, hp, episodes, progress):
     myopic = MyopicGreedyV1(env)
     progress('training')
     contract = qp.CONTRACTS[Q_POLICY_CONTRACT]
+    hp = qp.resolve_hyperparameters(Q_POLICY_CONTRACT, hp)   # fails closed unless the input is the frozen C5 config
     table, telemetry = qp.train(env, q_seed, hp, episodes, filter_mode=contract['trainingFilter'],
-                                checkpoints=[c for c in Q_CHECKPOINTS if c <= episodes] + [episodes])
+                                checkpoints=sorted({c for c in Q_CHECKPOINTS if c <= episodes} | {episodes}))
     # one canonical Q policy for evaluation, remediation occupancy, verification occupancy and diagnostics
     q_policy = qp.make_policy(env, table, Q_POLICY_CONTRACT, trials=telemetry['actionTrials'])
-    return path, table, telemetry, {'dp': dp['choose'], 'dijkstra': dijkstra, 'greedy': myopic, 'q': q_policy}
+    return path, table, telemetry, hp, {'dp': dp['choose'], 'dijkstra': dijkstra, 'greedy': myopic, 'q': q_policy}
 
 
 def _termination_counts(ends):
@@ -148,7 +159,7 @@ def analyze_demo(facts, entry, target, *, dataset_sha256, manifest_seed, q_seed,
     horizon = task['horizon']
     progress('exact_dp')
     dp = exact.solve(env)
-    path, table, telemetry, policies = _policies(env, task, dp, q_seed, hp, episodes, progress)
+    path, table, telemetry, q_hp, policies = _policies(env, task, dp, q_seed, hp, episodes, progress)
     progress('evaluation')
     metrics = {name: _plain(exact.evaluate(env, policy)) for name, policy in policies.items()}
     if metrics['q']['return'] > dp['value'] + 1e-9:
@@ -180,7 +191,11 @@ def analyze_demo(facts, entry, target, *, dataset_sha256, manifest_seed, q_seed,
     if _plain(exact.evaluate(env, fresh)) != metrics['q']:
         raise RuntimeError('canonical Q policy is not deterministic')
     result['q_policy_contract'] = Q_POLICY_CONTRACT
-    result['q_diagnostics'] = qp.diagnostics(env, table, telemetry, fresh, contract=Q_POLICY_CONTRACT)
+    result['q_training'] = {**qp.training_contract(Q_POLICY_CONTRACT), 'hyperParameters': dict(q_hp), 'episodes': episodes}
+    try:  # measurement only, after training and evaluation: a failure here must never lose the job or change its result
+        result['q_diagnostics'] = qp.diagnostics(env, table, telemetry, fresh, contract=Q_POLICY_CONTRACT, dp_value=dp['value'])
+    except Exception as error:  # noqa: BLE001 - the error type is reported, never a traceback or a path
+        result['q_diagnostics'] = {'schema': qp.DIAGNOSTICS_SCHEMA, 'status': 'unavailable', 'errorType': type(error).__name__}
     if verify_chokes:
         progress('choke_verification')
         result['choke_verification'] = _verify_chokes(facts, entry, target, task, env, dp, policies, result,

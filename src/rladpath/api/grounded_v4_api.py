@@ -45,6 +45,7 @@ from .grounded_v4_task_graph import GRAPH_CONTRACT, UNAVAILABLE as TASK_GRAPH_UN
 from . import grounded_v4_resource_gate as resource_gate
 from .grounded_v4_demo_analysis import (DEMO_CONTRACT_VERSION, DEMO_HORIZON, FIXED_H8_CONTRACTS, GREEDY_VERSION,
                                         METHOD_KEYS, METHOD_SET_CONTRACT, Q_POLICY_CONTRACT)
+from . import grounded_v4_q_policy as qp
 from .grounded_v4_graph_membership import membership_provenance
 
 router=APIRouter()
@@ -200,6 +201,7 @@ def _source_digest():
       'src/rladpath/experiment_v2/choke_ranking_v1.py','src/rladpath/graph/capability_graph.py',
       'src/rladpath/actions/action_model.py','src/rladpath/api/grounded_v4_worker.py',
       'src/rladpath/api/grounded_v4_sharphound_policy.py','src/rladpath/api/grounded_v4_demo_analysis.py',
+      'src/rladpath/api/grounded_v4_q_policy.py','src/rladpath/training/q_trainer_hybrid.py','src/rladpath/training/q_trainer_staged.py',
       'src/rladpath/api/goal_a_v4_verified_choke.py','src/rladpath/api/grounded_v4_graph_membership.py')]
     return _object_digest({p.relative_to(CODE_ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))})
 
@@ -213,7 +215,47 @@ def demo_contract_identity():
     fixed-H8 demo) is never a hit."""
     return {'demo_contract_version':DEMO_CONTRACT_VERSION,'horizon':DEMO_HORIZON,'profile':'FULL_PROFILE',
             'greedy_version':GREEDY_VERSION,'method_set_contract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS),
-            'q_policy_contract':Q_POLICY_CONTRACT,'choke_verification_contract':VERIFICATION_CONTRACT}
+            'q_policy_contract':Q_POLICY_CONTRACT,'choke_verification_contract':VERIFICATION_CONTRACT,
+            # the training identity of the Q policy and the reward contract (a C5 entry is never a K1 hit, and vice versa)
+            'reward_contract':qp.REWARD_CONTRACT,'q_training':_training_key(Q_POLICY_CONTRACT)}
+
+
+def _training_key(contract):
+    training=qp.training_contract(contract)
+    if 'phaseBoundary' in training:  # episode-dependent schedule (T2 Staged): schedule, boundary and both coefficients
+        return {'alphaSchedule':training['alphaSchedule'],'phaseBoundary':training['phaseBoundary'],
+                'phase1AlphaCoefficient':training['phase1AlphaCoefficient'],
+                'phase2AlphaCoefficient':training['phase2AlphaCoefficient'],'episodes':training['episodes']}
+    if 'transitionN0' in training:   # count-dependent schedule (K4 Hybrid): schedule and N0 identify the training
+        return {'alphaSchedule':training['alphaSchedule'],'transitionN0':training['transitionN0'],'episodes':training['episodes']}
+    return {'alphaCoefficient':training['alphaCoefficient'],'alphaSchedule':training['alphaSchedule'],'episodes':training['episodes']}
+
+
+_Q_VIEW_FIELDS=('policyContract','policyLabel','rewardContract','rewardLabel','alphaCoefficient','alphaSchedule','transitionN0',
+                'effectiveAlphaFormula','learningRate','episodes','validationStatus','validation','frozenCandidate',
+                'sourcePlan','sourcePlanSha256','algorithm','phaseBoundary','phase1Episodes','phase1Alpha','phase2Episodes',
+                'phase2Alpha','totalEpisodes','releaseDecision','releaseNote','knownLimitation','decisionRecord')
+_DERIVED_C5='derived: historical job without a stored training contract'
+
+
+def q_training_view(request,stored):
+    """_Q policy / reward identity of a job, for the header, history and exports. Read only: a historical job is never
+    rewritten. Jobs that store a training contract (K1 onwards) show it as stored. Every earlier Demo job trained with the
+    frozen C5 config (coefficient 0.5, visit schedule), so a job without one, or with the C5 policy contract, is shown as
+    C5 legacy, marked as derived."""
+    contract=stored.get('q_policy_contract') or request.get('q_policy_contract')
+    training=stored.get('q_training') or request.get('q_training')
+    if isinstance(training,dict) and training.get('policyContract'):
+        view={k:training.get(k) for k in _Q_VIEW_FIELDS if k in training};view['provenance']='stored'
+        return view
+    if contract in (None,qp.C5_CONTRACT):
+        base=qp.training_contract(qp.C5_CONTRACT)
+        view={k:base[k] for k in _Q_VIEW_FIELDS if k in base};view['provenance']=_DERIVED_C5
+        episodes=stored.get('episodes') or request.get('episodes')
+        if episodes is not None:view['episodes']=episodes
+        return view
+    return {'policyContract':contract,'policyLabel':contract,'rewardContract':qp.REWARD_CONTRACT,'rewardLabel':'C5 Frozen',
+            'provenance':'unknown training contract'}
 
 
 def make_cache_identity(*,dataset_sha256,entry,target,config_sha256,source_sha256):
@@ -376,7 +418,7 @@ def task_survey(dataset_id:str):
         raise HTTPException(422,{'code':'dataset_unreadable','message':str(error)}) from error
     config=CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml'
     value.update(datasetSha256=dataset_id,topologyWarnings=warnings,contract={'modelVersion':MODEL_VERSION,'profile':'FULL_PROFILE','horizon':8,
-      'reward':'C5 frozen','configSha256':hashlib.sha256(config.read_bytes()).hexdigest(),'episodes':50000,
+      'reward':'C5 frozen','configSha256':hashlib.sha256(config.read_bytes()).hexdigest(),'episodes':qp.training_contract(Q_POLICY_CONTRACT)['episodes'],
       'demoContractVersion':DEMO_CONTRACT_VERSION,'greedyVersion':GREEDY_VERSION,'methodSetContract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS)})
     _write_json(cache,value);return value
 
@@ -860,9 +902,10 @@ def start_job(req:StartRequest):
         names=dict(facts.base.names)
         request={'dataset_id':req.datasetId,'dataset_path':str(_dataset_path(req.datasetId)),
                  'entry':req.entry,'target':req.target,'cache_key':identity,'config_sha256':config_sha,'source_sha256':source_sha,
-                 'selection_mode':req.selectionMode,'manifest_seed':20261104,'q_seed':1,'episodes':50000,
+                 'selection_mode':req.selectionMode,'manifest_seed':20261104,'q_seed':1,'episodes':qp.training_contract(Q_POLICY_CONTRACT)['episodes'],
                  'horizon':DEMO_HORIZON,'demo_contract_version':DEMO_CONTRACT_VERSION,'greedy_version':GREEDY_VERSION,
                  'method_set_contract':METHOD_SET_CONTRACT,'methods':list(METHOD_KEYS),'q_policy_contract':Q_POLICY_CONTRACT,
+                 'q_training':qp.training_contract(Q_POLICY_CONTRACT),'reward_contract':qp.REWARD_CONTRACT,
                  'selection_profile':req.selectionProfile,'selector_version':req.selectorVersion,
                  'resource_gate':{k:gate.get(k) for k in ('resourceGateContract','budgetVersion','status','stage','observedStates',
                                                           'observedActions','stateLimit','actionLimit','seconds')},
@@ -930,6 +973,9 @@ def _task_identity(directory):
     if method_set:identity['methodSetContract']=method_set
     topology=request.get('topology_greedy_version') or stored.get('topology_greedy_version')
     if topology:identity['topologyGreedyVersion']=topology
+    if request or stored:
+        identity['qPolicyContract']=request.get('q_policy_contract') or stored.get('q_policy_contract')
+        identity['qTraining']=q_training_view(request,stored)
     return identity
 
 
@@ -1233,6 +1279,20 @@ def _graph_export_summary(task,result):
             'graph_supporting_relations':counts.get('supportingRelations')}
 
 
+def _q_export_fields(row,result):
+    view=(row.get('task') or {}).get('qTraining') or q_training_view({},result)
+    return {'reward_contract':view.get('rewardLabel'),'q_policy_label':view.get('policyLabel'),
+            'learning_rate':view.get('learningRate'),'effective_alpha_formula':view.get('effectiveAlphaFormula'),
+            'validation_status':view.get('validationStatus'),'q_training_provenance':view.get('provenance'),
+            **({'transition_n0':view['transitionN0']} if view.get('transitionN0') is not None else {}),
+            **({'q_schedule':view.get('alphaSchedule'),'phase_boundary':view['phaseBoundary'],
+                'phase1':f"{view.get('phase1Alpha')} · {view.get('phase1Episodes')} episodes",
+                'phase2':f"{view.get('phase2Alpha')} · {view.get('phase2Episodes')} episodes",
+                'total_episodes':view.get('totalEpisodes')} if view.get('phaseBoundary') is not None else {}),
+            **({'release_decision':view['releaseDecision'],'known_limitation':view.get('knownLimitation')}
+               if view.get('releaseDecision') else {})}
+
+
 def _export_header(row,result):
     task=row['task']
     return {'mode':'demo','part_of_registered_615':False,'note':_DEMO_NOTE,'analysis_id':row['analysisId'],
@@ -1246,6 +1306,7 @@ def _export_header(row,result):
             'cache_key':result.get('cache_key'),'demo_contract_version':result.get('demo_contract_version'),
             'greedy_version':result.get('greedy_version'),'method_set_contract':result.get('method_set_contract'),
             'q_policy_contract':result.get('q_policy_contract'),
+            **_q_export_fields(row,result),
             **({'topology_greedy_version':result['topology_greedy_version']} if result.get('topology_greedy_version') else {}),
             'methods':[m for m,_ in _method_labels(result)],
             'verification_contract':(result.get('choke_verification') or {}).get('verificationContract'),
@@ -1287,7 +1348,9 @@ def export(analysis_id:str,format:str='json'):
         import csv,io
         identity=['mode','part_of_registered_615','dataset_sha256','entry','target','model_version','profile',
                   'selection_mode','selection_profile','selector_version','c5_config_sha256','horizon','analysis_id',
-                  'demo_contract_version','greedy_version','method_set_contract','q_policy_contract','topology_greedy_version','verification_contract',
+                  'demo_contract_version','greedy_version','method_set_contract','q_policy_contract','q_policy_label','reward_contract',
+                  'learning_rate','effective_alpha_formula','validation_status','q_training_provenance','q_schedule','phase_boundary','phase1','phase2',
+                  'total_episodes','release_decision','known_limitation','topology_greedy_version','verification_contract',
                   'graph_contract','graph_provenance_status']
         identity=[k for k in identity if k in header]   # historical-only columns are omitted for current results
         fields=identity+['record','method','metric','value','step','action_id','action_type','source','target_node','capability']

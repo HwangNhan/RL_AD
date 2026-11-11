@@ -134,3 +134,33 @@ it('Q decision points name the modeled action, not its hash id (UAT regression)'
   expect(table).toHaveTextContent('STOP: 0 (3)')
   expect(table.textContent).not.toContain('eb5a64d8')
 })
+
+it('diagnostics v2: coverage, decision margins, STOP share and checkpoint DP − Q are shown as numbers',()=>{
+  const result:V4Result={status:'complete',d_star:3,horizon:8,episodes:50000,q_policy_contract:'goal-a-v4-demo-q-policy-c5-v1',
+    q_diagnostics:{schema:'goal-a-v4-q-diagnostics-v2',status:'complete',policyContract:'goal-a-v4-demo-q-policy-c5-v1',filterContract:'c5-fast-goal-filter',
+      trainingFilterContract:'c5-fast-goal-filter',stopEpisodeShare:0.7221,
+      coverage:{exact:true,reachableDecisionStates:180,visitedStates:147,stateCoverage:0.8167,validStateActionPairs:520,visitedValidPairs:334,
+        unvisitedValidPairs:186,stateActionCoverage:0.6423,visitsPerState:{min:1,median:12,max:50000}},
+      decisions:{total:49,seenState:42,unseenState:7,qTies:2,marginMin:0,marginMedian:1.94,note:'margin'},
+      checkpoints:{'50000':{return:13.88,p_goal:0.41,p_detected:0.45,expected_real_actions:4.3,fallbackUnseenState:7,decisions:49,fallbackRate:0.1429,
+        qSha256:'f'.repeat(64),dp_minus_q:13.5162}}}}
+  render(<V4ResultTabs analysisId={'c'.repeat(32)} result={result} graph={null} graphError="" overlays={[]} onOverlay={()=>{}} label={x=>x} exportBase="/api"/>)
+  fireEvent.click(screen.getByRole('tab',{name:'Learning Process'}))
+  const d=screen.getByTestId('q-diagnostics')
+  expect(within(d).getByTestId('q-coverage-v2')).toHaveTextContent('States reached in training147 / 180 (81.7%)')
+  expect(within(d).getByTestId('q-coverage-v2')).toHaveTextContent('State-action pairs tried334 / 520 (64.2%)')
+  expect(within(d).getByTestId('q-coverage-v2')).toHaveTextContent('Decisions in seen / unseen states42 / 7')
+  expect(within(d).getByTestId('q-coverage-v2')).toHaveTextContent('Q ties · median Q margin2 · 1.94')
+  expect(within(d).getByTestId('q-coverage-v2')).toHaveTextContent('Training episodes ended by STOP72.2%')
+  expect(within(d).getByRole('table',{name:'Learning checkpoints'})).toHaveTextContent('13.5162')
+  expect(d.textContent).not.toMatch(/\b(wins?|loses|better than|worse than|beats|advantage|converged|optimal)\b/i)
+})
+
+it('diagnostics that failed are reported as unavailable, the result itself stays visible',()=>{
+  const result:V4Result={status:'complete',d_star:3,horizon:8,episodes:50000,q_policy_contract:'goal-a-v4-demo-q-policy-c5-v1',
+    q_diagnostics:{schema:'goal-a-v4-q-diagnostics-v2',status:'unavailable',errorType:'RuntimeError'} as never}
+  render(<V4ResultTabs analysisId={'d'.repeat(32)} result={result} graph={null} graphError="" overlays={[]} onOverlay={()=>{}} label={x=>x} exportBase="/api"/>)
+  fireEvent.click(screen.getByRole('tab',{name:'Learning Process'}))
+  expect(screen.getByTestId('q-diagnostics-unavailable')).toHaveTextContent('Q-learning diagnostics are unavailable for this job (RuntimeError)')
+  expect(screen.queryByTestId('q-coverage')).toBeNull()
+})

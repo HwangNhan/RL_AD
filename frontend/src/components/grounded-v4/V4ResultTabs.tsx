@@ -4,6 +4,7 @@ import {OVERLAY_GROUP_LABEL,OVERLAY_GROUPS,HISTORICAL_VERIFICATION,type DemoGrap
 import {V4ChokeVerification,ClassBadge,type V4Verification} from '@/components/grounded-v4/V4ChokeVerification'
 import {V4QDiagnostics,type QDiagnostics} from '@/components/grounded-v4/V4QDiagnostics'
 import {demoMethods,isCurrentDemoContract,isFixedH8Contract,HISTORICAL_TOPOLOGY_LABEL} from '@/services/v4-demo-methods'
+import {isK1,isT2,qTrainingOf,type QTrainingView} from '@/services/v4-q-policy'
 
 export type V4Metrics={return:number;p_goal:number;p_detected:number;expected_real_actions:number}
 export type V4Edge={type:string;source:string;target:string;capability:string;scope_path?:string[]}
@@ -12,9 +13,10 @@ export type V4Result={status:string;d_star?:number;horizon?:number;witness?:stri
   metrics?:Record<string,V4Metrics>;remediation?:Record<string,V4Remediation>;dijkstra_path?:string[];
   q_sha256?:string;datasetSha256?:string;full_witness_replay?:boolean;model_version?:string;manifest_sha256?:string;
   q_seed?:number;manifest_seed?:number;episodes?:number;termination_counts?:Record<string,number>;
-  demo_contract_version?:string;greedy_version?:string;topology_greedy_version?:string;method_set_contract?:string;methods?:string[];q_policy_contract?:string;q_diagnostics?:QDiagnostics;
+  demo_contract_version?:string;greedy_version?:string;topology_greedy_version?:string;method_set_contract?:string;methods?:string[];q_policy_contract?:string;q_diagnostics?:QDiagnostics;q_training?:QTrainingView;reward_contract?:string;
   choke_verification?:V4Verification;verification_contract?:string}
-export type V4TaskInfo={datasetSha256?:string|null;configSha256?:string;profile?:string;selectionMode?:string;selectionProfile?:string;selectorVersion?:string}
+export type V4TaskInfo={datasetSha256?:string|null;configSha256?:string;profile?:string;selectionMode?:string;selectionProfile?:string;selectorVersion?:string;
+  qPolicyContract?:string|null;qTraining?:QTrainingView|null}
 
 type Tab='overview'|'graph'|'learning'|'choke'|'comparison'|'risk'|'remediation'|'evidence'
 const TABS:[Tab,string][]=[['overview','Overview'],['graph','Graph'],['learning','Learning Process'],['choke','Choke Points'],
@@ -23,12 +25,29 @@ const TERMINATION:Record<string,string>={goal:'Reached the target',terminal_fail
 const number=(v:number|undefined|null,d=4)=>v===undefined||v===null?'—':v.toLocaleString('en-US',{maximumFractionDigits:d})
 const short=(v?:string|null)=>v?v.slice(0,12)+'…':'—'
 
+/** Reward and Q policy of the job, shown as two separate facts (the reward is C5 Frozen for every Demo job). */
+export function V4QPolicyIdentity({view}:{view:QTrainingView}){
+  return <div className="dataset-summary-grid" data-testid="q-policy-identity">
+    <div><small>Reward</small><strong>{view.rewardLabel??'C5 Frozen'}</strong></div>
+    <div><small>Q policy</small><strong className="break-words">{view.policyLabel??view.policyContract??'—'}</strong></div>
+    <div><small>Learning rate</small><strong>{view.learningRate??'—'}</strong></div>
+    <div><small>Episodes</small><strong>{view.episodes?.toLocaleString('en-US')??'—'}</strong></div>
+    <div><small>Validation</small><strong className="break-words">{view.validation??'—'}</strong></div>
+    {view.phaseBoundary!==undefined&&<>
+      <div><small>Phase 1</small><strong>C5 · {view.phase1Alpha} · {view.phase1Episodes?.toLocaleString('en-US')} episodes</strong></div>
+      <div><small>Phase 2</small><strong>K1 · {view.phase2Alpha} · {view.phase2Episodes?.toLocaleString('en-US')} episodes</strong></div></>}
+    {view.releaseNote&&<div><small>Release</small><strong className="break-words" data-testid="q-release-note">{view.releaseNote}</strong></div>}
+    {view.knownLimitation&&<div><small>Known limitation</small><strong className="break-words" data-testid="q-known-limitation">{view.knownLimitation}</strong></div>}
+  </div>
+}
+
 type Props={analysisId:string;result:V4Result;task?:V4TaskInfo;graph:DemoGraph|null;graphError:string;
   overlays:Overlay[];overlay?:Overlay;onOverlay:(key:string)=>void;label:(id:string)=>string;exportBase:string}
 
 export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,overlay,onOverlay,label,exportBase}:Props){
   const [tab,setTab]=useState<Tab>('overview')
-  const methods=demoMethods(result.demo_contract_version,result.methods);const fixed=isFixedH8Contract(result.demo_contract_version)
+  const qView=qTrainingOf(task,result);const k1=isK1(qView);const t2=isT2(qView)
+  const methods=demoMethods(result.demo_contract_version,result.methods,qView.policyContract);const fixed=isFixedH8Contract(result.demo_contract_version)
   const current=isCurrentDemoContract(result.demo_contract_version);const historicalMethods=methods.filter(m=>m.historical&&result.metrics?.[m.key])
   const METHODS=methods.map(m=>m.key);const METHOD_LABEL=Object.fromEntries(methods.map(m=>[m.key,m.label]))
   const edgeText=(id:string)=>{const e=result.actions?.[id];return e?`${e.type}: ${label(e.source)} → ${label(e.target)} (${e.capability})`:id}
@@ -47,6 +66,7 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
         <div><small>Witness Replay</small><strong>{result.full_witness_replay?'Passed':'Failed'}</strong></div><div><small>Model</small><strong>{result.model_version}</strong></div></div>
       <div className="dataset-summary-grid"><div><small>Q-learning Return</small><strong>{number(q?.return)}</strong></div><div><small>Q-learning P(goal)</small><strong>{number(q?.p_goal)}</strong></div>
         <div><small>Q-learning P(detected)</small><strong>{number(q?.p_detected)}</strong></div><div><small>Optimal (DP) Return</small><strong>{number(dp?.return)}</strong></div></div>
+      <V4QPolicyIdentity view={qView}/>
       {verification?<div className="notice vc-section-verified" data-testid="overview-verified"><h3 className="font-semibold text-sm">Verified Security Choke Points</h3>
         {verification.verifiedStructuralChokes.length?<ol className="text-sm list-decimal pl-5">{verification.verifiedStructuralChokes.map(r=><li key={r.edgeKey} className="break-words">{r.sourceName} → {r.targetName} ({r.actionType}) <ClassBadge value={r.classification}/></li>)}</ol>
           :<p className="text-sm">No single-edge structural choke within H = {verification.horizon}.</p>}
@@ -78,7 +98,10 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
     {tab==='learning'&&<section className="space-y-3" data-testid="tab-learning">
       <div className="dataset-summary-grid"><div><small>Training Episodes</small><strong>{result.episodes?.toLocaleString('en-US')??'—'}</strong></div><div><small>Q Seed</small><strong>{result.q_seed??'—'}</strong></div>
         <div><small>Manifest Seed</small><strong>{result.manifest_seed??'—'}</strong></div><div><small>C5 Config SHA</small><strong title={task?.configSha256}>{short(task?.configSha256)}</strong></div></div>
-      <p className="text-sm">Q-learning trained with the frozen C5 configuration. The agent does not know the success or detection probabilities; it learns only from the outcomes it samples.</p>
+      {t2&&<><p className="text-sm" data-testid="learning-q-policy">Q-learning trained with the {qView.policyLabel} training policy: one Q-table for {(qView.totalEpisodes??qView.episodes??result.episodes)?.toLocaleString('en-US')} episodes. Phase 1 (episodes 1–{qView.phaseBoundary?.toLocaleString('en-US')}) uses the C5 step {qView.phase1Alpha}; phase 2 (the remaining {qView.phase2Episodes?.toLocaleString('en-US')} episodes) uses the K1 step {qView.phase2Alpha}; the Q-table, visit counts, epsilon and random streams continue across the boundary. Reward: {qView.rewardLabel}. Status: {qView.validation}. The agent does not know the success or detection probabilities; it learns only from the outcomes it samples.</p>
+        <p className="text-xs text-neutral" data-testid="learning-phase-boundary">Phase boundary at episode {qView.phaseBoundary?.toLocaleString('en-US')}: checkpoints up to {qView.phaseBoundary?.toLocaleString('en-US')} are phase 1 ({qView.phase1Alpha}); later checkpoints are phase 2 ({qView.phase2Alpha}).</p></>}
+      {t2?null:k1?<p className="text-sm" data-testid="learning-q-policy">Q-learning trained with the K1 training policy: the frozen C5 hyper-parameters except the learning-rate coefficient, so the step at the n-th update of a state-action pair is {qView.learningRate} ({(qView.episodes??result.episodes)?.toLocaleString('en-US')} episodes). Reward: {qView.rewardLabel}. K1 is development-frozen; there is no fresh confirmatory holdout. The agent does not know the success or detection probabilities; it learns only from the outcomes it samples.</p>
+        :<p className="text-sm" data-testid="learning-q-policy">Q-learning trained with the frozen C5 configuration ({qView.policyLabel}; learning rate {qView.learningRate}). Reward: {qView.rewardLabel}. The agent does not know the success or detection probabilities; it learns only from the outcomes it samples.</p>}
       {result.termination_counts&&<><h3 className="font-semibold text-sm">How Training Episodes Ended</h3>
         <div className="overflow-x-auto"><table className="text-sm" aria-label="Episode termination"><thead><tr><th className="text-left pr-3">Outcome</th><th className="pr-3">Episodes</th><th>Share</th></tr></thead>
           <tbody>{Object.entries(result.termination_counts).map(([key,value])=>{const total=Object.values(result.termination_counts!).reduce((a,b)=>a+b,0)
@@ -94,6 +117,7 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
 
     {tab==='comparison'&&<section className="space-y-3" data-testid="tab-comparison">
       <p className="text-sm" data-testid="comparison-horizon"><strong>Horizon = {result.horizon}</strong>{fixed?' for every method: same facts, action mask, manifest and C5 frozen reward.':' (analysis made before the fixed-H8 demo contract).'}</p>
+      <p className="text-xs text-neutral" data-testid="comparison-q-policy">Q-learning policy: {qView.policyLabel} · learning rate {qView.learningRate} · reward {qView.rewardLabel}.</p>
       <div className="overflow-x-auto"><table className="text-sm" aria-label="Algorithm comparison">
         <thead><tr><th className="pr-3 text-left">Method</th><th className="pr-3 text-left">Role</th><th className="pr-3">Expected Return ↑</th><th className="pr-3">P(goal) ↑</th><th className="pr-3">P(detected) ↓</th><th>Expected Actions</th></tr></thead>
         <tbody>{methods.map(({key:name,label:methodLabel,role})=>{const m=result.metrics?.[name];return <tr key={name}><th className="pr-3 text-left">{methodLabel}</th><td className="pr-3 text-xs">{role}</td><td className="pr-3">{number(m?.return)}</td><td className="pr-3">{number(m?.p_goal)}</td><td className="pr-3">{number(m?.p_detected)}</td><td>{number(m?.expected_real_actions)}</td></tr>})}</tbody></table></div>
@@ -131,6 +155,13 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
         <div><dt>Horizon</dt><dd>H = {result.horizon}</dd></div>
         <div><dt>Demo Contract</dt><dd className="break-all">{result.demo_contract_version??'— (before the fixed-H8 contract)'}</dd></div>
         <div><dt>Q Policy Contract</dt><dd className="break-all" data-testid="q-policy-contract">{result.q_policy_contract??'— (before the Q-policy contract)'}</dd></div>
+        <div><dt>Reward Contract</dt><dd>{qView.rewardLabel??'C5 Frozen'}</dd></div>
+        <div><dt>Q Learning Rate</dt><dd className="break-words">{qView.effectiveAlphaFormula??'—'}{qView.alphaCoefficient!==undefined?` (alpha coefficient ${qView.alphaCoefficient}, ${qView.alphaSchedule??'—'} schedule)`:''}</dd></div>
+        <div><dt>Q Validation Status</dt><dd className="break-all">{qView.validationStatus??'—'}</dd></div>
+        {t2&&<div><dt>Q Schedule</dt><dd className="break-all">{qView.alphaSchedule} · phase boundary {qView.phaseBoundary?.toLocaleString('en-US')} · {qView.totalEpisodes?.toLocaleString('en-US')} episodes</dd></div>}
+        {qView.releaseDecision&&<div><dt>Q Release Decision</dt><dd className="break-all">{qView.releaseDecision}</dd></div>}
+        {qView.sourcePlan&&<div><dt>Q Policy Source Plan</dt><dd className="break-all">{qView.sourcePlan} · SHA-256 {qView.sourcePlanSha256}</dd></div>}
+        <div><dt>Q Training Provenance</dt><dd className="break-words">{qView.provenance??'—'}</dd></div>
         <div><dt>Method Set</dt><dd className="break-all" data-testid="method-set-contract">{result.method_set_contract??'— (made before the method-set contract)'}</dd></div>
         <div><dt>Greedy Versions</dt><dd className="break-all">{`Myopic Greedy ${fixed?result.greedy_version??'—':'—'}`}{result.topology_greedy_version||!fixed?` · ${HISTORICAL_TOPOLOGY_LABEL}${result.topology_greedy_version?` (${result.topology_greedy_version})`:''}`:''}</dd></div>
       </dl>

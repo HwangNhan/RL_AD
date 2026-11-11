@@ -30,7 +30,7 @@ def test_worker_executes_synthetic_model_with_short_fixture_budget(tmp_path,monk
     from test_goal_a_v4_gpo import S,make_base
     from rladpath.paths import CODE_ROOT
     config=yaml.safe_load((CODE_ROOT/'configs/grounded_v2_c5_freeze.yaml').read_text(encoding='utf8'))
-    config['episodes']=10
+    config['episodes']=10   # no longer read by the worker (the budget is the Q-policy contract's); kept unchanged
     (tmp_path/'configs').mkdir()
     (tmp_path/'configs/grounded_v2_c5_freeze.yaml').write_text(yaml.safe_dump(config))
     loaded={'users':[]};dataset=tmp_path/'dataset.json'
@@ -38,6 +38,8 @@ def test_worker_executes_synthetic_model_with_short_fixture_budget(tmp_path,monk
     request={'dataset_id':'a'*64,'dataset_path':str(dataset),'entry':S['entry'],'target':S['target'],'cache_key':'b'*64}
     monkeypatch.setattr(grounded_v4_worker,'CODE_ROOT',tmp_path)
     monkeypatch.setattr(grounded_v4_worker,'facts_from_sharphound',lambda data:make_base().gpo_facts)
+    # short fixture budget: the worker reads the episode budget from the Q-policy contract (t2_engineering_release_v1)
+    monkeypatch.setattr(grounded_v4_worker.demo_analysis,'demo_episodes',lambda contract=None:10)
     result=grounded_v4_worker.execute(request,tmp_path)
     assert result['status']=='complete' and result['full_witness_replay'] is True
     assert result['episodes']==10 and len(result['q_sha256'])==64

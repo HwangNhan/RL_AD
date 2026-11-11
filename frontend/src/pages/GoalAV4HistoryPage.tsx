@@ -1,12 +1,13 @@
 import {useCallback,useEffect,useState} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {Clock3,RefreshCw,Trash2} from 'lucide-react'
+import {qTrainingOf,type QTrainingView} from '@/services/v4-q-policy'
 
 type Status='queued'|'running'|'completed'|'failed'|'interrupted'
 type HistoryRow={
   analysisId:string;status:Status|string;cache?:string;progress?:{stage?:string}
   task?:{datasetSha256?:string;sourceZipName?:string;entry?:string;entryName?:string;target?:string;targetName?:string;
-    started?:string;selectionMode?:'auto'|'manual';selectionProfile?:string;profile?:string;modelVersion?:string}
+    started?:string;selectionMode?:'auto'|'manual';selectionProfile?:string;profile?:string;modelVersion?:string;qTraining?:QTrainingView|null}
   error?:{code?:string;message?:string}
 }
 type Filter='all'|'running'|'completed'|'unfinished'
@@ -70,7 +71,7 @@ export default function GoalAV4HistoryPage(){
         <td className="whitespace-nowrap"><Clock3 size={13} className="inline mr-1"/>{when(row.task?.started)}</td>
         <td><strong>{row.task?.sourceZipName??short(row.task?.datasetSha256)}</strong><small className="block text-neutral">SHA {short(row.task?.datasetSha256)}</small></td>
         <td>{row.task?.selectionMode==='auto'?'Automatic':'Manual'}<small className="block text-neutral">{row.task?.selectionProfile?.replace('_PROFILE','')??'—'}</small></td>
-        <td>Goal A v4<small className="block text-neutral">FULL · C5 frozen</small></td>
+        <td>Goal A v4<small className="block text-neutral">FULL · Reward {qTrainingOf(row.task).rewardLabel??'C5 Frozen'} · Q {qTrainingOf(row.task).policyLabel??'—'}</small></td>
         <td>{row.task?.entryName??row.task?.entry??'—'} → {row.task?.targetName??row.task?.target??'—'}</td>
         <td>{STATUS[row.status]??row.status}{row.cache?` · cache ${row.cache}`:''}
           {row.progress?.stage&&['queued','running'].includes(row.status)&&<small className="block text-neutral">{row.progress.stage}</small>}
