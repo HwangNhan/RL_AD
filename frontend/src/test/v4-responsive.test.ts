@@ -22,6 +22,8 @@ it('lets each surveyed-pair row in manual mode wrap its action below the text on
   expect(groundedV4Page).toMatch(/<strong className="block break-all">\{row\.entryName\}<\/strong>/)
 })
 
-it('lets the 32-character analysis id in the result heading break instead of overflowing',() => {
-  expect(groundedV4Page).toMatch(/<h2 className="[^"]*\bbreak-all\b[^"]*">Task \{job\.analysisId\}<\/h2>/)
+// 2026-11-12: the result header names the ZIP file; the task id moved to the line under it. Both must break, not overflow.
+it('lets the 32-character analysis id and the file name in the result header break instead of overflowing',() => {
+  expect(groundedV4Page).toMatch(/<p className="[^"]*\bbreak-all\b[^"]*">Task \{job\.analysisId\}<\/p>/)
+  expect(groundedV4Page).toMatch(/<h2 className="[^"]*\bbreak-all\b[^"]*" data-testid="analysis-file">/)
 })

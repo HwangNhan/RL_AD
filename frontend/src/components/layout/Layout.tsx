@@ -27,8 +27,9 @@ export default function Layout(){
     {name:'Research Results',path:'/rl-final-results',bases:['/rl-final-results'],icon:Trophy},
     {name:'Bằng chứng phát triển lịch sử',path:'/rl-training-evidence',bases:['/rl-training-evidence'],icon:ClipboardCheck},
     {name:'Overview',path:'/overview',bases:['/overview'],icon:LayoutDashboard},
-    {name:'Data & Analysis',path:'/data',bases:['/data','/grounded'],icon:Database},
-    {name:'Results',path:resultsPath,bases:['/results'],icon:BarChart3},
+    // /data/:id (a result view) belongs to Results; Data & Analysis matches its own workspace only (2026-11-12)
+    {name:'Data & Analysis',path:'/data',bases:['/data','/grounded'],exact:true,icon:Database},
+    {name:'Results',path:resultsPath,bases:['/results','/data','/grounded'],icon:BarChart3},
     {name:'History',path:'/history',bases:['/history'],icon:History},
     {name:'Review 2 Results',path:'/review2',bases:['/review2'],icon:Award},
     {name:'RL Development',path:'/rl-development',bases:['/rl-development'],icon:Sparkles},
@@ -36,7 +37,7 @@ export default function Layout(){
   ]
   const [collapsed,setCollapsed]=useState(false),[backend,setBackend]=useState<'checking'|'ready'|'unavailable'>('checking')
   useEffect(()=>{const abort=new AbortController();apiJson('/api/health',{signal:abort.signal}).then(()=>setBackend('ready')).catch(()=>setBackend('unavailable'));return()=>abort.abort()},[])
-  const matched=navigation.find(item=>item.bases.some(base=>location.pathname===base||location.pathname.startsWith(base+'/')))
+  const matched=navigation.find(item=>item.bases.some(base=>location.pathname===base||(!('exact' in item&&item.exact)&&location.pathname.startsWith(base+'/'))))
   const current=matched?.name??'RL-ADPath'
   const activeName=matched?.name??'Overview'
   const ownDatasetContext=OWN_DATASET_PAGES.some(base=>location.pathname===base||location.pathname.startsWith(base+'/'))

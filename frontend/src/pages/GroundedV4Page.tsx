@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useRef,useState,type DragEvent} from 'react'
-import {Link,useParams} from 'react-router-dom'
+import {Link,useNavigate,useParams} from 'react-router-dom'
 import {Database,FileArchive,Trash2,Undo2,UploadCloud} from 'lucide-react'
 import {V4JobProgress,type V4Progress} from '@/components/grounded-v4/V4JobProgress'
 import {V4ResultTabs,type V4Result} from '@/components/grounded-v4/V4ResultTabs'
@@ -25,7 +25,7 @@ type Survey={selectorVersion:string;surveySchema?:string;usesQTableOrOutcomes:fa
   contract:{modelVersion:string;profile:string;horizon:number;reward:string;configSha256:string;episodes:number;demoContractVersion?:string;greedyVersion?:string;methods?:string[]}}
 type AnalysisResult=V4Result
 type SelectionMode='auto'|'manual'
-type JobTask=DemoTask&{selectionMode?:SelectionMode;selectionProfile?:string;selectorVersion?:string;configSha256?:string;profile?:string;modelVersion?:string;
+type JobTask=DemoTask&{sourceZipName?:string|null;selectionMode?:SelectionMode;selectionProfile?:string;selectorVersion?:string;configSha256?:string;profile?:string;modelVersion?:string;
   qPolicyContract?:string|null;qTraining?:QTrainingView|null}
 type Job={analysisId:string;status:string;cache?:string;task?:JobTask;progress?:V4Progress;result?:AnalysisResult;error?:{code?:string;message?:string}}
 type TrashedDataset={datasetId:string;transactionId:string;name:string}
@@ -80,7 +80,9 @@ function PairExplanation({pair,maxStates}:{pair:SurveyPair;maxStates?:number}){
 }
 
 export default function GroundedV4Page(){
-  const {analysisId}=useParams()
+  const {analysisId}=useParams();const navigate=useNavigate()
+  // /data/:analysisId (and /grounded/:analysisId) is the result view: only the result, named by its ZIP file (2026-11-12)
+  const resultView=!!analysisId
   const [dataset,setDataset]=useState('');const [data,setData]=useState<Endpoints|null>(null)
   const [datasets,setDatasets]=useState<DatasetRow[]>([]);const [file,setFile]=useState<File|null>(null)
   const [entry,setEntry]=useState('');const [target,setTarget]=useState('')
@@ -99,6 +101,9 @@ export default function GroundedV4Page(){
   const [graph,setGraph]=useState<DemoGraph|null>(null);const [graphError,setGraphError]=useState('')
   const [overlayKey,setOverlayKey]=useState('witness')
   const [busy,setBusy]=useState(false);const [error,setError]=useState('');const generation=useRef(0)
+  // leaving a result view for the workspace drops its result (state adjusted during render when the route changes)
+  const [routeId,setRouteId]=useState(analysisId)
+  if(routeId!==analysisId){setRouteId(analysisId);if(!analysisId){setJob(null);setGraph(null)}}
   const refreshDatasets=useCallback(async()=>{
     const result=await json<{datasets?:DatasetRow[]}>(`${api}/datasets`)
     setDatasets(Array.isArray(result.datasets)?result.datasets:[])
@@ -211,6 +216,7 @@ export default function GroundedV4Page(){
         selectionProfile:mode==='auto'?recommendedTask?.profile??null:
           selectedAlternative&&selectedAlternative.entry===pair.entry&&selectedAlternative.target===pair.target?selectedAlternative.profile:selectorProfileFor(pair),selectorVersion:selectorVersionFor(pair,mode)})})
       setGraph(null);setJob(result)
+      navigate(`/data/${encodeURIComponent(result.analysisId)}`)   // open the result view of the new job
     }catch(e){
       const message=e instanceof Error?e.message:String(e)
       let refused:string|null=null
@@ -292,11 +298,15 @@ export default function GroundedV4Page(){
   const notSurveyed=summary?(summary.notSurveyedPairs??0):0
   const incomplete=!!summary&&(summary.inconclusivePairs>0||notSurveyed>0)
   const noModelledPath=!!survey&&!!summary&&summary.reachablePairs===0&&!incomplete
+  const analysedFile=job?.task?.sourceZipName??datasets.find(d=>d.datasetId===job?.task?.datasetSha256||d.datasetSha256===job?.task?.datasetSha256)?.sourceZipName??null
   return <main className="workspace space-y-6">
+    {resultView?<header className="page-heading"><div><p className="eyebrow">GOAL A V4 · ANALYSIS RESULT</p>
+      <h1 className="text-2xl font-bold mt-2">Analysis Result</h1>
+      <Link to="/data" className="underline text-sm">← Back to Data &amp; Analysis</Link></div></header>:
     <header className="page-heading"><div><p className="eyebrow">GOAL A V4 · FULL PROFILE</p>
       <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-bold mt-2">Goal A v4 Data &amp; Analysis</h1></div>
-      <Link to="/rl-final-results" className="underline text-sm">Research Results</Link></div></header>
-    <section className="detail-card space-y-4" aria-label="Upload SharpHound">
+      <Link to="/rl-final-results" className="underline text-sm">Research Results</Link></div></header>}
+    {!resultView&&<section className="detail-card space-y-4" aria-label="Upload SharpHound">
       <h2 className="font-semibold">Upload SharpHound Dataset</h2>
       <div className="upload-dropzone" onDragOver={event=>event.preventDefault()} onDrop={drop}>
         <UploadCloud size={30}/><strong>Drop SharpHound ZIP here</strong>
@@ -304,11 +314,11 @@ export default function GroundedV4Page(){
       </div>
       {file&&<div className="file-summary"><FileArchive size={20}/><div><strong>{file.name}</strong><small>{(file.size/1024/1024).toFixed(2)} MiB</small></div></div>}
       <button className="primary-button" type="button" disabled={busy||!file} onClick={()=>void upload()}>{busy?'Uploading…':'Upload & Validate'}</button>
-    </section>
+    </section>}
     {busy && <p role="status">Processing…</p>}
     {error && <p role="alert" className="break-all">{error}</p>}
-    {trashed&&<div className="notice flex items-center justify-between gap-3" role="status" data-testid="v4-trash-notice"><strong>“{trashed.name}” moved to trash.</strong><button type="button" className="secondary-button" onClick={()=>void restoreDataset()}><Undo2 size={14}/> Restore</button></div>}
-    <section className="detail-card space-y-4"><div className="flex gap-2 items-center"><Database size={19}/><h2 className="font-semibold">Goal A v4 Datasets</h2></div>
+    {!resultView&&trashed&&<div className="notice flex items-center justify-between gap-3" role="status" data-testid="v4-trash-notice"><strong>“{trashed.name}” moved to trash.</strong><button type="button" className="secondary-button" onClick={()=>void restoreDataset()}><Undo2 size={14}/> Restore</button></div>}
+    {!resultView&&<section className="detail-card space-y-4"><div className="flex gap-2 items-center"><Database size={19}/><h2 className="font-semibold">Goal A v4 Datasets</h2></div>
       {datasets.length===0?<h3 className="font-medium">No uploaded datasets</h3>:<div className="registered-datasets-list divide-y divide-border border border-border rounded-md overflow-hidden bg-surface max-h-60 overflow-y-auto">
         {datasets.map(item=><div key={item.datasetId} className={`flex items-center justify-between p-3 text-xs ${dataset===item.datasetId?'bg-primary/10 font-medium':''}`}>
           <div className="min-w-0"><strong className="block truncate">{item.sourceZipName??`Dataset ${short(item.datasetId)}`}</strong><span className="text-neutral">{Object.values(item.counts).reduce((sum,count)=>sum+count,0)} object · SHA {short(item.datasetSha256)}</span></div>
@@ -319,8 +329,8 @@ export default function GroundedV4Page(){
       {dataset&&data&&<div className={`notice ${data.entries.length&&data.targets.length?'success':'warning'}`}>
         <strong>{data.entries.length&&data.targets.length?'Ready for Goal A v4 Analysis':'No Valid Goal A Tasks'}</strong>
       </div>}
-    </section>
-    {dataset && <section className="detail-card space-y-4"><div><p className="eyebrow">STEP 2 · TASK SURVEY</p><h2 className="font-semibold mt-2">Goal A v4 Task Selection</h2></div>
+    </section>}
+    {!resultView&&dataset && <section className="detail-card space-y-4"><div><p className="eyebrow">STEP 2 · TASK SURVEY</p><h2 className="font-semibold mt-2">Goal A v4 Task Selection</h2></div>
       {surveyBusy&&<p role="status">Surveying Goal A v4 topology…</p>}
       {surveyError&&<p role="alert" className="run-error">Task survey failed: {surveyError}</p>}
       {survey&&<>
@@ -440,7 +450,9 @@ export default function GroundedV4Page(){
         </div>}
       </fieldset>
     </section>}
-    {job && <section className="detail-card space-y-3" data-testid="demo-result"><p className="eyebrow">STEP 3 · V4 RESULTS</p><h2 className="text-xl font-semibold break-all">Task {job.analysisId}</h2>
+    {job && <section className="detail-card space-y-3" data-testid="demo-result"><p className="eyebrow">STEP 3 · V4 RESULTS</p>
+      <h2 className="text-xl font-semibold break-all" data-testid="analysis-file"><FileArchive size={18} className="inline mr-2 align-[-2px]"/>{analysedFile??`Dataset ${short(job.task?.datasetSha256??'')}`}</h2>
+      <p className="text-sm text-neutral break-all">Task {job.analysisId}</p>
       <p role="status">{job.status} {job.progress?.stage ? `· ${job.progress.stage}` : ''} {job.cache ? `· cache ${job.cache}` : ''}</p>
       <V4JobProgress status={job.status} progress={job.progress} qTraining={job.task?qTrainingOf(job.task,result):undefined}/>
       {job.task && <div className="break-all" data-testid="task-identity">Dataset {short(job.task.datasetSha256)} · {job.task.entryName ?? job.task.entry} → {job.task.targetName ?? job.task.target} · {when(job.task.started)}</div>}
