@@ -4,6 +4,7 @@ import hashlib
 import os
 from pathlib import Path
 import sys
+import time
 import traceback
 
 import yaml
@@ -21,6 +22,19 @@ def _facts(loaded):
     view,warnings=tolerate_dangling_base_containment(loaded)
     return facts_from_sharphound(view),warnings
 
+def training_progress_writer(directory, total, *, interval=1.0, clock=time.monotonic):
+    """Progress display only (job_progress): writes {stage: training, episodesDone, episodesTotal, trainingSeconds} to
+    progress.json at most once per `interval` seconds, always for the first and the last episode."""
+    start=clock();last=[None]
+    def report(done):
+        now=clock()
+        if done<total and last[0] is not None and now-last[0]<interval:return
+        last[0]=now
+        _write_json(Path(directory)/'progress.json',{'stage':'training','episodesDone':done,'episodesTotal':total,
+                                                     'trainingSeconds':round(now-start,1)})
+    return report
+
+
 def execute(request, directory):
     directory=Path(directory)
     data=json.loads(Path(request['dataset_path']).read_text(encoding='utf8'))
@@ -37,9 +51,10 @@ def execute(request, directory):
     facts,topology_warnings=_facts(data['loaded'])
     # Demo contract goal-a-v4-demo-h8-four-methods-v2: fixed H=8, FULL_PROFILE; Q-learning, Dijkstra, MyopicGreedyV1, DP.
     # The episode budget is the Q-policy contract's (T2 200,000), not the C5 config's 50,000 (which would stop T2 in phase 1).
+    episodes=demo_analysis.demo_episodes()
     result=analyze_demo(facts,request['entry'],request['target'],dataset_sha256=request['dataset_id'],manifest_seed=20261104,
-                        q_seed=1,hp=config['hyper_parameters'],episodes=demo_analysis.demo_episodes(),progress=progress,
-                        loaded=data['loaded'])
+                        q_seed=1,hp=config['hyper_parameters'],episodes=episodes,progress=progress,
+                        loaded=data['loaded'],training_progress=training_progress_writer(directory,episodes))
     result.update(datasetSha256=request['dataset_id'],datasetSource='user_upload',cache_key=request['cache_key'],
                   topology_warnings=topology_warnings)
     _write_json(directory/'result.json',result)

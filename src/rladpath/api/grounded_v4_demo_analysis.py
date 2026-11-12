@@ -114,7 +114,7 @@ def _research_fields(task, dataset_sha256):
             'value_equivalence_claimed': False}
 
 
-def _policies(env, task, dp, q_seed, hp, episodes, progress):
+def _policies(env, task, dp, q_seed, hp, episodes, progress, training_progress=None):
     """DP, Dijkstra, Myopic Greedy and Q-learning on one environment, built exactly as the research analysis builds
     DP / Dijkstra / Q (same calls, same order: DP, Dijkstra plan, then training)."""
     horizon = task['horizon']
@@ -132,7 +132,8 @@ def _policies(env, task, dp, q_seed, hp, episodes, progress):
     contract = qp.CONTRACTS[Q_POLICY_CONTRACT]
     hp = qp.resolve_hyperparameters(Q_POLICY_CONTRACT, hp)   # fails closed unless the input is the frozen C5 config
     table, telemetry = qp.train(env, q_seed, hp, episodes, filter_mode=contract['trainingFilter'],
-                                checkpoints=sorted({c for c in Q_CHECKPOINTS if c <= episodes} | {episodes}))
+                                checkpoints=sorted({c for c in Q_CHECKPOINTS if c <= episodes} | {episodes}),
+                                episode_progress=training_progress)
     # one canonical Q policy for evaluation, remediation occupancy, verification occupancy and diagnostics
     q_policy = qp.make_policy(env, table, Q_POLICY_CONTRACT, trials=telemetry['actionTrials'])
     return path, table, telemetry, hp, {'dp': dp['choose'], 'dijkstra': dijkstra, 'greedy': myopic, 'q': q_policy}
@@ -145,7 +146,8 @@ def _termination_counts(ends):
 
 
 def analyze_demo(facts, entry, target, *, dataset_sha256, manifest_seed, q_seed, hp, episodes, choke_budget=3,
-                 progress=lambda stage: None, loaded=None, verify_chokes=True):
+                 progress=lambda stage: None, loaded=None, verify_chokes=True, training_progress=None):
+    """training_progress(n), if given, is called as Q-learning episode n starts (progress display only)."""
     progress('topology')
     task = build_research_task(facts, entry, target, dataset_sha256=dataset_sha256, profile=FULL_PROFILE,
                                manifest_seed=manifest_seed)
@@ -159,7 +161,7 @@ def analyze_demo(facts, entry, target, *, dataset_sha256, manifest_seed, q_seed,
     horizon = task['horizon']
     progress('exact_dp')
     dp = exact.solve(env)
-    path, table, telemetry, q_hp, policies = _policies(env, task, dp, q_seed, hp, episodes, progress)
+    path, table, telemetry, q_hp, policies = _policies(env, task, dp, q_seed, hp, episodes, progress, training_progress)
     progress('evaluation')
     metrics = {name: _plain(exact.evaluate(env, policy)) for name, policy in policies.items()}
     if metrics['q']['return'] > dp['value'] + 1e-9:

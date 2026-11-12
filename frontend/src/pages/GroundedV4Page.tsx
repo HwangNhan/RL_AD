@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState,type DragEvent} from 'react'
 import {Link,useParams} from 'react-router-dom'
 import {Database,FileArchive,Trash2,Undo2,UploadCloud} from 'lucide-react'
+import {V4JobProgress,type V4Progress} from '@/components/grounded-v4/V4JobProgress'
 import {V4ResultTabs,type V4Result} from '@/components/grounded-v4/V4ResultTabs'
 import {qTrainingOf,type QTrainingView} from '@/services/v4-q-policy'
 import {overlaysFor,type DemoGraph,type DemoTask} from '@/services/grounded-v4-demo'
@@ -26,7 +27,7 @@ type AnalysisResult=V4Result
 type SelectionMode='auto'|'manual'
 type JobTask=DemoTask&{selectionMode?:SelectionMode;selectionProfile?:string;selectorVersion?:string;configSha256?:string;profile?:string;modelVersion?:string;
   qPolicyContract?:string|null;qTraining?:QTrainingView|null}
-type Job={analysisId:string;status:string;cache?:string;task?:JobTask;progress?:{stage?:string};result?:AnalysisResult;error?:{code?:string;message?:string}}
+type Job={analysisId:string;status:string;cache?:string;task?:JobTask;progress?:V4Progress;result?:AnalysisResult;error?:{code?:string;message?:string}}
 type TrashedDataset={datasetId:string;transactionId:string;name:string}
 
 const api='/api/analysis/grounded-v4'
@@ -441,6 +442,7 @@ export default function GroundedV4Page(){
     </section>}
     {job && <section className="detail-card space-y-3" data-testid="demo-result"><p className="eyebrow">STEP 3 · V4 RESULTS</p><h2 className="text-xl font-semibold break-all">Task {job.analysisId}</h2>
       <p role="status">{job.status} {job.progress?.stage ? `· ${job.progress.stage}` : ''} {job.cache ? `· cache ${job.cache}` : ''}</p>
+      <V4JobProgress status={job.status} progress={job.progress} qTraining={job.task?qTrainingOf(job.task,result):undefined}/>
       {job.task && <div className="break-all" data-testid="task-identity">Dataset {short(job.task.datasetSha256)} · {job.task.entryName ?? job.task.entry} → {job.task.targetName ?? job.task.target} · {when(job.task.started)}</div>}
       {job.task&&<div className="dataset-summary-grid" data-testid="runtime-contract"><div><small>Selection</small><strong>{job.task.selectionMode==='auto'?'Automatic':'Manual'}</strong></div><div><small>Selector Profile</small><strong>{job.task.selectionProfile?.replace('_PROFILE','')??'—'}</strong></div><div><small>Analysis Profile</small><strong>{job.task.profile??'FULL_PROFILE'}</strong></div><div><small>Reward</small><strong>{qTrainingOf(job.task,result).rewardLabel??'C5 Frozen'}</strong></div><div><small>Q Policy</small><strong>{qTrainingOf(job.task,result).policyLabel??'—'}</strong></div><div><small>Learning Rate</small><strong>{qTrainingOf(job.task,result).learningRate??'—'}</strong></div></div>}
       {job.error && <p role="alert">{job.error.message??job.error.code}</p>}

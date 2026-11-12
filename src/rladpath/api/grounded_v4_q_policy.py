@@ -255,7 +255,7 @@ class DemoTrainView:
     """Training view: filtered real actions + STOP (as C5's TrainView), plus measurement-only counters (no effect on the
     trainer): state visits, action trials and how every episode ended (detection separated from other failures)."""
 
-    def __init__(self, env, filter_mode=FILTER_C5):
+    def __init__(self, env, filter_mode=FILTER_C5, on_episode=None):
         adapter.install()
         self._env = env
         self._filter = _filter(env, filter_mode)
@@ -265,6 +265,9 @@ class DemoTrainView:
         self.ends = collections.Counter()
         self._open = False
         self._last = None
+        # progress only (job_progress): every trainer starts each episode with exactly one initial_state() call
+        self.episodes_started = 0
+        self._on_episode = on_episode
 
     def __getattr__(self, name):
         return getattr(self._env, name)
@@ -282,6 +285,9 @@ class DemoTrainView:
         self._close_open_episode()
         self._open = True
         self._last = self._env.initial_state()
+        self.episodes_started += 1
+        if self._on_episode is not None:
+            self._on_episode(self.episodes_started)
         return self._last
 
     def sampled_transition(self, state, action_id, rng):
@@ -303,10 +309,11 @@ class DemoTrainView:
         return {k: self.ends.get(k, 0) for k in ('goal', 'detected', 'failure_other', 'horizon', 'dead_end', 'stop')}
 
 
-def train(env, seed, hp, episodes, *, filter_mode=FILTER_C5, checkpoints=()):
+def train(env, seed, hp, episodes, *, filter_mode=FILTER_C5, checkpoints=(), episode_progress=None):
     """The locked trainer (`training.q_trainer.train_q_learning`, split-v1 streams) on the Demo training view. With
-    filter_mode c5 its table is bit-identical to `goal_a_v3.training.train` (C5). Returns (q_table, telemetry)."""
-    view = DemoTrainView(env, filter_mode)
+    filter_mode c5 its table is bit-identical to `goal_a_v3.training.train` (C5). Returns (q_table, telemetry).
+    episode_progress(n), if given, is called as episode n starts (progress display only; no effect on training)."""
+    view = DemoTrainView(env, filter_mode, on_episode=episode_progress)
     snapshots = {}
 
     def observer(episode, table, info):
