@@ -10,7 +10,9 @@ import {TOOLTIP_STYLE,tooltipBox} from './graph-tooltip'
 cytoscape.use(fcose)
 
 /** focus: full graph with the overlay highlighted; path: overlay plus its supporting relations; all: the complete task graph. */
-const VIEWS:[GraphView,string][]=[['focus','Focus on Overlay'],['path','Overlay Only'],['all','Full Graph']]
+// 'Overlay Only' removed from the toolbar at the user's request (2026-11-12, redundant next to Focus on Overlay); the
+// 'path' view itself stays in buildTaskGraphElements.
+const VIEWS:[GraphView,string][]=[['focus','Focus on Overlay'],['all','Full Graph']]
 
 const STYLE:StylesheetJson=[
   {selector:'node',style:{label:'','font-size':11,color:'#e2e8f0','text-valign':'bottom','text-margin-y':6,'text-wrap':'ellipsis','text-max-width':'180px','text-background-color':'#0f172a','text-background-opacity':.9,'text-background-padding':'3px','text-background-shape':'roundrectangle','background-color':'data(color)',width:18,height:18,'border-width':2,'border-color':'#1e293b'}},

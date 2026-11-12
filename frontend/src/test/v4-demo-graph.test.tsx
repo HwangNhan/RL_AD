@@ -108,19 +108,23 @@ it('soft-deletes a completed history row',async()=>{
   expect(fetched.some(u=>u.endsWith(`/history/${ID_A}`))).toBe(true)
 })
 
-it('graph view: focus by default, overlay-only on request, full graph when no overlay is chosen',async()=>{
+// The 'Overlay Only' button was removed at the user's request (2026-11-12): only Focus on Overlay and Full Graph remain.
+it('graph view: focus by default, full graph on request or when no overlay is chosen; no Overlay Only button',async()=>{
   mockFetch()
   renderAt(`/grounded/${ID_A}`)
   await openGraphTab()
   const g=()=>screen.getByTestId('demo-graph')
   expect(g().dataset.view).toBe('focus')
-  fireEvent.click(screen.getByRole('button',{name:'Overlay Only'}))
-  expect(g().dataset.view).toBe('path')
+  expect(screen.queryByRole('button',{name:'Overlay Only'})).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button',{name:'Full Graph'}))
+  expect(g().dataset.view).toBe('all')
+  fireEvent.click(screen.getByRole('button',{name:'Focus on Overlay'}))
+  expect(g().dataset.view).toBe('focus')
   fireEvent.click(screen.getByRole('button',{name:/Enlarge/}))
   expect(screen.getByRole('button',{name:/Normal Size/})).toHaveAttribute('aria-pressed','true')
   fireEvent.change(screen.getByLabelText('Graph Overlay'),{target:{value:'none'}})
   expect(g().dataset.view).toBe('all')
-  expect(screen.getByRole('button',{name:'Overlay Only'})).toBeDisabled()
+  expect(screen.getByRole('button',{name:'Focus on Overlay'})).toBeDisabled()
 })
 
 it('result is split into the eight tabs, Overview first, and each tab shows its own section',async()=>{
