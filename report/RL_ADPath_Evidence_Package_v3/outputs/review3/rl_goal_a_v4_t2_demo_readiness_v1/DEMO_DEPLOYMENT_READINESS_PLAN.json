@@ -1,0 +1,37 @@
+{
+ "plan": "rl_goal_a_v4_t2_demo_readiness_v1",
+ "written": "2026-11-11, AFTER the T2 development result (NO_STAGED_PROMOTION, G5) and AFTER the T2 OOS result (T2_VALIDATION_NOT_PASSED_NO_DEPLOYMENT, V1 and V7); before any T2 run on a Demo",
+ "purpose": "Demo deployment readiness of the frozen T2 only. NOT a fresh confirmatory holdout and NOT scientific confirmation: the three Demos are known data whose C5/K1 results have been seen.",
+ "previous_results_unchanged": {"development": "T2 20/1/0 vs Dijkstra; NO_STAGED_PROMOTION (G5)", "oos_adsynth": "T2 49/0/0 vs Dijkstra", "validation": "T2_VALIDATION_NOT_PASSED_NO_DEPLOYMENT (V1 no fresh holdout, V7 median Q - Myopic = 0)", "note": "no earlier gate is changed or re-interpreted"},
+ "frozen_t2": {"contract": "goal-a-v4-demo-q-policy-exp-t2-staged", "schedule": "staged-c5-50k-k1-150k-v1", "episodes": 200000,
+  "phase_1": "episodes 1-50000: 0.5/sqrt(n)", "phase_2": "episodes 50001-200000: 0.1/sqrt(n)",
+  "no_reset": "Q-table, visit counts, epsilon and RNG continue across the boundary",
+  "reward": "C5 Frozen", "horizon": 8, "profile": "FULL_PROFILE", "inference": "goal-a-v4-demo-q-policy-c5-v1",
+  "sources": "SHA-256 in DEMO_DEPLOYMENT_READINESS_PLAN.sha256 (q_trainer_staged.py, grounded_v4_q_policy.py, grounded_v4_demo_analysis.py, grounded_v4_worker.py, grounded_v4_api.py, the readiness script); no source or policy change after the first Demo run"},
+ "execution": {
+  "script": "logs/scripts/demo_readiness.py (in-process; RLADPATH_DATA_ROOT = the temporary UAT store C:\\Users\\NguyenNhan\\qt2 holding copies of the three uploads; the user's store is not touched)",
+  "path": "exactly grounded_v4_worker.execute (snapshot parse, analyze_demo with manifest_seed 20261104, q_seed 1, the frozen C5 config hyper-parameters, choke verification, graph) except episodes = training_contract(T2).episodes = 200000; Demo Q-policy contract set to the T2 contract in-process",
+  "order": ["Demo1", "Demo2", "Demo2_MultiRoute_VerifiedChoke_v2"],
+  "once": "each Demo exactly once; q_seed 1 is the fixed Demo seed (not chosen); no re-run for a better result; all three are run and reported even if an earlier one fails"
+ },
+ "locked_automatic_tasks": {
+  "Demo1": {"dataset": "ffd4c550433b8bd7a74a5743e697bd068bf0e4c173f2226096f5e78a3643b480", "entry_name": "RLD1.ENTRY@AD.RLADPATH.COM", "c5_reference_job": "a96416c01ae747c598fbff273f0b364f"},
+  "Demo2": {"dataset": "0cd16471577e4219febbd61dd717d97a8fa34048df923a9e06946c124a477232", "entry_name": "RLD2.ENTRY@AD.RLADPATH.COM", "c5_reference_job": "3310e18f0b8e413584fdc5d67907b2cc"},
+  "Demo2_MultiRoute_VerifiedChoke_v2": {"dataset": "89a294957392ea57dac03d868e47c3538de65f81e578f61c63f9aed8c4255198", "entry_name": "RLD2.ENTRY@AD.RLADPATH.COM", "c5_reference_job": "31f94d1b3c564b26ba1020906503968a"},
+  "rule": "the unchanged Automatic selector (task_profiles recommendation) must return exactly the entry and target of the C5 reference job (UAT of rl_goal_a_v4_t2_staged_v1, store qt2)"
+ },
+ "conditions_per_demo": {
+  "D1": "Q(T2) > Dijkstra + 1e-9 (Expected Return, exact evaluation)",
+  "D2": "Q(T2) <= DP + 1e-9",
+  "D3": "no STOP at the initial state when DP > 0 (q_diagnostics root decision point)",
+  "D4": "no crash; unseen-state fallback rate during exact evaluation <= that of the C5 reference job of the same Demo (C5 = current production)",
+  "D5": "Automatic selector returns the locked task",
+  "D6": "graph unchanged: graph contract, provenance complete, modeled actions and MemberOf context counts equal the C5 reference job, MemberOf never an action",
+  "D7": "verified chokes, coverage (eligible, inconclusive) equal the C5 reference job; Dijkstra, Myopic and DP values equal it within 1e-12",
+  "D8": "reward/trainer digests, model digest, datasets, Demo ZIPs and scientific artifacts unchanged (integrity before/after)"
+ },
+ "decision": {
+  "all_three_pass": "T2_DEMO_DEPLOYMENT_READY: T2 becomes the default policy of new Demo jobs under the production contract goal-a-v4-demo-q-policy-t2-staged-v1, labelled 'T2 Staged · development-frozen · no fresh confirmatory holdout'; the 615 stay C5 and are never retrained; separate T2 cache; historical jobs keep their policy; full gates, UAT and integrity",
+  "any_fails": "T2_DEMO_DEPLOYMENT_FAILED: production stays C5; no tuning, no reward/dataset/seed/topology change; report the Demo and metric that failed"
+ }
+}

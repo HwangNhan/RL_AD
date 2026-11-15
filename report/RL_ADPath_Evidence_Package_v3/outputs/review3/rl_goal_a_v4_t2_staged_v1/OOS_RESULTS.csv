@@ -1,0 +1,2 @@
+status,reason,plan_rule
+NOT_RUN,T2 did not pass development (DEVELOPMENT_SELECTION.json decision NO_STAGED_PROMOTION; failed gate G5),oos_descriptive.run_only_if = development decision DEV_PASSED

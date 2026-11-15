@@ -1,0 +1,22 @@
+{
+ "chokes_task_level": 67,
+ "tasks_with_choke": 27,
+ "chokes_unique_edges": 14,
+ "choke_unique_edges_by_type": {
+  "ADD_MEMBER": 2,
+  "GRANT_RIGHT": 1,
+  "KERBEROAST": 10,
+  "SESSION_CREDENTIAL_ACCESS": 1
+ },
+ "choke_proof_methods": {
+  "monotone_fixed_point_closure_any_horizon": 67
+ },
+ "cut_sets_task_level": 18,
+ "tasks_with_cut_set": 18,
+ "cut_sets_unique": 18,
+ "edges_in_cut_sets_unique": 26,
+ "cut_set_proofs": {
+  "FULL_MODEL_UNREACHABLE|monotone_fixed_point_closure_any_horizon": 18
+ },
+ "most_shared_choke_edge_task_count": 20
+}

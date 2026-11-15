@@ -1,0 +1,6 @@
+profile,q_minus_best_signs,q_minus_best_stable,q_minus_dijkstra_signs,q_minus_dijkstra_stable,q_minus_greedy_signs,q_minus_greedy_stable
+ACL_PROFILE,+/-/+,False,+/+/+,True,+/-/+,False
+KERBEROS_PROFILE,0/0/+,False,0/0/+,False,0/0/+,False
+GPO_PROFILE,-/-/+,False,-/-/+,False,-/-/+,False
+MIXED_PROFILE,-/-/-,True,+/+/+,True,-/-/-,True
+FULL_PROFILE,+/+/+,True,+/+/+,True,+/+/+,True

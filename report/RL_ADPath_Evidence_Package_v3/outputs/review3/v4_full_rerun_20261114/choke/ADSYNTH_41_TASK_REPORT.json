@@ -1,0 +1,5313 @@
+{
+ "contract": "goal-a-v4-verified-choke-v1",
+ "tasks": 41,
+ "manifest_seed_for_metrics": 20261104,
+ "full_model_check_counts": {
+  "verified_chokes": {
+   "FULL_MODEL_UNREACHABLE:monotone_fixed_point_closure_any_horizon": 67
+  },
+  "verified_minimal_cut_sets": {
+   "FULL_MODEL_UNREACHABLE:monotone_fixed_point_closure_any_horizon": 18
+  },
+  "remediation_sets": {
+   "FULL_MODEL_UNREACHABLE:monotone_fixed_point_closure_any_horizon": 243,
+   "FULL_MODEL_WITNESS_REPLAYED": 126
+  },
+  "inconclusive_edges": 0,
+  "inconclusive_cut_sets_or_pairs": 0
+ },
+ "chokes_full_model_proven": 67,
+ "chokes_verified_in_certified_slice_only": 0,
+ "state_limit_not_checked": 0,
+ "training": "none (no Q table trained; registered Q remediation sets taken from rows q_seed 101..105)",
+ "status_counts": {
+  "VERIFIED": 41
+ },
+ "single_edge_choke_status_counts": {
+  "FOUND": 27,
+  "NO_SINGLE_EDGE_STRUCTURAL_CHOKE": 14
+ },
+ "coverage_complete_tasks": 41,
+ "candidates_total": 290,
+ "verified_chokes_total": 67,
+ "inconclusive_total": 0,
+ "tasks_without_single_edge_choke": [
+  {
+   "scope": "ADSYNTH_TASK_01",
+   "task_index": 1,
+   "profile": "ACL_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1021",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "SGALARDO00011@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 26,
+   "verifiedMinimalCutSets": 0,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_03",
+   "task_index": 3,
+   "profile": "ACL_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1041",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "AADAMAITIS00031@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 26,
+   "verifiedMinimalCutSets": 0,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_04",
+   "task_index": 4,
+   "profile": "ACL_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1045",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "THEIPLE00035@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 26,
+   "verifiedMinimalCutSets": 0,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_30",
+   "task_index": 30,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "BSALLE00020@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 11,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_31",
+   "task_index": 31,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1031",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "LSTROUTH00021@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_32",
+   "task_index": 32,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1047",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "MVERBASCO00037@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_33",
+   "task_index": 33,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1060",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "RSALAMA00050@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_34",
+   "task_index": 34,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1067",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "BMCCLAMY00057@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_35",
+   "task_index": 35,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1073",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "CPEDRONI00063@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_36",
+   "task_index": 36,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1074",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "GCARRADINE00064@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_37",
+   "task_index": 37,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1075",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "CMANRY00065@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_38",
+   "task_index": 38,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1078",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "LZIEGELBAUER00068@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_39",
+   "task_index": 39,
+   "profile": "MIXED_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1098",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "VCOLN00088@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 10,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  },
+  {
+   "scope": "ADSYNTH_TASK_40",
+   "task_index": 40,
+   "profile": "FULL_PROFILE",
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "entryName": "MHARNEY00016@TESTLAB.LOCALE",
+   "targetName": "DOMAIN ADMINS@TESTLAB.LOCALE",
+   "candidates": 11,
+   "verifiedMinimalCutSets": 1,
+   "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES"
+  }
+ ],
+ "inconclusive_tasks": [],
+ "gates_all_true": {
+  "baseline_dp_equals_registered_row": true,
+  "classification_values_known": true,
+  "finite_numbers": true,
+  "fixed_point_covers_sampled_full_model_states": true,
+  "no_duplicate_edge_identity": true,
+  "no_memberof_as_action": true,
+  "no_state_limit_or_unrun_probe": true,
+  "no_stop_as_edge": true,
+  "reported_results_full_model_proven": true,
+  "verified_chokes_unreachable_after": true,
+  "witness_after_replayed": true
+ },
+ "registered_proposal_consistency_all_true": true,
+ "runtime_seconds_total": 193.2,
+ "peak_working_set_bytes_max": 78848000,
+ "per_task": [
+  {
+   "scope": "ADSYNTH_TASK_00",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 2,
+   "candidates": 3,
+   "verifiedChokes": [
+    "CPREVITE00104@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 39,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 13,
+    "eligible": 3,
+    "excluded": 1,
+    "excludedByReason": {
+     "DISABLED_ENDPOINT": 1
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 11,
+     "FULL_MODEL_WITNESS_REPLAYED": 2
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.268,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 4,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 1,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "runtime_seconds": 2.548,
+   "peak_working_set_bytes": 67883008,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.7984891614687211
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_01",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 26,
+   "verifiedChokes": [],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 355,
+    "eligible": 26,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_WITNESS_REPLAYED": 35
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 32.425,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 26,
+    "verified": 26,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 33.86,
+   "peak_working_set_bytes": 67883008,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.37142337180067875
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.44429829907166085
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.37142337180067875
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6088432781458437
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6088432781458437
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6088432781458437
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6088432781458437
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3726053804932933
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6088432781458437
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_02",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 2,
+   "candidates": 4,
+   "verifiedChokes": [
+    "CPREVITE00104@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 37,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 18,
+    "eligible": 4,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 11,
+     "FULL_MODEL_WITNESS_REPLAYED": 3
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.373,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 4,
+    "verified": 4,
+    "verifiedChokesFullModelProven": 1,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "runtime_seconds": 0.437,
+   "peak_working_set_bytes": 67883008,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9349980191838257
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_03",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 26,
+   "verifiedChokes": [],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 355,
+    "eligible": 26,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_WITNESS_REPLAYED": 35
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 33.355,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 26,
+    "verified": 26,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 34.703,
+   "peak_working_set_bytes": 67883008,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6329994408018056
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.41532990974104445
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.36908114042546813
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6329994408018056
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3727253625933412
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3727253625933412
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3727253625933412
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6329994408018056
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6329994408018056
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_04",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 26,
+   "verifiedChokes": [],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 355,
+    "eligible": 26,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_WITNESS_REPLAYED": 35
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 33.001,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 26,
+    "verified": 26,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 34.478,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5461667792441461
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.33596291199765194
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5461667792441461
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.024403501052118193
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.25875122916191584
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5461667792441461
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5461667792441461
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5461667792441461
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5461667792441461
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_05",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 2,
+   "candidates": 3,
+   "verifiedChokes": [
+    "CPREVITE00104@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 42,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 10,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 11,
+     "FULL_MODEL_WITNESS_REPLAYED": 2
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.249,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 1,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "runtime_seconds": 0.29,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8735127848724601
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_06",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 2,
+   "candidates": 3,
+   "verifiedChokes": [
+    "CPREVITE00104@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 11,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 11,
+     "FULL_MODEL_WITNESS_REPLAYED": 2
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.247,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 1,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "runtime_seconds": 0.299,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8251628587899811
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_07",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 2,
+   "candidates": 3,
+   "verifiedChokes": [
+    "CPREVITE00104@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 11,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 11,
+     "FULL_MODEL_WITNESS_REPLAYED": 2
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.22,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 1,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "runtime_seconds": 0.27,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.815745264080813
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_08",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 2,
+   "candidates": 3,
+   "verifiedChokes": [
+    "CPREVITE00104@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 43,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 9,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 11,
+     "FULL_MODEL_WITNESS_REPLAYED": 2
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.196,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 1,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "runtime_seconds": 0.233,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.9255069460760036
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_09",
+   "profile": "ACL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 2,
+   "candidates": 3,
+   "verifiedChokes": [
+    "CPREVITE00104@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 40,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 12,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 11,
+     "FULL_MODEL_WITNESS_REPLAYED": 2
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.268,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 1,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 2
+   },
+   "runtime_seconds": 0.317,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.8632527994282936
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_10",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "LSTAGEMAN00009@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 40,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 8,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.168,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 3.332,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6897365893600118
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_11",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 4,
+   "verifiedChokes": [
+    "JPETRUS00025@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 8,
+    "eligible": 4,
+    "excluded": 1,
+    "excludedByReason": {
+     "INVALID_ENDPOINT": 1
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12,
+     "FULL_MODEL_WITNESS_REPLAYED": 1
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.132,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 5,
+    "verified": 4,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.27,
+   "peak_working_set_bytes": 67952640,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6773536322355573
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_12",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 7,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "NESTEVEZ00026@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 35,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 24,
+    "eligible": 7,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12,
+     "FULL_MODEL_WITNESS_REPLAYED": 4
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.909,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 7,
+    "verified": 7,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 6.603,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6665168018342545
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_13",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 4,
+   "verifiedChokes": [
+    "JHAGEN00027@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 37,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 12,
+    "eligible": 4,
+    "excluded": 1,
+    "excludedByReason": {
+     "INVALID_ENDPOINT": 1
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12,
+     "FULL_MODEL_WITNESS_REPLAYED": 1
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.276,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 5,
+    "verified": 4,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.388,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5226324949986129
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_14",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 7,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BBELVILLE00034@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 32,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 26,
+    "eligible": 7,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12,
+     "FULL_MODEL_WITNESS_REPLAYED": 4
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.977,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 7,
+    "verified": 7,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 6.736,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6591677925380041
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_15",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "PSKILLPA00040@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 40,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 8,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.21,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.276,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5681923500491693
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_16",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 3,
+   "verifiedChokes": [
+    "KCROFT00046@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.187,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.25,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.685065606521264
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_17",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "LMODE00056@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 40,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 8,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.18,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.234,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6295749255611038
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_18",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 3,
+   "verifiedChokes": [
+    "RBERAUN00059@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.187,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.234,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.6072683369311599
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_19",
+   "profile": "KERBEROS_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 3,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "SBECKWITH00075@TESTLAB.LOCALE -KERBEROAST-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 40,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 8,
+    "eligible": 3,
+    "excluded": 0,
+    "excludedByReason": {},
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.215,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 3,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.272,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.5442784547405298
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_20",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 39,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 9,
+    "eligible": 3,
+    "excluded": 4,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3,
+     "DISABLED_ENDPOINT": 1
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.287,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 7,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 4.202,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2604266550988267
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_21",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 4,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 37,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 12,
+    "eligible": 4,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12,
+     "FULL_MODEL_WITNESS_REPLAYED": 1
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.329,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 7,
+    "verified": 4,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.502,
+   "peak_working_set_bytes": 76386304,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.30634123927974644
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_22",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 9,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 34,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 36,
+    "eligible": 9,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12,
+     "FULL_MODEL_WITNESS_REPLAYED": 6
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 1.617,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 12,
+    "verified": 9,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 8.93,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28829461798323847
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_23",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 4,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 38,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 11,
+    "eligible": 4,
+    "excluded": 4,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3,
+     "INVALID_ENDPOINT": 1
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12,
+     "FULL_MODEL_WITNESS_REPLAYED": 1
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.318,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 8,
+    "verified": 4,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.561,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2994047554292507
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_24",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.177,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 6,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.253,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27227274486690534
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_25",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.197,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 6,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.273,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2842734476925182
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_26",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.198,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 6,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.268,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.26233041983561534
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_27",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.159,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 6,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.206,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.27799145903587363
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_28",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.186,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 6,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.252,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.2822356284345204
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_29",
+   "profile": "GPO_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "FOUND",
+   "dStar": 6,
+   "candidates": 3,
+   "verifiedChokes": [
+    "BLASKO00115@TESTLAB.LOCALE -ADD_MEMBER-> DOMAIN ADMINS@TESTLAB.LOCALE",
+    "S-00004@TESTLAB.LOCALE -SESSION_CREDENTIAL_ACCESS-> BLASKO00115@TESTLAB.LOCALE",
+    "BLASKO00115@TESTLAB.LOCALE -GRANT_RIGHT-> DOMAIN ADMINS@TESTLAB.LOCALE"
+   ],
+   "cutSets": 0,
+   "coverage": {
+    "cacheHits": 41,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 7,
+    "eligible": 3,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 12
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 0.184,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 6,
+    "verified": 3,
+    "verifiedChokesFullModelProven": 3,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 1
+   },
+   "runtime_seconds": 0.246,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": false,
+     "setEffective": true,
+     "setMinimal": false,
+     "setDeltaPGoal": 0.28541596531482233
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_30",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 11,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 6,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 72,
+    "eligible": 11,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 20
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 6.541,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 14,
+    "verified": 11,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 7.359,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6595114899392298
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3899853960208689
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6595114899392298
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.33799813251350574
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6595114899392298
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6595114899392298
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6595114899392298
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6595114899392298
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6595114899392298
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_31",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 62,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.356,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 5.176,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6676773699467509
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3908201509548126
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6676773699467509
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3908201509548126
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6676773699467509
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6676773699467509
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6676773699467509
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6676773699467509
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.3908201509548126
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_32",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 6,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 61,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.384,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 3.737,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.16751916928462585
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.18179806799536047
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.16751916928462585
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.16751916928462585
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6197108499400006
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6197108499400006
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.16751916928462585
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.16751916928462585
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.16751916928462585
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_33",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 62,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.487,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 5
+   },
+   "runtime_seconds": 3.883,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5882746345218253
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.2296489413294821
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5882746345218253
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.22561025222638198
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.22561025222638198
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5882746345218253
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5882746345218253
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5882746345218253
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5882746345218253
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_34",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 62,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.574,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 3.975,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5695250826208818
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.13762313822524685
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5695250826208818
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.12932334929903788
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5695250826208818
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5695250826208818
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5695250826208818
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5695250826208818
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5695250826208818
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_35",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 62,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.445,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 3.807,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5134909847983303
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.14298283347291896
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5134909847983303
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.025037639685723923
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.024698706639753487
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5134909847983303
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5134909847983303
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5134909847983303
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.024698706639753487
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_36",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 6,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 61,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.388,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 3.761,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6706061401617179
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.18242672590107745
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6706061401617179
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6706061401617179
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6706061401617179
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6706061401617179
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6706061401617179
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6706061401617179
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.18242672590107745
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_37",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 62,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.178,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 3.528,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.670829323883246
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.2264671005010429
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.2062092189020983
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.2264671005010429
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.670829323883246
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.670829323883246
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.2264671005010429
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.670829323883246
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.670829323883246
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_38",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 62,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.328,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 3.684,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5217691671573601
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.10100727022081235
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5217691671573601
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.02372248766889562
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5217691671573601
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5217691671573601
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.02396887210340015
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5217691671573601
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.5217691671573601
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_39",
+   "profile": "MIXED_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 10,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 5,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 62,
+    "eligible": 10,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 19
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 3.246,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 13,
+    "verified": 10,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 4
+   },
+   "runtime_seconds": 3.615,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6179446614246358
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.174384957365311
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.16501800456170768
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.174384957365311
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6179446614246358
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6179446614246358
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6179446614246358
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6179446614246358
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.6179446614246358
+    }
+   ]
+  },
+  {
+   "scope": "ADSYNTH_TASK_40",
+   "profile": "FULL_PROFILE",
+   "status": "VERIFIED",
+   "singleEdgeChokeStatus": "NO_SINGLE_EDGE_STRUCTURAL_CHOKE",
+   "dStar": 2,
+   "candidates": 11,
+   "verifiedChokes": [],
+   "cutSets": 1,
+   "coverage": {
+    "cacheHits": 6,
+    "candidateUniverse": "task action registry: every modeled action legal within H = 8 in the registered task environment",
+    "complete": true,
+    "counterfactualsRun": 72,
+    "eligible": 11,
+    "excluded": 3,
+    "excludedByReason": {
+     "CROSS_DOMAIN_ENDPOINT": 3
+    },
+    "fullModelCheckCounts": {
+     "FULL_MODEL_UNREACHABLE": 1,
+     "FULL_MODEL_WITNESS_REPLAYED": 20
+    },
+    "inconclusive": 0,
+    "largerCutSets": "only from effective remediation sets (not exhaustive)",
+    "pairSearch": "EXHAUSTIVE_PAIRS_OF_NON_CHOKE_CANDIDATES",
+    "runtimeSeconds": 6.44,
+    "singleEdgeSearch": "EXHAUSTIVE",
+    "stateLimitNotChecked": 0,
+    "stopExcluded": true,
+    "supportingRelationsExcludedFromCandidates": 653,
+    "totalRegistryActions": 14,
+    "verified": 11,
+    "verifiedChokesFullModelProven": 0,
+    "verifiedInCertifiedSliceOnly": 0,
+    "witnessesConsideredForSupportingRelations": 3
+   },
+   "runtime_seconds": 8.926,
+   "peak_working_set_bytes": 78848000,
+   "gates": {
+    "baseline_dp_equals_registered_row": true,
+    "classification_values_known": true,
+    "finite_numbers": true,
+    "fixed_point_covers_sampled_full_model_states": true,
+    "no_duplicate_edge_identity": true,
+    "no_memberof_as_action": true,
+    "no_state_limit_or_unrun_probe": true,
+    "no_stop_as_edge": true,
+    "reported_results_full_model_proven": true,
+    "verified_chokes_unreachable_after": true,
+    "witness_after_replayed": true
+   },
+   "registered_proposal_consistency": {
+    "dijkstra": true,
+    "dp": true,
+    "topology_greedy": true
+   },
+   "remediationSets": [
+    {
+     "method": "dp",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.19846677322121742
+    },
+    {
+     "method": "dijkstra",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.2501606731809112
+    },
+    {
+     "method": "topology_greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.19846677322121742
+    },
+    {
+     "method": "greedy",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.013918339209566533
+    },
+    {
+     "method": "q_seed_101",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.19846677322121742
+    },
+    {
+     "method": "q_seed_102",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.19846677322121742
+    },
+    {
+     "method": "q_seed_103",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.19846677322121742
+    },
+    {
+     "method": "q_seed_104",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.19846677322121742
+    },
+    {
+     "method": "q_seed_105",
+     "setReachableAfter": true,
+     "setEffective": false,
+     "setMinimal": null,
+     "setDeltaPGoal": 0.19846677322121742
+    }
+   ]
+  }
+ ],
+ "consistency_violations": []
+}

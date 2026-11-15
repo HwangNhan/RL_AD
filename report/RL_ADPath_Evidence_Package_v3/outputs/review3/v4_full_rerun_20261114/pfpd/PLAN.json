@@ -1,0 +1,281 @@
+{
+ "created_utc": "2026-11-08T09:17:11.619982+00:00",
+ "identity": {
+  "config": "configs/grounded_v2_c5_freeze.yaml",
+  "config_sha256": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "dataset": "datasets/ad_final_adsynth_v2.jsonl",
+  "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+  "full_plan_sha256": "9ce534c8468e82eefbfd5b2b324a8348bc4b2b9455a0648506607aa6f572f3ae",
+  "learning_repro_plan_sha256": "a794e0ddbb52ab6bea5f016ad57ca19e14cfff49943f5246a20d830bf5abd2a0",
+  "model_source_digest": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+  "model_version": "a3-capabilities-v4-goal-a-gpo",
+  "registered_model_source_digest": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+  "sources_sha256": {
+   "configs/grounded_v2_c5_freeze.yaml": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+   "scripts/r3_probes/v4_learning_repro.py": "94f4904393b4e00672854142f6a2a68a417151ef0929f51089425248930a7dcd",
+   "scripts/r3_probes/v4_pfpd_sensitivity.py": "eeb4c0278a34295effe164827c615bc80d4122b13fae5785b78faf072e428445",
+   "src/rladpath/env/goal_a_v3/adapter.py": "24927c80e6dff343a191afbf0f4afc5669efd7a62edef6b3812f3ce6475f87e4",
+   "src/rladpath/env/goal_a_v3/model.py": "c6e6c66413880067eb21bb9273b28f7ccc1849fa2595097b790f09957668fba8",
+   "src/rladpath/env/goal_a_v3/training.py": "17aed9715c130fb6c2ee717a48996eb220b63230bb0db9f922f7fc66c12f378b",
+   "src/rladpath/env/goal_a_v4/analysis.py": "b5de2e7cf0ea78eb967dd85d142556189c3eacf9e6ba80489460cee77fd18ec9",
+   "src/rladpath/env/goal_a_v4/research_runner.py": "3157638a985f00f14a7cd82874d075afeb51e5928ee0eb416559c9b26521b43b",
+   "src/rladpath/env/grounded_transition_v2.py": "fedc846807d5a7f3a359518637664a7e91e5c15750a56f14fb43fc4b09d3d59f",
+   "src/rladpath/runtime/event_wrapper.py": "f285c48c1489ee525107bcc6b3bb2453eaaa11dc743a9cac174db826b5b8b4c9",
+   "src/rladpath/runtime/process_tree.py": "a31b08a6ac5d50731b15b3073b2a80d26f21026e64ca7173fa3654b724a03419",
+   "src/rladpath/runtime/supervisor.py": "36b1194db1a503d5b3565a60434fcebf02840c361c945062068ad35599cc24cb",
+   "src/rladpath/training/grounded_telemetry_v2.py": "7be7649b076b855141e3c9318401712eeb5085a5f10142dbfb16967aa85f5f19",
+   "src/rladpath/training/q_trainer_counted.py": "32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd"
+  },
+  "task_plan": "outputs/review3/rl_goal_a_v4_completion_v1/codex_patch/TASK_PLAN_V4.json",
+  "task_plan_sha256": "c6024a4b4a852dab1c13f9786db28aa88a327a3099600f04d7e820b113bf9211"
+ },
+ "label": "pf/pd sensitivity \u2014 supplementary, not part of the 615 registered runs",
+ "question": "Do per-profile comparisons keep their sign when the simulated failure/detection range changes?",
+ "reading_rule": {
+  "compared": [
+   "Q - best traditional baseline (max of Dijkstra, Greedy per run)",
+   "Q - Dijkstra",
+   "Q - Greedy",
+   "DP - Q",
+   "remediation dP(goal) of each method (top-3 edges, exact DP after removal)"
+  ],
+  "declared_before_running": true,
+  "no_tests": "one task per profile and one Q seed: descriptive only, no p-values",
+  "sign_classes": "+ if > 1e-09, 0 if |x| <= 1e-09, - otherwise",
+  "stable": "a profile comparison is reported as sign-stable when its sign class is the same in base, narrow and wide",
+  "unit": "run (one Q seed); per profile the mean over its 3 manifests"
+ },
+ "regime_mechanism": "same per-edge uniform draw; pf and pd scale by HIGH/0.2; ps = 1 - pf - pd; ps >= 1 - 2*HIGH",
+ "regimes": {
+  "base": {
+   "pd": [
+    0.0,
+    0.2
+   ],
+   "pf": [
+    0.0,
+    0.2
+   ],
+   "source": "registered 615 rows (not re-run)"
+  },
+  "narrow": {
+   "pd": [
+    0.0,
+    0.1
+   ],
+   "pf": [
+    0.0,
+    0.1
+   ],
+   "source": "new runs"
+  },
+  "wide": {
+   "pd": [
+    0.0,
+    0.3
+   ],
+   "pf": [
+    0.0,
+    0.3
+   ],
+   "source": "new runs"
+  }
+ },
+ "resources": {
+  "ram_guard_bytes": 3221225472,
+  "timeout_seconds": 1800,
+  "workers": 1
+ },
+ "resume_rule": "a run is skipped only if runs/<regime>/<id>/RUN_DONE.json lists sha256 of every file and they match, with the same plan sha256 and source digests",
+ "runs": [
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1015",
+   "manifest_seed": 20261104,
+   "original_q_sha256": "9baf93bb833e161bb4c42d3612e8cc5b9b29ef8f4476d194ba9c1d48b71be739",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_0_m20261104_q101.json",
+   "original_row_sha256": "3459fa6c177ddee144eadb04fdcabd228e6e7da1fa1316211a54eb78f63d32e4",
+   "profile": "ACL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task0_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 0
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1015",
+   "manifest_seed": 20261105,
+   "original_q_sha256": "937c600fd8156b9af22f74780161963c08da954bff29e5cc899cfdf4f0354e16",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_0_m20261105_q101.json",
+   "original_row_sha256": "42da068dc3fd2fb20ccaafdc94571530b584d8c6b65bef1305376364b8181e8d",
+   "profile": "ACL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task0_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 0
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1015",
+   "manifest_seed": 20261106,
+   "original_q_sha256": "5975e355852c2bed0bad40cb73ca1b304aa245d01c696435e9ca16c66979458e",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_0_m20261106_q101.json",
+   "original_row_sha256": "abcfca9e56b4c8da71a07a8e2f7a42e1539ebf8ad833035425879d5bf3b94c3e",
+   "profile": "ACL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task0_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 0
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1019",
+   "manifest_seed": 20261104,
+   "original_q_sha256": "ab5762b74f0328f80a750b4a3570997064fa61236da2855d198b1c73e5a6cc41",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_10_m20261104_q101.json",
+   "original_row_sha256": "0f0407e586714614d2ef843045a1b18a641687f0cd8b905b6a774214b0513e24",
+   "profile": "KERBEROS_PROFILE",
+   "q_seed": 101,
+   "run_id": "task10_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 10
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1019",
+   "manifest_seed": 20261105,
+   "original_q_sha256": "86b7885dcebf22ac4b53128ccb21f439a96d5f8b0a45f3419847ac28fbd49dd4",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_10_m20261105_q101.json",
+   "original_row_sha256": "cf64d12df8c7e1f3353eae7ed035b1ec0e1c4c6f4a44c59f64f74e3d2450128c",
+   "profile": "KERBEROS_PROFILE",
+   "q_seed": 101,
+   "run_id": "task10_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 10
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1019",
+   "manifest_seed": 20261106,
+   "original_q_sha256": "8658fcd79719ec3b97a1d08bddede33c18676fa12e4248faf0b8badd6751ac1a",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_10_m20261106_q101.json",
+   "original_row_sha256": "904b70086b782fe5cddc5324ee574b7626c0411a3082127a95354e304aea6201",
+   "profile": "KERBEROS_PROFILE",
+   "q_seed": 101,
+   "run_id": "task10_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 10
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1014",
+   "manifest_seed": 20261104,
+   "original_q_sha256": "3d84e102fcac70f834563d3c124be88b4f36ffaa03d7c4e62f5f21f01d1a9c5b",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_20_m20261104_q101.json",
+   "original_row_sha256": "642b1050183dac77baae13f6d32bf0db991746e7b5bab9f4bad3bb20b3897086",
+   "profile": "GPO_PROFILE",
+   "q_seed": 101,
+   "run_id": "task20_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 20
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1014",
+   "manifest_seed": 20261105,
+   "original_q_sha256": "ee11bc63fdba052117c32017f8e0a5b6d8b8a66c753cb12b3e0a029983584383",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_20_m20261105_q101.json",
+   "original_row_sha256": "115d2580ee3729edc74ff7c88de0a5f04f42d1a9f52f9d7dfb5c07578012d14d",
+   "profile": "GPO_PROFILE",
+   "q_seed": 101,
+   "run_id": "task20_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 20
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1014",
+   "manifest_seed": 20261106,
+   "original_q_sha256": "81f3ba22972c607bc9ab8b0a33fa5984b34ceab6a921227ac2aab9dcb3f1c14f",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_20_m20261106_q101.json",
+   "original_row_sha256": "66f0ae03a7b73bb6a73445a4b924cfe6bab9c1a7a546eab1175a0bc263a86749",
+   "profile": "GPO_PROFILE",
+   "q_seed": 101,
+   "run_id": "task20_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 20
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+   "manifest_seed": 20261104,
+   "original_q_sha256": "2bb21b33ab6d787f837b449d348c7020444fcabb9a0a6a6a83953262a282a4a8",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_30_m20261104_q101.json",
+   "original_row_sha256": "d6af1f903925d5ec2256fa3430a47826615b76f3aa97a8ecb7962f5b52bbc03e",
+   "profile": "MIXED_PROFILE",
+   "q_seed": 101,
+   "run_id": "task30_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 30
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+   "manifest_seed": 20261105,
+   "original_q_sha256": "fe0f809fbf82b9affa9d2a6d8779e1433ec51659901c84dc500b7f162984a235",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_30_m20261105_q101.json",
+   "original_row_sha256": "bac84a1fab6affdcaf696beabea82404f51eb4e1a4e10af2a15d56ce3c4107c1",
+   "profile": "MIXED_PROFILE",
+   "q_seed": 101,
+   "run_id": "task30_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 30
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1030",
+   "manifest_seed": 20261106,
+   "original_q_sha256": "e55816fa09b3893ec849e09003404de5dc6908bb67f81c1303f1d73645f23a15",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_30_m20261106_q101.json",
+   "original_row_sha256": "0757c5ae1f6e71f9573e9b643511f43ee023c17ef945d84d6582dbd8578eb20f",
+   "profile": "MIXED_PROFILE",
+   "q_seed": 101,
+   "run_id": "task30_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 30
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+   "manifest_seed": 20261104,
+   "original_q_sha256": "45f5152446383906fc96088bd57a2c9792bc091d227ed7ee185cd2e1afc4d9ea",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_40_m20261104_q101.json",
+   "original_row_sha256": "f70bc055922e7e9f23b067e97d0f70c04582f07163f76d83ae39627d717e5823",
+   "profile": "FULL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task40_m20261104_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 40
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+   "manifest_seed": 20261105,
+   "original_q_sha256": "be27b7be7d39ebbdfa2bab8142f9c7a1833e7a954668f2241ccda1299b6fb65b",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_40_m20261105_q101.json",
+   "original_row_sha256": "ab6c7dbfadb31bbfee498415ddd2308024d718487ee15a0d18ccc3ef3a662d39",
+   "profile": "FULL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task40_m20261105_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 40
+  },
+  {
+   "entry": "S-1-5-21-883232822-274137685-4173207997-1026",
+   "manifest_seed": 20261106,
+   "original_q_sha256": "62d008faf43b0658464c56473aae99835370249cb54899088d712e1260bbbf7d",
+   "original_row": "outputs/review3/rl_goal_a_v4_completion_v1/full_runs_v4/rows/task_40_m20261106_q101.json",
+   "original_row_sha256": "fa654c837fd43b21b27c38a939cf711d9ac437a8c3795ad5cb3544c0d40ac281",
+   "profile": "FULL_PROFILE",
+   "q_seed": 101,
+   "run_id": "task40_m20261106_q101",
+   "target": "S-1-5-21-883232822-274137685-4173207997-512",
+   "task_index": 40
+  }
+ ],
+ "sample_rule": "per profile (ACL, KERBEROS, GPO, MIXED, FULL): smallest task_index of that profile in TASK_PLAN_V4; all 3 registered manifest seeds; the smallest official Q seed. Not chosen by any result. Same 15 identities as the learning-repro check.",
+ "schema": "goal-a-v4-pfpd-sensitivity-plan-v1",
+ "status_statement": "Supplementary sensitivity check planned after the 615 registered results existed; not a pre-registration of the 615; its runs are not added to the 615.",
+ "training": {
+  "episodes": 50000,
+  "horizon": 8,
+  "hyper_parameters": "configs/grounded_v2_c5_freeze.yaml hyper_parameters (unchanged)",
+  "trainer": "q_trainer_counted.train_counted c5_shared"
+ }
+}

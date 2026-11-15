@@ -1,0 +1,20 @@
+{
+ "schema": "goal-a-v4-closure-reproduction-615-plan-v1",
+ "created": "2026-11-10",
+ "condition": "the scientific contract of the 615 runs is unchanged at HEAD (C5 config SHA e499e2b5..., model digest 158786..., task plan c6024a4b..., research path goal_a_v3.training.train -> analysis.analyze_research)",
+ "grid": "41 tasks x 3 manifest seeds (20261104/05/06) x 5 Q seeds (101-105) = 615, read from FULL_PLAN_V4.json and TASK_PLAN_V4.json",
+ "computation": "per run: research_runner.validate_task + analysis.analyze_research with the frozen C5 hyper-parameters and 50,000 episodes, then the same row fields as research_runner (plan_sha256, config_sha256, task_index, diagnostic, dataset_source, a3_used) - identical to v4_learning_repro.research_result",
+ "environment": "clean venv outside the repo (C:/Users/NguyenNhan/qcv, no system site packages, requirements-dev + analysis pins); code imported from the workspace src at HEAD 5ed3f6c; short paths",
+ "workers": "4 shard processes, each its own JSONL; each run in-process; per-run wall time, worker peak RSS recorded",
+ "guards": "per-run timeout 1,800 s and worker RSS 3 GiB (FULL_PLAN resources); a breach stops the shard and is reported",
+ "resume": "a (task, manifest, seed) present with a complete record is never rerun; duplicates and missing ids detected at finalize",
+ "comparison": {
+  "q_sha_match": "exact string equality with the original row's q_sha256",
+  "metrics_within_tolerance": "all 24 metrics (return, value, p_goal, p_detected, p_stop, expected_real_actions x q/dp/dijkstra/greedy) within 1e-9",
+  "row_identical": "canonical JSON (sort_keys) equality of the whole result row",
+  "reported_separately": true
+ },
+ "acceptance": ["615/615 complete", "615/615 Q SHA match", "615/615 row identical (or metrics within 1e-9, stated)", "0 missing", "0 duplicate", "0 Q > DP + 1e-9", "0 scientific artifact changed (integrity after)"],
+ "outputs": "REPRODUCTION_615.csv (one row per run) in this folder; original rows and markers are only read",
+ "checkpoints": "none stored (final Q SHA and the full row only)"
+}

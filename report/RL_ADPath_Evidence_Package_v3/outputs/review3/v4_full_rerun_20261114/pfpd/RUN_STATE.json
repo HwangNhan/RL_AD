@@ -1,0 +1,248 @@
+{
+ "complete": 30,
+ "plan_sha256": "8850b286822685a6cbaafa901c3f717e63daf2f655b03d470c62dd4ea5f1ee53",
+ "runs": {
+  "narrow/task0_m20261104_q101": {
+   "attempt": "attempts\\narrow_task0_m20261104_q101_1794638206368045800",
+   "elapsed_seconds": 25.62648230000923,
+   "ended_utc": "2026-11-14T06:37:12.020030+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task0_m20261105_q101": {
+   "attempt": "attempts\\narrow_task0_m20261105_q101_1794638232024351200",
+   "elapsed_seconds": 24.648898100000224,
+   "ended_utc": "2026-11-14T06:37:36.695990+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task0_m20261106_q101": {
+   "attempt": "attempts\\narrow_task0_m20261106_q101_1794638256699540900",
+   "elapsed_seconds": 21.964965499995742,
+   "ended_utc": "2026-11-14T06:37:58.684164+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task10_m20261104_q101": {
+   "attempt": "attempts\\narrow_task10_m20261104_q101_1794638278687315900",
+   "elapsed_seconds": 20.630944899996393,
+   "ended_utc": "2026-11-14T06:38:19.334038+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task10_m20261105_q101": {
+   "attempt": "attempts\\narrow_task10_m20261105_q101_1794638299340828800",
+   "elapsed_seconds": 18.755646899997373,
+   "ended_utc": "2026-11-14T06:38:38.111459+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task10_m20261106_q101": {
+   "attempt": "attempts\\narrow_task10_m20261106_q101_1794638318115148400",
+   "elapsed_seconds": 19.83106310000585,
+   "ended_utc": "2026-11-14T06:38:57.966337+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task20_m20261104_q101": {
+   "attempt": "attempts\\narrow_task20_m20261104_q101_1794638337969878400",
+   "elapsed_seconds": 21.96828290000849,
+   "ended_utc": "2026-11-14T06:39:19.960950+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task20_m20261105_q101": {
+   "attempt": "attempts\\narrow_task20_m20261105_q101_1794638359964751100",
+   "elapsed_seconds": 19.814105099998415,
+   "ended_utc": "2026-11-14T06:39:39.819607+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task20_m20261106_q101": {
+   "attempt": "attempts\\narrow_task20_m20261106_q101_1794638379822957700",
+   "elapsed_seconds": 18.501451000003726,
+   "ended_utc": "2026-11-14T06:39:58.344266+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task30_m20261104_q101": {
+   "attempt": "attempts\\narrow_task30_m20261104_q101_1794638398347978100",
+   "elapsed_seconds": 34.345078700003796,
+   "ended_utc": "2026-11-14T06:40:32.711091+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task30_m20261105_q101": {
+   "attempt": "attempts\\narrow_task30_m20261105_q101_1794638432715015600",
+   "elapsed_seconds": 34.063085900008446,
+   "ended_utc": "2026-11-14T06:41:06.825463+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task30_m20261106_q101": {
+   "attempt": "attempts\\narrow_task30_m20261106_q101_1794638466828567500",
+   "elapsed_seconds": 32.84934470000735,
+   "ended_utc": "2026-11-14T06:41:39.695404+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task40_m20261104_q101": {
+   "attempt": "attempts\\narrow_task40_m20261104_q101_1794638499698528800",
+   "elapsed_seconds": 30.912472299998626,
+   "ended_utc": "2026-11-14T06:42:10.629160+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task40_m20261105_q101": {
+   "attempt": "attempts\\narrow_task40_m20261105_q101_1794638530632908100",
+   "elapsed_seconds": 36.709127199996146,
+   "ended_utc": "2026-11-14T06:42:47.366696+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "narrow/task40_m20261106_q101": {
+   "attempt": "attempts\\narrow_task40_m20261106_q101_1794638567370552600",
+   "elapsed_seconds": 30.922626300001866,
+   "ended_utc": "2026-11-14T06:43:18.313923+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task0_m20261104_q101": {
+   "attempt": "attempts\\wide_task0_m20261104_q101_1794638598317922700",
+   "elapsed_seconds": 18.004854800004978,
+   "ended_utc": "2026-11-14T06:43:36.343112+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task0_m20261105_q101": {
+   "attempt": "attempts\\wide_task0_m20261105_q101_1794638616346564300",
+   "elapsed_seconds": 23.54283089999808,
+   "ended_utc": "2026-11-14T06:43:59.909895+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task0_m20261106_q101": {
+   "attempt": "attempts\\wide_task0_m20261106_q101_1794638639913217300",
+   "elapsed_seconds": 21.194021800009068,
+   "ended_utc": "2026-11-14T06:44:21.126767+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task10_m20261104_q101": {
+   "attempt": "attempts\\wide_task10_m20261104_q101_1794638661130749400",
+   "elapsed_seconds": 18.78939009999158,
+   "ended_utc": "2026-11-14T06:44:39.946595+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task10_m20261105_q101": {
+   "attempt": "attempts\\wide_task10_m20261105_q101_1794638679950863700",
+   "elapsed_seconds": 12.992550100010703,
+   "ended_utc": "2026-11-14T06:44:52.968984+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task10_m20261106_q101": {
+   "attempt": "attempts\\wide_task10_m20261106_q101_1794638692972201000",
+   "elapsed_seconds": 18.545969699989655,
+   "ended_utc": "2026-11-14T06:45:11.538665+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task20_m20261104_q101": {
+   "attempt": "attempts\\wide_task20_m20261104_q101_1794638711542383400",
+   "elapsed_seconds": 11.40361930000654,
+   "ended_utc": "2026-11-14T06:45:22.967401+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task20_m20261105_q101": {
+   "attempt": "attempts\\wide_task20_m20261105_q101_1794638722971504600",
+   "elapsed_seconds": 32.7287834000017,
+   "ended_utc": "2026-11-14T06:45:55.769735+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task20_m20261106_q101": {
+   "attempt": "attempts\\wide_task20_m20261106_q101_1794638755781313600",
+   "elapsed_seconds": 27.405666199992993,
+   "ended_utc": "2026-11-14T06:46:23.218935+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task30_m20261104_q101": {
+   "attempt": "attempts\\wide_task30_m20261104_q101_1794638783222791100",
+   "elapsed_seconds": 28.567192100003012,
+   "ended_utc": "2026-11-14T06:46:51.806080+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task30_m20261105_q101": {
+   "attempt": "attempts\\wide_task30_m20261105_q101_1794638811809678700",
+   "elapsed_seconds": 26.675780399993528,
+   "ended_utc": "2026-11-14T06:47:18.504409+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task30_m20261106_q101": {
+   "attempt": "attempts\\wide_task30_m20261106_q101_1794638838507943900",
+   "elapsed_seconds": 25.64342239999678,
+   "ended_utc": "2026-11-14T06:47:44.174754+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task40_m20261104_q101": {
+   "attempt": "attempts\\wide_task40_m20261104_q101_1794638864178173900",
+   "elapsed_seconds": 23.810046300000977,
+   "ended_utc": "2026-11-14T06:48:08.009426+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task40_m20261105_q101": {
+   "attempt": "attempts\\wide_task40_m20261105_q101_1794638888013200700",
+   "elapsed_seconds": 31.473457800006145,
+   "ended_utc": "2026-11-14T06:48:39.521024+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  },
+  "wide/task40_m20261106_q101": {
+   "attempt": "attempts\\wide_task40_m20261106_q101_1794638919524831000",
+   "elapsed_seconds": 26.4199929000024,
+   "ended_utc": "2026-11-14T06:49:05.966876+00:00",
+   "exit_code": 0,
+   "status": "complete",
+   "termination_source": "completed"
+  }
+ },
+ "total": 30,
+ "updated_utc": "2026-11-14T06:49:05.999307+00:00"
+}

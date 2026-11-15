@@ -1,0 +1,130 @@
+{
+ "plan": "rl_goal_a_v4_t2_staged_v1",
+ "written": "2026-11-11, before any T2 run (after the red/green tests on synthetic fixtures; no T2 development, OOS or Demo result has been produced)",
+ "scientific_status": "DEVELOPMENT_ONLY_NO_CONFIRMATORY_HOLDOUT",
+ "candidate": {
+  "name": "T2 Staged C5 -> K1",
+  "only_candidate": true,
+  "algorithm": "tabular Q-learning, one Q-table for the whole run",
+  "schedule_name": "staged-c5-50k-k1-150k-v1",
+  "episodes_total": 200000,
+  "phase_boundary": "phase 1 = episodes 1..50000, phase 2 = episodes 50001..200000 (1-based episode number of the episode being trained)",
+  "phase_1": {"alpha_coefficient": 0.5, "alpha_schedule": "visit", "effective_alpha": "0.5 / sqrt(n)"},
+  "phase_2": {"alpha_coefficient": 0.1, "alpha_schedule": "visit", "effective_alpha": "0.1 / sqrt(n)"},
+  "count": "n = lr_counts[(state, action)], the shared counter of the C5 configuration (counter_mode c5_shared): raised by every online and every reverse-replay update before that update's step is computed; also the count-based exploration counter",
+  "pure_function": "rladpath.training.q_trainer_staged.alpha_coefficient_for_episode(completed_episode): 0.5 for 1..50000, 0.1 for 50001..200000, ValueError otherwise",
+  "trainer": "rladpath.training.q_trainer_staged.train_staged via grounded_v4_q_policy.train (experimental contract goal-a-v4-demo-q-policy-exp-t2-staged); the locked trainers are not edited",
+  "kept_across_the_boundary": ["Q-table", "lr_counts", "exploration counts (same object)", "action trials", "RNG objects and streams (split-v1, created once, never re-seeded)", "epsilon (C5 decay, floor 0.4, not reset)", "reverse replay semantics", "telemetry", "state-action coverage", "tie-break and action order"],
+  "no_serialisation_between_phases": true
+ },
+ "fixed_hyper_parameters": {"gamma": 1.0, "epsilon_start": 1.0, "epsilon_min": 0.4, "epsilon_decay": 0.9999389158169231, "exploration": "count_based",
+  "reverse_episode_replay": true, "reverse_replay_passes": 1, "q_init": 0.0, "rng_protocol": "split-v1", "state_representation": "decision-v3",
+  "training_filter": "c5-fast-goal-filter",
+  "inference_contract": "goal-a-v4-demo-q-policy-c5-v1 (training-view action set, untried = 0.0, unseen-state fallback smallest id, ties smallest id, STOP candidate)"},
+ "unchanged": ["reward C5 Frozen", "environment and probabilities", "H = 8", "FULL_PROFILE", "manifest_seed 20261104", "goal condition", "STOP semantics", "failed_actions semantics", "initial state", "Dijkstra", "Myopic Greedy v1", "DP", "exact evaluator"],
+ "checkpoints": [0, 1000, 5000, 10000, 25000, 50000, 75000, 100000, 150000, 200000],
+ "checkpoint_record": "per checkpoint: phase, episode, alpha coefficient, epsilon, effective alpha min/median/max over tried pairs, lr_counts total/median/max, Q SHA, Q return, P(goal), P(detected), expected actions, DP - Q, STOP share of the training episodes so far, initial-state selected action and Q values, visited states, tried pairs, unseen fallback rate, elapsed seconds",
+ "controls": {
+  "file": "CONTROL_EVIDENCE_LOCK.json",
+  "reused_not_rerun": {"C5-50k": "closure K0", "K1-50k": "closure K1", "C5-200k": "closure K2", "K1-200k/K3": "closure K3"},
+  "reuse_justification": "same tasks/seeds/dataset/manifest; reward/trainer digest c448313652aebc2a and model digest 15878668 equal to the closure; K4 reproduced the closure C5 and K1 Q SHA 105/105",
+  "spot_reproduction_before_any_T2_run": [
+   {"control": "C5-50k", "task": "D09", "seed": 2},
+   {"control": "K1-50k", "task": "D09", "seed": 2},
+   {"control": "C5-200k", "task": "D20", "seed": 2},
+   {"control": "K1-200k", "task": "D20", "seed": 2}
+  ],
+  "spot_rule": "each Q SHA must equal the locked one (CONTROL_EVIDENCE_LOCK.json spot_reproduction); otherwise no T2 run is started and the work stops"
+ },
+ "development": {
+  "dataset": {"path": "datasets/ad_final_adsynth_v2.jsonl", "sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7"},
+  "task_lock": {"path": "DEVELOPMENT_TASK_LOCK.csv", "sha256": "3daec01b53118b1179286b83348f33b83628330b7b0ce1987f3c89b53631c79c", "development_ids": "D01-D21 (set=development)", "note": "byte-identical copy of the K4 task lock"},
+  "seeds": [1, 2, 3, 4, 5],
+  "runs": 105,
+  "demo_data_used": false
+ },
+ "execution": {
+  "runner": "scripts/r3_probes/v4_t2_staged_dev.py",
+  "workers": "8 shard processes (machine: 10 physical / 16 logical cores, 31.7 GiB RAM; the user's app keeps running); each writes only logs/runs/dev_shard<k>.jsonl",
+  "resumable": "a run with status complete or timeout is not repeated; a crash is retried once on resume; a second crash fails G14",
+  "locks": "PID + create time + command line per shard; no process is stopped by name or by a generic string filter",
+  "production_guard": "per run: 1,800 s (watchdog records 'timeout' and ends only its own shard process) and peak RSS <= 3 GiB",
+  "runtime_reporting": "train/eval/run wall seconds, peak RSS, number of workers, system CPU percent during the run; then the slowest T2 run is trained again alone (retime, single worker) and both times are reported; parallel times are never presented as single-worker times",
+  "checks_before_every_run": "PREREGISTERED_PLAN.sha256 entries (plan, design, task lock, control lock, locked sources), reward/trainer digests, model digest, dataset SHA"
+ },
+ "metric_definitions": {
+  "q_return": "expected return of the final (200,000-episode) table under the C5 inference contract, exact evaluation (goal_a_v3.exact.evaluate)",
+  "task_level": "mean over the 5 seeds of each task; seed std = population std of the 5 returns",
+  "win_vs_dijkstra": "task mean Q - Dijkstra > 1e-9 (draw: |d| <= 1e-9)",
+  "dp_minus_q": "DP value - task mean Q return",
+  "p_detected": "task mean of the policy's exact P(detected)",
+  "unseen_fallback_rate": "decisions in states without a Q row / decisions during exact evaluation; task mean",
+  "initial_stop": "a fresh greedy policy instance returns STOP at env.initial_state()",
+  "stop_share": "training episodes ended by voluntary STOP / episodes",
+  "references": "K1-50k and C5-50k: K4 DEVELOPMENT_SELECTION summaries (Q SHA = closure); C5-200k and K1-200k: closure DEVELOPMENT_RESULTS.csv K2 / K3; all in CONTROL_EVIDENCE_LOCK.json"
+ },
+ "gates": {
+  "G1": "mean(Q - Dijkstra) > 0",
+  "G2": "median(Q - Dijkstra) > 0",
+  "G3": "wins vs Dijkstra >= 20 of 21 tasks",
+  "G4": "mean(Q - Dijkstra) >= K1-50k",
+  "G5": "median(Q - Dijkstra) >= K1-50k",
+  "G6": "mean(DP - Q) <= K1-50k",
+  "G7": "median(DP - Q) <= K1-50k",
+  "G8": "mean(DP - Q) <= K1-200k/K3 + 1e-9",
+  "G9": "median seed std <= 1.10 x K1-50k",
+  "G10": "median P(detected) <= K1-50k + 0.02",
+  "G11": "median unseen fallback <= K1-50k + 0.05",
+  "G12": "no run with Q > DP + 1e-9",
+  "G13": "no task with DP > 0 where the policy chooses STOP at the initial state for all 5 seeds",
+  "G14": "no missing, duplicate, crashed, timed-out, corrupt or unexpected run",
+  "G15": "every run <= 1,800 s wall time (run = baselines if first on the shard + training + evaluation of the final table and the checkpoints)",
+  "G16": "every run peak RSS (process peak working set) <= 3 GiB",
+  "G17": "Dijkstra, Myopic and DP of every task and run equal the control values within 1e-12",
+  "G18": "the T2 checkpoint at episode 50,000 has the C5-50k (closure K0) Q SHA for all 105 task/seed pairs",
+  "G19": "no reward/trainer, model or dataset integrity change (checked before every run and at finalize)",
+  "tolerances": "comparisons with the references are exact floating-point comparisons except where a tolerance is written",
+  "decision": "all of G1-G19 pass: DEV_PASSED (T2 development-frozen); any failure: NO_STAGED_PROMOTION, with the failed gates reported; no new candidate, schedule, phase boundary or gate"
+ },
+ "tie_break": "not applicable (one candidate)",
+ "stop_rules": [
+  "a locked-file, plan, integrity or dataset mismatch stops every runner",
+  "a spot-reproduction mismatch stops the work before any T2 run",
+  "no gate, metric, task, seed, checkpoint, boundary or candidate is changed after any result is visible",
+  "OOS and Demo results are never used to change T2"
+ ],
+ "oos_descriptive": {
+  "run_only_if": "development decision DEV_PASSED",
+  "tasks": "DEVELOPMENT_TASK_LOCK.csv set=oos_descriptive (49 ADSynth tasks of the closure's OOS check)",
+  "seeds": [1, 2, 3],
+  "policies": "T2 runs (147); C5-50k and K1-50k from the closure OOS evidence of the same tasks and seeds",
+  "report": "Q - Dijkstra, W/D/L, Q - Myopic, DP - Q, P(goal), P(detected), expected actions, STOP share, initial STOP, fallback, seed variance, runtime/RAM, Q > DP",
+  "label": "within-dataset out-of-sample check on the same ADSynth graph; descriptive; NOT confirmatory; not used for tuning",
+  "release_block": "any OOS missing/crash/timeout, RSS > 3 GiB, Q > DP or integrity failure blocks release"
+ },
+ "demo_regression": {
+  "run_only_if": "DEV_PASSED and the OOS check complete without a release block",
+  "data": "Demo1 (Demo1_BloodHound.zip ffd4c550...), Demo2 (Demo2_BloodHound.zip 0cd16471...), Demo2_MultiRoute_VerifiedChoke_v2 (89a29495...); known Demos, not a holdout; task chosen by the unchanged Automatic selector; Demo path analyze_demo (H = 8, q_seed 1) with the T2 contract and 200,000 episodes",
+  "references": "C5 and K1 Demo jobs of rl_goal_a_v4_k1_demo_integration_v1 / rl_goal_a_v4_k4_hybrid_v1 (Demo1 C5 56.49379483016093; Demo2 C5 13.8781, K1 24.3299; VerifiedChoke C5 9.4239, K1 0.0); exact values read from those job results",
+  "gates": {
+   "R1": "Demo1: Q(T2) >= Q(C5) - 1e-9",
+   "R2": "Demo1: Q <= DP + 1e-9; task, verified chokes and graph counts equal the C5 job",
+   "R3": "Demo2: Q(T2) > Dijkstra + 1e-9",
+   "R4": "Demo2: Q(T2) >= Q(K1-50k) - 1e-9",
+   "R5": "Demo2: Q <= DP + 1e-9 and no initial STOP",
+   "R6": "VerifiedChoke: no STOP at the initial state",
+   "R7": "VerifiedChoke: Q > Dijkstra + 1e-9 and Q >= Q(C5) - 1e-9 and Q <= DP + 1e-9",
+   "R8": "VerifiedChoke: verified choke exactly SAFE_SVC -> TIER0_PIVOT, verifier coverage 16/16, MemberOf never an action"
+  },
+  "on_failure": "T2_STAGED_DEVELOPMENT_ACCEPTED_RELEASE_BLOCKED; no other schedule or boundary is tried; the Demo default stays C5"
+ },
+ "production_if_all_pass": {
+  "contract": "goal-a-v4-demo-q-policy-t2-staged-v1",
+  "fields": ["rewardContract C5 Frozen", "algorithm tabular Q-learning", "schedule staged-c5-50k-k1-150k-v1", "phase1Episodes 50000", "phase1Alpha 0.5/sqrt(n)", "phase2Episodes 150000", "phase2Alpha 0.1/sqrt(n)", "totalEpisodes 200000", "validationStatus DEVELOPMENT_ONLY_NO_CONFIRMATORY_HOLDOUT", "plan SHA", "selection SHA", "source digest"],
+  "cache_key": "q policy contract, schedule, phase boundary, total episodes, reward contract, method set, task identity, dataset SHA, H, model/source digest; a C5, K1 or K4 entry is never a T2 hit",
+  "final_status": "T2_STAGED_DEMO_RELEASE_ACCEPTED"
+ },
+ "fallback": "if T2 is not promoted: the Demo default stays C5; K1, K4 and T2 stay experimental; no per-dataset policy choice; DP is never a runtime oracle; no fallback chosen after seeing a return; no reward change; no new candidate",
+ "final_states": ["T2_STAGED_DEMO_RELEASE_ACCEPTED", "T2_STAGED_DEVELOPMENT_ACCEPTED_RELEASE_BLOCKED", "NO_STAGED_PROMOTION"],
+ "locked_files": "PREREGISTERED_PLAN.sha256 (plan, T2_DESIGN.md, DEVELOPMENT_TASK_LOCK.csv, CONTROL_EVIDENCE_LOCK.json, src/rladpath/training/q_trainer_staged.py, src/rladpath/api/grounded_v4_q_policy.py, src/rladpath/training/q_trainer_hybrid.py, scripts/r3_probes/v4_t2_staged_dev.py, scripts/r3_probes/v4_qpolicy_v2_experiment.py, tests/test_goal_a_v4_t2_staged.py)"
+}

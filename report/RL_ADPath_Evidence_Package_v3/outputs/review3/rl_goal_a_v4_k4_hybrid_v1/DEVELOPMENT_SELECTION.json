@@ -1,0 +1,272 @@
+{
+ "plan_sha256": "8a24155a8155e930c9f333f44ba91e6d2626622ef57cfe0ed2c4d76bb7d2863d",
+ "runs_complete": 525,
+ "expected_runs": 525,
+ "missing": [],
+ "duplicates": [],
+ "crashed": [],
+ "unexpected": [],
+ "baseline_mismatches": [],
+ "controls_reproduce_closure_q_sha": {
+  "C5": [
+   105,
+   105
+  ],
+  "K1": [
+   105,
+   105
+  ]
+ },
+ "summaries": {
+  "C5": {
+   "tasks": 21,
+   "runs": 105,
+   "mean_q_minus_dij": 11.282992761414347,
+   "median_q_minus_dij": 11.639171398492998,
+   "tasks_q_ge_dij": 20,
+   "win_draw_loss_vs_dij": [
+    19,
+    1,
+    1
+   ],
+   "mean_q_minus_myopic": 2.824351300628816,
+   "median_q_minus_myopic": 0.6818060894849083,
+   "win_draw_loss_vs_myopic": [
+    14,
+    2,
+    5
+   ],
+   "mean_dp_minus_q": 1.5232319576508193,
+   "median_dp_minus_q": 0.42849818677942153,
+   "median_seed_std": 0.3193600052835403,
+   "median_p_goal": 0.7761922902941458,
+   "median_p_detected": 0.16541618136236205,
+   "median_expected_actions": 2.705818906338494,
+   "median_fallback_rate": 0.14600978853079694,
+   "median_stop_share": 0.542232,
+   "initial_stop_runs": 0,
+   "initial_stop_rate": 0.0,
+   "initial_stop_with_positive_dp_runs": 0,
+   "median_train_seconds": 23.86,
+   "max_train_seconds": 80.75,
+   "max_peak_rss": 115294208,
+   "q_above_dp_runs": 0
+  },
+  "K1": {
+   "tasks": 21,
+   "runs": 105,
+   "mean_q_minus_dij": 12.115486039276254,
+   "median_q_minus_dij": 13.292272956723188,
+   "tasks_q_ge_dij": 21,
+   "win_draw_loss_vs_dij": [
+    20,
+    1,
+    0
+   ],
+   "mean_q_minus_myopic": 3.656844578490723,
+   "median_q_minus_myopic": 1.2098176670568535,
+   "win_draw_loss_vs_myopic": [
+    15,
+    2,
+    4
+   ],
+   "mean_dp_minus_q": 0.6907386797889126,
+   "median_dp_minus_q": 0.18713698209342056,
+   "median_seed_std": 0.07602293451458973,
+   "median_p_goal": 0.7949161184973945,
+   "median_p_detected": 0.15583776812941674,
+   "median_expected_actions": 2.637812693952925,
+   "median_fallback_rate": 0.02735632183908046,
+   "median_stop_share": 0.480528,
+   "initial_stop_runs": 0,
+   "initial_stop_rate": 0.0,
+   "initial_stop_with_positive_dp_runs": 0,
+   "median_train_seconds": 23.29,
+   "max_train_seconds": 100.75,
+   "max_peak_rss": 115048448,
+   "q_above_dp_runs": 0
+  },
+  "K4-A": {
+   "tasks": 21,
+   "runs": 105,
+   "mean_q_minus_dij": 12.061505565377884,
+   "median_q_minus_dij": 12.222056955119548,
+   "tasks_q_ge_dij": 21,
+   "win_draw_loss_vs_dij": [
+    20,
+    1,
+    0
+   ],
+   "mean_q_minus_myopic": 3.6028641045923533,
+   "median_q_minus_myopic": 1.134150384948157,
+   "win_draw_loss_vs_myopic": [
+    17,
+    2,
+    2
+   ],
+   "mean_dp_minus_q": 0.744719153687282,
+   "median_dp_minus_q": 0.23977251142268585,
+   "median_seed_std": 0.21102241744640934,
+   "median_p_goal": 0.8020835277113337,
+   "median_p_detected": 0.16172786173988402,
+   "median_expected_actions": 2.637812693952925,
+   "median_fallback_rate": 0.14222222222222222,
+   "median_stop_share": 0.481704,
+   "initial_stop_runs": 0,
+   "initial_stop_rate": 0.0,
+   "initial_stop_with_positive_dp_runs": 0,
+   "median_train_seconds": 23.27,
+   "max_train_seconds": 63.34,
+   "max_peak_rss": 115621888,
+   "q_above_dp_runs": 0
+  },
+  "K4-B": {
+   "tasks": 21,
+   "runs": 105,
+   "mean_q_minus_dij": 11.887912770669578,
+   "median_q_minus_dij": 12.0415540298714,
+   "tasks_q_ge_dij": 21,
+   "win_draw_loss_vs_dij": [
+    20,
+    1,
+    0
+   ],
+   "mean_q_minus_myopic": 3.429271309884048,
+   "median_q_minus_myopic": 1.151827071618385,
+   "win_draw_loss_vs_myopic": [
+    16,
+    2,
+    3
+   ],
+   "mean_dp_minus_q": 0.9183119483955873,
+   "median_dp_minus_q": 0.23944994413715648,
+   "median_seed_std": 0.23587997510253017,
+   "median_p_goal": 0.8039875222431992,
+   "median_p_detected": 0.1587213809259128,
+   "median_expected_actions": 2.637812693952925,
+   "median_fallback_rate": 0.1636561533704391,
+   "median_stop_share": 0.49108,
+   "initial_stop_runs": 0,
+   "initial_stop_rate": 0.0,
+   "initial_stop_with_positive_dp_runs": 0,
+   "median_train_seconds": 23.65,
+   "max_train_seconds": 42.07,
+   "max_peak_rss": 115793920,
+   "q_above_dp_runs": 0
+  },
+  "K4-C": {
+   "tasks": 21,
+   "runs": 105,
+   "mean_q_minus_dij": 11.726741863603445,
+   "median_q_minus_dij": 12.99441750969094,
+   "tasks_q_ge_dij": 21,
+   "win_draw_loss_vs_dij": [
+    20,
+    1,
+    0
+   ],
+   "mean_q_minus_myopic": 3.2681004028179137,
+   "median_q_minus_myopic": 1.151827071618385,
+   "win_draw_loss_vs_myopic": [
+    15,
+    2,
+    4
+   ],
+   "mean_dp_minus_q": 1.0794828554617215,
+   "median_dp_minus_q": 0.3875831100736633,
+   "median_seed_std": 0.3309718682863209,
+   "median_p_goal": 0.7935734313117524,
+   "median_p_detected": 0.15860873751070007,
+   "median_expected_actions": 2.637812693952925,
+   "median_fallback_rate": 0.14222222222222222,
+   "median_stop_share": 0.501096,
+   "initial_stop_runs": 0,
+   "initial_stop_rate": 0.0,
+   "initial_stop_with_positive_dp_runs": 0,
+   "median_train_seconds": 22.91,
+   "max_train_seconds": 41.47,
+   "max_peak_rss": 116477952,
+   "q_above_dp_runs": 0
+  }
+ },
+ "gates": {
+  "K4-A": {
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": false,
+   "G5": false,
+   "G6": false,
+   "G7": true,
+   "G8": false,
+   "G9": true,
+   "G10": true,
+   "G11": true,
+   "G12": true,
+   "G13": true,
+   "G14": true
+  },
+  "K4-B": {
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": false,
+   "G5": false,
+   "G6": false,
+   "G7": true,
+   "G8": false,
+   "G9": true,
+   "G10": true,
+   "G11": true,
+   "G12": true,
+   "G13": true,
+   "G14": true
+  },
+  "K4-C": {
+   "G1": false,
+   "G2": false,
+   "G3": true,
+   "G4": false,
+   "G5": false,
+   "G6": false,
+   "G7": true,
+   "G8": false,
+   "G9": true,
+   "G10": true,
+   "G11": true,
+   "G12": true,
+   "G13": true,
+   "G14": true
+  }
+ },
+ "failed_gates": {
+  "K4-A": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G8"
+  ],
+  "K4-B": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G8"
+  ],
+  "K4-C": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G8"
+  ]
+ },
+ "eligible": [],
+ "frozen": null,
+ "frozen_n0": null,
+ "decision": "NO_HYBRID_PROMOTION"
+}

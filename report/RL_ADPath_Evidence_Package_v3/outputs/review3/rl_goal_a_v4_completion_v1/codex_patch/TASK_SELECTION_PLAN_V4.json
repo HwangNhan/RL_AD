@@ -1,0 +1,9 @@
+{
+  "schema": "goal-a-v4-selection-plan-v1",
+  "selection_rule": "For each assigned role, sort enabled same-domain non-goal candidate entries by SID; accept only when bounded topology search under the registered profile returns a full-model replayable witness with required action types and resource limits; take the first 10 per research profile and first one remaining for full profile.",
+  "counts": {"ACL_PROFILE": 10, "KERBEROS_PROFILE": 10, "GPO_PROFILE": 10, "MIXED_PROFILE": 10, "FULL_PROFILE": 1},
+  "research_horizon": 8,
+  "manifest_seeds": [20261104, 20261105, 20261106],
+  "uses_training_results": false,
+  "a3_used": false
+}

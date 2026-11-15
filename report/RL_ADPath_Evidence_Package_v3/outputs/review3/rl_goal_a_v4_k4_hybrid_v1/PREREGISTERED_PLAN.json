@@ -1,0 +1,113 @@
+{
+ "plan": "rl_goal_a_v4_k4_hybrid_v1",
+ "written": "2026-11-11, before any K4 run",
+ "scientific_status": "DEVELOPMENT_ONLY_NO_CONFIRMATORY_HOLDOUT",
+ "formula": {
+  "count": "n = lr_counts[(state, action)], the locked trainer's shared counter (counter_mode c5_shared): raised by every online and reverse-replay Q update, before that update's step size is computed; n starts at 1",
+  "coefficient": "coefficient(n, N0) = 0.1 + 0.4 / (1 + n / N0)",
+  "alpha": "alpha_n = coefficient(n, N0) / sqrt(n)",
+  "schedule_name": "hybrid-c5-k1-v1",
+  "pure_function": "rladpath.training.q_trainer_hybrid.hybrid_alpha(visit_count, transition_n0); rejects n < 1 and N0 <= 0"
+ },
+ "policies": {
+  "C5": {"role": "control", "trainer": "locked rladpath.training.q_trainer via grounded_v4_q_policy.train", "alpha_schedule": "visit", "alpha": 0.5},
+  "K1": {"role": "control", "trainer": "locked rladpath.training.q_trainer via grounded_v4_q_policy.train", "alpha_schedule": "visit", "alpha": 0.1},
+  "K4-A": {"role": "candidate", "trainer": "rladpath.training.q_trainer_hybrid", "alpha_schedule": "hybrid-c5-k1-v1", "transition_n0": 100},
+  "K4-B": {"role": "candidate", "trainer": "rladpath.training.q_trainer_hybrid", "alpha_schedule": "hybrid-c5-k1-v1", "transition_n0": 500},
+  "K4-C": {"role": "candidate", "trainer": "rladpath.training.q_trainer_hybrid", "alpha_schedule": "hybrid-c5-k1-v1", "transition_n0": 2000}
+ },
+ "no_added_candidates": "No N0, schedule or candidate is added, removed or changed after any result is visible.",
+ "fixed_hyper_parameters": {"gamma": 1.0, "episodes": 50000, "epsilon_start": 1.0, "epsilon_min": 0.4, "epsilon_decay": 0.9999389158169231,
+  "exploration": "count_based", "reverse_episode_replay": true, "reverse_replay_passes": 1, "q_init": 0.0, "rng_protocol": "split-v1",
+  "state_representation": "decision-v3", "training_filter": "c5-fast-goal-filter", "inference_contract": "goal-a-v4-demo-q-policy-c5-v1 (action set, untried = 0.0, unseen-state fallback smallest id, ties smallest id, STOP candidate)"},
+ "unchanged": ["reward C5 Frozen", "environment and probabilities", "H = 8", "FULL_PROFILE", "manifest_seed 20261104", "goal condition", "STOP semantics", "initial state", "Dijkstra", "Myopic Greedy v1", "DP"],
+ "preconditions_before_any_run": [
+  "plan SHA-256 recorded in PREREGISTERED_PLAN.sha256",
+  "tests/test_goal_a_v4_k4_hybrid.py green, including: hybrid trainer with schedule visit is bit-identical (Q SHA) to the locked trainer for C5 and K1 and consumes the same RNG draws",
+  "runner checks the plan SHA and the reward/model integrity digests at start and before every run; it stops on a mismatch"
+ ],
+ "development": {
+  "dataset": {"path": "datasets/ad_final_adsynth_v2.jsonl", "sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7"},
+  "task_lock": {"path": "DEVELOPMENT_TASK_LOCK.csv", "sha256": "3daec01b53118b1179286b83348f33b83628330b7b0ce1987f3c89b53631c79c", "development_ids": "D01-D21 (set=development)",
+   "source": "outputs/review3/rl_goal_a_v4_qpolicy_v2_experiment/DEVELOPMENT_SET.csv sha256 767ee881fa7bb34ba9eec98d055861f51356a11ed9d75f5917cf83ee331e1a3d"},
+  "seeds": [1, 2, 3, 4, 5],
+  "runs": 525,
+  "execution": "6 shard processes in parallel, each writing only logs/runs/dev_shard<k>.jsonl; resumable; PID lock per shard; a run whose process peak working set exceeds 1 GiB is recorded and counts against G11; no other heavy workload is started by this work during the runs",
+  "demo_data_used": false
+ },
+ "metric_definitions": {
+  "q_return": "expected return of the trained table under the C5 inference contract, exact evaluation (goal_a_v3.exact.evaluate)",
+  "task_level": "mean over the 5 seeds of each task; seed std = population std of the 5 returns",
+  "q_minus_dijkstra": "task mean Q return - Dijkstra return; win/draw/loss with tolerance 1e-9; Q >= Dijkstra means q_minus_dijkstra >= -1e-9",
+  "dp_minus_q": "DP value - task mean Q return",
+  "p_detected": "task mean of the policy's exact P(detected)",
+  "unseen_fallback_rate": "decisions in states without a Q row / decisions, counted by the policy during exact evaluation; task mean",
+  "initial_stop": "the greedy policy (fresh instance) returns STOP at env.initial_state(); initial STOP rate = share of the 105 runs with initial STOP",
+  "stop_share": "training episodes ended by voluntary STOP / episodes",
+  "runtime": "training wall-clock seconds of the run; peak RSS = process peak working set after the run",
+  "baselines": "Dijkstra, Myopic Greedy v1 and DP per task, built as in the closure (v4_qpolicy_v2_experiment.baselines)"
+ },
+ "gates": {
+  "G1": "mean(Q - Dijkstra) >= K1",
+  "G2": "median(Q - Dijkstra) >= K1",
+  "G3": "number of tasks with Q >= Dijkstra >= K1's number",
+  "G4": "mean(DP - Q) <= K1",
+  "G5": "median(DP - Q) <= K1",
+  "G6": "median over tasks of seed std <= 1.10 x K1's",
+  "G7": "median over tasks of P(detected) <= K1's + 0.02",
+  "G8": "median over tasks of unseen fallback rate <= K1's + 0.05",
+  "G9": "initial STOP rate <= K1's",
+  "G10": "no run with Q > DP + 1e-9",
+  "G11": "every run: training <= 600 s and peak RSS <= 1 GiB",
+  "G12": "no run (task, seed) of the candidate in which the policy chooses STOP at the initial state while the task's DP value > 0 (run level: stricter than the task mean)",
+  "G13": "Dijkstra, Myopic and DP values of every task equal the closure's DEVELOPMENT_RESULTS.csv within 1e-12 (and identical across policies)",
+  "G14": "no missing, duplicate, crashed or inconclusive run (for the candidate and both controls)"
+ },
+ "selection": {
+  "eligible": "candidates passing all of G1-G14",
+  "choose": "lowest mean(DP - Q)",
+  "tie_break": ["lower median seed std", "lower median training seconds", "smaller N0"],
+  "tie_tolerance": 1e-12,
+  "none_eligible": "NO_HYBRID_PROMOTION; the Demo default returns to C5; K1 and K4 remain experimental; reasons per gate are reported"
+ },
+ "controls_reproduction_check": "C5 and K1 runs are compared with the closure's K0 and K1 runs (same task, seed): Q SHA equality is reported (descriptive; any mismatch is investigated before selection)",
+ "stop_rules": [
+  "a plan SHA or integrity mismatch stops every runner",
+  "a crashed run is retried once on resume; a second crash of the same run is recorded and fails G14",
+  "no gate, metric, task, seed or candidate is changed after any result is visible",
+  "OOS and Demo results are never used to choose or tune"
+ ],
+ "oos_descriptive": {
+  "run_only_if": "exactly one K4 frozen",
+  "tasks": "DEVELOPMENT_TASK_LOCK.csv set=oos_descriptive (49 tasks of the closure's OOS check)",
+  "seeds": [1, 2, 3],
+  "policies": ["C5", "K1", "K4 frozen"],
+  "label": "within-dataset out-of-sample check on the same ADSynth graph; descriptive; NOT confirmatory; not used to change the candidate"
+ },
+ "demo_regression": {
+  "run_only_if": "exactly one K4 frozen (after development)",
+  "data": "Demo1 (RLD1.ENTRY), Demo2 (RLD2.ENTRY), Demo2_MultiRoute_VerifiedChoke_v2 (RLD2.ENTRY; ZIP sha 89a29495...8198); task chosen by the unchanged Automatic selector; Demo path analyze_demo (H = 8, q_seed 1, 50,000 episodes)",
+  "references": {
+   "Demo1_C5_q": {"value": 56.49379483016093, "job": "171259763aa344d8b234a8f8bd6cb7eb"},
+   "Demo2_K1_q": {"value": 24.3299, "job": "05dd177b71904be89a60558f73bf46ac (k1_demo_integration_v1 UAT)", "exact": "read from that job's result"},
+   "VC_C5_q": {"value": 9.4239, "job": "50f05619d0de414c850798657f2a0420", "exact": "read from that job's result"}
+  },
+  "gates": {
+   "R1": "Demo1: K4 Q >= C5 Q - 1e-9",
+   "R2": "Demo2: K4 Q >= K1 Q - 1e-9",
+   "R3": "VerifiedChoke: policy does not choose STOP at the initial state",
+   "R4": "VerifiedChoke: Q > 0",
+   "R5": "VerifiedChoke: Q >= C5 Q - 1e-9",
+   "R6": "every Demo: Q <= DP + 1e-9",
+   "R7": "VerifiedChoke: verified choke still exactly RLD2.SAFE_SVC -> RLD2.TIER0_PIVOT",
+   "R8": "VerifiedChoke: verifier coverage 16/16 eligible, 0 inconclusive"
+  },
+  "on_failure": "K4_DEVELOPMENT_ACCEPTED_BUT_RELEASE_BLOCKED; no other K4 tried; no tuning; the Demo default returns to C5"
+ },
+ "production_if_all_pass": {
+  "contract": "goal-a-v4-demo-q-policy-k4-hybrid-v1",
+  "fields": ["rewardContract C5 Frozen", "schedule hybrid-c5-k1-v1", "transitionN0 = frozen value", "episodes 50000", "validationStatus DEVELOPMENT_ONLY_NO_CONFIRMATORY_HOLDOUT", "source plan SHA", "selection report SHA", "formula verbatim"],
+  "final_status": "K4_HYBRID_DEMO_RELEASE_ACCEPTED"
+ },
+ "final_states": ["K4_HYBRID_DEMO_RELEASE_ACCEPTED", "K4_DEVELOPMENT_ACCEPTED_BUT_RELEASE_BLOCKED", "NO_HYBRID_PROMOTION"]
+}

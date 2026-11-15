@@ -1,0 +1,9 @@
+{
+ "R_DETECTED": -101.0,
+ "R_GOAL_STEP": 99.0,
+ "R_STEP": -1.0,
+ "detection": -100.0,
+ "goal": 100.0,
+ "regime": "det100",
+ "step": -1.0
+}

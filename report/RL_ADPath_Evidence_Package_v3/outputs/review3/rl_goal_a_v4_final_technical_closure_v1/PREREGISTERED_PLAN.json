@@ -1,0 +1,68 @@
+{
+ "schema": "goal-a-v4-final-technical-closure-preregistration-v1",
+ "created": "2026-11-10",
+ "written_before": "any candidate run, any holdout, any reproduction run of this closure",
+ "immutable_after_first_run": true,
+ "invariants": {
+  "reward": "C5 frozen (configs/grounded_v2_c5_freeze.yaml, reward_profile_rigaki_goel_v1); no coefficient changed",
+  "probabilities": "per-edge success/failure/detection of the task manifest; unchanged",
+  "horizon": 8,
+  "environment": "GroundedEnv V3 adapter, unchanged transition semantics, goal condition and action mask",
+  "trainer_source": "src/rladpath/training/q_trainer.py byte-locked; candidates only pass different arguments",
+  "baselines": {
+   "dijkstra": "fixed fewest-step plan (goal_a_v3.baselines.shortest_path); stops at the first failure; cost unchanged; not adaptive",
+   "myopic_greedy": "MyopicGreedyV1: highest expected immediate reward, one step, no future value, no topology lookahead, no Q, no DP, no reachability oracle",
+   "dp": "exact optimum within the evaluated model/slice (exact.solve); upper bound, not a baseline Q must beat"
+  },
+  "q_policy_contract": "goal-a-v4-demo-q-policy-c5-v1 for every candidate (training view, row default 0, smallest-id ties and fallback); Q never reads DP and never falls back to a baseline",
+  "evaluation": "exact.evaluate (all outcome branches), same env for all four methods"
+ },
+ "hypotheses": {
+  "primary": "Q-learning has a higher task-level Expected Return than Dijkstra on a fresh confirmatory holdout",
+  "secondary": "Q-learning has a higher task-level Expected Return than Myopic Greedy",
+  "metric_locked": "expected return under exact evaluation; the metric is not changed after results are seen"
+ },
+ "statistical_unit": "task (Q averaged over seeds within a task); seeds are never treated as independent samples",
+ "promotion_gate_Q_POLICY_PROMOTION_ACCEPTED": {
+  "all_required": [
+   "1 fresh holdout with >= 20 valid tasks",
+   "2 unit = task",
+   "3 seeds not independent samples",
+   "4 mean(Q - Dijkstra) > 0",
+   "5 median(Q - Dijkstra) > 0",
+   "6 share of tasks with Q >= Dijkstra >= 0.60",
+   "7 paired bootstrap (10,000 resamples of tasks, seed 20261110) 95% percentile CI lower bound of mean(Q - Dijkstra) > 0",
+   "8 one-sided exact Wilcoxon signed-rank test on task-level Q - Dijkstra, p < 0.05 (zero differences dropped, |d| <= 1e-9 counts as zero)",
+   "9 Holm over the primary claims if more than one primary claim is tested (here: one primary claim, Holm is the identity)",
+   "10 median(Q - Myopic) > 0",
+   "11 Q <= DP + 1e-9 for 100% of runs",
+   "12 no NaN/Inf or out-of-range probability",
+   "13 no cache contract error (holdout runs bypass the Demo cache)",
+   "14 fallback counts reported for every run",
+   "15 secondary metrics (P(goal), P(detected), expected actions) reported; any degradation published",
+   "16 runtime and RSS within the production guard (1,800 s, 3 GiB tree)",
+   "17 reproducible from locked source/config (Q SHA recorded per run)"
+  ]
+ },
+ "fresh_holdout_assessment": {
+  "decision": "NO_FRESH_HOLDOUT",
+  "data_already_seen": [
+   "ADSynth V2 41 registered tasks (615 runs, results published)",
+   "ADSynth V2 development tasks D01-D21 (rl_goal_a_v4_qpolicy_v2_experiment, results read)",
+   "Demo1_BloodHound.zip ffd4c550... (results read; holdout consumed 2026-11-10)",
+   "Demo2_BloodHound.zip 0cd16471... (results read; holdout consumed 2026-11-10)",
+   "Demo2_MultiRoute_VerifiedChoke_v2_BloodHound.zip 89a29495... (job 50f05619 results read)",
+   "20261026211029_BloodHound_AUGMENTED_DEMO_v1.zip 031a1697... (augmented demo fixture; recommended task results read in UAT)",
+   "earlier lab SharpHound ZIPs in Downloads (uploaded and analysed in earlier stages; the lab ZIP has 0 reachable paths)"
+  ],
+  "unused_candidates_considered": "49 ADSynth V2 pairs that pass the resource gate and were in neither the 41 nor D01-D21",
+  "why_not_fresh": "they share the single ADSynth V2 graph (same objects, edges and probability generator) with the development and the 615 tasks, so they are not an independent sample; 42 of 49 have a single representative route; ADSynth is a synthetic fixture, not a real AD collection",
+  "use": "descriptive within-dataset out-of-sample check of the frozen candidate vs C5 only (OOS_CHECK in DEVELOPMENT_PLAN.json); never called confirmatory",
+  "status_consequence": "a promotion claim is impossible in this closure; the best attainable states are DEVELOPMENT_ONLY_NO_CONFIRMATORY_HOLDOUT (a candidate passes the development gate) or Q_POLICY_CORRECT_NO_PROMOTION (none does)",
+  "required_from_user": "see FRESH_HOLDOUT_REQUIRED.md"
+ },
+ "production_rule": "without a confirmatory promotion the Demo and the 615 contract keep C5 (goal-a-v4-demo-q-policy-c5-v1, 50,000 episodes); a development-frozen candidate is recorded, not deployed",
+ "development_plan_file": "DEVELOPMENT_PLAN.json",
+ "holdout_plan_file": "HOLDOUT_PLAN.json",
+ "reproduction_plan_file": "REPRODUCTION_PLAN.json"
+}

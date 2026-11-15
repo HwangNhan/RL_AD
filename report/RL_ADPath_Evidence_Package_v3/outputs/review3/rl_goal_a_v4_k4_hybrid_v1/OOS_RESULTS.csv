@@ -1,0 +1,2 @@
+status,reason,plan_rule
+NOT_RUN,no K4 frozen (DEVELOPMENT_SELECTION.json decision NO_HYBRID_PROMOTION),oos_descriptive.run_only_if = exactly one K4 frozen

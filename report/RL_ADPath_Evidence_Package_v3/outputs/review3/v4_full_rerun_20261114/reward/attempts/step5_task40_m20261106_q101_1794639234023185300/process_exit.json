@@ -1,0 +1,79 @@
+{
+  "command": [
+    "C:\\Users\\NguyenNhan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\reward\\v4_reward_sensitivity_rerun.py",
+    "_job",
+    "step5",
+    "task40_m20261106_q101"
+  ],
+  "elapsed_seconds": 24.747031999999308,
+  "ended_at_utc": "2026-11-14T06:54:18.774718+00:00",
+  "exit_code": 0,
+  "guard_action": null,
+  "last_heartbeat": {
+    "available_bytes": 17652736000,
+    "complete": true,
+    "elapsed_seconds": 20.796607799988124,
+    "job_pids": [
+      14872,
+      10804
+    ],
+    "peak_sum_bytes": 58580992,
+    "peak_tree_bytes": 58580992,
+    "phase": null,
+    "processes_gone": 0,
+    "processes_measured": 2,
+    "processes_unmeasured": 0,
+    "rss_sum_bytes": 58130432,
+    "spawned_pid": 14872,
+    "time": "2026-11-14T06:54:14.836827+00:00"
+  },
+  "leftover_stop": {
+    "exited_after_terminate": [],
+    "killed": [],
+    "requested": [],
+    "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+    "incomplete_samples": 0,
+    "samples": 94
+  },
+  "peak_rss_bytes": 61235200,
+  "phase_last": null,
+  "pid": 14872,
+  "process_created": 1794639234.02923,
+  "process_identity": {
+    "executing_pid_from_event": 14872,
+    "members_seen": [
+      {
+        "create_time": 1794639234.02923,
+        "name": "python.exe",
+        "pid": 14872,
+        "ppid": 27640
+      },
+      {
+        "create_time": 1794639234.0364747,
+        "name": "conhost.exe",
+        "pid": 10804,
+        "ppid": 14872
+      }
+    ],
+    "spawned_pid": 14872
+  },
+  "started_at_utc": "2026-11-14T06:53:54.027690+00:00",
+  "stderr": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\reward\\attempts\\step5_task40_m20261106_q101_1794639234023185300\\stderr.log",
+  "stdout": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\reward\\attempts\\step5_task40_m20261106_q101_1794639234023185300\\stdout.log",
+  "terminal_event": {
+    "code": 0,
+    "create_time": 1794639234.02923,
+    "event": "completed",
+    "pid": 14872,
+    "ppid": 27640,
+    "token": "c1ad2367dd86012d8eb24e61242fef43"
+  },
+  "terminal_event_rejected": null,
+  "termination_basis": "terminal_event+exit_code",
+  "termination_source": "completed",
+  "tree_stop": null
+}

@@ -1,0 +1,16 @@
+{
+ "expected": 615,
+ "complete": 615,
+ "missing": [],
+ "duplicates": [],
+ "unexpected": [],
+ "q_sha_match": 615,
+ "metrics_within_tolerance": 615,
+ "row_identical": 615,
+ "q_above_dp": 0,
+ "max_metric_absdiff": 0.0,
+ "seconds_total": 15340.9,
+ "seconds_max": 64.05,
+ "peak_rss_max_bytes": 67006464,
+ "accepted": true
+}

@@ -1,0 +1,79 @@
+{
+  "command": [
+    "C:\\Users\\NguyenNhan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\pfpd\\v4_pfpd_sensitivity_rerun.py",
+    "_job",
+    "narrow",
+    "task20_m20261106_q101"
+  ],
+  "elapsed_seconds": 18.501451000003726,
+  "ended_at_utc": "2026-11-14T06:39:58.327717+00:00",
+  "exit_code": 0,
+  "guard_action": null,
+  "last_heartbeat": {
+    "available_bytes": 17908252672,
+    "complete": true,
+    "elapsed_seconds": 15.066247299997485,
+    "job_pids": [
+      13048,
+      12324
+    ],
+    "peak_sum_bytes": 58744832,
+    "peak_tree_bytes": 58744832,
+    "phase": null,
+    "processes_gone": 0,
+    "processes_measured": 2,
+    "processes_unmeasured": 0,
+    "rss_sum_bytes": 58740736,
+    "spawned_pid": 13048,
+    "time": "2026-11-14T06:39:54.903080+00:00"
+  },
+  "leftover_stop": {
+    "exited_after_terminate": [],
+    "killed": [],
+    "requested": [],
+    "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+    "incomplete_samples": 0,
+    "samples": 70
+  },
+  "peak_rss_bytes": 58744832,
+  "phase_last": null,
+  "pid": 13048,
+  "process_created": 1794638379.8282442,
+  "process_identity": {
+    "executing_pid_from_event": 13048,
+    "members_seen": [
+      {
+        "create_time": 1794638379.8282442,
+        "name": "python.exe",
+        "pid": 13048,
+        "ppid": 12832
+      },
+      {
+        "create_time": 1794638379.84716,
+        "name": "conhost.exe",
+        "pid": 12324,
+        "ppid": 13048
+      }
+    ],
+    "spawned_pid": 13048
+  },
+  "started_at_utc": "2026-11-14T06:39:39.826269+00:00",
+  "stderr": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\pfpd\\attempts\\narrow_task20_m20261106_q101_1794638379822957700\\stderr.log",
+  "stdout": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\pfpd\\attempts\\narrow_task20_m20261106_q101_1794638379822957700\\stdout.log",
+  "terminal_event": {
+    "code": 0,
+    "create_time": 1794638379.8282442,
+    "event": "completed",
+    "pid": 13048,
+    "ppid": 12832,
+    "token": "d4aa0544748894e8f29a54c14b285246"
+  },
+  "terminal_event_rejected": null,
+  "termination_basis": "terminal_event+exit_code",
+  "termination_source": "completed",
+  "tree_stop": null
+}

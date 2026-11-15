@@ -1,0 +1,43 @@
+{
+ "schema": "goal-a-v4-closure-development-plan-v1",
+ "created": "2026-11-10",
+ "written_before_any_candidate_run": true,
+ "root_cause_reference": "ROOT_CAUSE_REPORT.md (estimation variance under 0.5/sqrt(n) steps)",
+ "tasks": {
+  "source": "outputs/review3/rl_goal_a_v4_qpolicy_v2_experiment/DEVELOPMENT_SET.csv (D01-D21, ADSynth V2, FULL_PROFILE, H=8, manifest_seed 20261104)",
+  "dataset": "datasets/ad_final_adsynth_v2.jsonl",
+  "dataset_sha256": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+  "status": "development (already used for selection in qpolicy_v2; never called confirmatory)"
+ },
+ "seeds": [1, 2, 3, 4, 5],
+ "candidates": {
+  "K0": {"role": "C5 control", "hyper_parameters": "C5 frozen", "episodes": 50000},
+  "K1": {"role": "smaller step constant (variance at equal budget)", "hyper_parameters": "C5 frozen with alpha 0.1 (alpha_schedule visit kept)", "episodes": 50000},
+  "K2": {"role": "larger budget", "hyper_parameters": "C5 frozen", "episodes": 200000},
+  "K3": {"role": "smaller step constant + larger budget", "hyper_parameters": "C5 frozen with alpha 0.1 (alpha_schedule visit kept)", "episodes": 200000}
+ },
+ "unchanged_for_every_candidate": "gamma 1.0, epsilon 1.0 -> 0.4 with the C5 per-episode decay, count_based exploration, 1 reverse replay pass, split-v1 RNG, Q init 0, policy contract goal-a-v4-demo-q-policy-c5-v1, exact evaluation, reward, probabilities, H=8, baselines",
+ "no_more_candidates": "no candidate is added after any K result is seen; no per-task configuration; no best-seed selection",
+ "per_run_record": ["task", "seed", "candidate", "episodes", "q_sha256", "q/dijkstra/greedy/dp return, p_goal, p_detected, expected_real_actions", "train_seconds", "eval_seconds", "peak_rss_bytes (worker process)", "episode ends (goal, detected, failure_other, horizon, dead_end, stop)", "visited states, tried state-action pairs", "decisions, unseen-state fallbacks", "q_above_dp"],
+ "task_level": "per task and candidate: mean over the 5 seeds; seed std reported",
+ "selection_gate_vs_K0": {
+  "G1": "mean over tasks of (Q - Dijkstra) > K0's",
+  "G2": "median over tasks of (Q - Dijkstra) > K0's",
+  "G3": "share of tasks with Q >= Dijkstra (|d| <= 1e-9 counts as equal) >= K0's",
+  "G4": "median over tasks of (Q - Myopic) >= K0's",
+  "G5": "mean over tasks of (DP - Q) < K0's",
+  "G6": "0 runs with Q > DP + 1e-9",
+  "G7": "median over tasks of the seed std of Q <= 1.10 x K0's",
+  "G8": "median over tasks of P(detected) <= K0's + 0.02",
+  "G9": "every run: train_seconds <= 600 and worker peak RSS <= 1 GiB (production guard 1,800 s / 3 GiB with margin)",
+  "G10": "median over tasks of the unseen-state fallback rate <= K0's + 0.05"
+ },
+ "freeze_rule": "eligible = K1..K3 passing all of G1..G10; freeze the eligible candidate with the largest reduction of mean(DP - Q); ties: fewer episodes, then lower K index. None eligible: Q_POLICY_CORRECT_NO_PROMOTION, keep C5, no new tuning round.",
+ "OOS_CHECK": {
+  "run_only_if": "a candidate is frozen",
+  "tasks": "the 49 ADSynth V2 pairs passing the resource gate that are neither registered nor D01-D21 (logs: qpolicy_v2_experiment/logs/dev_candidates.json), in entry-SID order",
+  "seeds": [1, 2, 3],
+  "compare": "frozen candidate vs K0, both vs Dijkstra / Myopic / DP; task-level means; descriptive only (same ADSynth graph; not confirmatory)"
+ },
+ "execution": "scripts/r3_probes/v4_closure_dev.py; sharded workers each writing their own JSONL; resumable; duplicate and missing detection at finalize; runtimes measured under parallel load (reported as such)"
+}

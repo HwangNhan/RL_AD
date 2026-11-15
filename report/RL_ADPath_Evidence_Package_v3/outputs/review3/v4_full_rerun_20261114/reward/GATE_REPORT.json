@@ -1,0 +1,58 @@
+{
+ "base_path_reproduces_registered_row": true,
+ "base_q_sha256": "9baf93bb833e161bb4c42d3612e8cc5b9b29ef8f4476d194ba9c1d48b71be739",
+ "base_rewards": {
+  "R_DETECTED": -51.0,
+  "R_GOAL_STEP": 99.0,
+  "R_STEP": -1.0,
+  "detection": -50.0,
+  "goal": 100.0,
+  "step": -1.0
+ },
+ "det100": {
+  "R_DETECTED": -101.0,
+  "R_GOAL_STEP": 99.0,
+  "R_STEP": -1.0,
+  "as_declared": true,
+  "detection": -100.0,
+  "expected": {
+   "R_DETECTED": -101.0,
+   "R_GOAL_STEP": 99.0,
+   "R_STEP": -1.0
+  },
+  "goal": 100.0,
+  "step": -1.0
+ },
+ "det25": {
+  "R_DETECTED": -26.0,
+  "R_GOAL_STEP": 99.0,
+  "R_STEP": -1.0,
+  "as_declared": true,
+  "detection": -25.0,
+  "expected": {
+   "R_DETECTED": -26.0,
+   "R_GOAL_STEP": 99.0,
+   "R_STEP": -1.0
+  },
+  "goal": 100.0,
+  "step": -1.0
+ },
+ "passed": true,
+ "registered_q_sha256": "9baf93bb833e161bb4c42d3612e8cc5b9b29ef8f4476d194ba9c1d48b71be739",
+ "run": "task0_m20261104_q101",
+ "step5": {
+  "R_DETECTED": -55.0,
+  "R_GOAL_STEP": 95.0,
+  "R_STEP": -5.0,
+  "as_declared": true,
+  "detection": -50.0,
+  "expected": {
+   "R_DETECTED": -55.0,
+   "R_GOAL_STEP": 95.0,
+   "R_STEP": -5.0
+  },
+  "goal": 100.0,
+  "step": -5.0
+ },
+ "undo_restored": true
+}

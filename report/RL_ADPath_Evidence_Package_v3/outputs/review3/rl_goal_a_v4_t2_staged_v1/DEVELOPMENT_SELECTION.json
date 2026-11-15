@@ -1,0 +1,221 @@
+{
+ "plan_sha256": "73a476d71cc473cb2463c0cf40325db11c14e658001077e520686dc4964a694f",
+ "runs_complete": 105,
+ "expected_runs": 105,
+ "missing": [],
+ "duplicates": [],
+ "crashed": [],
+ "timeouts": [],
+ "unexpected": [],
+ "corrupt_lines": [],
+ "baseline_mismatches": [],
+ "checkpoint_50k_not_c5": [],
+ "references": {
+  "K1-50k": {
+   "mean_q_minus_dij": 12.115486039276254,
+   "median_q_minus_dij": 13.292272956723188,
+   "tasks_q_ge_dij": 21,
+   "mean_dp_minus_q": 0.6907386797889126,
+   "median_dp_minus_q": 0.18713698209342056,
+   "median_seed_std": 0.07602293451458973,
+   "median_p_detected": 0.15583776812941674,
+   "median_fallback_rate": 0.02735632183908046,
+   "initial_stop_runs": 0,
+   "source": "rl_goal_a_v4_k4_hybrid_v1/DEVELOPMENT_SELECTION.json summaries.K1 (Q SHA = closure K1 105/105)"
+  },
+  "K1-200k": {
+   "source": "closure DEVELOPMENT_RESULTS.csv candidate K3",
+   "tasks": 21,
+   "mean_q_minus_dij": 12.35879375710186,
+   "median_q_minus_dij": 13.297917300731804,
+   "mean_dp_minus_q": 0.4474309619633061,
+   "median_dp_minus_q": 0.09390125521781556,
+   "median_seed_std": 0.03967636936625553,
+   "median_p_detected": 0.15582940618430824,
+   "median_fallback_rate": 0.010810810810810811
+  },
+  "C5-50k": {
+   "mean_q_minus_dij": 11.282992761414347,
+   "median_q_minus_dij": 11.639171398492998,
+   "tasks_q_ge_dij": 20,
+   "mean_dp_minus_q": 1.5232319576508193,
+   "median_dp_minus_q": 0.42849818677942153,
+   "median_seed_std": 0.3193600052835403,
+   "median_p_detected": 0.16541618136236205,
+   "median_fallback_rate": 0.14600978853079694,
+   "initial_stop_runs": 0,
+   "source": "rl_goal_a_v4_k4_hybrid_v1/DEVELOPMENT_SELECTION.json summaries.C5 (Q SHA = closure K0 105/105)"
+  },
+  "C5-200k": {
+   "source": "closure DEVELOPMENT_RESULTS.csv candidate K2",
+   "tasks": 21,
+   "mean_q_minus_dij": 11.527229476133163,
+   "median_q_minus_dij": 11.918894941032306,
+   "mean_dp_minus_q": 1.2789952429320028,
+   "median_dp_minus_q": 0.19601560878686541,
+   "median_seed_std": 0.16439736953973313,
+   "median_p_detected": 0.1579538858967111,
+   "median_fallback_rate": 0.08
+  }
+ },
+ "summary_T2": {
+  "tasks": 21,
+  "runs": 105,
+  "mean_q_minus_dij": 12.389786963033599,
+  "median_q_minus_dij": 13.280216955570204,
+  "win_draw_loss_vs_dij": [
+   20,
+   1,
+   0
+  ],
+  "mean_q_minus_myopic": 3.9311455022480684,
+  "median_q_minus_myopic": 1.151827071618385,
+  "win_draw_loss_vs_myopic": [
+   18,
+   2,
+   1
+  ],
+  "mean_dp_minus_q": 0.4164377560315669,
+  "median_dp_minus_q": 0.06607480576278135,
+  "median_seed_std": 0.0368925852103987,
+  "median_p_goal": 0.8078694087982632,
+  "median_p_detected": 0.15644535029558823,
+  "median_expected_actions": 2.637812693952925,
+  "median_fallback_rate": 0.04,
+  "median_stop_share": 0.457527,
+  "initial_stop_runs": 0,
+  "tasks_all_seeds_initial_stop_with_positive_dp": 0,
+  "median_train_seconds": 509.46,
+  "max_train_seconds": 747.83,
+  "max_run_seconds": 755.39,
+  "max_peak_rss": 116506624,
+  "q_above_dp_runs": 0
+ },
+ "checkpoint_curve": [
+  {
+   "episode": 0,
+   "phase": 1,
+   "alpha_coefficient": 0.5,
+   "mean_dp_minus_q": 73.18484987475631,
+   "median_dp_minus_q": 74.6069771511863,
+   "median_seed_std": 0.0,
+   "median_fallback_rate": 1.0,
+   "initial_stop_runs": 5
+  },
+  {
+   "episode": 1000,
+   "phase": 1,
+   "alpha_coefficient": 0.5,
+   "mean_dp_minus_q": 5.8505087447835145,
+   "median_dp_minus_q": 4.899021445234901,
+   "median_seed_std": 3.5022129664012587,
+   "median_fallback_rate": 0.44616402116402115,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 5000,
+   "phase": 1,
+   "alpha_coefficient": 0.5,
+   "mean_dp_minus_q": 4.765987996504159,
+   "median_dp_minus_q": 3.0576776842330444,
+   "median_seed_std": 2.979941056871467,
+   "median_fallback_rate": 0.37444444444444447,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 10000,
+   "phase": 1,
+   "alpha_coefficient": 0.5,
+   "mean_dp_minus_q": 5.300073377450399,
+   "median_dp_minus_q": 3.0274898124990957,
+   "median_seed_std": 3.388531814660587,
+   "median_fallback_rate": 0.30267722473604824,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 25000,
+   "phase": 1,
+   "alpha_coefficient": 0.5,
+   "mean_dp_minus_q": 3.378455829047179,
+   "median_dp_minus_q": 1.6513280019411325,
+   "median_seed_std": 1.2186531379876757,
+   "median_fallback_rate": 0.20105339105339104,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 50000,
+   "phase": 1,
+   "alpha_coefficient": 0.5,
+   "mean_dp_minus_q": 1.5232319576508195,
+   "median_dp_minus_q": 0.4284981867794272,
+   "median_seed_std": 0.3193600052835403,
+   "median_fallback_rate": 0.14600978853079694,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 75000,
+   "phase": 2,
+   "alpha_coefficient": 0.1,
+   "mean_dp_minus_q": 0.9478867149859449,
+   "median_dp_minus_q": 0.5324098088667313,
+   "median_seed_std": 0.2790307032178841,
+   "median_fallback_rate": 0.10243576262319605,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 100000,
+   "phase": 2,
+   "alpha_coefficient": 0.1,
+   "mean_dp_minus_q": 0.8430773901194316,
+   "median_dp_minus_q": 0.4295280086914858,
+   "median_seed_std": 0.17900012563723486,
+   "median_fallback_rate": 0.08,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 150000,
+   "phase": 2,
+   "alpha_coefficient": 0.1,
+   "mean_dp_minus_q": 0.5394210043204312,
+   "median_dp_minus_q": 0.1352186149345158,
+   "median_seed_std": 0.11113663509119813,
+   "median_fallback_rate": 0.06222222222222222,
+   "initial_stop_runs": 0
+  },
+  {
+   "episode": 200000,
+   "phase": 2,
+   "alpha_coefficient": 0.1,
+   "mean_dp_minus_q": 0.4164377560315659,
+   "median_dp_minus_q": 0.0660748057627842,
+   "median_seed_std": 0.0368925852103987,
+   "median_fallback_rate": 0.04,
+   "initial_stop_runs": 0
+  }
+ ],
+ "gates": {
+  "G1": true,
+  "G2": true,
+  "G3": true,
+  "G4": true,
+  "G5": false,
+  "G6": true,
+  "G7": true,
+  "G8": true,
+  "G9": true,
+  "G10": true,
+  "G11": true,
+  "G12": true,
+  "G13": true,
+  "G14": true,
+  "G15": true,
+  "G16": true,
+  "G17": true,
+  "G18": true,
+  "G19": true
+ },
+ "failed_gates": [
+  "G5"
+ ],
+ "decision": "NO_STAGED_PROMOTION"
+}

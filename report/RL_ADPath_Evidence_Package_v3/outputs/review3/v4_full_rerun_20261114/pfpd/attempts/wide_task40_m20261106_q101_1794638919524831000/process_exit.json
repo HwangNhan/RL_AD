@@ -1,0 +1,79 @@
+{
+  "command": [
+    "C:\\Users\\NguyenNhan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\pfpd\\v4_pfpd_sensitivity_rerun.py",
+    "_job",
+    "wide",
+    "task40_m20261106_q101"
+  ],
+  "elapsed_seconds": 26.4199929000024,
+  "ended_at_utc": "2026-11-14T06:49:05.950282+00:00",
+  "exit_code": 0,
+  "guard_action": null,
+  "last_heartbeat": {
+    "available_bytes": 17641193472,
+    "complete": true,
+    "elapsed_seconds": 25.092049400001997,
+    "job_pids": [
+      2872,
+      10668
+    ],
+    "peak_sum_bytes": 58847232,
+    "peak_tree_bytes": 58847232,
+    "phase": null,
+    "processes_gone": 0,
+    "processes_measured": 2,
+    "processes_unmeasured": 0,
+    "rss_sum_bytes": 58839040,
+    "spawned_pid": 2872,
+    "time": "2026-11-14T06:49:04.638467+00:00"
+  },
+  "leftover_stop": {
+    "exited_after_terminate": [],
+    "killed": [],
+    "requested": [],
+    "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+    "incomplete_samples": 0,
+    "samples": 100
+  },
+  "peak_rss_bytes": 60866560,
+  "phase_last": null,
+  "pid": 2872,
+  "process_created": 1794638919.5321715,
+  "process_identity": {
+    "executing_pid_from_event": 2872,
+    "members_seen": [
+      {
+        "create_time": 1794638919.5321715,
+        "name": "python.exe",
+        "pid": 2872,
+        "ppid": 12832
+      },
+      {
+        "create_time": 1794638919.539786,
+        "name": "conhost.exe",
+        "pid": 10668,
+        "ppid": 2872
+      }
+    ],
+    "spawned_pid": 2872
+  },
+  "started_at_utc": "2026-11-14T06:48:39.530294+00:00",
+  "stderr": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\pfpd\\attempts\\wide_task40_m20261106_q101_1794638919524831000\\stderr.log",
+  "stdout": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\v4_full_rerun_20261114\\pfpd\\attempts\\wide_task40_m20261106_q101_1794638919524831000\\stdout.log",
+  "terminal_event": {
+    "code": 0,
+    "create_time": 1794638919.5321715,
+    "event": "completed",
+    "pid": 2872,
+    "ppid": 12832,
+    "token": "60b4fe18ee5c3135695f81c0d99df90f"
+  },
+  "terminal_event_rejected": null,
+  "termination_basis": "terminal_event+exit_code",
+  "termination_source": "completed",
+  "tree_stop": null
+}
