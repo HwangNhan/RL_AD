@@ -105,3 +105,23 @@ it('an edge whose full-model proof hit the state limit is shown as not verified,
   expect(screen.queryAllByTestId('verified-choke-row')).toHaveLength(0)
   expect(screen.getByTestId('verification-inconclusive').textContent).toMatch(/could not be verified on the full model/)
 })
+
+it('overview with verified chokes states that each listed edge cuts alone and offers the graph view',()=>{
+  render(<V4ResultTabs analysisId={'a'.repeat(32)} result={result(verification())} graph={null} graphError="" overlays={[]} onOverlay={()=>{}} label={id=>NAMES[id]??id} exportBase="/api"/>)
+  const box=screen.getByTestId('overview-verified')
+  expect(within(box).getByTestId('choke-statement').textContent).toBe('Each listed edge, blocked alone from the original graph, makes the target unreachable within H = 8 (exact counterfactual with a full-model proof).')
+  expect(within(box).getByRole('button',{name:'Show on Graph'})).toBeInTheDocument()
+  expect(within(box).queryByTestId('no-choke-statement')).toBeNull()
+})
+
+it('overview without a single-edge choke never claims an edge cuts alone; it states the bypass and the minimal cut sets of this pair',()=>{
+  render(<V4ResultTabs analysisId={'a'.repeat(32)} result={result(verification({verifiedStructuralChokes:[],singleEdgeChokeStatus:'NO_SINGLE_EDGE_STRUCTURAL_CHOKE'}))}
+    graph={null} graphError="" overlays={[]} onOverlay={()=>{}} label={id=>NAMES[id]??id} exportBase="/api"/>)
+  const box=screen.getByTestId('overview-verified')
+  expect(box.textContent).not.toMatch(/Each (listed )?edge, blocked alone/)
+  expect(within(box).getByTestId('no-choke-statement').textContent).toMatch(/No individual eligible action edge, when blocked alone, makes the target unreachable within H = 8; verified bypass routes remain\./)
+  expect(within(box).getByTestId('cut-set-count').textContent).toMatch(/^1 verified minimal two-edge cut set\(s\) exist for this pair \(minimal, not minimum; they belong to this pair only and are not dataset-wide cut sets\)/)
+  expect(within(box).queryByRole('button',{name:/Show on Graph/})).toBeNull()
+  fireEvent.click(screen.getByRole('tab',{name:'Choke Points'}))
+  expect(screen.queryByRole('button',{name:'Show verified chokes on Graph'})).toBeNull()
+})

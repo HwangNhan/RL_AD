@@ -21,7 +21,7 @@ const profiles={profileContract:'goal-a-v4-task-profile-v1',datasetSha256:ID,hor
   recommendation:recommendationOf(ID,{entry:E,entryName:'START@LAB',target:DA,targetName:'DOMAIN ADMINS@LAB',profile:'ACL_PROFILE',dStar:3},[]),
   ranking:[{entry:E,target:DA}],summary:{reachablePairs:1,profiled:1,unavailable:0,notProfiled:0,complete:true}}
 
-function mockApi({jobHasZipName=true}={}){
+function mockApi({jobHasZipName=true,provenance=null as unknown}={}){
   vi.spyOn(globalThis,'fetch').mockImplementation(async(input,init)=>{
     const url=String(input),method=init?.method??'GET'
     const task={datasetSha256:ID,entry:E,entryName:'START@LAB',target:DA,targetName:'DOMAIN ADMINS@LAB',selectionMode:'auto',profile:'FULL_PROFILE',
@@ -31,6 +31,7 @@ function mockApi({jobHasZipName=true}={}){
     if(url.endsWith('/survey'))return new Response(JSON.stringify(survey))
     if(url.endsWith('/task-profiles'))return new Response(JSON.stringify(profiles))
     if(url.endsWith('/grounded-v4')&&method==='POST')return new Response(JSON.stringify({analysisId:JOB,status:'queued',cache:'miss',task}))
+    if(url.endsWith(`/plan-runs/by-analysis/${JOB}`)&&provenance)return new Response(JSON.stringify(provenance))
     if(url.endsWith(`/grounded-v4/${JOB}`))return new Response(JSON.stringify({analysisId:JOB,status:'running',progress:{stage:'exact_dp'},task}))
     throw new Error('unexpected request '+url)
   })
@@ -45,8 +46,9 @@ it('starting an analysis opens its result view, which shows only the result and 
   renderAt('/data')
   const row=(await screen.findByText(ZIP)).closest('div.flex') as HTMLElement
   fireEvent.click(within(row).getByRole('button',{name:'Select'}))
-  await waitFor(()=>expect(screen.getByTestId('auto-train')).toBeEnabled())
-  fireEvent.click(screen.getByTestId('auto-train'))
+  fireEvent.click(await screen.findByRole('radio',{name:'Manual'}))
+  fireEvent.click(await screen.findByRole('button',{name:'Select: START@LAB → DOMAIN ADMINS@LAB'}))
+  fireEvent.click(within(screen.getByTestId('task-preview')).getByRole('button',{name:'Train and Compare'}))
   await waitFor(()=>expect(screen.getByTestId('where')).toHaveTextContent(`/data/${JOB}`))
   expect(await screen.findByTestId('analysis-file')).toHaveTextContent(ZIP)
   expect(screen.getByText(`Task ${JOB}`)).toBeInTheDocument()
@@ -70,4 +72,14 @@ it('the back link returns to the Data & Analysis workspace without the old resul
   expect(await screen.findByText('Upload SharpHound Dataset')).toBeInTheDocument()
   expect(screen.getByText('Goal A v4 Datasets')).toBeInTheDocument()
   expect(screen.queryByTestId('demo-result')).not.toBeInTheDocument()
+})
+
+it('a deep analysis from the Automatic plan names its pair, role, overview and coverage, and says it is not a dataset verdict',async()=>{
+  mockApi({provenance:{analysisId:JOB,scopeNote:'x',runs:[{runId:'r'.repeat(32),overviewId:'o'.repeat(32),planId:'p'.repeat(32),role:'PRIMARY_CHOKE',
+    roleLabel:'Primary choke representative',selectionMode:'auto',planStatus:'COMPLETE_SCOPE_PLAN',coverageAtPlan:{complete:true,concludedPairs:37,pairsInScope:37},reused:false}]}})
+  renderAt(`/data/${JOB}`)
+  const scope=await screen.findByTestId('result-pair-scope')
+  await waitFor(()=>expect(scope).toHaveTextContent('Primary choke representative'))
+  for(const text of ['START@LAB','DOMAIN ADMINS@LAB','Automatic','o'.repeat(32),'37/37 pairs (complete)'])expect(scope).toHaveTextContent(text)
+  expect(screen.getByTestId('pair-scope-warning')).toHaveTextContent('This deep-analysis result applies to this entry → target pair. Dataset-wide structural claims come from the dataset overview.')
 })

@@ -52,28 +52,26 @@ async function open({profileValue=profiles(),failProfiles=false}:{profileValue?:
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   fireEvent.change(screen.getByLabelText('ZIP SharpHound'),{target:{files:[new File(['x'],'lab.zip',{type:'application/zip'})]}})
   fireEvent.click(screen.getByRole('button',{name:'Upload & Validate'}))
-  await screen.findByTestId('recommended-task')
+  await screen.findByTestId('dataset-overview')
   return {posts,fetcher}
 }
 const rowsOf=(list:HTMLElement)=>[...list.children] as HTMLElement[]   // pair rows only (reasons are nested lists)
 const manual=async()=>{fireEvent.click(screen.getByRole('radio',{name:'Manual'}));return await screen.findByTestId('pair-list')}
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
 
-it('a user who knows no SID finds the recommended task, its purpose and the measured reason',async()=>{
+it('a user who knows no SID finds the topology suggestion, its purpose and the measured reason in Manual',async()=>{
   await open()
-  const card=await screen.findByTestId('recommended-task')
-  await waitFor(()=>expect(within(card).getByTestId('task-badges')).toHaveTextContent('Policy comparison recommended'))
-  expect(card).toHaveTextContent('ENTRY@LAB → DOMAIN ADMINS@LAB')
-  expect(card).toHaveTextContent('Choke analysis recommended')
-  expect(card).toHaveTextContent('d* = 3 ≥ 3')
-  expect(within(card).getByTestId('task-facts')).toHaveTextContent('Representative routes2')
-  expect(card.textContent).not.toContain(D)                                     // no SID shown or needed
-  expect(screen.getByRole('button',{name:'Run Recommended Task'})).toBeEnabled()
+  expect(screen.queryByTestId('recommended-task')).toBeNull()                   // Automatic: no selector-v2 card (structural plan instead)
+  expect(screen.queryByRole('button',{name:'Run Recommended Task'})).toBeNull()
   const list=await manual()
   const rows=rowsOf(list)
   expect(rows).toHaveLength(3)                                                  // reachable only by default
-  expect(rows[0]).toHaveTextContent('ENTRY@LAB');expect(rows[0]).toHaveTextContent('Recommended')
-  expect(list.textContent).not.toContain(D)
+  await waitFor(()=>expect(rows[0]).toHaveTextContent('Policy comparison recommended'))
+  expect(rows[0]).toHaveTextContent('ENTRY@LAB');expect(rows[0]).toHaveTextContent('Topology suggestion (selector v2)')
+  expect(rows[0]).toHaveTextContent('Structural verification incomplete')    // topology only: never called a verified choke
+  expect(rows[0]).toHaveTextContent('d* = 3 ≥ 3')
+  expect(within(rows[0]).getByTestId('task-facts')).toHaveTextContent('Representative routes2')
+  expect(list.textContent).not.toContain(D)                                    // no SID shown or needed
   fireEvent.change(screen.getByLabelText('Pair search'),{target:{value:'entry'}})
   expect(rowsOf(list)).toHaveLength(1)
 })
@@ -83,7 +81,7 @@ it('a branched task is tagged for policy comparison and choke analysis; facts co
   const list=await manual()
   const row=rowsOf(list)[0]
   await waitFor(()=>expect(row).toHaveTextContent('Branched'))
-  for(const text of ['Policy comparison recommended','Choke analysis recommended','Modeled actions5','Representative routes2','Selector profileACL','CONTROL_OBJECT, ADD_MEMBER'])
+  for(const text of ['Policy comparison recommended','Structural verification incomplete','Modeled actions5','Representative routes2','Selector profileACL','CONTROL_OBJECT, ADD_MEMBER'])
     expect(row).toHaveTextContent(text)
 })
 
@@ -128,29 +126,26 @@ it.each([
   expect(posts).toEqual([])
 })
 
-it('Automatic and Manual send the same analysis request for the same task',async()=>{
+it('Automatic never sends a selector-v2 task on its own; Manual sends the selected pair with its provenance',async()=>{
   const {posts}=await open()
-  fireEvent.click(screen.getByRole('button',{name:'Run Recommended Task'}))
+  expect(screen.queryByRole('button',{name:'Run Recommended Task'})).toBeNull()
+  expect(screen.queryByRole('button',{name:'Open in Manual Preview'})).toBeNull()
+  expect(posts).toEqual([])
+  const list=await manual()
+  fireEvent.click(within(list).getByRole('button',{name:'Select: ENTRY@LAB → DOMAIN ADMINS@LAB'}))
+  fireEvent.click(within(await screen.findByTestId('task-preview')).getByRole('button',{name:'Train and Compare'}))
   await waitFor(()=>expect(posts).toHaveLength(1))
-  fireEvent.click(screen.getByRole('radio',{name:'Automatic'}))
-  fireEvent.click(await screen.findByRole('button',{name:'Open in Manual Preview'}))
-  expect(screen.getByRole('radio',{name:'Manual'})).toBeChecked()
-  const preview=await screen.findByTestId('task-preview')
-  expect(preview).toHaveTextContent('ENTRY@LAB')
-  fireEvent.click(within(preview).getByRole('button',{name:'Train and Compare'}))
-  await waitFor(()=>expect(posts).toHaveLength(2))
-  const strip=(body:Record<string,unknown>)=>Object.fromEntries(Object.entries(body).filter(([k])=>k!=='selectionMode'))
-  expect(strip(posts[1])).toEqual(strip(posts[0]))
-  expect(posts[0]).toEqual(expect.objectContaining({entry:E,target:DA,selectionProfile:'ACL_PROFILE',selectionMode:'auto'}))
-  expect(posts[1].selectionMode).toBe('manual')
+  expect(posts[0]).toEqual(expect.objectContaining({entry:E,target:DA,selectionProfile:'ACL_PROFILE',selectionMode:'manual'}))
 })
 
 it('a demo scenario label is shown only when profile metadata carries one',async()=>{
   await open({profileValue:profiles('choke and bypass')})
+  await manual()
   expect(await screen.findByTestId('scenario-label')).toHaveTextContent('Demo scenario: choke and bypass')
   cleanup();vi.restoreAllMocks()
   await open()
-  await waitFor(()=>expect(within(screen.getByTestId('recommended-task')).getByTestId('task-badges')).toHaveTextContent('Branched'))
+  const list=await manual()
+  await waitFor(()=>expect(rowsOf(list)[0]).toHaveTextContent('Branched'))
   expect(screen.queryByTestId('scenario-label')).toBeNull()
 })
 

@@ -15,7 +15,7 @@ import generic from './fixtures/grounded_v2_generic.json'
 import evidence from './fixtures/rl_final_results.json'
 
 const json=(value:unknown)=>Promise.resolve(new Response(JSON.stringify(value),{status:200,headers:{'Content-Type':'application/json'}}))
-const FINAL_NAV=['Research Results','Data & Analysis','Bằng chứng phát triển lịch sử']
+const FINAL_NAV=['Research Results','Data & Analysis','Model Development History']
 const LEGACY_NAV=['Overview','Data & Analysis','Results','History','Reports']
 
 function Where(){return <output data-testid="where">{useLocation().pathname}</output>}

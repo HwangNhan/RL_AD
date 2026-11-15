@@ -178,6 +178,10 @@ async def _lifespan(_app):
     finally:
         from rladpath.api.grounded_v4_api import stop_workers_on_shutdown
         stop_workers_on_shutdown()
+        from rladpath.api.grounded_v4_overview_api import stop_overviews_on_shutdown
+        stop_overviews_on_shutdown()
+        from rladpath.api.grounded_v4_plan_api import stop_plan_queues_on_shutdown
+        stop_plan_queues_on_shutdown()
 
 
 app=FastAPI(title='RL-ADPath local research API',version='0.2.0',lifespan=_lifespan)
@@ -2737,6 +2741,12 @@ from rladpath.api import grounded_v2_api as _grounded_v2_api  # noqa: E402
 app.include_router(_grounded_v2_api.router)
 from rladpath.api import grounded_v4_api as _grounded_v4_api  # noqa: E402
 app.include_router(_grounded_v4_api.router)
+from rladpath.api import grounded_v4_overview_api as _grounded_v4_overview_api  # noqa: E402  Automatic dataset overview
+app.include_router(_grounded_v4_overview_api.router)
+from rladpath.api import grounded_v4_plan_api as _grounded_v4_plan_api  # noqa: E402  Automatic deep-analysis plan
+app.include_router(_grounded_v4_plan_api.router)
+from rladpath.api import grounded_v4_t2_research_api as _grounded_v4_t2_research_api  # noqa: E402  T2 vs C5 research view
+app.include_router(_grounded_v4_t2_research_api.router)
 from rladpath.api import rl_training_evidence_api as _rl_training_evidence_api  # noqa: E402
 app.include_router(_rl_training_evidence_api.router)
 from rladpath.api import rl_final_completion_api as _rl_final_completion_api  # noqa: E402

@@ -1,0 +1,73 @@
+{
+ "ACL_PROFILE": {
+  "cells": 30,
+  "t2_mean_sd": 0.16151206806183008,
+  "c5_mean_sd": 0.5998372897042679,
+  "t2_median_sd": 0.0,
+  "c5_median_sd": 0.19793532154084253,
+  "t2_max_sd": 1.3596089470682715,
+  "c5_max_sd": 3.584604941557541,
+  "t2_zero_sd_cells": 18,
+  "c5_zero_sd_cells": 10
+ },
+ "KERBEROS_PROFILE": {
+  "cells": 30,
+  "t2_mean_sd": 0.16043432615410858,
+  "c5_mean_sd": 1.1866909201276947,
+  "t2_median_sd": 0.0,
+  "c5_median_sd": 0.0,
+  "t2_max_sd": 1.920935899121028,
+  "c5_max_sd": 5.657821351117151,
+  "t2_zero_sd_cells": 27,
+  "c5_zero_sd_cells": 21
+ },
+ "GPO_PROFILE": {
+  "cells": 30,
+  "t2_mean_sd": 0.24921862241918094,
+  "c5_mean_sd": 0.7509128941678797,
+  "t2_median_sd": 0.0,
+  "c5_median_sd": 0.0,
+  "t2_max_sd": 2.8507286785507993,
+  "c5_max_sd": 4.1647199706578375,
+  "t2_zero_sd_cells": 26,
+  "c5_zero_sd_cells": 19
+ },
+ "MIXED_PROFILE": {
+  "cells": 30,
+  "t2_mean_sd": 0.18138204365495283,
+  "c5_mean_sd": 1.5155067555334807,
+  "t2_median_sd": 0.12719734262929233,
+  "c5_median_sd": 0.8252629685340519,
+  "t2_max_sd": 0.8863027267041435,
+  "c5_max_sd": 6.9688431646500275,
+  "t2_zero_sd_cells": 0,
+  "c5_zero_sd_cells": 0
+ },
+ "FULL_PROFILE": {
+  "cells": 3,
+  "t2_mean_sd": 0.13466325024758088,
+  "c5_mean_sd": 2.114987899464431,
+  "t2_median_sd": 0.058481136173225985,
+  "c5_median_sd": 1.9738472489435699,
+  "t2_max_sd": 0.30273311545282,
+  "c5_max_sd": 4.195507976116375,
+  "t2_zero_sd_cells": 0,
+  "c5_zero_sd_cells": 0
+ },
+ "ALL": {
+  "cells": 123,
+  "t2_mean_sd": 0.1868325330036172,
+  "c5_mean_sd": 1.040108938897504,
+  "t2_median_sd": 0.0,
+  "c5_median_sd": 0.33758341047740714,
+  "t2_max_sd": 2.8507286785507993,
+  "c5_max_sd": 6.9688431646500275,
+  "t2_zero_sd_cells": 71,
+  "c5_zero_sd_cells": 50
+ },
+ "cell_comparison": {
+  "t2_lower": 63,
+  "equal": 51,
+  "t2_higher": 9
+ }
+}

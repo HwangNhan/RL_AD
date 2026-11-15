@@ -1,5 +1,5 @@
-// Automatic execution binding: the task that runs in Automatic mode is always the API's recommended task of the dataset
-// currently shown. Representative cards are alternatives only; choosing one is an explicit Manual override.
+// Automatic binding (structural planner v2, 2026-11-15): Automatic never trains the selector-v2 task on its own; it shows the
+// dataset overview and its deep-analysis plan. Selector-v2 alternatives are Manual overrides only, always of the dataset shown.
 import {afterEach,expect,it,vi} from 'vitest'
 import {cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react'
 import {MemoryRouter} from 'react-router-dom'
@@ -59,40 +59,26 @@ const selectDataset=async(k:DsKey)=>{
   const row=(await screen.findByText(DS[k].zip)).closest('div.flex') as HTMLElement
   fireEvent.click(within(row).getByRole('button',{name:'Select'}))
 }
-const runButton=()=>screen.getByTestId('auto-train')
+const altButton=(name:string)=>screen.findByRole('button',{name:`Select alternative: ${name} → DOMAIN ADMINS@LAB`})
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
 
-it('Run Recommended Task posts the recommended task, not the FULL representative',async()=>{
+it('Automatic shows the dataset overview and never posts the selector-v2 task',async()=>{
   const posts=mockApi()
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   await selectDataset('two')
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-  expect(runButton()).toHaveTextContent('Run Recommended Task')
-  expect(screen.getByTestId('recommended-task')).toHaveTextContent('START.TWO@LAB → DOMAIN ADMINS@LAB')
-  fireEvent.click(runButton())
-  await waitFor(()=>expect(posts).toHaveLength(1))
-  expect(posts[0]).toEqual({datasetId:DS.two.id,entry:DS.two.rec.entry,target:DA,selectionMode:'auto',selectionProfile:'ACL_PROFILE',selectorVersion:'goal-a-v4-topology-selector-v2'})
-})
-
-it('clicking a representative card without choosing it as an alternative never changes the Automatic task',async()=>{
-  const posts=mockApi()
-  render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
-  await selectDataset('two')
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-  const reps=screen.getByTestId('auto-recommendations')
-  fireEvent.click(within(reps).getByText('OTHER.TWO@LAB → DOMAIN ADMINS@LAB'))     // the card itself
-  expect(runButton()).toHaveTextContent('Run Recommended Task')
-  fireEvent.click(runButton())
-  await waitFor(()=>expect(posts).toHaveLength(1))
-  expect(posts[0]).toEqual(expect.objectContaining({entry:DS.two.rec.entry,selectionMode:'auto',selectionProfile:'ACL_PROFILE'}))
+  await screen.findByTestId('dataset-overview')
+  await altButton('OTHER.TWO@LAB')                                             // profiles of this dataset loaded
+  expect(screen.queryByTestId('auto-train')).toBeNull()
+  expect(screen.queryByTestId('recommended-task')).toBeNull()
+  expect(document.body.textContent).not.toMatch(/Suggested task to inspect\/train/)
+  expect(posts).toEqual([])
 })
 
 it('an alternative is used only through an explicit Select alternative, and then it is a Manual request',async()=>{
   const posts=mockApi()
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   await selectDataset('two')
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-  fireEvent.click(screen.getByRole('button',{name:'Select alternative: OTHER.TWO@LAB → DOMAIN ADMINS@LAB'}))
+  fireEvent.click(await altButton('OTHER.TWO@LAB'))
   expect(screen.getByRole('radio',{name:'Manual'})).toBeChecked()
   const preview=await screen.findByTestId('task-preview')
   expect(preview).toHaveTextContent('OTHER.TWO@LAB')
@@ -101,71 +87,31 @@ it('an alternative is used only through an explicit Select alternative, and then
   expect(posts[0]).toEqual(expect.objectContaining({entry:DS.two.alt.entry,selectionMode:'manual',selectionProfile:'FULL_PROFILE'}))
   const runtime=await screen.findByTestId('runtime-contract')
   expect(runtime).toHaveTextContent('Manual');expect(runtime).not.toHaveTextContent('Automatic')
+  const scope=screen.getByTestId('result-pair-scope')
+  expect(scope).toHaveTextContent('This deep-analysis result applies to this entry → target pair. Dataset-wide structural claims come from the dataset overview.')
+  expect(scope).toHaveTextContent('OTHER.TWO@LAB')
 })
 
-it('Run stays disabled until the recommendation of the current dataset has loaded',async()=>{
-  const late=gate()
-  const posts=mockApi({two:late})
-  render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
-  await selectDataset('two')
-  await screen.findByTestId('auto-train')
-  expect(runButton()).toBeDisabled()
-  fireEvent.click(runButton())
-  expect(posts).toEqual([])
-  late.open()
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-})
-
-it('switching datasets never reuses the previous dataset task',async()=>{
-  const posts=mockApi()
+it('switching datasets never shows the previous dataset alternatives',async()=>{
+  mockApi()
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   await selectDataset('one')
-  await waitFor(()=>expect(screen.getByTestId('recommended-task')).toHaveTextContent('START.ONE@LAB'))
+  await altButton('OTHER.ONE@LAB')
   await selectDataset('two')
-  await waitFor(()=>expect(screen.getByTestId('recommended-task')).toHaveTextContent('START.TWO@LAB'))
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-  fireEvent.click(runButton())
-  await waitFor(()=>expect(posts).toHaveLength(1))
-  expect(posts[0]).toEqual(expect.objectContaining({datasetId:DS.two.id,entry:DS.two.rec.entry}))
+  await altButton('OTHER.TWO@LAB')
+  expect(screen.queryByRole('button',{name:'Select alternative: OTHER.ONE@LAB → DOMAIN ADMINS@LAB'})).toBeNull()
 })
 
-it('a late task-profile response of the previous dataset cannot overwrite the current recommendation',async()=>{
+it('a late task-profile response of the previous dataset cannot overwrite the current alternatives',async()=>{
   const late=gate()
   const posts=mockApi({one:late})
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   await selectDataset('one')
-  await screen.findByTestId('auto-train')
+  await screen.findByTestId('dataset-overview')
   await selectDataset('two')
-  await waitFor(()=>expect(runButton()).toBeEnabled())
+  await altButton('OTHER.TWO@LAB')
   late.open()                                   // dataset one's profiles arrive after dataset two is shown
   await new Promise(r=>setTimeout(r,20))
-  expect(screen.getByTestId('recommended-task')).toHaveTextContent('START.TWO@LAB')
-  fireEvent.click(runButton())
-  await waitFor(()=>expect(posts).toHaveLength(1))
-  expect(posts[0]).toEqual(expect.objectContaining({datasetId:DS.two.id,entry:DS.two.rec.entry,selectionMode:'auto'}))
-})
-
-it('after a Manual override, going back to Automatic runs the recommended task again',async()=>{
-  const posts=mockApi()
-  render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
-  await selectDataset('two')
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-  fireEvent.click(screen.getByRole('button',{name:'Select alternative: OTHER.TWO@LAB → DOMAIN ADMINS@LAB'}))
-  await screen.findByTestId('task-preview')
-  fireEvent.click(screen.getByRole('radio',{name:'Automatic'}))
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-  fireEvent.click(runButton())
-  await waitFor(()=>expect(posts).toHaveLength(1))
-  expect(posts[0]).toEqual(expect.objectContaining({entry:DS.two.rec.entry,selectionMode:'auto'}))
-})
-
-it('the job header shows the requested task, Automatic, the recommended selector profile and FULL_PROFILE',async()=>{
-  mockApi()
-  render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
-  await selectDataset('two')
-  await waitFor(()=>expect(runButton()).toBeEnabled())
-  fireEvent.click(runButton())
-  expect(await screen.findByTestId('task-identity')).toHaveTextContent('START.TWO@LAB → DOMAIN ADMINS@LAB')
-  const runtime=screen.getByTestId('runtime-contract')
-  expect(runtime).toHaveTextContent('Automatic');expect(runtime).toHaveTextContent('ACL');expect(runtime).toHaveTextContent('FULL_PROFILE')
+  expect(screen.queryByRole('button',{name:'Select alternative: OTHER.ONE@LAB → DOMAIN ADMINS@LAB'})).toBeNull()
+  expect(posts).toEqual([])
 })

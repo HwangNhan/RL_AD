@@ -6,7 +6,7 @@ import {NOT_TRAINABLE,PURPOSE_LABEL,topologySummary,warningsFor,type TaskProfile
 export function TaskBadges({profile,recommended,trainable=true}:{profile?:TaskProfile|null;recommended?:boolean;trainable?:boolean}){
   if(!trainable)return <div className="task-badges"><span className="contract-badge warning">{NOT_TRAINABLE}</span></div>
   return <div className="task-badges" data-testid="task-badges">
-    {recommended&&<span className="contract-badge controlled">Recommended</span>}
+    {recommended&&<span className="contract-badge controlled">Topology suggestion (selector v2)</span>}
     {profile?.complexity&&<span className="contract-badge">{profile.complexity}</span>}
     {(profile?.purposes??[]).map(p=><span key={p} className="contract-badge" data-purpose={p}>{PURPOSE_LABEL[p]}</span>)}
     {profile?.scenario&&<span className="contract-badge controlled" data-testid="scenario-label">Demo scenario: {profile.scenario}</span>}

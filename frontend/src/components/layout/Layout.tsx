@@ -25,7 +25,7 @@ export default function Layout(){
   const resultsPath='/results'
   const navigation=[
     {name:'Research Results',path:'/rl-final-results',bases:['/rl-final-results'],icon:Trophy},
-    {name:'Bằng chứng phát triển lịch sử',path:'/rl-training-evidence',bases:['/rl-training-evidence'],icon:ClipboardCheck},
+    {name:'Model Development History',path:'/rl-training-evidence',bases:['/rl-training-evidence'],icon:ClipboardCheck},
     {name:'Overview',path:'/overview',bases:['/overview'],icon:LayoutDashboard},
     // /data/:id (a result view) belongs to Results; Data & Analysis matches its own workspace only (2026-11-12)
     {name:'Data & Analysis',path:'/data',bases:['/data','/grounded'],exact:true,icon:Database},

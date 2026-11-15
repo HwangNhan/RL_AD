@@ -60,7 +60,7 @@ export default function V4ReportsPage(){
       <h2 className="font-semibold">Research Results (615 registered runs)</h2>
       <p className="text-sm">The locked thesis results and the training evidence are on their own pages.</p>
       <div className="inline-actions"><Link className="secondary-button" to="/rl-final-results"><FileText size={14}/> Research Results</Link>
-        <Link className="secondary-button" to="/rl-training-evidence"><FileText size={14}/> Bằng chứng phát triển lịch sử (Goal B)</Link></div>
+        <Link className="secondary-button" to="/rl-training-evidence"><FileText size={14}/> Model Development History</Link></div>
     </section>
 
     <section className="detail-card space-y-3">

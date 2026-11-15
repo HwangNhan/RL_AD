@@ -38,33 +38,33 @@ async function open(){
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   const row=(await screen.findByText('big.zip')).closest('div.flex') as HTMLElement
   fireEvent.click(within(row).getByRole('button',{name:'Select'}))
-  await screen.findByTestId('recommended-task')
+  await screen.findByTestId('dataset-overview')
 }
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
 
-it('a too-large candidate is listed as rejected with its resource reason and the next candidate is the one that runs',async()=>{
+it('a too-large candidate is marked in Manual with its resource reason; Automatic posts no selector task',async()=>{
   const posts=mock(recommendationOf(DS,NEXT,[],[{t:BIG,lowerBound:9980}]))
   await open()
-  await waitFor(()=>expect(screen.getByTestId('auto-train')).toBeEnabled())
-  const card=screen.getByTestId('recommended-task')
-  expect(card).toHaveTextContent('NEXT.USER@LAB → DOMAIN ADMINS@LAB')
-  expect(within(card).getByTestId('rejected-candidates')).toHaveTextContent('BIGHOST.LAB')
-  expect(within(card).getByTestId('rejected-candidates')).toHaveTextContent('≥ 9980 states (limit 2000)')
-  expect(within(card).getByTestId('recommended-resource')).toHaveTextContent('10 universe states ≤ 2000')
-  fireEvent.click(screen.getByTestId('auto-train'))
+  expect(screen.queryByTestId('auto-train')).toBeNull()
+  fireEvent.click(screen.getByRole('radio',{name:'Manual'}))
+  const list=await screen.findByTestId('pair-list')
+  const big=within(list).getByRole('button',{name:'Select: BIGHOST.LAB → DOMAIN ADMINS@LAB'}).closest('li')!
+  await waitFor(()=>expect(within(big).getByTestId('resource-badge')).toHaveTextContent('Exceeds resource budget'))
+  const next=within(list).getByRole('button',{name:'Select: NEXT.USER@LAB → DOMAIN ADMINS@LAB'}).closest('li')!
+  expect(next).toHaveTextContent('Topology suggestion (selector v2)')
+  fireEvent.click(within(next).getByRole('button',{name:/Select/}))
+  fireEvent.click(within(await screen.findByTestId('task-preview')).getByRole('button',{name:'Train and Compare'}))
   await waitFor(()=>expect(posts).toHaveLength(1))
-  // provenance: an Automatic task is chosen by selector v2, so the job records v2 (not the survey's v1)
-  expect(posts[0]).toEqual(expect.objectContaining({entry:NEXT.entry,selectionMode:'auto',selectionProfile:'GPO_PROFILE',
+  // provenance: the selector-v2 suggestion chosen in Manual records selector v2 and its profile
+  expect(posts[0]).toEqual(expect.objectContaining({entry:NEXT.entry,selectionMode:'manual',selectionProfile:'GPO_PROFILE',
     selectorVersion:'goal-a-v4-topology-selector-v2'}))
 })
 
-it('no recommendable task disables Run and posts nothing',async()=>{
+it('with no recommendable task Automatic has no task-run button and posts nothing',async()=>{
   const posts=mock(recommendationOf(DS,null,[],[{t:BIG,lowerBound:9980},{t:NEXT,lowerBound:5000}]))
   await open()
-  expect(await screen.findByTestId('no-recommendable-task')).toBeInTheDocument()
-  const run=screen.getByTestId('auto-train')
-  expect(run).toBeDisabled();expect(run).toHaveTextContent('No recommendable task')
-  fireEvent.click(run)
+  expect(screen.queryByTestId('auto-train')).toBeNull()
+  expect(screen.queryByTestId('no-recommendable-task')).toBeNull()
   expect(posts).toEqual([])
 })
 

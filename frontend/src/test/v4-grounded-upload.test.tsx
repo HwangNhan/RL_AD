@@ -23,7 +23,6 @@ const profilesOf=(value:ReturnType<typeof surveyOf>)=>({profileContract:'goal-a-
   recommended:value.recommended,profiles:[],ranking:[],
   recommendation:recommendationOf('d'.repeat(64),value.recommended&&{...value.recommended,dStar:value.recommended.dStar}),summary:{reachablePairs:0,profiled:0,unavailable:0,notProfiled:0,complete:true}})
 const TRAIN='Train and Compare'
-const RUN='Run Recommended Task'
 const showNonTrainable=()=>fireEvent.click(screen.getByLabelText(/Show non-trainable pairs/))
 
 it('uploads a ZIP and selects endpoints in the isolated v4 flow',async()=>{
@@ -74,7 +73,7 @@ it('clears the previous dataset and selections when another ZIP is uploaded',asy
   fetcher.mockRestore()
 })
 
-it('automatically submits the stable first v4 task without exposing manual selectors',async()=>{
+it('Automatic shows the dataset overview and submits no task on its own, without exposing manual selectors',async()=>{
   let submitted:Record<string,string>|undefined
   const fetcher=vi.spyOn(globalThis,'fetch').mockImplementation(async (input,init)=>{
     const url=String(input)
@@ -98,8 +97,9 @@ it('automatically submits the stable first v4 task without exposing manual selec
   expect(screen.queryByLabelText('Start')).not.toBeInTheDocument()
   expect(screen.getByTestId('auto-contract-note')).toHaveTextContent('FULL_PROFILE, C5, H=8 and 50,000 episodes')
   expect(screen.getByTestId('auto-contract-note')).toHaveTextContent('does not change the FULL_PROFILE of the deep analysis')
-  fireEvent.click(await screen.findByRole('button',{name:RUN}))
-  await waitFor(()=>expect(submitted).toEqual(expect.objectContaining({entry:'a',target:'z',selectionMode:'auto'})))
+  expect(await screen.findByTestId('dataset-overview')).toHaveTextContent('Run dataset overview')
+  expect(screen.queryByTestId('auto-train')).toBeNull()
+  expect(submitted).toBeUndefined()
   fetcher.mockRestore()
 })
 
@@ -184,7 +184,7 @@ it('a fully surveyed dataset with no reachable pair reports no modelled path wit
     expect(within(box).getByText(name).nextSibling).toHaveTextContent(value)
   expect(screen.queryByTestId('survey-incomplete')).toBeNull()
   expect(screen.getByTestId('topology-warnings')).toHaveTextContent('OPTIONAL FEATURES@AD')
-  expect(screen.getByRole('button',{name:'No reachable task available'})).toBeDisabled()
+  expect(screen.queryByTestId('auto-train')).toBeNull()                        // no task-run button in Automatic
   expect(screen.queryByRole('button',{name:TRAIN})).toBeNull()
   fetcher.mockRestore()
 })
@@ -206,7 +206,7 @@ it('an inconclusive pair makes the survey incomplete, not a no-path conclusion, 
   expect(box).toHaveTextContent('Survey incomplete: one or more pairs remain inconclusive')
   expect(box).toHaveTextContent('2 surveyed pair(s) are inconclusive at the search limit of 50,000 states')
   expect(screen.queryByTestId('no-modelled-path')).toBeNull()
-  expect(screen.getByRole('button',{name:'No reachable task available'})).toBeDisabled()
+  expect(screen.queryByTestId('auto-train')).toBeNull()                        // no task-run button in Automatic
   fetcher.mockRestore()
 })
 
@@ -332,7 +332,9 @@ it('a backend refusal (409 task_not_trainable) is shown as not started, never as
   render(<MemoryRouter><GroundedV4Page/></MemoryRouter>)
   fireEvent.change(screen.getByLabelText('ZIP SharpHound'),{target:{files:[new File(['x'],'x.zip',{type:'application/zip'})]}})
   fireEvent.click(screen.getByRole('button',{name:'Upload & Validate'}))
-  fireEvent.click(await screen.findByRole('button',{name:RUN}))
+  fireEvent.click(await screen.findByRole('radio',{name:'Manual'}))
+  fireEvent.click(await screen.findByRole('button',{name:'Select: U → G'}))
+  fireEvent.click(within(screen.getByTestId('task-preview')).getByRole('button',{name:TRAIN}))
   expect(await screen.findByRole('alert')).toHaveTextContent('Training not started: the backend reports this pair as “No path within H=8” (H=8).')
   expect(screen.queryByTestId('demo-result')).toBeNull()
   fetcher.mockRestore()

@@ -93,7 +93,9 @@ def classify(*, d_star, route_count, decisions, shared, bypass, families):
         reasons.append(f'{route_count} representative route(s) and {decisions} decision point(s) where actions lead to different routes; d* = {d_star} ≥ 3')
     if route_count >= 2 and (shared or bypass):
         purposes.append(CHOKE)
-        reasons.append(f'{route_count} routes converge on {shared} shared action(s); {bypass} route(s) avoid part of the shortest route')
+        reasons.append((f'No action is shared by all {route_count} representative routes.' if not shared else
+                        f'{shared} action(s) are shared by all {route_count} representative routes.') +
+                       f' {bypass} route(s) avoid part of the shortest route (topology only; not a verified choke).')
     if route_count == 1:
         purposes.append(DEMONSTRATION)
         reasons.append('only one representative route: every method has to gain the same privileges')

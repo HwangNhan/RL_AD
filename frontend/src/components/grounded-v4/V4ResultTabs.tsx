@@ -68,10 +68,14 @@ export function V4ResultTabs({analysisId,result,task,graph,graphError,overlays,o
         <div><small>Q-learning P(detected)</small><strong>{number(q?.p_detected)}</strong></div><div><small>Optimal (DP) Return</small><strong>{number(dp?.return)}</strong></div></div>
       <V4QPolicyIdentity view={qView}/>
       {verification?<div className="notice vc-section-verified" data-testid="overview-verified"><h3 className="font-semibold text-sm">Verified Security Choke Points</h3>
-        {verification.verifiedStructuralChokes.length?<ol className="text-sm list-decimal pl-5">{verification.verifiedStructuralChokes.map(r=><li key={r.edgeKey} className="break-words">{r.sourceName} → {r.targetName} ({r.actionType}) <ClassBadge value={r.classification}/></li>)}</ol>
-          :<p className="text-sm">No single-edge structural choke within H = {verification.horizon}.</p>}
-        <p className="text-sm mt-1">Each edge, blocked alone from the original graph, makes the target unreachable within H = {verification.horizon} (exact counterfactual).</p>
-        <button type="button" className="secondary-button mt-2" onClick={()=>show('verified')}>Show on Graph</button></div>
+        {verification.verifiedStructuralChokes.length?<>
+          <ol className="text-sm list-decimal pl-5">{verification.verifiedStructuralChokes.map(r=><li key={r.edgeKey} className="break-words">{r.sourceName} → {r.targetName} ({r.actionType}) <ClassBadge value={r.classification}/></li>)}</ol>
+          <p className="text-sm mt-1" data-testid="choke-statement">Each listed edge, blocked alone from the original graph, makes the target unreachable within H = {verification.horizon} (exact counterfactual with a full-model proof).</p>
+          <button type="button" className="secondary-button mt-2" onClick={()=>show('verified')}>Show on Graph</button></>
+          :<div data-testid="no-choke-statement">
+            <p className="text-sm">No individual eligible action edge, when blocked alone, makes the target unreachable within H = {verification.horizon}; verified bypass routes remain.</p>
+            {verification.verifiedMinimalCutSets.length>0&&<p className="text-sm mt-1" data-testid="cut-set-count">{verification.verifiedMinimalCutSets.length} verified minimal two-edge cut set(s) exist for this pair (minimal, not minimum; they belong to this pair only and are not dataset-wide cut sets). See the Choke Points tab.</p>}
+          </div>}</div>
       :qChoke&&<div className="notice"><h3 className="font-semibold text-sm">Q-learning Policy Hotspots (not verified)</h3>
         <p className="text-xs" data-testid="overview-historical">{HISTORICAL_VERIFICATION}.</p>
         <ol className="text-sm list-decimal pl-5">{qChoke.removed.map(id=><li key={id} className="vc-wrap">{edgeText(id)}</li>)}</ol>

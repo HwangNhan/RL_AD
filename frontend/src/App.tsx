@@ -27,6 +27,7 @@ import RlFinalResultsPage from '@/pages/RlFinalResultsPage'
 import ResearchV4ResultsPage from '@/pages/ResearchV4ResultsPage'
 import PresentationV4Page from '@/pages/PresentationV4Page'
 import RlTrainingEvidencePage from '@/pages/RlTrainingEvidencePage'
+import ModelDevelopmentHistoryPage from '@/pages/ModelDevelopmentHistoryPage'
 import LiveProvider from '@/state/LiveProvider'
 import AnalysisProvider from '@/state/AnalysisProvider'
 import DisplayModeProvider from '@/state/DisplayModeProvider'
@@ -57,7 +58,8 @@ function App() {
         <Route path="rl-final-results" element={<ResearchV4ResultsPage />} />
         <Route path="rl-final-results/presentation" element={<PresentationV4Page />} />
         <Route path="archive/rl-final-results" element={<RlFinalResultsPage />} />
-        <Route path="rl-training-evidence" element={<RlTrainingEvidencePage />} />
+        <Route path="rl-training-evidence" element={<ModelDevelopmentHistoryPage />} />
+        <Route path="archive/rl-training-evidence" element={<RlTrainingEvidencePage />} />
         <Route path="history" element={<GoalAV4HistoryPage />} />
         <Route path="archive/history" element={<AnalysisHistoryPage />} />
         <Route path="history-legacy" element={<LegacyAnalysisHistoryPage />} />

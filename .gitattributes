@@ -856,3 +856,8 @@ src/rladpath/runtime/event_wrapper.py -text
 src/rladpath/runtime/process_tree.py -text
 src/rladpath/runtime/supervisor.py -text
 src/rladpath/training/grounded_telemetry_v2.py -text
+report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json -text
+report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SEED_VARIANCE.json -text
+report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/T2_TASKS.csv -text
+report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/PLAN.md -text
+outputs/review3/rl_goal_a_v4_t2_engineering_release_v1/RELEASE_DECISION.json -text

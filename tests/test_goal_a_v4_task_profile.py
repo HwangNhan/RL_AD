@@ -32,7 +32,8 @@ def test_a_branched_task_with_d_star_3_is_recommended_for_policy_and_choke_analy
     p = tp.task_profile(branched3(), E, T)
     assert p['dStar'] == 3 and p['routeCount'] >= 2 and p['decisionPoints'] >= 1 and p['complexity'] == tp.BRANCHED
     assert p['purposes'] == [tp.POLICY, tp.CHOKE]
-    assert any('d* = 3 ≥ 3' in r for r in p['reasons']) and any('routes converge' in r for r in p['reasons'])
+    assert any('d* = 3 ≥ 3' in r for r in p['reasons']) and any('representative routes' in r and 'not a verified choke' in r for r in p['reasons'])
+    assert not any('converge on 0' in r for r in p['reasons'])
     assert p['bypassRoutes'] == p['routeCount'] - 1
 
 

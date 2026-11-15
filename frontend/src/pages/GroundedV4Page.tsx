@@ -5,8 +5,10 @@ import {V4JobProgress,type V4Progress} from '@/components/grounded-v4/V4JobProgr
 import {V4ResultTabs,type V4Result} from '@/components/grounded-v4/V4ResultTabs'
 import {qTrainingOf,type QTrainingView} from '@/services/v4-q-policy'
 import {overlaysFor,type DemoGraph,type DemoTask} from '@/services/grounded-v4-demo'
-import {TaskBadges,TaskFacts,TaskPreview,TaskReasons,TaskWarnings} from '@/components/grounded-v4/V4TaskCards'
+import {TaskBadges,TaskFacts,TaskPreview,TaskReasons} from '@/components/grounded-v4/V4TaskCards'
 import {profileIndex,rankIndex,RESOURCE_EXCEEDED,RESOURCE_OK,SELECTOR_V2,type RecTask,type Recommendation,type TaskProfiles} from '@/services/v4-task-profiles'
+import {DatasetOverviewPanel} from '@/components/grounded-v4/DatasetOverviewPanel'
+import {OVERVIEW_CONTRACT,PAIR_SCOPE_NOTE,getProvenance,type Provenance} from '@/services/v4-dataset-overview'
 
 type NodeRow={id:string;name:string;type:string}
 type Endpoints={nodes:NodeRow[];entries:string[];targets:string[];counts:Record<string,number>}
@@ -45,7 +47,6 @@ const when=(iso?:string|null)=>{if(!iso)return '—';const d=new Date(iso);retur
 const num=(value:number)=>value.toLocaleString('en-US')
 
 const PAGE_SIZE=25
-const RUN_RECOMMENDED='Run Recommended Task'
 const STATUS_LABEL:Record<PairStatus,string>={reachable:'Reachable',no_path_within_horizon:'No path within H=8',
   goal_already_satisfied:'Goal already satisfied',inconclusive:'Inconclusive'}
 const STATUS_ACTION:Record<PairStatus,string>={reachable:'Train and Compare',no_path_within_horizon:'View Verification',
@@ -157,6 +158,15 @@ export default function GroundedV4Page(){
     },1000)
     return ()=>{alive=false;window.clearInterval(timer)}
   },[job])
+  // plan provenance (role, overview, coverage at plan time) of a deep analysis started by the Automatic plan
+  const [provenance,setProvenance]=useState<Provenance|null>(null)
+  const jobId=job?.analysisId??''
+  useEffect(()=>{
+    if(!jobId)return
+    let alive=true
+    void getProvenance(jobId).then(v=>{if(alive)setProvenance(v)}).catch(()=>{if(alive)setProvenance(null)})
+    return ()=>{alive=false}
+  },[jobId])
   const completedId=job?.status==='completed'?job.analysisId:''
   useEffect(()=>{
     if(!completedId)return
@@ -208,13 +218,15 @@ export default function GroundedV4Page(){
   const drop=(event:DragEvent<HTMLDivElement>)=>{event.preventDefault();const next=event.dataTransfer.files[0];if(next)setFile(next)}
   /** Starts a deep analysis. Only ever called for a pair the survey reports as reachable; the backend re-checks and refuses
    *  (409 task_not_trainable) any pair without a witness of length >= 1, so a wrong call never trains. */
-  const start=async(pair:{entry:string;target:string},mode:SelectionMode)=>{
+  const start=async(pair:{entry:string;target:string},mode:SelectionMode,fromOverview=false)=>{
     if(!pair.entry||!pair.target)return
     setBusy(true);setError('');setExplained(null)
     try{
+      // a pair opened from the dataset overview is the user's explicit choice: Manual, provenance = the overview contract
+      const selectionProfile=fromOverview?null:mode==='auto'?recommendedTask?.profile??null:
+          selectedAlternative&&selectedAlternative.entry===pair.entry&&selectedAlternative.target===pair.target?selectedAlternative.profile:selectorProfileFor(pair)
       const result=await json<Job>(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({datasetId:dataset,entry:pair.entry,target:pair.target,selectionMode:mode,
-        selectionProfile:mode==='auto'?recommendedTask?.profile??null:
-          selectedAlternative&&selectedAlternative.entry===pair.entry&&selectedAlternative.target===pair.target?selectedAlternative.profile:selectorProfileFor(pair),selectorVersion:selectorVersionFor(pair,mode)})})
+        selectionProfile,selectorVersion:fromOverview?OVERVIEW_CONTRACT:selectorVersionFor(pair,mode)})})
       setGraph(null);setJob(result)
       navigate(`/data/${encodeURIComponent(result.analysisId)}`)   // open the result view of the new job
     }catch(e){
@@ -245,8 +257,6 @@ export default function GroundedV4Page(){
     if(pair.status==='reachable'){setEntry(pair.entry);setTarget(pair.target);setExplained(null);setManualTaskKey(pairKey(pair))}
     else{setManualTaskKey('');setExplained(pair)}
   }
-  const activeTask=selectionMode==='auto'?recommendedTask:null
-  const runRecommended=()=>{if(activeTask)void start(activeTask,'auto')}
   const chooseMode=(mode:SelectionMode)=>{
     setSelectionMode(mode)
     if(mode==='auto'){setSelectedAlternative(null);setManualTaskKey('');setExplained(null)}
@@ -256,13 +266,6 @@ export default function GroundedV4Page(){
     const surveyed=survey?.pairs?.find(p=>p.entry===row.entry&&p.target===row.target)
     setSelectedAlternative(row);setSelectionMode('manual');setShowNonTrainable(false);setPairQuery('');setPairTarget('');setFeatureFilter('ALL');setStatusFilter('ALL')
     if(surveyed)act(surveyed)
-  }
-  const useRecommended=()=>{
-    const rec=recommendedTask
-    if(!rec)return
-    const row=survey?.pairs?.find(p=>p.entry===rec.entry&&p.target===rec.target)
-    setSelectedAlternative(null);setSelectionMode('manual');setShowNonTrainable(false);setPairQuery('');setPairTarget('');setFeatureFilter('ALL');setStatusFilter('ALL')
-    if(row)act(row)
   }
   const label=(id:string)=>data?.nodes.find(n=>n.id===id)?.name ?? graph?.nodes.find(n=>n.id===id)?.name ?? id
   const result=job?.result
@@ -360,28 +363,9 @@ export default function GroundedV4Page(){
           <label><input type="radio" name="v4-task-mode" checked={selectionMode==='manual'} onChange={()=>chooseMode('manual')}/> Manual</label>
         </div>
         {selectionMode==='auto'?<div className="space-y-3">
-          {survey&&anyReachable&&(()=>{const rt=recommendation?.recommendedTask;const rec=recommendedTask
-            const p=rec?profileByPair.get(pairKey(rec)):undefined;const row=rec?pairIndex.get(pairKey(rec)):undefined
-            return <section className={`notice space-y-2 ${rec?'success':''}`} data-testid="recommended-task" aria-label="Recommended task">
-              <p className="eyebrow">Recommended task · selector v2</p>
-              {rec&&rt?<>
-                <h3 className="font-semibold break-all">{rec.entryName} → {rec.targetName}</h3>
-                <TaskBadges profile={p} recommended/>
-                <TaskFacts profile={p} dStar={row?.dStar??rec.dStar} actionTypes={row?.actionTypes??[]} selectorProfile={rec.profile}/>
-                <p className="text-sm" data-testid="recommended-reason">Why this task: rank {rt.lexicographicRank} of {recommendation?.candidates} reachable candidates by topology only (routes, branches, bypass, techniques, d*, modeled actions, start privileges); no Q table, reward or outcome read.</p>
-                <ul className="text-xs list-disc pl-5 break-words" data-testid="recommendation-reasons">{rt.recommendationReasons.map(r=><li key={r}>{r}</li>)}</ul>
-                <TaskReasons profile={p}/>
-                <p className="text-xs" data-testid="recommended-resource">Resource gate ({recommendation?.resourceGateContract}): {resourceText(rt.resourceEstimate)}</p>
-                <TaskWarnings profile={p}/>
-                <div className="inline-actions"><button type="button" className="secondary-button" onClick={useRecommended}>Open in Manual Preview</button></div>
-              </>:recommendation?.status==='NO_RECOMMENDABLE_TASK'?
-                <p className="text-sm" role="status" data-testid="no-recommendable-task">No recommendable task: no reachable candidate passed the resource gate of the Demo. Manual selection still lists the reachable pairs.</p>:
-                <p className="text-sm" role="status" data-testid="recommendation-pending">{profilesError?'Recommendation unavailable: the task profiles could not be loaded, so Automatic cannot run. Manual selection still works.':'Loading the recommendation for this dataset…'}</p>}
-              {(recommendation?.rejected.length??0)>0&&<details data-testid="rejected-candidates"><summary className="text-xs">Candidates not recommended ({recommendation!.rejected.length})</summary>
-                <ul className="text-xs list-disc pl-5 break-words">{recommendation!.rejected.map(r=><li key={pairKey(r)}>{r.entryName} → {r.targetName}: {r.reason} — {resourceText(r.resourceEstimate)}</li>)}</ul></details>}
-            </section>})()}
+          <DatasetOverviewPanel datasetId={dataset} busy={busy} onTrain={pair=>void start(pair,'manual',true)}/>
           {(recommendation?.alternatives.length??0)>0&&<>
-            <p className="text-sm font-semibold">Alternatives (ranked by selector v2)</p>
+            <p className="text-sm font-semibold">Manual alternatives (topology ranking, selector v2)</p>
             <div className="grid gap-3 md:grid-cols-2" data-testid="auto-recommendations">{recommendation!.alternatives.slice(0,6).map(alt=>
               <div key={pairKey(alt)} className="notice">
                 <strong>#{alt.lexicographicRank}</strong> <span className="text-xs">{alt.selectorProfile.replace('_PROFILE','')}</span>
@@ -389,10 +373,10 @@ export default function GroundedV4Page(){
                 <small className="block text-neutral break-words">d* {alt.features.dStar} · {String(alt.features.representativeRouteCount)} route(s) · resource {alt.resourceStatus===RESOURCE_OK?'checked':'checked when run'}</small>
                 <button type="button" className="secondary-button mt-2" aria-label={`Select alternative: ${alt.entryName} → ${alt.targetName}`} onClick={()=>selectAlternative(asCandidate(alt))}>Select alternative</button>
               </div>)}</div>
-            <p className="text-xs text-neutral">Alternatives are for reference: they never change the Automatic task. Select alternative switches to Manual and records the run as Manual.</p>
+            <p className="text-xs text-neutral">For experts who want a specific pair. They never change the Automatic deep-analysis plan. Select alternative switches to Manual and records the run as Manual.</p>
           </>}
           {survey&&<>
-            <p className="text-xs text-neutral" data-testid="auto-contract-note">Train and Compare runs one deep analysis with {survey!.contract.profile}, C5, H={survey!.contract.horizon} and {survey!.contract.episodes.toLocaleString('en-US')} episodes, then evaluates exactly four methods — Q-learning, Dijkstra, Myopic Greedy and DP — on the same H={survey!.contract.horizon} task. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the {survey!.contract.profile} of the deep analysis.</p>
+            <p className="text-xs text-neutral" data-testid="auto-contract-note">Each deep analysis of the plan is one pair, run with {survey!.contract.profile}, C5, H={survey!.contract.horizon} and {survey!.contract.episodes.toLocaleString('en-US')} episodes, then evaluates exactly four methods — Q-learning, Dijkstra, Myopic Greedy and DP — on the same H={survey!.contract.horizon} task. The ACL / KERBEROS / GPO / MIXED label on a card only describes the witness the selector found; it does not change the {survey!.contract.profile} of the deep analysis.</p>
           </>}
           {noModelledPath&&<section className="notice" data-testid="no-modelled-path">
             <h3 className="text-lg font-semibold">No modelled path to Goal A found within H={survey!.horizon}</h3>
@@ -408,9 +392,6 @@ export default function GroundedV4Page(){
           </section>}
           {survey&&incomplete&&<div className="notice warning" data-testid="survey-incomplete"><strong>Survey incomplete: one or more pairs remain inconclusive</strong>
             <p className="text-sm mt-1">{num(summary!.inconclusivePairs)} surveyed pair(s) are inconclusive at the search limit of {num(summary!.limits?.maxStates??0)} states{notSurveyed>0?` and ${num(notSurveyed)} pair(s) were not surveyed (limit ${num(summary!.limits?.maxPairs??0)} pairs)`:''}. No conclusion about missing paths is drawn for the dataset, and no task is chosen from an inconclusive pair.</p></div>}
-          <button className="primary-button" type="button" data-testid="auto-train" disabled={busy||surveyBusy||!activeTask} onClick={runRecommended}>{activeTask?RUN_RECOMMENDED:
-            survey&&!anyReachable?'No reachable task available':recommendation?.status==='NO_RECOMMENDABLE_TASK'?'No recommendable task':
-            profilesError?'Recommendation unavailable':'Loading recommendation…'}</button>
         </div>:<div className="space-y-3">
           <div className="scenario-grid">
             <label>Search<input className="block w-full" type="search" aria-label="Pair search" value={pairQuery} onChange={e=>{setPairQuery(e.target.value);setPage(0)}} placeholder="Account or group name"/></label>
@@ -455,6 +436,17 @@ export default function GroundedV4Page(){
       <p className="text-sm text-neutral break-all">Task {job.analysisId}</p>
       <p role="status">{job.status} {job.progress?.stage ? `· ${job.progress.stage}` : ''} {job.cache ? `· cache ${job.cache}` : ''}</p>
       <V4JobProgress status={job.status} progress={job.progress} qTraining={job.task?qTrainingOf(job.task,result):undefined}/>
+      {job.task&&(()=>{const pr=provenance?.runs?.[provenance.runs.length-1]
+        return <div className="notice space-y-1" data-testid="result-pair-scope">
+          <div className="dataset-summary-grid">
+            <div><small>Entry</small><strong className="break-all">{job.task.entryName??job.task.entry}</strong></div>
+            <div><small>Target</small><strong className="break-all">{job.task.targetName??job.task.target}</strong></div>
+            <div><small>Selection mode</small><strong>{job.task.selectionMode==='auto'?'Automatic':'Manual'}</strong></div>
+            <div><small>Representative role</small><strong>{pr?.roleLabel??'—'}</strong></div>
+            <div><small>Overview job ID</small><strong className="break-all">{pr?.overviewId??'—'}</strong></div>
+            <div><small>Scope coverage at plan time</small><strong>{pr?`${pr.coverageAtPlan.concludedPairs}/${pr.coverageAtPlan.pairsInScope} pairs${pr.coverageAtPlan.complete?' (complete)':' (partial)'}`:'—'}</strong></div>
+          </div>
+          <p className="text-sm font-semibold" data-testid="pair-scope-warning">{PAIR_SCOPE_NOTE}</p></div>})()}
       {job.task && <div className="break-all" data-testid="task-identity">Dataset {short(job.task.datasetSha256)} · {job.task.entryName ?? job.task.entry} → {job.task.targetName ?? job.task.target} · {when(job.task.started)}</div>}
       {job.task&&<div className="dataset-summary-grid" data-testid="runtime-contract"><div><small>Selection</small><strong>{job.task.selectionMode==='auto'?'Automatic':'Manual'}</strong></div><div><small>Selector Profile</small><strong>{job.task.selectionProfile?.replace('_PROFILE','')??'—'}</strong></div><div><small>Analysis Profile</small><strong>{job.task.profile??'FULL_PROFILE'}</strong></div><div><small>Reward</small><strong>{qTrainingOf(job.task,result).rewardLabel??'C5 Frozen'}</strong></div><div><small>Q Policy</small><strong>{qTrainingOf(job.task,result).policyLabel??'—'}</strong></div><div><small>Learning Rate</small><strong>{qTrainingOf(job.task,result).learningRate??'—'}</strong></div></div>}
       {job.error && <p role="alert">{job.error.message??job.error.code}</p>}

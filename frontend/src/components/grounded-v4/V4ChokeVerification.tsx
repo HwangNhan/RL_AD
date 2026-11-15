@@ -67,7 +67,7 @@ export function V4ChokeVerification({verification,edgeText,methodLabel,onShow,le
           <td>{n(r.baselinePGoal)} → {n(r.pGoalAfter)}</td><td>{n(r.deltaPGoal)}</td><td>{n(r.baselineValue)} → {n(r.valueAfter)}</td><td>{n(r.deltaValue)}</td>
           <td data-testid="proof-cell">{r.verificationLevel==='FULL_MODEL_PROVEN'?(r.proofMethod==='monotone_fixed_point_closure_any_horizon'?'Fixed point, any horizon':r.proofMethod==='bounded_full_model_bfs_h8'?'Exact BFS, H = 8':'Proven'):'—'}</td>
           <td className="text-left text-xs vc-long">{Object.entries(r.occupancyByMethod).filter(([,o])=>o>0).map(([m,o])=>`${methodLabel(m)} ${n(o,3)}`).join(' · ')||'not used by any policy'}</td></tr>)}</tbody></table></div>}
-      <button type="button" className="secondary-button" onClick={()=>onShow('verified')}>Show verified chokes on Graph</button>
+      {chokes.length>0&&<button type="button" className="secondary-button" onClick={()=>onShow('verified')}>Show verified chokes on Graph</button>}
       {v.highImpactRemediationEdges.length>0&&<div className="space-y-1" data-testid="high-impact">
         <h4 className="text-sm font-semibold">High-impact remediation edges ({v.highImpactRemediationEdges.length}) — lower the attacker's success but leave a bypass</h4>
         <div className="overflow-x-auto"><table className="text-sm vc-table" aria-label="High-impact remediation edges"><thead><tr><th className="text-left vc-long">Edge (source → target)</th>

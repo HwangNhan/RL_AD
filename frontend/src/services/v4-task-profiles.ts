@@ -32,7 +32,7 @@ export type TaskProfiles={profileContract:string;datasetSha256:string;horizon:nu
   summary:{reachablePairs:number;profiled:number;unavailable:number;notProfiled:number;complete:boolean;seconds?:number}}
 
 export const PURPOSE_LABEL:Record<Purpose,string>={policy_comparison:'Policy comparison recommended',
-  choke_analysis:'Choke analysis recommended',simple_demonstration:'Simple demonstration'}
+  choke_analysis:'Structural verification incomplete',simple_demonstration:'Simple demonstration'}
 export const NOT_TRAINABLE='Not trainable'
 export const SINGLE_ROUTE_WARNING='This task has only one meaningful action route; methods may produce identical results.'
 export const INTERMEDIATE_WARNING='The selected start already possesses intermediate privileges, so earlier policy decisions are excluded.'
@@ -67,6 +67,6 @@ export function topologySummary(p:TaskProfile):string{
   return [`${bound(p)}${plural(p.modeledActions??0,'modeled action')}`,
     `${bound(p)}${plural(p.routeCount??0,'representative route')}`,
     `${plural(p.decisionPoints??0,'decision point')}`,
-    shared?`${plural(shared,'shared action')} on every route`:'no action shared by every route',
+    shared?`${plural(shared,'action')} shared by all ${p.routeCount??0} representative routes`:`No action is shared by all ${p.routeCount??0} representative routes.`,
     `${plural(p.bypassRoutes??0,'route')} avoiding part of the shortest route`].join(' · ')
 }

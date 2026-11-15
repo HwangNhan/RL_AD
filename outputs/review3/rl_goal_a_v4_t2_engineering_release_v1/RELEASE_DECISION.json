@@ -1,0 +1,16 @@
+{
+ "decision": "T2_DEMO_ENGINEERING_RELEASE_WITH_LIMITATION",
+ "made_by": "the user (project owner), 2026-11-11",
+ "nature": "engineering / post-hoc decision taken AFTER all T2 results were known",
+ "does_not_replace": ["rl_goal_a_v4_t2_staged_v1: NO_STAGED_PROMOTION (G5)", "rl_goal_a_v4_t2_oos_eval_v1: T2_VALIDATION_NOT_PASSED_NO_DEPLOYMENT (V1, V7)", "rl_goal_a_v4_t2_demo_readiness_v1: T2_DEMO_DEPLOYMENT_FAILED (VerifiedChoke D4)"],
+ "not": "fresh confirmatory evidence; not scientific confirmation; no claim that T2 always wins",
+ "reasons_stated": "on the three known Demos T2 beats Dijkstra (Demo1 56.4938 > 50.3272; Demo2 27.2155 > 24.3299; VerifiedChoke 14.8896 > 9.9586), never chooses STOP at the initial state, Q <= DP, graph / verified chokes unchanged",
+ "published_limitation": "VerifiedChoke v2: unseen-state fallback 6/56 = 10.7 % of the decisions during exact evaluation (C5: 3/42 = 7.1 %), the reason the readiness plan's D4 failed",
+ "previous_production": "goal-a-v4-demo-q-policy-c5-v1 (C5, 50,000 episodes)",
+ "new_production_for_new_demo_jobs": "goal-a-v4-demo-q-policy-t2-staged-v1",
+ "frozen_t2": {"schedule": "staged-c5-50k-k1-150k-v1", "episodes": 200000, "phase_1": "1-50,000: 0.5/sqrt(n)", "phase_2": "50,001-200,000: 0.1/sqrt(n)", "no_reset": "Q, counts, epsilon, RNG", "reward": "C5 Frozen", "horizon": 8, "profile": "FULL_PROFILE"},
+ "unchanged": ["the 615 registered runs stay C5 and are never retrained", "reward C5 Frozen", "datasets and Demo ZIPs", "historical jobs keep their policy"],
+ "deterministic_regression_only": "the real worker/API path must reproduce the locked readiness Q SHA of each Demo (q_seed 1, 200,000 episodes); no Demo is run to choose a policy or to get better numbers",
+ "locked_q_sha256": {"Demo1": "378576bca5fe47eaf2f9de7cf203c34f4f3951ad43777875cdfe93d5dea8e9cc", "Demo2": "4f9f4e7501d907e21986ab692b9939b0fc8a02c079d8cdcc99f4f8cfe5fa0d98", "Demo2_MultiRoute_VerifiedChoke_v2": "9136e0900ae648193d798f9ce1afa1febda392f1ddb5f2666c0ddfeb7eac298c"},
+ "rollback_rule": "if the T2 200k wiring, the cache separation, the Q SHA reproduction or integrity fails: production back to C5, report the blocker, no tuning"
+}
