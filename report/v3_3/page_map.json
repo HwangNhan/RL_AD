@@ -1,0 +1,746 @@
+[
+ {
+  "page": 1,
+  "landscape": false,
+  "ink": 0.0638,
+  "usedHeight": 0.834,
+  "first": "MINISTRY OF EDUCATION AND TRAINING ",
+  "images": 1
+ },
+ {
+  "page": 2,
+  "landscape": false,
+  "ink": 0.1368,
+  "usedHeight": 0.874,
+  "first": "ABSTRACT ",
+  "images": 0
+ },
+ {
+  "page": 3,
+  "landscape": false,
+  "ink": 0.0471,
+  "usedHeight": 0.324,
+  "first": "ACKNOWLEDGEMENTS ",
+  "images": 0
+ },
+ {
+  "page": 4,
+  "landscape": false,
+  "ink": 0.0617,
+  "usedHeight": 0.991,
+  "first": "TABLE OF CONTENTS ",
+  "images": 0
+ },
+ {
+  "page": 5,
+  "landscape": false,
+  "ink": 0.0576,
+  "usedHeight": 0.969,
+  "first": "3.12. Implementation and Reproducibility .......................................",
+  "images": 0
+ },
+ {
+  "page": 6,
+  "landscape": false,
+  "ink": 0.0205,
+  "usedHeight": 0.221,
+  "first": "APPENDIX A - REPRODUCIBILITY RECORD AND CODE FREEZE ............................",
+  "images": 0
+ },
+ {
+  "page": 7,
+  "landscape": false,
+  "ink": 0.0896,
+  "usedHeight": 0.725,
+  "first": "LIST OF FIGURES ",
+  "images": 0
+ },
+ {
+  "page": 8,
+  "landscape": false,
+  "ink": 0.1132,
+  "usedHeight": 0.974,
+  "first": "LIST OF TABLES ",
+  "images": 0
+ },
+ {
+  "page": 9,
+  "landscape": false,
+  "ink": 0.0832,
+  "usedHeight": 0.72,
+  "first": "Table 30. Mean effect of removing each method’s top-3 edges, original C5 study (",
+  "images": 0
+ },
+ {
+  "page": 10,
+  "landscape": false,
+  "ink": 0.0862,
+  "usedHeight": 0.989,
+  "first": "ABBREVIATIONS ",
+  "images": 0
+ },
+ {
+  "page": 11,
+  "landscape": false,
+  "ink": 0.014,
+  "usedHeight": 0.156,
+  "first": "Abbreviation ",
+  "images": 0
+ },
+ {
+  "page": 12,
+  "landscape": false,
+  "ink": 0.1114,
+  "usedHeight": 0.98,
+  "first": "CHAPTER 1 - INTRODUCTION ",
+  "images": 0
+ },
+ {
+  "page": 13,
+  "landscape": false,
+  "ink": 0.1032,
+  "usedHeight": 0.981,
+  "first": "3. Prioritization is difficult. Enterprise AD graphs can involve tens of thousan",
+  "images": 0
+ },
+ {
+  "page": 14,
+  "landscape": false,
+  "ink": 0.1239,
+  "usedHeight": 0.976,
+  "first": "4. Identify security choke points by exact single-edge counterfactual (reachabil",
+  "images": 0
+ },
+ {
+  "page": 15,
+  "landscape": false,
+  "ink": 0.1152,
+  "usedHeight": 0.977,
+  "first": "answer to a question that a single shortest path cannot answer: how much an adap",
+  "images": 0
+ },
+ {
+  "page": 16,
+  "landscape": false,
+  "ink": 0.1157,
+  "usedHeight": 0.969,
+  "first": " Verification. Candidate remediation edges are verified by exact counterfactual",
+  "images": 0
+ },
+ {
+  "page": 17,
+  "landscape": false,
+  "ink": 0.1189,
+  "usedHeight": 0.95,
+  "first": "CHAPTER 2 - LITERATURE REVIEW ",
+  "images": 0
+ },
+ {
+  "page": 18,
+  "landscape": false,
+  "ink": 0.1273,
+  "usedHeight": 0.969,
+  "first": "2.1.3. Synthetic AD data ",
+  "images": 0
+ },
+ {
+  "page": 19,
+  "landscape": false,
+  "ink": 0.1289,
+  "usedHeight": 0.948,
+  "first": "computes optimal values and policies exactly [10]. Q-learning learns action valu",
+  "images": 0
+ },
+ {
+  "page": 20,
+  "landscape": false,
+  "ink": 0.1351,
+  "usedHeight": 0.991,
+  "first": "with a graph-neural-network approximation of the dynamic program, uses EDO for t",
+  "images": 0
+ },
+ {
+  "page": 21,
+  "landscape": false,
+  "ink": 0.1054,
+  "usedHeight": 0.929,
+  "first": "Their algorithms scale to synthetic AD graphs with tens of thousands of nodes [3",
+  "images": 0
+ },
+ {
+  "page": 22,
+  "landscape": false,
+  "ink": 0.0966,
+  "usedHeight": 0.991,
+  "first": "Work ",
+  "images": 0
+ },
+ {
+  "page": 23,
+  "landscape": false,
+  "ink": 0.0895,
+  "usedHeight": 0.663,
+  "first": "use the AD graph of a real organization [7]. Detection probabilities are modelin",
+  "images": 0
+ },
+ {
+  "page": 24,
+  "landscape": false,
+  "ink": 0.1017,
+  "usedHeight": 0.748,
+  "first": "CHAPTER 3 - RESEARCH METHODOLOGY ",
+  "images": 0
+ },
+ {
+  "page": 25,
+  "landscape": true,
+  "ink": 0.057,
+  "usedHeight": 0.681,
+  "first": "Figure 1. The four evidence layers of the study and the claims each layer suppor",
+  "images": 1
+ },
+ {
+  "page": 26,
+  "landscape": false,
+  "ink": 0.0991,
+  "usedHeight": 0.803,
+  "first": "Scope relative to the reviewed literature. Chapter 2 reviewed a broad family of ",
+  "images": 0
+ },
+ {
+  "page": 27,
+  "landscape": true,
+  "ink": 0.0629,
+  "usedHeight": 0.875,
+  "first": "Figure 2. Logical architecture of RL-ADPath in five layers",
+  "images": 1
+ },
+ {
+  "page": 28,
+  "landscape": false,
+  "ink": 0.1336,
+  "usedHeight": 0.879,
+  "first": "The end-to-end flow has six phases: ingestion and AD fact extraction; dataset-wi",
+  "images": 0
+ },
+ {
+  "page": 29,
+  "landscape": false,
+  "ink": 0.1178,
+  "usedHeight": 0.988,
+  "first": "3.4. Preprocessing and AD Action Modeling ",
+  "images": 0
+ },
+ {
+  "page": 30,
+  "landscape": false,
+  "ink": 0.1037,
+  "usedHeight": 0.868,
+  "first": "Action type ",
+  "images": 0
+ },
+ {
+  "page": 31,
+  "landscape": true,
+  "ink": 0.0612,
+  "usedHeight": 0.804,
+  "first": "Figure 3. Mapping of an AD snapshot to the finite-horizon MDP (illustrative grap",
+  "images": 1
+ },
+ {
+  "page": 32,
+  "landscape": false,
+  "ink": 0.1107,
+  "usedHeight": 0.971,
+  "first": "3.4.2. Task profiles, Goal A and task build ",
+  "images": 0
+ },
+ {
+  "page": 33,
+  "landscape": false,
+  "ink": 0.1242,
+  "usedHeight": 0.951,
+  "first": "Symbol ",
+  "images": 0
+ },
+ {
+  "page": 34,
+  "landscape": false,
+  "ink": 0.1071,
+  "usedHeight": 0.979,
+  "first": "The draw is deterministic given the manifest seed (20261104, 20261105 and 202611",
+  "images": 0
+ },
+ {
+  "page": 35,
+  "landscape": false,
+  "ink": 0.0934,
+  "usedHeight": 0.893,
+  "first": "optimal. The reward contract is separate from the Q-training contract: the rewar",
+  "images": 0
+ },
+ {
+  "page": 36,
+  "landscape": false,
+  "ink": 0.1011,
+  "usedHeight": 0.907,
+  "first": "Algorithm 1. Count-based tabular Q-learning with reverse replay (C5 family) ",
+  "images": 0
+ },
+ {
+  "page": 37,
+  "landscape": false,
+  "ink": 0.0391,
+  "usedHeight": 0.262,
+  "first": "Table 9. Training contracts of C5 and T2 (both use the C5 Frozen reward, γ = 1, ",
+  "images": 0
+ },
+ {
+  "page": 38,
+  "landscape": true,
+  "ink": 0.0396,
+  "usedHeight": 0.708,
+  "first": "Figure 4. Training contracts of C5 and T2 and the episode-50,000 reproduction ga",
+  "images": 1
+ },
+ {
+  "page": 39,
+  "landscape": false,
+  "ink": 0.1124,
+  "usedHeight": 0.984,
+  "first": "Status of T2. T2 was developed after the C5 results; it is a post-hoc engineerin",
+  "images": 0
+ },
+ {
+  "page": 40,
+  "landscape": false,
+  "ink": 0.1321,
+  "usedHeight": 0.996,
+  "first": "𝑉∗(𝑠) = max{0, max𝑎∈𝐴real(𝑠) ∑𝑠′",
+  "images": 0
+ },
+ {
+  "page": 41,
+  "landscape": false,
+  "ink": 0.1369,
+  "usedHeight": 0.984,
+  "first": "resumed. An overview is completed only when every in-scope pair is concluded. Ch",
+  "images": 0
+ },
+ {
+  "page": 42,
+  "landscape": false,
+  "ink": 0.0674,
+  "usedHeight": 0.474,
+  "first": "One action runs the plan as a queue (Figure 5, after Section 3.9.3): each repres",
+  "images": 0
+ },
+ {
+  "page": 43,
+  "landscape": true,
+  "ink": 0.078,
+  "usedHeight": 0.86,
+  "first": "Figure 5. Automatic analysis: dataset overview, structural planner v2 and the de",
+  "images": 1
+ },
+ {
+  "page": 44,
+  "landscape": false,
+  "ink": 0.1222,
+  "usedHeight": 0.986,
+  "first": "3.10. Choke-Point Verification ",
+  "images": 0
+ },
+ {
+  "page": 45,
+  "landscape": false,
+  "ink": 0.0806,
+  "usedHeight": 0.608,
+  "first": "ADSynth, against up to 5,000 sampled full-model states. A check that cannot be c",
+  "images": 0
+ },
+ {
+  "page": 46,
+  "landscape": true,
+  "ink": 0.0547,
+  "usedHeight": 0.879,
+  "first": "Figure 6. Exact choke verification by single-edge and two-edge counterfactuals w",
+  "images": 1
+ },
+ {
+  "page": 47,
+  "landscape": false,
+  "ink": 0.0933,
+  "usedHeight": 0.685,
+  "first": "3.10.4. Worked example on Demo1 ",
+  "images": 0
+ },
+ {
+  "page": 48,
+  "landscape": false,
+  "ink": 0.1132,
+  "usedHeight": 0.995,
+  "first": "Table 13. Evaluation metrics ",
+  "images": 0
+ },
+ {
+  "page": 49,
+  "landscape": false,
+  "ink": 0.1111,
+  "usedHeight": 0.981,
+  "first": "Table 14. Statistical procedures by evidence layer ",
+  "images": 0
+ },
+ {
+  "page": 50,
+  "landscape": false,
+  "ink": 0.1032,
+  "usedHeight": 0.711,
+  "first": "A Demo job is refused (HTTP 409) before any job exists if its pair is not reacha",
+  "images": 0
+ },
+ {
+  "page": 51,
+  "landscape": false,
+  "ink": 0.0929,
+  "usedHeight": 0.751,
+  "first": "CHAPTER 4 - EXPERIMENTS AND RESULTS ",
+  "images": 0
+ },
+ {
+  "page": 52,
+  "landscape": false,
+  "ink": 0.1217,
+  "usedHeight": 0.961,
+  "first": "Table 16. Task sets and their roles ",
+  "images": 0
+ },
+ {
+  "page": 53,
+  "landscape": false,
+  "ink": 0.1601,
+  "usedHeight": 0.955,
+  "first": " Invariant. Q ≤ DP held in every evaluated run: 615 C5 runs, 615 T2 runs, 420 d",
+  "images": 1
+ },
+ {
+  "page": 54,
+  "landscape": false,
+  "ink": 0.1176,
+  "usedHeight": 0.97,
+  "first": "Table 19. Probabilities of reaching the goal and of detection (det.) per profile",
+  "images": 1
+ },
+ {
+  "page": 55,
+  "landscape": false,
+  "ink": 0.1043,
+  "usedHeight": 0.773,
+  "first": "4.6. Supplementary Paired Evaluation of T2 on the Same 615 Identities ",
+  "images": 0
+ },
+ {
+  "page": 56,
+  "landscape": false,
+  "ink": 0.1089,
+  "usedHeight": 0.762,
+  "first": "Figure 9. T2 versus C5 at the task level: wins, draws and losses (tolerance 10⁻⁹",
+  "images": 2
+ },
+ {
+  "page": 57,
+  "landscape": false,
+  "ink": 0.1036,
+  "usedHeight": 0.929,
+  "first": "Figure 11. Number of tasks whose mean equals the DP optimum (tolerance 10⁻⁹), C5",
+  "images": 1
+ },
+ {
+  "page": 58,
+  "landscape": false,
+  "ink": 0.1224,
+  "usedHeight": 0.983,
+  "first": "Figure 12. Mean standard deviation of the learned return across the five seeds, ",
+  "images": 1
+ },
+ {
+  "page": 59,
+  "landscape": false,
+  "ink": 0.1063,
+  "usedHeight": 0.923,
+  "first": "one Demo file (fallback 6/56 decisions against 3/42 for the C5 job; Demo context",
+  "images": 0
+ },
+ {
+  "page": 60,
+  "landscape": false,
+  "ink": 0.1093,
+  "usedHeight": 0.925,
+  "first": "Table 26. C5 − Dijkstra per profile, task level (benchmark of the registered pro",
+  "images": 0
+ },
+ {
+  "page": 61,
+  "landscape": false,
+  "ink": 0.0847,
+  "usedHeight": 0.65,
+  "first": "Table 28. Verified-choke results on the 41 registered tasks ",
+  "images": 0
+ },
+ {
+  "page": 62,
+  "landscape": true,
+  "ink": 0.0404,
+  "usedHeight": 0.726,
+  "first": "Figure 13. Policy hotspot versus verified choke (conceptual example; no measured",
+  "images": 1
+ },
+ {
+  "page": 63,
+  "landscape": false,
+  "ink": 0.1015,
+  "usedHeight": 0.962,
+  "first": "4.9.3. Node-level chokes and the technique risk matrix ",
+  "images": 1
+ },
+ {
+  "page": 64,
+  "landscape": false,
+  "ink": 0.1227,
+  "usedHeight": 0.981,
+  "first": "4.10. Remediation Before–After Results ",
+  "images": 0
+ },
+ {
+  "page": 65,
+  "landscape": false,
+  "ink": 0.1555,
+  "usedHeight": 0.979,
+  "first": "4.12.1. Demo1 and Demo2 ",
+  "images": 1
+ },
+ {
+  "page": 66,
+  "landscape": false,
+  "ink": 0.0852,
+  "usedHeight": 0.99,
+  "first": "was found: with the same task, H, manifest and seed, C5 obtained 13.8781 and T2 ",
+  "images": 1
+ },
+ {
+  "page": 67,
+  "landscape": false,
+  "ink": 0.073,
+  "usedHeight": 0.589,
+  "first": "s (Table 34). The two single-edge chokes are CONTROL_GPO (GenericWrite of RLN3.G",
+  "images": 0
+ },
+ {
+  "page": 68,
+  "landscape": true,
+  "ink": 0.0807,
+  "usedHeight": 0.877,
+  "first": "Figure 17. Demo3 structural findings: overview counts, representatives, two GPO ",
+  "images": 1
+ },
+ {
+  "page": 69,
+  "landscape": false,
+  "ink": 0.1268,
+  "usedHeight": 0.995,
+  "first": "Provenance. The two deep-analysis jobs were originally created under a planner-v",
+  "images": 0
+ },
+ {
+  "page": 70,
+  "landscape": false,
+  "ink": 0.1179,
+  "usedHeight": 0.968,
+  "first": "Check ",
+  "images": 0
+ },
+ {
+  "page": 71,
+  "landscape": false,
+  "ink": 0.078,
+  "usedHeight": 0.64,
+  "first": "11-14). The acceptance checks of the frozen package pass, but the test suite of ",
+  "images": 0
+ },
+ {
+  "page": 72,
+  "landscape": false,
+  "ink": 0.1191,
+  "usedHeight": 0.951,
+  "first": "CHAPTER 5 - DISCUSSION ",
+  "images": 0
+ },
+ {
+  "page": 73,
+  "landscape": false,
+  "ink": 0.1313,
+  "usedHeight": 0.982,
+  "first": "5.2. Discussion of RQ1 ",
+  "images": 0
+ },
+ {
+  "page": 74,
+  "landscape": false,
+  "ink": 0.1293,
+  "usedHeight": 0.945,
+  "first": "identities is supplementary and is not an external holdout. No claim is made tha",
+  "images": 0
+ },
+ {
+  "page": 75,
+  "landscape": false,
+  "ink": 0.1415,
+  "usedHeight": 0.984,
+  "first": "Per-task chokes and distinct edges. The 67 per-task chokes are 14 distinct edges",
+  "images": 0
+ },
+ {
+  "page": 76,
+  "landscape": false,
+  "ink": 0.0895,
+  "usedHeight": 0.734,
+  "first": "chokes receive unreachability proofs, while reachable cases receive bypass witne",
+  "images": 0
+ },
+ {
+  "page": 77,
+  "landscape": false,
+  "ink": 0.1029,
+  "usedHeight": 0.9,
+  "first": "5.7. Threats to Validity ",
+  "images": 0
+ },
+ {
+  "page": 78,
+  "landscape": false,
+  "ink": 0.0711,
+  "usedHeight": 0.537,
+  "first": "5.8. Limitations ",
+  "images": 0
+ },
+ {
+  "page": 79,
+  "landscape": false,
+  "ink": 0.1163,
+  "usedHeight": 0.93,
+  "first": "CHAPTER 6 - CONCLUSION AND FUTURE WORK ",
+  "images": 0
+ },
+ {
+  "page": 80,
+  "landscape": false,
+  "ink": 0.1004,
+  "usedHeight": 0.831,
+  "first": "6.4. Main Contributions ",
+  "images": 0
+ },
+ {
+  "page": 81,
+  "landscape": false,
+  "ink": 0.1296,
+  "usedHeight": 0.939,
+  "first": "Table 44. Future work with acceptance criteria ",
+  "images": 0
+ },
+ {
+  "page": 82,
+  "landscape": false,
+  "ink": 0.1163,
+  "usedHeight": 0.961,
+  "first": "REFERENCES ",
+  "images": 0
+ },
+ {
+  "page": 83,
+  "landscape": false,
+  "ink": 0.1265,
+  "usedHeight": 0.985,
+  "first": "[13] ",
+  "images": 0
+ },
+ {
+  "page": 84,
+  "landscape": false,
+  "ink": 0.1093,
+  "usedHeight": 0.982,
+  "first": "APPENDIX A - REPRODUCIBILITY RECORD AND ",
+  "images": 0
+ },
+ {
+  "page": 85,
+  "landscape": false,
+  "ink": 0.0488,
+  "usedHeight": 0.393,
+  "first": "615 T2 rows, the locked plans of every round, the analysis scripts and the Demo3",
+  "images": 0
+ },
+ {
+  "page": 86,
+  "landscape": true,
+  "ink": 0.0833,
+  "usedHeight": 0.917,
+  "first": "Figure 18. Detailed end-to-end logical architecture of RL-ADPath, from SharpHoun",
+  "images": 1
+ },
+ {
+  "page": 87,
+  "landscape": false,
+  "ink": 0.0959,
+  "usedHeight": 0.988,
+  "first": "APPENDIX B - POLICY DEVELOPMENT HISTORY ",
+  "images": 1
+ },
+ {
+  "page": 88,
+  "landscape": false,
+  "ink": 0.0765,
+  "usedHeight": 0.62,
+  "first": "Before any Demo use, T2 was run unchanged on 49 further tasks of the same graph ",
+  "images": 0
+ },
+ {
+  "page": 89,
+  "landscape": false,
+  "ink": 0.0392,
+  "usedHeight": 0.373,
+  "first": "Table 50. Failed gates of the development, validation and readiness rounds ",
+  "images": 0
+ },
+ {
+  "page": 90,
+  "landscape": false,
+  "ink": 0.0701,
+  "usedHeight": 0.582,
+  "first": "APPENDIX C - DETAILED STATISTICAL RESULTS ",
+  "images": 0
+ },
+ {
+  "page": 91,
+  "landscape": false,
+  "ink": 0.0912,
+  "usedHeight": 0.754,
+  "first": "APPENDIX D - CHOKE AND REMEDIATION ",
+  "images": 0
+ },
+ {
+  "page": 92,
+  "landscape": false,
+  "ink": 0.0977,
+  "usedHeight": 0.805,
+  "first": "APPENDIX E - DEMO3 PROVENANCE ",
+  "images": 0
+ },
+ {
+  "page": 93,
+  "landscape": false,
+  "ink": 0.0354,
+  "usedHeight": 0.245,
+  "first": "Table 56. Demo job records of the T2 release ",
+  "images": 0
+ }
+]

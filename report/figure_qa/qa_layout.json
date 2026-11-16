@@ -1,0 +1,407 @@
+[
+ {
+  "qa": 1,
+  "file": "fig01_end_to_end_research_workflow.svg",
+  "kind": "diagram",
+  "section": "§3.2.3",
+  "caption": "End-to-end workflow of RL-ADPath, from an AD snapshot to verified choke points and exported results.",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   411.0
+  ],
+  "insertedCm": [
+   24.62,
+   10.36
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 2,
+  "file": "fig02_logical_system_architecture.svg",
+  "kind": "diagram",
+  "section": "§3.2.2",
+  "caption": "Logical architecture of RL-ADPath in five layers.",
+  "orientation": "landscape",
+  "svgPx": [
+   975.0,
+   561.0
+  ],
+  "insertedCm": [
+   24.62,
+   14.17
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9544,
+  "textPt": {
+   "body": 9.7,
+   "title": 11.6,
+   "smallest": 9.7
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 3,
+  "file": "fig03_ad_graph_to_mdp_mapping.svg",
+  "kind": "diagram",
+  "section": "§3.5",
+  "caption": "Mapping of an AD snapshot to the finite-horizon MDP (illustrative graph; names are placeholders).",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   491.0
+  ],
+  "insertedCm": [
+   24.62,
+   12.37
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 4,
+  "file": "fig04_q_learning_training_loop.svg",
+  "kind": "diagram",
+  "section": "§3.7.1",
+  "caption": "Training loop of tabular Q-learning with count-based exploration and reverse replay.",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   526.0
+  ],
+  "insertedCm": [
+   24.62,
+   13.26
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 5,
+  "file": "fig05_c5_t2_training_contracts.svg",
+  "kind": "diagram",
+  "section": "§3.7.8",
+  "caption": "Training contracts of C5 and T2 and the episode-50,000 reproduction gate.",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   436.0
+  ],
+  "insertedCm": [
+   24.62,
+   10.99
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 6,
+  "file": "fig06_experimental_evidence_design.svg",
+  "kind": "diagram",
+  "section": "§3.1",
+  "caption": "The four evidence layers of the study and the claims each layer supports.",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   421.0
+  ],
+  "insertedCm": [
+   24.62,
+   10.61
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 7,
+  "file": "fig07_automatic_overview_planner_v2.svg",
+  "kind": "diagram",
+  "section": "§3.9",
+  "caption": "Automatic analysis: dataset overview, structural planner v2 and the deep-analysis queue.",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   527.0
+  ],
+  "insertedCm": [
+   24.62,
+   13.28
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 8,
+  "file": "fig08_exact_choke_verification.svg",
+  "kind": "diagram",
+  "section": "§3.10",
+  "caption": "Exact choke verification by single-edge and two-edge counterfactuals with full-model proofs.",
+  "orientation": "landscape",
+  "svgPx": [
+   1010.0,
+   567.0
+  ],
+  "insertedCm": [
+   24.62,
+   13.82
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9213,
+  "textPt": {
+   "body": 9.3,
+   "title": 11.2,
+   "smallest": 9.3
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 9,
+  "file": "fig09_hotspot_vs_choke.svg",
+  "kind": "diagram",
+  "section": "§4.9.5",
+  "caption": "Policy hotspot versus verified choke (conceptual example; no measured values).",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   442.0
+  ],
+  "insertedCm": [
+   24.62,
+   11.14
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 10,
+  "file": "fig10_demo3_structural_findings.svg",
+  "kind": "diagram",
+  "section": "§4.12.4",
+  "caption": "Demo3 structural findings: overview counts, representatives, two GPO action proofs and one remediation group.",
+  "orientation": "landscape",
+  "svgPx": [
+   977.0,
+   542.0
+  ],
+  "insertedCm": [
+   24.62,
+   13.66
+  ],
+  "textAreaCm": [
+   24.62,
+   15.92
+  ],
+  "scale": 0.9524,
+  "textPt": {
+   "body": 9.6,
+   "title": 11.6,
+   "smallest": 9.6
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 11,
+  "file": "chart01_expected_return_by_profile.svg",
+  "kind": "chart",
+  "section": "§4.5.1",
+  "caption": "Mean expected return by profile in the registered study (C5 and T2 on the same 615 identities; Dijkstra and the historical Topology Greedy baseline; DP optimum). FULL: n = 1, descriptive only.",
+  "orientation": "portrait",
+  "svgPx": [
+   640.0,
+   380.0
+  ],
+  "insertedCm": [
+   15.92,
+   9.45
+  ],
+  "textAreaCm": [
+   15.92,
+   24.62
+  ],
+  "scale": 0.9402,
+  "textPt": {
+   "body": 9.2,
+   "title": 10.6,
+   "smallest": 8.8
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 12,
+  "file": "chart02_dp_gap.svg",
+  "kind": "chart",
+  "section": "§4.6.2",
+  "caption": "Mean DP gap of C5 and T2 by profile and over all 41 tasks (lower is better).",
+  "orientation": "portrait",
+  "svgPx": [
+   640.0,
+   380.0
+  ],
+  "insertedCm": [
+   15.92,
+   9.45
+  ],
+  "textAreaCm": [
+   15.92,
+   24.62
+  ],
+  "scale": 0.9402,
+  "textPt": {
+   "body": 9.2,
+   "title": 10.6,
+   "smallest": 8.8
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 13,
+  "file": "chart03_seed_variability.svg",
+  "kind": "chart",
+  "section": "§4.6.4",
+  "caption": "Mean standard deviation of the learned return across the five seeds, C5 versus T2.",
+  "orientation": "portrait",
+  "svgPx": [
+   640.0,
+   380.0
+  ],
+  "insertedCm": [
+   15.92,
+   9.45
+  ],
+  "textAreaCm": [
+   15.92,
+   24.62
+  ],
+  "scale": 0.9402,
+  "textPt": {
+   "body": 9.2,
+   "title": 10.6,
+   "smallest": 8.8
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 14,
+  "file": "chart04_tasks_equal_to_dp.svg",
+  "kind": "chart",
+  "section": "§4.6.3",
+  "caption": "Number of tasks whose mean equals the DP optimum (tolerance 10⁻⁹), C5 versus T2.",
+  "orientation": "portrait",
+  "svgPx": [
+   640.0,
+   380.0
+  ],
+  "insertedCm": [
+   15.92,
+   9.45
+  ],
+  "textAreaCm": [
+   15.92,
+   24.62
+  ],
+  "scale": 0.9402,
+  "textPt": {
+   "body": 9.2,
+   "title": 10.6,
+   "smallest": 8.8
+  },
+  "heightLimited": false
+ },
+ {
+  "qa": 15,
+  "file": "chart05_t2_vs_c5_wdl.svg",
+  "kind": "chart",
+  "section": "§4.6.1",
+  "caption": "T2 versus C5 at the task level: wins, draws and losses (tolerance 10⁻⁹).",
+  "orientation": "portrait",
+  "svgPx": [
+   640.0,
+   318.0
+  ],
+  "insertedCm": [
+   15.92,
+   7.91
+  ],
+  "textAreaCm": [
+   15.92,
+   24.62
+  ],
+  "scale": 0.9402,
+  "textPt": {
+   "body": 9.2,
+   "title": 10.6,
+   "smallest": 8.8
+  },
+  "heightLimited": false
+ }
+]

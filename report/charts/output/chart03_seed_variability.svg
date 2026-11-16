@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="Times New Roman">
+<rect width="640" height="380" fill="#ffffff"/>
+<text x="64" y="22" font-size="15" font-weight="bold" fill="#0b0b0b">Mean standard deviation across the 5 seeds</text>
+<rect x="64" y="31" width="14" height="14" rx="2" fill="#2a78d6"/>
+<text x="83" y="42.5" font-size="13" fill="#52514e">C5</text>
+<rect x="104" y="31" width="14" height="14" rx="2" fill="#eb6834"/><g stroke="#ffffff" stroke-width="1.3" opacity="0.95"><line x1="104.0" y1="36.0" x2="109.0" y2="31.0"/><line x1="104.0" y1="41.0" x2="114.0" y2="31.0"/><line x1="105.0" y1="45.0" x2="118.0" y2="32.0"/><line x1="110.0" y1="45.0" x2="118.0" y2="37.0"/><line x1="115.0" y1="45.0" x2="118.0" y2="42.0"/></g>
+<text x="123" y="42.5" font-size="13" fill="#52514e">T2</text>
+<line x1="64" y1="310.0" x2="624" y2="310.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="58" y="314.0" font-size="13" text-anchor="end" fill="#52514e">0</text>
+<line x1="64" y1="259.2" x2="624" y2="259.2" stroke="#e4e3df" stroke-width="1"/>
+<text x="58" y="263.2" font-size="13" text-anchor="end" fill="#52514e">0.5</text>
+<line x1="64" y1="208.4" x2="624" y2="208.4" stroke="#e4e3df" stroke-width="1"/>
+<text x="58" y="212.4" font-size="13" text-anchor="end" fill="#52514e">1</text>
+<line x1="64" y1="157.6" x2="624" y2="157.6" stroke="#e4e3df" stroke-width="1"/>
+<text x="58" y="161.6" font-size="13" text-anchor="end" fill="#52514e">1.5</text>
+<line x1="64" y1="106.8" x2="624" y2="106.8" stroke="#e4e3df" stroke-width="1"/>
+<text x="58" y="110.8" font-size="13" text-anchor="end" fill="#52514e">2</text>
+<line x1="64" y1="56.0" x2="624" y2="56.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="58" y="60.0" font-size="13" text-anchor="end" fill="#52514e">2.5</text>
+<text transform="translate(16,183.0) rotate(-90)" font-size="13" text-anchor="middle" fill="#52514e">mean seed SD</text>
+<path d="M83.7,310.0 V253.1 Q83.7,249.1 87.7,249.1 H105.7 Q109.7,249.1 109.7,253.1 V310.0 Z" fill="#2a78d6"><title>ACL · C5: 0.600</title></path>
+<text x="96.7" y="245.1" font-size="12.5" text-anchor="middle" fill="#52514e">0.600</text>
+<path d="M111.7,310.0 V297.6 Q111.7,293.6 115.7,293.6 H133.7 Q137.7,293.6 137.7,297.6 V310.0 Z" fill="#eb6834"><title>ACL · T2: 0.162</title></path><g stroke="#ffffff" stroke-width="1.3" opacity="0.95"><line x1="111.7" y1="299.6" x2="117.7" y2="293.6"/><line x1="111.7" y1="305.6" x2="123.7" y2="293.6"/><line x1="113.3" y1="310.0" x2="129.7" y2="293.6"/><line x1="119.3" y1="310.0" x2="135.7" y2="293.6"/><line x1="125.3" y1="310.0" x2="137.7" y2="297.6"/><line x1="131.3" y1="310.0" x2="137.7" y2="303.6"/><line x1="137.3" y1="310.0" x2="137.7" y2="309.6"/></g>
+<text x="124.7" y="289.6" font-size="12.5" text-anchor="middle" fill="#52514e">0.162</text>
+<text x="110.7" y="328" font-size="13" text-anchor="middle" fill="#0b0b0b">ACL</text>
+<path d="M177.0,310.0 V193.4 Q177.0,189.4 181.0,189.4 H199.0 Q203.0,189.4 203.0,193.4 V310.0 Z" fill="#2a78d6"><title>KERBEROS · C5: 1.187</title></path>
+<text x="190.0" y="185.4" font-size="12.5" text-anchor="middle" fill="#52514e">1.187</text>
+<path d="M205.0,310.0 V297.7 Q205.0,293.7 209.0,293.7 H227.0 Q231.0,293.7 231.0,297.7 V310.0 Z" fill="#eb6834"><title>KERBEROS · T2: 0.160</title></path><g stroke="#ffffff" stroke-width="1.3" opacity="0.95"><line x1="205.0" y1="299.7" x2="211.0" y2="293.7"/><line x1="205.0" y1="305.7" x2="217.0" y2="293.7"/><line x1="206.7" y1="310.0" x2="223.0" y2="293.7"/><line x1="212.7" y1="310.0" x2="229.0" y2="293.7"/><line x1="218.7" y1="310.0" x2="231.0" y2="297.7"/><line x1="224.7" y1="310.0" x2="231.0" y2="303.7"/><line x1="230.7" y1="310.0" x2="231.0" y2="309.7"/></g>
+<text x="218.0" y="289.7" font-size="12.5" text-anchor="middle" fill="#52514e">0.160</text>
+<text x="204.0" y="328" font-size="13" text-anchor="middle" fill="#0b0b0b">KERBEROS</text>
+<path d="M270.3,310.0 V237.7 Q270.3,233.7 274.3,233.7 H292.3 Q296.3,233.7 296.3,237.7 V310.0 Z" fill="#2a78d6"><title>GPO · C5: 0.751</title></path>
+<text x="283.3" y="229.7" font-size="12.5" text-anchor="middle" fill="#52514e">0.751</text>
+<path d="M298.3,310.0 V288.7 Q298.3,284.7 302.3,284.7 H320.3 Q324.3,284.7 324.3,288.7 V310.0 Z" fill="#eb6834"><title>GPO · T2: 0.249</title></path><g stroke="#ffffff" stroke-width="1.3" opacity="0.95"><line x1="298.3" y1="290.7" x2="304.3" y2="284.7"/><line x1="298.3" y1="296.7" x2="310.3" y2="284.7"/><line x1="298.3" y1="302.7" x2="316.3" y2="284.7"/><line x1="298.3" y1="308.7" x2="322.3" y2="284.7"/><line x1="303.0" y1="310.0" x2="324.3" y2="288.7"/><line x1="309.0" y1="310.0" x2="324.3" y2="294.7"/><line x1="315.0" y1="310.0" x2="324.3" y2="300.7"/><line x1="321.0" y1="310.0" x2="324.3" y2="306.7"/></g>
+<text x="311.3" y="280.7" font-size="12.5" text-anchor="middle" fill="#52514e">0.249</text>
+<text x="297.3" y="328" font-size="13" text-anchor="middle" fill="#0b0b0b">GPO</text>
+<path d="M363.7,310.0 V160.0 Q363.7,156.0 367.7,156.0 H385.7 Q389.7,156.0 389.7,160.0 V310.0 Z" fill="#2a78d6"><title>MIXED · C5: 1.516</title></path>
+<text x="376.7" y="152.0" font-size="12.5" text-anchor="middle" fill="#52514e">1.516</text>
+<path d="M391.7,310.0 V295.6 Q391.7,291.6 395.7,291.6 H413.7 Q417.7,291.6 417.7,295.6 V310.0 Z" fill="#eb6834"><title>MIXED · T2: 0.181</title></path><g stroke="#ffffff" stroke-width="1.3" opacity="0.95"><line x1="391.7" y1="297.6" x2="397.7" y2="291.6"/><line x1="391.7" y1="303.6" x2="403.7" y2="291.6"/><line x1="391.7" y1="309.6" x2="409.7" y2="291.6"/><line x1="397.2" y1="310.0" x2="415.7" y2="291.6"/><line x1="403.2" y1="310.0" x2="417.7" y2="295.6"/><line x1="409.2" y1="310.0" x2="417.7" y2="301.6"/><line x1="415.2" y1="310.0" x2="417.7" y2="307.6"/></g>
+<text x="404.7" y="287.6" font-size="12.5" text-anchor="middle" fill="#52514e">0.181</text>
+<text x="390.7" y="328" font-size="13" text-anchor="middle" fill="#0b0b0b">MIXED</text>
+<path d="M457.0,310.0 V99.1 Q457.0,95.1 461.0,95.1 H479.0 Q483.0,95.1 483.0,99.1 V310.0 Z" fill="#2a78d6"><title>FULL (n = 1) · C5: 2.115</title></path>
+<text x="470.0" y="91.1" font-size="12.5" text-anchor="middle" fill="#52514e">2.115</text>
+<path d="M485.0,310.0 V300.3 Q485.0,296.3 489.0,296.3 H507.0 Q511.0,296.3 511.0,300.3 V310.0 Z" fill="#eb6834"><title>FULL (n = 1) · T2: 0.135</title></path><g stroke="#ffffff" stroke-width="1.3" opacity="0.95"><line x1="485.0" y1="302.3" x2="491.0" y2="296.3"/><line x1="485.0" y1="308.3" x2="497.0" y2="296.3"/><line x1="489.3" y1="310.0" x2="503.0" y2="296.3"/><line x1="495.3" y1="310.0" x2="509.0" y2="296.3"/><line x1="501.3" y1="310.0" x2="511.0" y2="300.3"/><line x1="507.3" y1="310.0" x2="511.0" y2="306.3"/></g>
+<text x="498.0" y="292.3" font-size="12.5" text-anchor="middle" fill="#52514e">0.135</text>
+<text x="484.0" y="328" font-size="13" text-anchor="middle" fill="#0b0b0b">FULL (n = 1)</text>
+<path d="M550.3,310.0 V208.3 Q550.3,204.3 554.3,204.3 H572.3 Q576.3,204.3 576.3,208.3 V310.0 Z" fill="#2a78d6"><title>All 41 · C5: 1.040</title></path>
+<text x="563.3" y="200.3" font-size="12.5" text-anchor="middle" fill="#52514e">1.040</text>
+<path d="M578.3,310.0 V295.0 Q578.3,291.0 582.3,291.0 H600.3 Q604.3,291.0 604.3,295.0 V310.0 Z" fill="#eb6834"><title>All 41 · T2: 0.187</title></path><g stroke="#ffffff" stroke-width="1.3" opacity="0.95"><line x1="578.3" y1="297.0" x2="584.3" y2="291.0"/><line x1="578.3" y1="303.0" x2="590.3" y2="291.0"/><line x1="578.3" y1="309.0" x2="596.3" y2="291.0"/><line x1="583.4" y1="310.0" x2="602.3" y2="291.0"/><line x1="589.4" y1="310.0" x2="604.3" y2="295.0"/><line x1="595.4" y1="310.0" x2="604.3" y2="301.0"/><line x1="601.4" y1="310.0" x2="604.3" y2="307.0"/></g>
+<text x="591.3" y="287.0" font-size="12.5" text-anchor="middle" fill="#52514e">0.187</text>
+<text x="577.3" y="328" font-size="13" text-anchor="middle" fill="#0b0b0b">All 41</text>
+<line x1="64" y1="310" x2="624" y2="310" stroke="#52514e" stroke-width="1"/>
+<text x="64" y="366" font-size="12.5" font-style="italic" fill="#52514e">Per task × manifest cell; 123 cells in total.</text>
+</svg>

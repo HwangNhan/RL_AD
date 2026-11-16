@@ -1,0 +1,650 @@
+[
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.2",
+  "kind": "replace",
+  "note": "Problem statement now ends with the bridge to the three research questions."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.3.2",
+  "kind": "replace",
+  "note": "Objective 2: probability wording aligned with the required formulation."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.3.2",
+  "kind": "replace",
+  "note": "Objective 4 sharpened; objective 5 (coverage-aware automatic analysis) added for RQ3."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.4",
+  "kind": "section",
+  "note": "Four research questions replaced by the three fixed RQs; operational-measure table rewritten (RQ3 now includes the coverage-aware automatic analysis)."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.6.1",
+  "kind": "replace",
+  "note": "Scope: Demo3 added as the third lab collection."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.6.1",
+  "kind": "replace",
+  "note": "Scope: automatic structural verification added."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.6.2",
+  "kind": "replace",
+  "note": "Limitation wording for probabilities aligned."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.7",
+  "kind": "section",
+  "note": "Thesis-structure table updated to the final six-chapter structure and Appendices A–E."
+ },
+ {
+  "file": "CHAPTER_2_DRAFT.md",
+  "section": "2.1.2",
+  "kind": "replace",
+  "note": "Probability wording aligned."
+ },
+ {
+  "file": "CHAPTER_2_DRAFT.md",
+  "section": "2.5",
+  "kind": "replace",
+  "note": "Synthesis table: three lab collections (Demo3 added)."
+ },
+ {
+  "file": "CHAPTER_2_DRAFT.md",
+  "section": "2.6",
+  "kind": "replace",
+  "note": "Research gap linked to the three RQs."
+ },
+ {
+  "file": "CHAPTER_2_DRAFT.md",
+  "section": "2.7",
+  "kind": "replace",
+  "note": "Contribution 4 extended with the coverage-aware overview (RQ3)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.1",
+  "kind": "replace",
+  "note": "Evidence layer 4 includes Demo3."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.1",
+  "kind": "replace",
+  "note": "Re-execution scope made explicit; Demo3 evidence snapshot; five reporting strands named."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.1",
+  "kind": "replace",
+  "note": "Old methodology figure replaced by the evidence-layer diagram (fig06); the workflow description moved to Section 3.2.3."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.2",
+  "kind": "section",
+  "note": "Section 3.2 renamed System Architecture; 3.2.1 Physical Architecture keeps only the roles and carries the controlled marker (no topology, host, address or VLAN); old deployment figure removed; 3.2.2 uses the five-layer diagram (fig02); component table gains the planner/queue row; 3.2.3 End-to-End Workflow with fig01."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.3.1",
+  "kind": "replace",
+  "note": "Demo3 described from its SharpHound metadata (collector 2.17.1.0, object counts read from the ZIP)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.4.1",
+  "kind": "replace",
+  "note": "Demo1 attack-graph figure replaced by the AD-to-MDP mapping diagram (fig03); Demo1 is still shown in Figure 4.?cf."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.5.1",
+  "kind": "replace",
+  "note": "Cross-reference to fig03."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.5.5",
+  "kind": "replace",
+  "note": "Required probability formulation inserted."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.5.5",
+  "kind": "replace",
+  "note": "Transition-step figure removed; its content is part of fig03 and of Eq. (3.5)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.6.1",
+  "kind": "replace",
+  "note": "Clarified that MITRE gives no numeric probabilities."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7",
+  "kind": "replace",
+  "note": "Heading renamed to the final structure."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.5",
+  "kind": "replace",
+  "note": "Training-loop figure replaced by the QA diagram (fig04)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.7",
+  "kind": "replace",
+  "note": "Schedule figure replaced by the contracts diagram (fig05), placed after the contract table (3.7.8)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.8",
+  "kind": "replace",
+  "note": "Fallback numbers labeled as Demo-readiness context; registered C5 fallback stated as unavailable."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.8",
+  "kind": "replace",
+  "note": "fig05 inserted after Table 16."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.8",
+  "kind": "replace",
+  "note": "Heading renamed to the final structure."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.9",
+  "kind": "section",
+  "note": "Section 3.9 rewritten as Task Survey and Automatic Analysis: overview contract (no training, no Q/return/P(goal)/P(detected)/DP), planner v2 with distinct affected pairs as the ranking criterion and proof incidences as explanation only, strict job reuse, pair-scope sentence, selector v2 limited to Manual ordering; selector screenshot removed; planner v2 values for Demo1/Demo2 (5/8 and 6/11) from PLAN_V2_DEMOS.txt."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.10",
+  "kind": "replace",
+  "note": "Heading renamed to the final structure."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.10.4",
+  "kind": "replace",
+  "note": "Classification figure replaced by the exact verification diagram (fig08)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.10.7",
+  "kind": "replace",
+  "note": "Table location updated (moved to Appendix D)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.11",
+  "kind": "replace",
+  "note": "Heading renamed to the final structure."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.11.2",
+  "kind": "section",
+  "note": "Section 3.11.2 reduced to the unit of analysis; the test procedures moved to the new Section 3.11.5."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.11.4–3.11.5",
+  "kind": "section",
+  "note": "New Sections 3.11.4 (C5 re-execution 615/615, Q SHA 615/615, rows 615/615, max diff 0.0; 15-run checkpoint reproduction with 51 checkpoints/run; T2 episode-50,000 gate 615/615; no full trajectory claimed) and 3.11.5 (procedure table by evidence layer, from the stored scripts: C5 permutation + Holm + t-interval, Wilcoxon secondary; T2 sign-flip + Holm, Wilcoxon supplementary; bootstrap 10,000 only in development and OOS)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.3",
+  "kind": "replace",
+  "note": "Frontend description updated to the plan card and queue; no single suggested task in Automatic mode."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.3",
+  "kind": "replace",
+  "note": "Reference to the removed Demo1 figure redirected to Figure 4.?cf."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.4",
+  "kind": "replace",
+  "note": "Planner v2 tests (42) described, including the duplicate-count and stale-job tests."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.5",
+  "kind": "replace",
+  "note": "New Section 3.12.5 separating the code freeze (commit, tag, digests) from the report evidence snapshot."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.13",
+  "kind": "replace",
+  "note": "Limitation 11 added (representatives are per-pair evidence)."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.1",
+  "kind": "section",
+  "note": "Section 4.1 maps the three RQs to sections and names the five evidence strands (C5, T2, development, OOS, engineering Demo)."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.2",
+  "kind": "replace",
+  "note": "Code-freeze row added to the environment table."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.3",
+  "kind": "replace",
+  "note": "Task-set table: Demo3 added."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.4.1",
+  "kind": "replace",
+  "note": "C5 re-execution stated with the required counts."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.4.2",
+  "kind": "replace",
+  "note": "Checkpoint claim bounded: no full trajectory of the original 615 runs."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.5.2",
+  "kind": "replace",
+  "note": "Old profile-return figure replaced by chart01 (registered-layer methods only, FULL n = 1, no invented intervals)."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.5.3",
+  "kind": "replace",
+  "note": "In-text reference added before the task-level figure."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.6",
+  "kind": "replace",
+  "note": "Charts 05, 02 and 04 inserted with in-text references."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.7.1",
+  "kind": "replace",
+  "note": "Chart03 inserted; exact seed-SD values stated."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.7.2",
+  "kind": "replace",
+  "note": "Fallback counts labeled as Demo-readiness context; registered C5 fallback unavailable."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.7.3",
+  "kind": "section",
+  "note": "Learning-curve figure removed (no pinned source in the workspace); section rewritten as checkpoint evidence with bounded claims."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.8",
+  "kind": "replace",
+  "note": "Statistics section linked to the procedure table."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.8.1",
+  "kind": "replace",
+  "note": "Wilcoxon column labeled secondary."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.8.2",
+  "kind": "replace",
+  "note": "Wilcoxon column labeled secondary."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.8.3",
+  "kind": "replace",
+  "note": "T2: Wilcoxon stated as supplementary; FULL descriptive."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.8.4",
+  "kind": "replace",
+  "note": "Development and OOS statistics labeled as separate strands."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.8.4",
+  "kind": "replace",
+  "note": "OOS bootstrap described with its resample count and seed."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.9.2",
+  "kind": "replace",
+  "note": "fig09 inserted with its explanation."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12",
+  "kind": "replace",
+  "note": "Section renamed Engineering Demo; three collections; pair-scope statement."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.1",
+  "kind": "replace",
+  "note": "Demo1 provenance corrected: selector v2 at release time; planner v2 selects the same pair."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.1",
+  "kind": "replace",
+  "note": "Figure label updated."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.1",
+  "kind": "replace",
+  "note": "Figure label updated."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.2",
+  "kind": "replace",
+  "note": "Demo2 provenance stated."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.2",
+  "kind": "replace",
+  "note": "Reference to the removed checkpoint figure deleted."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.2",
+  "kind": "replace",
+  "note": "Paragraph about the removed checkpoint figure deleted."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.2",
+  "kind": "replace",
+  "note": "In-text reference added."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.3–4.12.4",
+  "kind": "section",
+  "note": "New Section 4.12.3 Demo3 (overview 37/37/5/32/30/2; planner v2 30 distinct pairs and 60 incidences; 2 action proofs; 1 group; 0 unrepresented; required provenance wording; deep results; verification); Section 4.12.4 separates freeze acceptance (88/88, verify_release 615, typecheck/lint/build, duplicate-count test, stale-job test, browser smoke) from the full repository regression (591/5/24/7; Vitest 577/578)."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.13",
+  "kind": "section",
+  "note": "Summary rewritten by research question."
+ },
+ {
+  "file": "CHAPTER_5_DRAFT.md",
+  "section": "Chapter 5",
+  "kind": "section",
+  "note": "Chapter 5 reorganized to: 5.1 objectives (objective 5 added), 5.2 RQ1, 5.3 RQ2 (with the role of RL), 5.4 RQ3 (incl. coverage, distinct pairs vs incidences, Demo3), 5.5 previous studies, 5.6 practical implications, 5.7 threats (probability wording, fallback labels, representative threat, test status), 5.8 limitations. The RQ answer table that repeated Chapter 4 numbers was removed; Lessons Learned folded into 5.6."
+ },
+ {
+  "file": "CHAPTER_6_DRAFT.md",
+  "section": "Chapter 6",
+  "kind": "section",
+  "note": "Chapter 6 reorganized to: 6.1 summary, 6.2–6.4 answers to RQ1–RQ3, 6.5 scientific contributions, 6.6 engineering contributions (automatic overview, planner v2, code freeze), 6.7 limitations (T2 status, automatic analysis, test status), 6.8 future work, 6.9 final conclusion. No new result."
+ },
+ {
+  "file": "APPENDIX_DRAFT.md",
+  "section": "Appendices",
+  "kind": "section",
+  "note": "Appendices reorganized: A (code freeze, contracts, digests and plans, evidence package and commands, report evidence snapshot, Draw.io artifact reference); B (policy development history, new B.6 failed-gates table; checkpoint figure removed); C (per-task results; T2 tests with supplementary Wilcoxon from the stored SUMMARY.json); D (distinct chokes from CHOKE_UNIQUE.json, Demo1 decisions moved from B.6, Demo3 cut sets); E (Demo3 dataset, overview and job provenance; Demo1/Demo2 job records; validation summary)."
+ },
+ {
+  "file": "CHAPTER_1_DRAFT.md",
+  "section": "1.6.2",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_2_DRAFT.md",
+  "section": "2.3.3",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.3.2",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.5.5",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.13",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.8",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.1",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.4",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.8.3",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.13",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.2",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.3",
+  "kind": "replace",
+  "note": "Cross-reference updated after the section renumbering."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.2.2",
+  "kind": "replace",
+  "note": "fig02 moved to the end of Section 3.2.3, next to fig01 (consecutive landscape pages)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.2.2",
+  "kind": "replace",
+  "note": "Forward reference to fig02."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.2.3",
+  "kind": "replace",
+  "note": "fig02 placed before fig01 at the end of Section 3.2."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.3.3",
+  "kind": "replace",
+  "note": "Condensed for length; the same facts are kept or stated elsewhere in the chapter."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.5.2",
+  "kind": "replace",
+  "note": "Reference to the removed state table."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.5.6",
+  "kind": "replace",
+  "note": "State-component table removed (components listed in the text and in Section 3.5.2); environment interface condensed."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.5",
+  "kind": "replace",
+  "note": "fig04 moved next to fig05 (consecutive landscape pages)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.7",
+  "kind": "replace",
+  "note": "fig04 and fig05 placed together."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.8",
+  "kind": "replace",
+  "note": "fig05 moved (see 3.7.7)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.8",
+  "kind": "replace",
+  "note": "Algorithm 3 (phase switch) replaced by one sentence; Eq. (3.11) and Figure 3.?ct carry the same content."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.7.8",
+  "kind": "replace",
+  "note": "Algorithm 3 removed."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.8.6",
+  "kind": "replace",
+  "note": "Condensed for length; the same facts are kept or stated elsewhere in the chapter. (Sections 3.8.1–3.8.4 state the same rules.)"
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.9.5",
+  "kind": "replace",
+  "note": "Condensed for length; the same facts are kept or stated elsewhere in the chapter."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.10.6",
+  "kind": "replace",
+  "note": "Condensed for length; the same facts are kept or stated elsewhere in the chapter."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.11.1",
+  "kind": "replace",
+  "note": "Repeated sentences on the units of analysis removed (Section 3.11.2 states them)."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.2",
+  "kind": "replace",
+  "note": "Old job-lifecycle figure removed (not one of the 10 QA diagrams); the lifecycle is described in the text and Table 24."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.2.2",
+  "kind": "replace",
+  "note": "Component table removed for length; the five-layer diagram (fig02) names the same components."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.10.7",
+  "kind": "replace",
+  "note": "Demo1 worked example condensed to five steps; all its values are kept."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.9.5",
+  "kind": "replace",
+  "note": "Overview and planner results of Demo1 and Demo2 moved to Section 4.12 (results, not method)."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12",
+  "kind": "replace",
+  "note": "Demo1/Demo2 overview and planner v2 results placed in the engineering Demo section (moved from 3.9.5, unchanged)."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.1",
+  "kind": "replace",
+  "note": "Reference updated after the move."
+ },
+ {
+  "file": "CHAPTER_4_DRAFT.md",
+  "section": "4.12.2",
+  "kind": "replace",
+  "note": "Reference updated after the move."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.2",
+  "kind": "replace",
+  "note": "Cache and worker paragraphs condensed."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.2",
+  "kind": "replace",
+  "note": "Result-record paragraph condensed."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "section": "3.12.3",
+  "kind": "replace",
+  "note": "Backend-service paragraph removed (the API layer is shown in Figure 3.?la)."
+ }
+]

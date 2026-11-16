@@ -1,0 +1,21 @@
+[
+ {
+  "file": "APPENDIX_DRAFT.md",
+  "old": "Figure 9.?ov(a)–(c) presents the detailed logical architecture in three portrait panels. The panels are derived from the same full-resolution source and preserve the connections among all six phases. Figure 9.?ov is a detailed logical architecture of RL-ADPath: (a) ingestion and dataset-wide task selection; (b) finite-horizon MDP, T2 and the comparison methods; and (c) policy hotspots, exact choke verification and result delivery. Arrows that continue on another panel are labeled “continues to panel (b)” or “From panel (a)”. It is not the physical architecture, which is Figure 3.?ph. The full PNG (`RL_ADPath_Overall_Architecture_v4.png`) and the editable Draw.io file (`RL_ADPath_Overall_Architecture_v4.drawio`) are delivered separately with the report.\n\n![Figure 9.?ov: Detailed logical architecture of RL-ADPath](fig:arch_panels)",
+  "new": "Figure 9.?ov presents the complete logical architecture in its original form. Because the full architecture contains six phases and many cross-phase connections, Figures 9.?oc(a)–(c) provide enlarged portrait views. The full-resolution PNG and editable Draw.io source are delivered with the report.\n\n![Figure 9.?ov: Complete logical architecture of RL-ADPath](fig:arch_full)\n\nFigure 9.?oc(a)–(c) are rectangular crops of the same PNG, printed at a uniform scale with no other change; adjacent crops overlap slightly so that arrows crossing a phase boundary stay visible. The arrow labeled “task” leaves panel (a) and continues in panel (b); the arrows labeled “occupancy” and “same environment” leave panel (b) and continue in panel (c). Figure 9.?ov is the logical architecture, not the physical architecture, which is Figure 3.?ph. The delivered files are `RL_ADPath_Overall_Architecture_v4.drawio.png` and `RL_ADPath_Overall_Architecture_v4.drawio`.\n\n![Figure 9.?oc: Enlarged original views of the logical architecture](fig:arch_crops)"
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "old": "A detailed view of the six phases is provided in Appendix A, Figure 9.?ov(a)–(c); the full-resolution PNG and the editable Draw.io file are delivered with the report.",
+  "new": "The complete logical architecture is shown in Appendix A, Figure 9.?ov, with enlarged views of its six phases in Figures 9.?oc(a)–(c); the full-resolution PNG and the editable Draw.io file are delivered with the report."
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "old": "The controlled AD lab contains a Windows Server domain controller (AD DS) and domain-joined Windows clients, with their directory objects, group memberships, ACLs, GPOs and sessions; SharpHound runs there with a domain account authorized for the lab. The ZIP file crosses the transfer boundary as data only. On the analysis workstation, the frontend,",
+  "new": "The controlled lab network contains a Windows Server domain controller (AD DS) and authorized domain-joined Windows clients, with their directory objects, group memberships, ACLs, GPOs and sessions. SharpHound runs on a domain-joined Windows collection host under an authorized domain account, queries the domain controller and the authorized clients, and produces the ZIP snapshot. The ZIP is uploaded to the analysis workstation as data only; no action is run against the live domain. The analysis workstation is one host: on it, the frontend,"
+ },
+ {
+  "file": "CHAPTER_3_DRAFT.md",
+  "layout": "Section 3.2.2: the six-phase paragraph moved before Figure 3 (text unchanged) to fill p. 28"
+ }
+]

@@ -1,0 +1,78 @@
+{
+ "pages": 136,
+ "landscapePages": [
+  27,
+  30,
+  31,
+  34,
+  48,
+  49,
+  58,
+  64,
+  90,
+  100
+ ],
+ "chapterStart": {
+  "CHAPTER 1": 12,
+  "CHAPTER 2": 17,
+  "CHAPTER 3": 25,
+  "CHAPTER 4": 75,
+  "CHAPTER 5": 105,
+  "CHAPTER 6": 114,
+  "REFERENCES": 119,
+  "APPENDIX A": 122,
+  "APPENDIX B": 126,
+  "APPENDIX C": 131,
+  "APPENDIX D": 133,
+  "APPENDIX E": 135
+ },
+ "unresolvedLabels": [],
+ "fieldErrors": 0,
+ "replacementChars": 0,
+ "markerOccurrences": 1,
+ "placeholders": [
+  "placeholder"
+ ],
+ "internalPathsInMain": [],
+ "forbidden": {
+  "RQ4/RQ5": [],
+  "four research questions": [],
+  "suggested task (positive)": [],
+  "selector v2 automatic": [],
+  "bootstrap in C5/T2": [],
+  "not rerun": [],
+  "no checkpoints exist": [],
+  "MITRE probabilities": [],
+  "retrained": []
+ },
+ "orphanHeadings": [
+  [
+   4,
+   "3.9. Task Survey and Automatic Analysis ...................."
+  ],
+  [
+   5,
+   "6.5. Scientific Contributions .............................."
+  ]
+ ],
+ "tocEntries": 96,
+ "tocFront": [
+  "ABSTRACT\t2",
+  "ACKNOWLEDGEMENTS\t3",
+  "TABLE OF CONTENTS\t4",
+  "LIST OF FIGURES\t7",
+  "LIST OF TABLES\t8",
+  "ABBREVIATIONS\t10"
+ ],
+ "lofEntries": 20,
+ "lotEntries": 66,
+ "figureCaptions": 20,
+ "tableCaptions": 66,
+ "algorithmCaptions": 4,
+ "markerInLOF": false,
+ "tocPageMismatches": [],
+ "referencesListed": 26,
+ "citedNotListed": [],
+ "listedNotCited": [],
+ "imagesInPdf": 21
+}

@@ -5,6 +5,7 @@ import {getT2View,SIG_ALPHA,type T2State,type T2View} from '@/services/v4-t2-res
 import {ResearchSections} from '@/components/research-v4-sections'
 import {C5T2Section} from '@/components/research-v4-t2'
 import {LearningReproSection} from '@/components/research-v4-learning'
+import {ReportEvidenceSections} from '@/components/research-v4-report-evidence'
 
 const short=(s?:string|null)=>s?`${s.slice(0,12)}…`:'Unavailable'
 const sig=(p?:number|null)=>typeof p!=='number'?'Unavailable':p<SIG_ALPHA?'Significant':'Not significant'
@@ -117,6 +118,7 @@ export default function ResearchV4ResultsPage(){
     {t2.kind==='error'&&<p role="alert" data-testid="t2-unavailable">C5 / T2 comparison unavailable: {t2.message}</p>}
     {t&&<C5T2Section t={t}/>}
     {t&&<ProfileSection d={d} t={t}/>}
+    <ReportEvidenceSections/>
     <MethodsSection/>
     <LimitationsSection/>
     <details className="detail-card" data-testid="technical-provenance"><summary className="font-semibold">Technical provenance and downloads (optional)</summary>

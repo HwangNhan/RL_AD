@@ -1,0 +1,465 @@
+1   PIC1  '' 
+9 tbl 7
+19 TOC1    'CHAPTER 1 - INTRODUCTION12' TOC \o "1-2" \h \z \u PAGEREF _Toc245581147 \h
+20 TOC2    '1.1. Background12' PAGEREF _Toc245581148 \h
+21 TOC2    '1.2. Problem Statement12' PAGEREF _Toc245581149 \h
+22 TOC2    '1.3. Research Objectives13' PAGEREF _Toc245581150 \h
+23 TOC2    '1.4. Research Questions13' PAGEREF _Toc245581151 \h
+24 TOC2    '1.5. Significance of the Study14' PAGEREF _Toc245581152 \h
+25 TOC2    '1.6. Scope and Limitations14' PAGEREF _Toc245581153 \h
+26 TOC2    '1.7. Thesis Structure15' PAGEREF _Toc245581154 \h
+27 TOC1    'CHAPTER 2 - LITERATURE REVIEW17' PAGEREF _Toc245581155 \h
+28 TOC2    '2.1. AD Security and Attack Paths17' PAGEREF _Toc245581156 \h
+29 TOC2    '2.2. SharpHound, BloodHound and Attack-Graph Analysis18' PAGEREF _Toc245581157 \h
+30 TOC2    '2.3. Reinforcement Learning for Attack-Path Analysis19' PAGEREF _Toc245581158 \h
+31 TOC2    '2.4. Choke Points and Remediation20' PAGEREF _Toc245581159 \h
+32 TOC2    '2.5. Literature Synthesis21' PAGEREF _Toc245581160 \h
+33 TOC2    '2.6. Research Gap23' PAGEREF _Toc245581161 \h
+34 TOC2    '2.7. Contributions23' PAGEREF _Toc245581162 \h
+35 TOC1    'CHAPTER 3 - RESEARCH METHODOLOGY25' PAGEREF _Toc245581163 \h
+36 TOC2    '3.1. Research Design and Evidence Layers25' PAGEREF _Toc245581164 \h
+37 TOC2    '3.2. Physical and Logical Architecture26' PAGEREF _Toc245581165 \h
+38 TOC2    '3.3. Data Collection and Dataset Construction29' PAGEREF _Toc245581166 \h
+39 TOC2    '3.4. Preprocessing and AD Action Modeling30' PAGEREF _Toc245581167 \h
+40 TOC2    '3.5. MDP Formulation35' PAGEREF _Toc245581168 \h
+41 TOC2    '3.6. Reward Formulation39' PAGEREF _Toc245581169 \h
+42 TOC2    '3.7. Q-learning, C5 and T241' PAGEREF _Toc245581170 \h
+43 TOC2    '3.8. Baselines and Exact DP Reference46' PAGEREF _Toc245581171 \h
+44 TOC2    '3.9. Task Selection and Resource Limits50' PAGEREF _Toc245581172 \h
+45 TOC2    '3.10. Choke-Point Verification and Remediation Methodology52' PAGEREF _Toc245581173 \h
+46 TOC2    '3.11. Experimental Protocol, Metrics and Statistics59' PAGEREF _Toc245581174 \h
+47 TOC2    '3.12. Implementation and Reproducibility61' PAGEREF _Toc245581175 \h
+48 TOC2    '3.13. Method Limitations64' PAGEREF _Toc245581176 \h
+49 TOC1    'CHAPTER 4 - EXPERIMENTS AND RESULTS66' PAGEREF _Toc245581177 \h
+50 TOC2    '4.1. Experimental Objectives and Scope66' PAGEREF _Toc245581178 \h
+51 TOC2    '4.2. Hardware and Software Environment66' PAGEREF _Toc245581179 \h
+52 TOC2    '4.3. Dataset and Task Statistics67' PAGEREF _Toc245581180 \h
+53 TOC2    '4.4. Data and Model Validation67' PAGEREF _Toc245581181 \h
+54 TOC2    '4.5. Original C5 Study68' PAGEREF _Toc245581182 \h
+55 TOC2    '4.6. Supplementary Paired Evaluation of T2 on the Same 615 Identities71' PAGEREF _Toc245581183 \h
+56 TOC2    '4.7. Training Diagnostics and Stability72' PAGEREF _Toc245581184 \h
+57 TOC2    '4.8. Statistical Results74' PAGEREF _Toc245581185 \h
+58 TOC2    '4.9. Choke-Point Results76' PAGEREF _Toc245581186 \h
+59 TOC2    '4.10. Remediation Before–After Results79' PAGEREF _Toc245581187 \h
+60 TOC2    '4.11. Sensitivity Analyses80' PAGEREF _Toc245581188 \h
+61 TOC2    '4.12. Demo and System Validation80' PAGEREF _Toc245581189 \h
+62 TOC2    '4.13. Summary86' PAGEREF _Toc245581190 \h
+63 TOC1    'CHAPTER 5 - DISCUSSION87' PAGEREF _Toc245581191 \h
+64 TOC2    '5.1. Fulfillment of the Objectives87' PAGEREF _Toc245581192 \h
+65 TOC2    '5.2. Answers to the Research Questions88' PAGEREF _Toc245581193 \h
+66 TOC2    '5.3. Interpretation of Policy Performance89' PAGEREF _Toc245581194 \h
+67 TOC2    '5.4. Specific Contribution and Necessity of RL90' PAGEREF _Toc245581195 \h
+68 TOC2    '5.5. Choke-Point and Remediation Interpretation91' PAGEREF _Toc245581196 \h
+69 TOC2    '5.6. Comparison with Related Work91' PAGEREF _Toc245581197 \h
+70 TOC2    '5.7. Practical Implications92' PAGEREF _Toc245581198 \h
+71 TOC2    '5.8. Threats to Validity93' PAGEREF _Toc245581199 \h
+72 TOC2    '5.9. Lessons Learned95' PAGEREF _Toc245581200 \h
+73 TOC1    'CHAPTER 6 - CONCLUSION AND FUTURE WORK96' PAGEREF _Toc245581201 \h
+74 TOC2    '6.1. Research Summary96' PAGEREF _Toc245581202 \h
+75 TOC2    '6.2. Main Findings and Contributions96' PAGEREF _Toc245581203 \h
+76 TOC2    '6.3. Remaining Limitations98' PAGEREF _Toc245581204 \h
+77 TOC2    '6.4. Prioritized Future Work98' PAGEREF _Toc245581205 \h
+78 TOC2    '6.5. Final Conclusion100' PAGEREF _Toc245581206 \h
+79 TOC1    'REFERENCES101' PAGEREF _Toc245581207 \h
+80 TOC1    'APPENDIX A - REPRODUCIBILITY RECORD104' PAGEREF _Toc245581208 \h
+81 TOC2    'A.1. Code versions, digests and plans104' PAGEREF _Toc245581209 \h
+82 TOC2    'A.2. Evidence package and reproduction commands104' PAGEREF _Toc245581210 \h
+83 TOC1    'APPENDIX B - SUPPLEMENTARY DEVELOPMENT RESULTS107' PAGEREF _Toc245581211 \h
+84 TOC2    'B.1. Diagnosis of the C5 instability107' PAGEREF _Toc245581212 \h
+85 TOC2    'B.2. K-round and K4 results107' PAGEREF _Toc245581213 \h
+86 TOC2    'B.3. T2 development round108' PAGEREF _Toc245581214 \h
+87 TOC2    'B.4. Out-of-sample check109' PAGEREF _Toc245581215 \h
+88 TOC2    'B.5. Demo-readiness check110' PAGEREF _Toc245581216 \h
+89 TOC2    'B.6. Decisions of the T2 policy on Demo1111' PAGEREF _Toc245581217 \h
+90 TOC1    'APPENDIX C - PER-TASK RESULTS112' PAGEREF _Toc245581218 \h
+91 TOC1    'APPENDIX D - TESTING AND DEMO EVIDENCE113' PAGEREF _Toc245581219 \h
+94 TableofFigures    'Figure 1. End-to-end methodology of RL-ADPath (scientific study, development and Demo share the same' TOC \h \z \c "Figure"  PAGEREF _Toc245581220 \h
+95 TableofFigures    'Figure 2. Generalized deployment of RL-ADPath: collection in the controlled lab and offline analysis' PAGEREF _Toc245581221 \h
+96 TableofFigures    'Figure 3. Overall architecture and analysis flow of RL-ADPath, from SharpHound ingestion and task se' PAGEREF _Toc245581222 \h
+97 TableofFigures    'Figure 4. Attack-graph semantics on the Demo1 task: modeled actions and MemberOf supporting relation' PAGEREF _Toc245581223 \h
+98 TableofFigures    'Figure 5. One decision step of the MDP: the three stochastic outcomes of a real action, and the volu' PAGEREF _Toc245581224 \h
+99 TableofFigures    'Figure 6. One training episode of the tabular Q-learning trainer (C5 and T2 share this loop)43' PAGEREF _Toc245581225 \h
+100 TableofFigures    'Figure 7. Step-size schedule of C5 and T2 Staged45' PAGEREF _Toc245581226 \h
+101 TableofFigures    'Figure 8. Selector-v2 task suggestion for Demo1 in the web interface (release tests, before the data' PAGEREF _Toc245581227 \h
+102 TableofFigures    'Figure 9. Classification of a candidate edge (policy hotspot, high-impact edge, verified choke, inco' PAGEREF _Toc245581228 \h
+103 TableofFigures    'Figure 10. Lifecycle of a Demo analysis job (preflight, resource gate, cache, worker stages, complet' PAGEREF _Toc245581229 \h
+104 TableofFigures    'Figure 11. Mean expected return per profile of C5, T2 and the reference methods on the 615 registere' PAGEREF _Toc245581230 \h
+105 TableofFigures    'Figure 12. Task-level C5 − Dijkstra in the original C5 study, by profile70' PAGEREF _Toc245581231 \h
+106 TableofFigures    'Figure 13. Q-learning checkpoint returns of the T2 jobs on the two Demos74' PAGEREF _Toc245581232 \h
+107 TableofFigures    'Figure 14. Technique risk matrix on the 41 registered tasks: expected attempts by the DP-optimal att' PAGEREF _Toc245581233 \h
+108 TableofFigures    'Figure 15. Single-edge counterfactuals on Demo1: verified choke versus policy hotspot83' PAGEREF _Toc245581234 \h
+109 TableofFigures    'Figure 16. Expected return of the four methods on the two Demo datasets (T2 jobs)84' PAGEREF _Toc245581235 \h
+110 TableofFigures    'Figure 17. Step-size schedules compared during development (C5, K1, K4-B, T2)108' PAGEREF _Toc245581236 \h
+111 TableofFigures    'Figure 18. T2 checkpoints on the 21 development tasks (descriptive)109' PAGEREF _Toc245581237 \h
+114 TableofFigures    'Table 1. Research questions and their operational measures14' TOC \h \z \c "Table"  PAGEREF _Toc245581238 \h
+115 TableofFigures    'Table 2. Thesis structure and chapter content15' PAGEREF _Toc245581239 \h
+116 TableofFigures    'Table 3. Comparison of the reviewed Active Directory studies with RL-ADPath21' PAGEREF _Toc245581240 \h
+117 TableofFigures    'Table 4. Components of RL-ADPath28' PAGEREF _Toc245581241 \h
+118 TableofFigures    'Table 5. Action types of the V4 model with their enabling conditions (simplified) and effects31' PAGEREF _Toc245581242 \h
+119 TableofFigures    'Table 6. Action types, the MITRE ATT&CK techniques that explicitly cover them [16], and the audit ev' PAGEREF _Toc245581243 \h
+120 TableofFigures    'Table 7. Task profiles33' PAGEREF _Toc245581244 \h
+121 TableofFigures    'Table 8. Notation used in Chapters 3–535' PAGEREF _Toc245581245 \h
+122 TableofFigures    'Table 9. Components of the state39' PAGEREF _Toc245581246 \h
+123 TableofFigures    'Table 10. Net reward per transition under the C5 Frozen reward40' PAGEREF _Toc245581247 \h
+124 TableofFigures    'Table 11. Frozen C5 hyper-parameters44' PAGEREF _Toc245581248 \h
+125 TableofFigures    'Table 12. Fields of the T2 production contract46' PAGEREF _Toc245581249 \h
+126 TableofFigures    'Table 13. Methods compared in Demo jobs and the historical Topology Greedy47' PAGEREF _Toc245581250 \h
+127 TableofFigures    'Table 14. Lexicographic ranking key of selector v2; earlier criteria dominate52' PAGEREF _Toc245581251 \h
+128 TableofFigures    'Table 15. Edge classes produced by the verification57' PAGEREF _Toc245581252 \h
+129 TableofFigures    'Table 16. Evaluation metrics59' PAGEREF _Toc245581253 \h
+130 TableofFigures    'Table 17. Order of operations inside the Demo analysis63' PAGEREF _Toc245581254 \h
+131 TableofFigures    'Table 18. Experimental environment66' PAGEREF _Toc245581255 \h
+132 TableofFigures    'Table 19. Task sets and their roles67' PAGEREF _Toc245581256 \h
+133 TableofFigures    'Table 20. Structure of the 41 registered tasks per profile; minimum / median / maximum over the task' PAGEREF _Toc245581257 \h
+134 TableofFigures    'Table 21. Mean expected return per profile, original C5 study (615 runs)69' PAGEREF _Toc245581258 \h
+135 TableofFigures    'Table 22. Probabilities of reaching the goal and of detection (det.) per profile, original C5 study;' PAGEREF _Toc245581259 \h
+136 TableofFigures    'Table 23. Task-level win/draw/loss of C5; mean of 15 runs per task, tolerance 10⁻⁹70' PAGEREF _Toc245581260 \h
+137 TableofFigures    'Table 24. Mean expected return per profile of C5 and T2 on the 615 identities, with the reference me' PAGEREF _Toc245581261 \h
+138 TableofFigures    'Table 25. T2 on the 615 identities: task-level W/D/L (tolerance 10⁻⁹), P(goal), P(detected) and unse' PAGEREF _Toc245581262 \h
+139 TableofFigures    'Table 26. Seed variability of C5 and T2: standard deviation of the exact return over 5 Q seeds per t' PAGEREF _Toc245581263 \h
+140 TableofFigures    'Table 27. Pre-registered rounds and their recorded outcomes73' PAGEREF _Toc245581264 \h
+141 TableofFigures    'Table 28. C5 − best baseline per profile, task level (primary test of the V4 plan)74' PAGEREF _Toc245581265 \h
+142 TableofFigures    'Table 29. C5 − Dijkstra per profile, task level (benchmark of the registered proposal; added after t' PAGEREF _Toc245581266 \h
+143 TableofFigures    'Table 30. T2 per profile, task level; mean difference, 95% t-interval and Holm-adjusted permutation ' PAGEREF _Toc245581267 \h
+144 TableofFigures    'Table 31. Verified-choke results on the 41 registered tasks76' PAGEREF _Toc245581268 \h
+145 TableofFigures    'Table 32. Technique risk matrix on the 41 registered tasks (manifest 20261104 for attempts and impac' PAGEREF _Toc245581269 \h
+146 TableofFigures    'Table 33. Mean effect of removing each method’s top-3 edges, original C5 study (615 runs); ΔP(goal) ' PAGEREF _Toc245581270 \h
+147 TableofFigures    'Table 34. C5 − Dijkstra / DP − C5 per regime for the 15 sensitivity identities; mean over 3 manifest' PAGEREF _Toc245581271 \h
+148 TableofFigures    'Table 35. Demo1, exact metrics of the four methods in the T2 job81' PAGEREF _Toc245581272 \h
+149 TableofFigures    'Table 36. Demo1, verification of all 5 candidate edges82' PAGEREF _Toc245581273 \h
+150 TableofFigures    'Table 37. Demo2, exact metrics of the four methods in the T2 job83' PAGEREF _Toc245581274 \h
+151 TableofFigures    'Table 38. Demo2, remediation sets (top-3 by occupancy) of the T2 job84' PAGEREF _Toc245581275 \h
+152 TableofFigures    'Table 39. Validation results of the release85' PAGEREF _Toc245581276 \h
+153 TableofFigures    'Table 40. Specific objectives and their fulfillment87' PAGEREF _Toc245581277 \h
+154 TableofFigures    'Table 41. Registered proposal and delivered results87' PAGEREF _Toc245581278 \h
+155 TableofFigures    'Table 42. Answers to the research questions88' PAGEREF _Toc245581279 \h
+156 TableofFigures    'Table 43. Threats to validity93' PAGEREF _Toc245581280 \h
+157 TableofFigures    'Table 44. Main limitations98' PAGEREF _Toc245581281 \h
+158 TableofFigures    'Table 45. Future work with acceptance criteria99' PAGEREF _Toc245581282 \h
+159 TableofFigures    'Table 46. Code versions, digests and locked plans104' PAGEREF _Toc245581283 \h
+160 TableofFigures    'Table 47. Commands to re-run the experiments of 2026-11-14105' PAGEREF _Toc245581284 \h
+161 TableofFigures    'Table 48. Development results, 21 tasks × 5 seeds, task level, non-confirmatory107' PAGEREF _Toc245581285 \h
+162 TableofFigures    'Table 49. T2 development results per task; mean over 5 seeds; stratum = technique families, represen' PAGEREF _Toc245581286 \h
+163 TableofFigures    'Table 50. T2 OOS check, 49 tasks, task level110' PAGEREF _Toc245581287 \h
+164 TableofFigures    'Table 51. Demo-readiness results111' PAGEREF _Toc245581288 \h
+165 TableofFigures    'Table 52. Demo1, decisions of the T2 policy; reach probability = probability that the policy reaches' PAGEREF _Toc245581289 \h
+166 TableofFigures    'Table 53. Task-level mean expected return of C5, T2 and the reference methods on the 41 registered t' PAGEREF _Toc245581290 \h
+167 TableofFigures    'Table 54. Demo job records of the T2 release113' PAGEREF _Toc245581291 \h
+170 tbl 36
+172 Heading1    'CHAPTER 1 - INTRODUCTION' 
+173 Heading2    '1.1. Background' 
+186 Heading2    '1.2. Problem Statement' 
+191 Heading2    '1.3. Research Objectives' 
+192 Heading3    '1.3.1. General objective' 
+196 Heading3    '1.3.2. Specific objectives' 
+211 Heading2    '1.4. Research Questions' 
+213 Caption    'Table 1. Research questions and their operational measures' SEQ Table \* ARABIC
+214 tbl 5
+217 Heading2    '1.5. Significance of the Study' 
+220 Heading2    '1.6. Scope and Limitations' 
+221 Heading3    '1.6.1. Research scope' 
+231 Heading3    '1.6.2. Research limitations' 
+238 Heading2    '1.7. Thesis Structure' 
+240 Caption    'Table 2. Thesis structure and chapter content' SEQ Table \* ARABIC
+241 tbl 7
+243 Heading1    'CHAPTER 2 - LITERATURE REVIEW' 
+250 Heading2    '2.1. AD Security and Attack Paths' 
+251 Heading3    '2.1.1. Identity snowball attacks and attack graphs' 
+254 Heading3    '2.1.2. Kerberoasting and its detection' 
+256 Heading2    '2.2. SharpHound, BloodHound and Attack-Graph Analysis' 
+257 Heading3    '2.2.1. BloodHound and SharpHound' 
+260 Heading3    '2.2.2. Synthetic AD data' 
+262 Heading3    '2.2.3. Probabilistic attacker models' 
+264 Heading2    '2.3. Reinforcement Learning for Attack-Path Analysis' 
+265 Heading3    '2.3.1. Reinforcement learning on AD graphs' 
+268 Heading3    '2.3.2. Reinforcement learning in other security environments' 
+271 Heading3    '2.3.3. Foundations: MDPs, dynamic programming, Q-learning and Dijkstra' 
+278 Heading2    '2.4. Choke Points and Remediation' 
+279 Heading3    '2.4.1. Cutting the attack graph' 
+287 Heading3    '2.4.2. Administrator-in-the-loop remediation' 
+289 Heading3    '2.4.3. Choke points in this report' 
+291 Heading2    '2.5. Literature Synthesis' 
+293 Caption    'Table 3. Comparison of the reviewed Active Directory studies with RL-ADPath' SEQ Table \* ARABIC
+294 tbl 10
+297 Heading2    '2.6. Research Gap' 
+303 Heading2    '2.7. Contributions' 
+314 Heading1    'CHAPTER 3 - RESEARCH METHODOLOGY' 
+315 Heading2    '3.1. Research Design and Evidence Layers' 
+336   PIC1  '' 
+337 Caption    'Figure 1. End-to-end methodology of RL-ADPath (scientific study, development and Demo share the same' SEQ Figure \* ARABIC
+344 Heading2    '3.2. Physical and Logical Architecture' 
+345 Heading3    '3.2.1. Deployment' 
+347   PIC1  '' 
+348 Caption    'Figure 2. Generalized deployment of RL-ADPath: collection in the controlled lab and offline analysis' SEQ Figure \* ARABIC
+349 Heading3    '3.2.2. Logical architecture' 
+352   PIC1  '' 
+353 Caption    'Figure 3. Overall architecture and analysis flow of RL-ADPath, from SharpHound ingestion and task se' SEQ Figure \* ARABIC
+355 Caption    'Table 4. Components of RL-ADPath' SEQ Table \* ARABIC
+356 tbl 14
+359 Heading2    '3.3. Data Collection and Dataset Construction' 
+360 Heading3    '3.3.1. Lab collection' 
+363 Heading3    '3.3.2. Research dataset (ADSynth V2)' 
+367 Heading3    '3.3.3. Intake and validation' 
+371 Heading2    '3.4. Preprocessing and AD Action Modeling' 
+372 Heading3    '3.4.1. Objects and relations' 
+377   PIC1  '' 
+378 Caption    'Figure 4. Attack-graph semantics on the Demo1 task: modeled actions and MemberOf supporting relation' SEQ Figure \* ARABIC
+379 Heading3    '3.4.2. Technique families and action types' 
+381 Caption    'Table 5. Action types of the V4 model with their enabling conditions (simplified) and effects' SEQ Table \* ARABIC
+382 tbl 14
+395 Caption    'Table 6. Action types, the MITRE ATT&CK techniques that explicitly cover them [16], and the audit ev' SEQ Table \* ARABIC
+396 tbl 11
+398 Heading3    '3.4.3. Task profiles' 
+400 Caption    'Table 7. Task profiles' SEQ Table \* ARABIC
+401 tbl 6
+403 Heading3    '3.4.4. Goal A' 
+406 Heading3    '3.4.5. Task build' 
+408 Caption    'Algorithm 1. Research task build with a fixed horizon' SEQ Algorithm \* ARABIC
+409 tbl 1
+412 Heading3    '3.4.6. Action identity' 
+414 Heading2    '3.5. MDP Formulation' 
+415 Heading3    '3.5.1. Definition' 
+419 Caption    'Table 8. Notation used in Chapters 3–5' SEQ Table \* ARABIC
+420 tbl 23
+422 Heading3    '3.5.2. State and decision key' 
+432 Heading3    '3.5.3. Actions, mask and STOP' 
+438 Heading3    '3.5.4. Horizon' 
+442 Heading3    '3.5.5. Transition model' 
+462   PIC1  '' 
+463 Caption    'Figure 5. One decision step of the MDP: the three stochastic outcomes of a real action, and the volu' SEQ Figure \* ARABIC
+469 Heading3    '3.5.6. Environment interface' 
+472 Caption    'Table 9. Components of the state' SEQ Table \* ARABIC
+473 tbl 9
+477 Heading2    '3.6. Reward Formulation' 
+478 Heading3    '3.6.1. Reward function' 
+486 Caption    'Table 10. Net reward per transition under the C5 Frozen reward' SEQ Table \* ARABIC
+487 tbl 7
+493 Heading3    '3.6.2. Interpretation and separation from the learning rule' 
+500 Heading2    '3.7. Q-learning, C5 and T2' 
+501 Heading3    '3.7.1. Update rule' 
+505 Heading3    '3.7.2. Goal-aware candidate filter' 
+509 Heading3    '3.7.3. Exploration' 
+516 Heading3    '3.7.4. Reverse episode replay' 
+518 Heading3    '3.7.5. Learning-rate schedule and convergence conditions' 
+523   PIC1  '' 
+524 Caption    'Figure 6. One training episode of the tabular Q-learning trainer (C5 and T2 share this loop)' SEQ Figure \* ARABIC
+526 Caption    'Algorithm 2. Count-based tabular Q-learning with reverse replay (C5 family)' SEQ Algorithm \* ARABIC
+527 tbl 1
+529 Heading3    '3.7.6. Greedy inference policy' 
+536 Caption    'Table 11. Frozen C5 hyper-parameters' SEQ Table \* ARABIC
+537 tbl 9
+539 Heading3    '3.7.7. T2 Staged' 
+552   PIC1  '' 
+553 Caption    'Figure 7. Step-size schedule of C5 and T2 Staged' SEQ Figure \* ARABIC
+559 Heading3    '3.7.8. Trainer and Q-policy contract implementation' 
+561 Caption    'Algorithm 3. Phase switch inside the single T2 training loop' SEQ Algorithm \* ARABIC
+562 tbl 1
+566 Caption    'Table 12. Fields of the T2 production contract' SEQ Table \* ARABIC
+567 tbl 7
+571 Heading2    '3.8. Baselines and Exact DP Reference' 
+573 Caption    'Table 13. Methods compared in Demo jobs and the historical Topology Greedy' SEQ Table \* ARABIC
+574 tbl 6
+576 Heading3    '3.8.1. Fixed unit-cost shortest-path baseline (Dijkstra)' 
+583 Heading3    '3.8.2. Myopic Greedy v1' 
+590 Heading3    '3.8.3. Exact dynamic programming (DP)' 
+597 Heading3    '3.8.4. Topology Greedy (re-planning baseline of the C5 study)' 
+599 Heading3    '3.8.5. Exact policy evaluation' 
+607 Heading3    '3.8.6. Implementation of the baselines and of the evaluator' 
+610 Caption    'Algorithm 4. Exact evaluation of a deterministic policy π (and of the DP optimum)' SEQ Algorithm \* ARABIC
+611 tbl 1
+614 Heading2    '3.9. Task Selection and Resource Limits' 
+615 Heading3    '3.9.1. Pair survey' 
+619 Heading3    '3.9.2. Automatic mode: dataset overview and suggested task' 
+639 Heading3    '3.9.3. Resource gate' 
+647 Heading3    '3.9.4. Implementation of the survey, dataset overview, selector and gate' 
+661 Caption    'Table 14. Lexicographic ranking key of selector v2; earlier criteria dominate' SEQ Table \* ARABIC
+662 tbl 10
+664   PIC1  '' 
+665 Caption    'Figure 8. Selector-v2 task suggestion for Demo1 in the web interface (release tests, before the data' SEQ Figure \* ARABIC
+667 Heading2    '3.10. Choke-Point Verification and Remediation Methodology' 
+668 Heading3    '3.10.1. Terminology and scope' 
+678 Heading3    '3.10.2. Candidate universe' 
+687 Heading3    '3.10.3. Single-edge counterfactual' 
+697 Heading3    '3.10.4. Full-model proof' 
+713   PIC1  '' 
+714 Caption    'Figure 9. Classification of a candidate edge (policy hotspot, high-impact edge, verified choke, inco' SEQ Figure \* ARABIC
+719 Heading3    '3.10.5. Remediation sets and minimal cut sets' 
+732 Heading3    '3.10.6. Verifier implementation' 
+734 Caption    'Algorithm 5. Verification of one candidate edge' SEQ Algorithm \* ARABIC
+735 tbl 1
+738 Caption    'Table 15. Edge classes produced by the verification' SEQ Table \* ARABIC
+739 tbl 7
+742 Heading3    '3.10.7. Worked example on Demo1' 
+770 Heading2    '3.11. Experimental Protocol, Metrics and Statistics' 
+771 Heading3    '3.11.1. Metrics' 
+773 Caption    'Table 16. Evaluation metrics' SEQ Table \* ARABIC
+774 tbl 11
+784 Heading3    '3.11.2. Unit of analysis and tests' 
+796 Heading3    '3.11.3. Study protocols' 
+797 tbl 6
+807 Heading2    '3.12. Implementation and Reproducibility' 
+808 Heading3    '3.12.1. Reproducibility controls' 
+816 Heading3    '3.12.2. Job lifecycle and caching' 
+818   PIC1  '' 
+819 Caption    'Figure 10. Lifecycle of a Demo analysis job (preflight, resource gate, cache, worker stages, complet' SEQ Figure \* ARABIC
+822 Caption    'Table 17. Order of operations inside the Demo analysis' SEQ Table \* ARABIC
+823 tbl 9
+826 Heading3    '3.12.3. User interface and graph visualization' 
+830 Heading3    '3.12.4. Integrity checks and testing' 
+832 Heading2    '3.13. Method Limitations' 
+844 Heading1    'CHAPTER 4 - EXPERIMENTS AND RESULTS' 
+845 Heading2    '4.1. Experimental Objectives and Scope' 
+859 Heading2    '4.2. Hardware and Software Environment' 
+860 Caption    'Table 18. Experimental environment' SEQ Table \* ARABIC
+861 tbl 9
+864 Heading2    '4.3. Dataset and Task Statistics' 
+866 Caption    'Table 19. Task sets and their roles' SEQ Table \* ARABIC
+867 tbl 5
+870 Caption    'Table 20. Structure of the 41 registered tasks per profile; minimum / median / maximum over the task' SEQ Table \* ARABIC
+871 tbl 7
+877 Heading2    '4.4. Data and Model Validation' 
+878 Heading3    '4.4.1. Full re-run and number audit' 
+884 Heading3    '4.4.2. Learning reproduction' 
+889 Heading3    '4.4.3. Reproduction gate of the T2 evaluation' 
+894 Heading3    '4.4.4. Invariants' 
+896 Heading2    '4.5. Original C5 Study' 
+897 Heading3    '4.5.1. Design' 
+904 Heading3    '4.5.2. Expected return per profile' 
+905 Caption    'Table 21. Mean expected return per profile, original C5 study (615 runs)' SEQ Table \* ARABIC
+906 tbl 7
+910   PIC1  '' 
+911 Caption    'Figure 11. Mean expected return per profile of C5, T2 and the reference methods on the 615 registere' SEQ Figure \* ARABIC
+912 Caption    'Table 22. Probabilities of reaching the goal and of detection (det.) per profile, original C5 study;' SEQ Table \* ARABIC
+913 tbl 7
+915 Heading3    '4.5.3. Task-level outcomes' 
+916 Caption    'Table 23. Task-level win/draw/loss of C5; mean of 15 runs per task, tolerance 10⁻⁹' SEQ Table \* ARABIC
+917 tbl 7
+919   PIC1  '' 
+920 Caption    'Figure 12. Task-level C5 − Dijkstra in the original C5 study, by profile' SEQ Figure \* ARABIC
+921 Heading3    '4.5.4. Interpretation' 
+927 Heading2    '4.6. Supplementary Paired Evaluation of T2 on the Same 615 Identities' 
+930 Caption    'Table 24. Mean expected return per profile of C5 and T2 on the 615 identities, with the reference me' SEQ Table \* ARABIC
+931 tbl 7
+933 Caption    'Table 25. T2 on the 615 identities: task-level W/D/L (tolerance 10⁻⁹), P(goal), P(detected) and unse' SEQ Table \* ARABIC
+934 tbl 7
+947 Heading2    '4.7. Training Diagnostics and Stability' 
+948 Heading3    '4.7.1. Seed variability on the 615 identities' 
+950 Caption    'Table 26. Seed variability of C5 and T2: standard deviation of the exact return over 5 Q seeds per t' SEQ Table \* ARABIC
+951 tbl 7
+957 Heading3    '4.7.2. Development rounds and the T2 release' 
+960 Caption    'Table 27. Pre-registered rounds and their recorded outcomes' SEQ Table \* ARABIC
+961 tbl 7
+968 Heading3    '4.7.3. Learning curves' 
+970   PIC1  '' 
+971 Caption    'Figure 13. Q-learning checkpoint returns of the T2 jobs on the two Demos' SEQ Figure \* ARABIC
+972 Heading2    '4.8. Statistical Results' 
+973 Heading3    '4.8.1. C5: primary test against the best baseline' 
+974 Caption    'Table 28. C5 − best baseline per profile, task level (primary test of the V4 plan)' SEQ Table \* ARABIC
+975 tbl 6
+979 Heading3    '4.8.2. C5: test against the proposal benchmark' 
+981 Caption    'Table 29. C5 − Dijkstra per profile, task level (benchmark of the registered proposal; added after t' SEQ Table \* ARABIC
+982 tbl 5
+987 Heading3    '4.8.3. T2 on the same identities' 
+989 Caption    'Table 30. T2 per profile, task level; mean difference, 95% t-interval and Holm-adjusted permutation ' SEQ Table \* ARABIC
+990 tbl 5
+993 Heading3    '4.8.4. Development and out-of-sample statistics (descriptive)' 
+999 Heading2    '4.9. Choke-Point Results' 
+1000 Heading3    '4.9.1. Verification over the 41 registered tasks' 
+1002 Caption    'Table 31. Verified-choke results on the 41 registered tasks' SEQ Table \* ARABIC
+1003 tbl 7
+1022 Heading3    '4.9.2. Hotspots versus chokes' 
+1029 Heading3    '4.9.3. Node-level chokes and the technique risk matrix' 
+1033 Caption    'Table 32. Technique risk matrix on the 41 registered tasks (manifest 20261104 for attempts and impac' SEQ Table \* ARABIC
+1034 tbl 11
+1037   PIC1  '' 
+1038 Caption    'Figure 14. Technique risk matrix on the 41 registered tasks: expected attempts by the DP-optimal att' SEQ Figure \* ARABIC
+1040 Heading2    '4.10. Remediation Before–After Results' 
+1042 Caption    'Table 33. Mean effect of removing each method’s top-3 edges, original C5 study (615 runs); ΔP(goal) ' SEQ Table \* ARABIC
+1043 tbl 5
+1047 Heading2    '4.11. Sensitivity Analyses' 
+1052 Caption    'Table 34. C5 − Dijkstra / DP − C5 per regime for the 15 sensitivity identities; mean over 3 manifest' SEQ Table \* ARABIC
+1053 tbl 6
+1058 Heading2    '4.12. Demo and System Validation' 
+1060 Heading3    '4.12.1. Demo1' 
+1066 Caption    'Table 35. Demo1, exact metrics of the four methods in the T2 job' SEQ Table \* ARABIC
+1067 tbl 5
+1085 Caption    'Table 36. Demo1, verification of all 5 candidate edges' SEQ Table \* ARABIC
+1086 tbl 6
+1092   PIC1  '' 
+1093 Caption    'Figure 15. Single-edge counterfactuals on Demo1: verified choke versus policy hotspot' SEQ Figure \* ARABIC
+1094 Heading3    '4.12.2. Demo2' 
+1096 Caption    'Table 37. Demo2, exact metrics of the four methods in the T2 job' SEQ Table \* ARABIC
+1097 tbl 5
+1114 Caption    'Table 38. Demo2, remediation sets (top-3 by occupancy) of the T2 job' SEQ Table \* ARABIC
+1115 tbl 3
+1117   PIC1  '' 
+1118 Caption    'Figure 16. Expected return of the four methods on the two Demo datasets (T2 jobs)' SEQ Figure \* ARABIC
+1119 Heading3    '4.12.3. System validation and clean-room results' 
+1120 Caption    'Table 39. Validation results of the release' SEQ Table \* ARABIC
+1121 tbl 16
+1128 Heading2    '4.13. Summary' 
+1135 Heading1    'CHAPTER 5 - DISCUSSION' 
+1136 Heading2    '5.1. Fulfillment of the Objectives' 
+1138 Caption    'Table 40. Specific objectives and their fulfillment' SEQ Table \* ARABIC
+1139 tbl 5
+1142 Caption    'Table 41. Registered proposal and delivered results' SEQ Table \* ARABIC
+1143 tbl 12
+1145 Heading2    '5.2. Answers to the Research Questions' 
+1146 Caption    'Table 42. Answers to the research questions' SEQ Table \* ARABIC
+1147 tbl 5
+1149 Heading2    '5.3. Interpretation of Policy Performance' 
+1164 Heading2    '5.4. Specific Contribution and Necessity of RL' 
+1173 Heading2    '5.5. Choke-Point and Remediation Interpretation' 
+1181 Heading2    '5.6. Comparison with Related Work' 
+1188 Heading2    '5.7. Practical Implications' 
+1194 Heading2    '5.8. Threats to Validity' 
+1195 Caption    'Table 43. Threats to validity' SEQ Table \* ARABIC
+1196 tbl 17
+1198 Heading2    '5.9. Lessons Learned' 
+1205 Heading1    'CHAPTER 6 - CONCLUSION AND FUTURE WORK' 
+1206 Heading2    '6.1. Research Summary' 
+1215 Heading2    '6.2. Main Findings and Contributions' 
+1230 Heading2    '6.3. Remaining Limitations' 
+1231 Caption    'Table 44. Main limitations' SEQ Table \* ARABIC
+1232 tbl 10
+1234 Heading2    '6.4. Prioritized Future Work' 
+1236 Caption    'Table 45. Future work with acceptance criteria' SEQ Table \* ARABIC
+1237 tbl 10
+1246 Heading2    '6.5. Final Conclusion' 
+1255 Heading1    'REFERENCES' 
+1282 Heading1    'APPENDIX A - REPRODUCIBILITY RECORD' 
+1283 Heading2    'A.1. Code versions, digests and plans' 
+1285 Caption    'Table 46. Code versions, digests and locked plans' SEQ Table \* ARABIC
+1286 tbl 14
+1288 Heading2    'A.2. Evidence package and reproduction commands' 
+1291 Caption    'Table 47. Commands to re-run the experiments of 2026-11-14' SEQ Table \* ARABIC
+1292 tbl 8
+1295 Heading1    'APPENDIX B - SUPPLEMENTARY DEVELOPMENT RESULTS' 
+1297 Heading2    'B.1. Diagnosis of the C5 instability' 
+1302 Heading2    'B.2. K-round and K4 results' 
+1306 Caption    'Table 48. Development results, 21 tasks × 5 seeds, task level, non-confirmatory' SEQ Table \* ARABIC
+1307 tbl 9
+1309   PIC1  '' 
+1310 Caption    'Figure 17. Step-size schedules compared during development (C5, K1, K4-B, T2)' SEQ Figure \* ARABIC
+1311 Heading2    'B.3. T2 development round' 
+1322   PIC1  '' 
+1323 Caption    'Figure 18. T2 checkpoints on the 21 development tasks (descriptive)' SEQ Figure \* ARABIC
+1324 Caption    'Table 49. T2 development results per task; mean over 5 seeds; stratum = technique families, represen' SEQ Table \* ARABIC
+1325 tbl 22
+1329 Heading2    'B.4. Out-of-sample check' 
+1331 Caption    'Table 50. T2 OOS check, 49 tasks, task level' SEQ Table \* ARABIC
+1332 tbl 9
+1341 Heading2    'B.5. Demo-readiness check' 
+1343 Caption    'Table 51. Demo-readiness results' SEQ Table \* ARABIC
+1344 tbl 4
+1347 Heading2    'B.6. Decisions of the T2 policy on Demo1' 
+1348 Caption    'Table 52. Demo1, decisions of the T2 policy; reach probability = probability that the policy reaches' SEQ Table \* ARABIC
+1349 tbl 10
+1351 Heading1    'APPENDIX C - PER-TASK RESULTS' 
+1353 Caption    'Table 53. Task-level mean expected return of C5, T2 and the reference methods on the 41 registered t' SEQ Table \* ARABIC
+1354 tbl 42
+1356 Heading1    'APPENDIX D - TESTING AND DEMO EVIDENCE' 
+1358 Caption    'Table 54. Demo job records of the T2 release' SEQ Table \* ARABIC
+1359 tbl 9
+1361 sectPr 0
+sections 1

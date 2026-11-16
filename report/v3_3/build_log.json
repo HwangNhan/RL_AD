@@ -1,0 +1,202 @@
+{
+ "figures": [
+  {
+   "front": "abbreviations",
+   "note": "DACL and NSP removed (no longer used in the text)"
+  },
+  {
+   "figure": "fig06_experimental_evidence_design",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 10.61,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig02_logical_system_architecture",
+   "orientation": "landscape",
+   "widthCm": 23.5,
+   "heightCm": 13.52,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig03_ad_graph_to_mdp_mapping",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 12.37,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig05_c5_t2_training_contracts",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 10.99,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig07_automatic_overview_planner_v2",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 13.28,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig08_exact_choke_verification",
+   "orientation": "landscape",
+   "widthCm": 24.08,
+   "heightCm": 13.52,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "chart01_expected_return_by_profile",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart05_t2_vs_c5_wdl",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 7.91,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart02_dp_gap",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart04_tasks_equal_to_dp",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart03_seed_variability",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "fig09_hotspot_vs_choke",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 11.14,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig10_demo3_structural_findings",
+   "orientation": "landscape",
+   "widthCm": 24.37,
+   "heightCm": 13.52,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "RL_ADPath_Overall_Architecture_v4.drawio.png",
+   "orientation": "landscape",
+   "widthCm": 22.61,
+   "heightCm": 13.52,
+   "px": [
+    1542,
+    922
+   ],
+   "labelPt": [
+    4.2,
+    4.6,
+    5.8
+   ],
+   "dpiAtSize": 173
+  }
+ ],
+ "tmap": {
+  "1.?q": "1",
+  "1.?s": "2",
+  "2.1": "3",
+  "2": "4",
+  "3.?m": "5",
+  "3": "6",
+  "4": "7",
+  "5": "8",
+  "16": "9",
+  "7": "10",
+  "3.?pk": "11",
+  "14": "12",
+  "15": "13",
+  "3.?st": "14",
+  "34": "15",
+  "35": "16",
+  "4.?k": "17",
+  "37": "18",
+  "38": "19",
+  "39": "20",
+  "5.?t": "21",
+  "5.?u": "22",
+  "4.?s": "23",
+  "47": "24",
+  "59": "25",
+  "5.?d": "26",
+  "5.?v": "27",
+  "62": "28",
+  "5.?r": "29",
+  "64": "30",
+  "61": "31",
+  "4.?dm": "32",
+  "51": "33",
+  "4.?ov": "34",
+  "4.?pl": "35",
+  "4.?dr": "36",
+  "65": "37",
+  "4.?fa": "38",
+  "4.?fr": "39",
+  "5.?o": "40",
+  "6.?p": "41",
+  "66": "42",
+  "69": "43",
+  "70": "44",
+  "9.?fz": "45",
+  "9.?ct": "46",
+  "41": "47",
+  "43": "48",
+  "46": "49",
+  "9.?fg": "50",
+  "9.?tt": "51",
+  "9.?du": "52",
+  "9.?dc": "53",
+  "9.?eo": "54",
+  "9.?ej": "55",
+  "9.?d": "56"
+ },
+ "fmap": {
+  "3.?ev": "1",
+  "3.?la": "2",
+  "3.?mp": "3",
+  "3.?ct": "4",
+  "3.?ap": "5",
+  "3.?cv": "6",
+  "4.?ca": "7",
+  "4.?td": "8",
+  "4.?ce": "9",
+  "4.?cb": "10",
+  "4.?cd": "11",
+  "4.?cc": "12",
+  "4.?hc": "13",
+  "5.?r": "14",
+  "4.?dd": "15",
+  "4.?cf": "16",
+  "4.?dt": "17",
+  "9.?ov": "18",
+  "9.?sc": "19"
+ },
+ "amap": {
+  "2": "1"
+ },
+ "stats": {
+  "eq_ok": 17,
+  "eq_fail": [],
+  "tables": 57
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "a": {
+  "box": [
+   0,
+   0,
+   630,
+   922
+  ],
+  "size": [
+   630,
+   922
+  ],
+  "pixelIdentical": true,
+  "sha256": "c2edc092550a607bcafe91b922c32ec4f3f4d214553c58549d8af7a986910401"
+ },
+ "b": {
+  "box": [
+   576,
+   0,
+   1006,
+   922
+  ],
+  "size": [
+   430,
+   922
+  ],
+  "pixelIdentical": true,
+  "sha256": "7d37edc73afd02eb1c9a714d06d10f8e724377d75c5cc2af302003644a45f1a1"
+ },
+ "c": {
+  "box": [
+   912,
+   0,
+   1542,
+   922
+  ],
+  "size": [
+   630,
+   922
+  ],
+  "pixelIdentical": true,
+  "sha256": "145b4d8899585c57f5e18548b3e5a0723b18aacca7c27c9d40ea094faaeb0732"
+ }
+}

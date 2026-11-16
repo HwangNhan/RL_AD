@@ -1,0 +1,7 @@
+group,C5,T2
+ACL,1,4
+KERBEROS,6,8
+GPO,4,7
+MIXED,0,0
+FULL (n = 1),0,0
+All 41,11,19

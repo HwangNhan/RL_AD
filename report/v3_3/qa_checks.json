@@ -1,0 +1,71 @@
+{
+ "pages": 93,
+ "landscapePages": [
+  25,
+  27,
+  31,
+  38,
+  43,
+  46,
+  62,
+  68,
+  86
+ ],
+ "chapterStart": {
+  "CHAPTER 1": 12,
+  "CHAPTER 2": 17,
+  "CHAPTER 3": 24,
+  "CHAPTER 4": 51,
+  "CHAPTER 5": 72,
+  "CHAPTER 6": 79,
+  "REFERENCES": 82,
+  "APPENDIX A": 84,
+  "APPENDIX B": 87,
+  "APPENDIX C": 90,
+  "APPENDIX D": 91,
+  "APPENDIX E": 92
+ },
+ "unresolvedLabels": [],
+ "fieldErrors": 0,
+ "replacementChars": 0,
+ "markerOccurrences": 1,
+ "placeholders": [],
+ "internalPathsInMain": [],
+ "forbidden": {
+  "RQ4/RQ5": [],
+  "four research questions": [],
+  "suggested task (positive)": [],
+  "selector v2 automatic": [],
+  "bootstrap in C5/T2": [],
+  "not rerun": [],
+  "no checkpoints exist": [],
+  "MITRE probabilities": [],
+  "retrained": []
+ },
+ "orphanHeadings": [
+  [
+   4,
+   "3.11. Experimental Protocol and Statistics ................."
+  ]
+ ],
+ "tocEntries": 73,
+ "tocFront": [
+  "ABSTRACT\t2",
+  "ACKNOWLEDGEMENTS\t3",
+  "TABLE OF CONTENTS\t4",
+  "LIST OF FIGURES\t7",
+  "LIST OF TABLES\t8",
+  "ABBREVIATIONS\t10"
+ ],
+ "lofEntries": 19,
+ "lotEntries": 56,
+ "figureCaptions": 19,
+ "tableCaptions": 56,
+ "algorithmCaptions": 1,
+ "markerInLOF": false,
+ "tocPageMismatches": [],
+ "referencesListed": 26,
+ "citedNotListed": [],
+ "listedNotCited": [],
+ "imagesInPdf": 20
+}

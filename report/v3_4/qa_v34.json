@@ -1,0 +1,159 @@
+{
+ "pages": 97,
+ "mediaBoxes": [
+  [
+   595.3,
+   841.9,
+   0
+  ]
+ ],
+ "allPortraitA4": true,
+ "search": {
+  "TODO": 0,
+  "TBD": 0,
+  "TO BE INSERTED": 0,
+  "placeholder": 2,
+  "Error!": 0,
+  "Reference source not found": 0,
+  "Bookmark not defined": 0,
+  "branch tago": 0,
+  "planner-v1": 5,
+  "planner-v2": 4,
+  "615": 100,
+  "Unavailable": 3,
+  "Available in the accompanying": 0
+ },
+ "unresolvedLabels": [],
+ "chapterStart": {
+  "CHAPTER 1": 12,
+  "CHAPTER 2": 17,
+  "CHAPTER 3": 24,
+  "CHAPTER 4": 53,
+  "CHAPTER 5": 74,
+  "CHAPTER 6": 81,
+  "REFERENCES": 84,
+  "APPENDIX A": 86,
+  "APPENDIX B": 91,
+  "APPENDIX C": 94,
+  "APPENDIX D": 95,
+  "APPENDIX E": 96
+ },
+ "physicalArchitecturePages": [
+  27
+ ],
+ "figure18panelsPages": [
+  88,
+  89,
+  90
+ ],
+ "references": {
+  "listed": 26,
+  "citedNotListed": [],
+  "listedNotCited": []
+ },
+ "docxSections": [
+  [
+   21.0,
+   29.7,
+   "PORTRAIT (0)"
+  ]
+ ],
+ "toc": 73,
+ "lof": 22,
+ "lot": 57,
+ "figureCaptions": 22,
+ "tableCaptions": 57,
+ "lofPanels": [
+  "Figure 19(a). Detailed logical architecture of RL-ADPath (1 ",
+  "Figure 19(b). Detailed logical architecture of RL-ADPath (2 ",
+  "Figure 19(c). Detailed logical architecture of RL-ADPath (3 "
+ ],
+ "tocLofLotPageMismatches": [],
+ "keyNumbers": {
+  "41 tasks": [
+   true,
+   true
+  ],
+  "3 manifests": [
+   true,
+   true
+  ],
+  "5 Q seeds": [
+   true,
+   true
+  ],
+  "615 runs": [
+   true,
+   true
+  ],
+  "H = 8": [
+   true,
+   true
+  ],
+  "50,000 episodes": [
+   true,
+   true
+  ],
+  "200,000 episodes": [
+   true,
+   true
+  ],
+  "1.149": [
+   true,
+   true
+  ],
+  "0.189": [
+   true,
+   true
+  ],
+  "11 of 41": [
+   true,
+   true
+  ],
+  "19 of 41": [
+   true,
+   true
+  ],
+  "1.040109": [
+   true,
+   true
+  ],
+  "0.186833": [
+   true,
+   true
+  ],
+  "30 wins, 11 draws, 0 losses": [
+   true,
+   true
+  ],
+  "37 of 37": [
+   true,
+   true
+  ],
+  "30 distinct": [
+   true,
+   true
+  ],
+  "60 choke–pair proof incidences": [
+   true,
+   true
+  ],
+  "RLN3.SVCB": [
+   true,
+   true
+  ],
+  "DUNG.USER": [
+   true,
+   true
+  ],
+  "5 had the goal already satisfied": [
+   false,
+   false
+  ],
+  "32 escalation pairs": [
+   true,
+   true
+  ]
+ },
+ "numericTokensNotInV33": []
+}

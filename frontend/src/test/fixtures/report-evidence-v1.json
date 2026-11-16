@@ -1,0 +1,782 @@
+{
+ "viewContract": "goal-a-v4-report-evidence-view-v1",
+ "integrity": "verified",
+ "chokes": {
+  "perProfile": [
+   {
+    "profile": "ACL_PROFILE",
+    "tasks": 10,
+    "candidates": 100,
+    "tasksWithSingleEdgeChoke": 7,
+    "verifiedChokes": 7,
+    "minimalCutSets": 7
+   },
+   {
+    "profile": "KERBEROS_PROFILE",
+    "tasks": 10,
+    "candidates": 40,
+    "tasksWithSingleEdgeChoke": 10,
+    "verifiedChokes": 30,
+    "minimalCutSets": 0
+   },
+   {
+    "profile": "GPO_PROFILE",
+    "tasks": 10,
+    "candidates": 38,
+    "tasksWithSingleEdgeChoke": 10,
+    "verifiedChokes": 30,
+    "minimalCutSets": 0
+   },
+   {
+    "profile": "MIXED_PROFILE",
+    "tasks": 10,
+    "candidates": 101,
+    "tasksWithSingleEdgeChoke": 0,
+    "verifiedChokes": 0,
+    "minimalCutSets": 10
+   },
+   {
+    "profile": "FULL_PROFILE",
+    "tasks": 1,
+    "candidates": 11,
+    "tasksWithSingleEdgeChoke": 0,
+    "verifiedChokes": 0,
+    "minimalCutSets": 1
+   }
+  ],
+  "total": {
+   "tasks": 41,
+   "candidates": 290,
+   "tasksWithSingleEdgeChoke": 27,
+   "verifiedChokes": 67,
+   "minimalCutSets": 18
+  },
+  "inconclusive": 0,
+  "fullModelProvenChokes": 67,
+  "coverageComplete": 41,
+  "distinctChokeEdges": 14,
+  "distinctChokeEdgesByType": {
+   "ADD_MEMBER": 2,
+   "GRANT_RIGHT": 1,
+   "KERBEROAST": 10,
+   "SESSION_CREDENTIAL_ACCESS": 1
+  },
+  "distinctCutSets": 18,
+  "edgesInCutSets": 26,
+  "mostSharedChokeTaskCount": 20
+ },
+ "hotspots": {
+  "tasks": 41,
+  "edgesAttemptedEveryEpisode": 41,
+  "topEdgeIsVerifiedChoke": 10,
+  "tasksWithoutChokeTopEdgeClass": {
+   "HIGH_IMPACT_REMEDIATION_EDGE": 14
+  },
+  "minOccupancyOfChokes": 0.2991176938240376,
+  "policy": "DP-optimal attacker (exact occupancy)"
+ },
+ "nodeChokes": {
+  "nodesTested": 129,
+  "nodeChokes": 47,
+  "byType": {
+   "Computer": 10,
+   "GPO": 10,
+   "User": 27
+  },
+  "tasksWithAnyNodeChoke": 27,
+  "tasksWithSingleEdgeChoke": 27,
+  "chokesRechecked": 67
+ },
+ "techniqueMatrix": [
+  {
+   "actionType": "ADD_MEMBER",
+   "tasks": 41,
+   "meanPs": 0.8207905729635037,
+   "meanPd": 0.10032680163230534,
+   "dpAttempts": 0.736958613689345,
+   "deltaPGoalIfBlocked": 0.5594608056163364,
+   "inconclusiveTasks": 14,
+   "tasksUnreachableIfBlocked": 27,
+   "verifiedChokes": 27,
+   "mitre": "T1098.007 Additional Local or Domain Groups"
+  },
+  {
+   "actionType": "CONTROL_OBJECT",
+   "tasks": 21,
+   "meanPs": 0.8260985605803648,
+   "meanPd": 0.08851764818025294,
+   "dpAttempts": 1.0295281869581572,
+   "deltaPGoalIfBlocked": 0.44865646317683483,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 7,
+   "verifiedChokes": 0,
+   "mitre": "T1098 Account Manipulation (modifying credentials); no verified mapping"
+  },
+  {
+   "actionType": "KERBEROAST",
+   "tasks": 21,
+   "meanPs": 0.7885362943338133,
+   "meanPd": 0.1087298238591318,
+   "dpAttempts": 0.5142878530729321,
+   "deltaPGoalIfBlocked": 0.3122979966983558,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 10,
+   "verifiedChokes": 10,
+   "mitre": "T1558.003 Kerberoasting"
+  },
+  {
+   "actionType": "GRANT_RIGHT",
+   "tasks": 36,
+   "meanPs": 0.8185573271793007,
+   "meanPd": 0.11181972697861194,
+   "dpAttempts": 0.33364833460920384,
+   "deltaPGoalIfBlocked": 0.26776161173827273,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 20,
+   "verifiedChokes": 20,
+   "mitre": "no verified mapping"
+  },
+  {
+   "actionType": "CONTROL_GPO",
+   "tasks": 21,
+   "meanPs": 0.8097813186535276,
+   "meanPd": 0.0899518061644953,
+   "dpAttempts": 0.4790157335319677,
+   "deltaPGoalIfBlocked": 0.1349871559155601,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 10,
+   "verifiedChokes": 0,
+   "mitre": "T1484.001 Group Policy Modification"
+  },
+  {
+   "actionType": "GPO_APPLY_HOST",
+   "tasks": 21,
+   "meanPs": 0.7352779615268027,
+   "meanPd": 0.10067181882740149,
+   "dpAttempts": 0.31223020942494323,
+   "deltaPGoalIfBlocked": 0.1349871559155601,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 10,
+   "verifiedChokes": 0,
+   "mitre": "T1484.001 Group Policy Modification"
+  },
+  {
+   "actionType": "MODIFY_GPO",
+   "tasks": 21,
+   "meanPs": 0.7770115758541074,
+   "meanPd": 0.06445791040163616,
+   "dpAttempts": 0.3987439334105017,
+   "deltaPGoalIfBlocked": 0.1349871559155601,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 10,
+   "verifiedChokes": 0,
+   "mitre": "T1484.001 Group Policy Modification"
+  },
+  {
+   "actionType": "SESSION_CREDENTIAL_ACCESS",
+   "tasks": 24,
+   "meanPs": 0.7820955993932484,
+   "meanPd": 0.10847241168762027,
+   "dpAttempts": 0.2004835715006393,
+   "deltaPGoalIfBlocked": 0.12131560634717403,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 10,
+   "verifiedChokes": 10,
+   "mitre": "T1003.001 LSASS Memory"
+  },
+  {
+   "actionType": "ADMIN_ACCESS",
+   "tasks": 3,
+   "meanPs": 0.797646064270452,
+   "meanPd": 0.0900929810445697,
+   "dpAttempts": 0.040840999811223966,
+   "deltaPGoalIfBlocked": 0.02561475936847161,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 0,
+   "verifiedChokes": 0,
+   "mitre": "T1021.002 SMB/Windows Admin Shares"
+  },
+  {
+   "actionType": "TAKE_OWNERSHIP",
+   "tasks": 3,
+   "meanPs": 0.7641190592087136,
+   "meanPd": 0.11147574908034368,
+   "dpAttempts": 0.0,
+   "deltaPGoalIfBlocked": 0.0,
+   "inconclusiveTasks": 0,
+   "tasksUnreachableIfBlocked": 0,
+   "verifiedChokes": 0,
+   "mitre": "no verified mapping"
+  }
+ ],
+ "sensitivity": {
+  "regimes": [
+   {
+    "id": "base",
+    "label": "Base (registered)"
+   },
+   {
+    "id": "narrow",
+    "label": "p_f/p_d narrow [0, 0.1]"
+   },
+   {
+    "id": "wide",
+    "label": "p_f/p_d wide [0, 0.3]"
+   },
+   {
+    "id": "det25",
+    "label": "Detection −25"
+   },
+   {
+    "id": "det100",
+    "label": "Detection −100"
+   },
+   {
+    "id": "step5",
+    "label": "Step −5"
+   }
+  ],
+  "rows": [
+   {
+    "profile": "ACL_PROFILE",
+    "cells": {
+     "base": {
+      "runs": 3,
+      "qMinusDijkstra": 6.688709713054145,
+      "dpMinusQ": 0.29168721423174304
+     },
+     "narrow": {
+      "runs": 3,
+      "qMinusDijkstra": 2.551559704199107,
+      "dpMinusQ": 1.7433451335618315
+     },
+     "wide": {
+      "runs": 3,
+      "qMinusDijkstra": 7.645957512263465,
+      "dpMinusQ": 0.6167531414198066
+     },
+     "det25": {
+      "runs": 3,
+      "qMinusDijkstra": 5.887289339598875,
+      "dpMinusQ": 1.1284013279650935
+     },
+     "det100": {
+      "runs": 3,
+      "qMinusDijkstra": 6.9098094467297315,
+      "dpMinusQ": 0.0
+     },
+     "step5": {
+      "runs": 3,
+      "qMinusDijkstra": 6.2665888096256,
+      "dpMinusQ": 0.0
+     }
+    }
+   },
+   {
+    "profile": "KERBEROS_PROFILE",
+    "cells": {
+     "base": {
+      "runs": 3,
+      "qMinusDijkstra": 0.0,
+      "dpMinusQ": 0.0
+     },
+     "narrow": {
+      "runs": 3,
+      "qMinusDijkstra": 0.0,
+      "dpMinusQ": 0.0
+     },
+     "wide": {
+      "runs": 3,
+      "qMinusDijkstra": 1.5481950909845195,
+      "dpMinusQ": 0.0
+     },
+     "det25": {
+      "runs": 3,
+      "qMinusDijkstra": 0.0,
+      "dpMinusQ": 0.0
+     },
+     "det100": {
+      "runs": 3,
+      "qMinusDijkstra": 0.0,
+      "dpMinusQ": 0.0
+     },
+     "step5": {
+      "runs": 3,
+      "qMinusDijkstra": 0.0,
+      "dpMinusQ": 0.0
+     }
+    }
+   },
+   {
+    "profile": "GPO_PROFILE",
+    "cells": {
+     "base": {
+      "runs": 3,
+      "qMinusDijkstra": -1.7843656622365829,
+      "dpMinusQ": 2.4779385159469496
+     },
+     "narrow": {
+      "runs": 3,
+      "qMinusDijkstra": -1.2719462149533076,
+      "dpMinusQ": 1.2719462149533076
+     },
+     "wide": {
+      "runs": 3,
+      "qMinusDijkstra": 12.298944097089704,
+      "dpMinusQ": 0.0
+     },
+     "det25": {
+      "runs": 3,
+      "qMinusDijkstra": -1.9361561331264816,
+      "dpMinusQ": 1.9361561331264816
+     },
+     "det100": {
+      "runs": 3,
+      "qMinusDijkstra": 13.352847658566361,
+      "dpMinusQ": 0.0
+     },
+     "step5": {
+      "runs": 3,
+      "qMinusDijkstra": 10.583364476069208,
+      "dpMinusQ": 0.0
+     }
+    }
+   },
+   {
+    "profile": "MIXED_PROFILE",
+    "cells": {
+     "base": {
+      "runs": 3,
+      "qMinusDijkstra": 4.877700627162075,
+      "dpMinusQ": 1.141761713001543
+     },
+     "narrow": {
+      "runs": 3,
+      "qMinusDijkstra": 3.3507646406308758,
+      "dpMinusQ": 1.5240624094332607
+     },
+     "wide": {
+      "runs": 3,
+      "qMinusDijkstra": 3.5028190808172277,
+      "dpMinusQ": 0.8744402087641229
+     },
+     "det25": {
+      "runs": 3,
+      "qMinusDijkstra": 5.732465771381335,
+      "dpMinusQ": 1.200494141014147
+     },
+     "det100": {
+      "runs": 3,
+      "qMinusDijkstra": 2.3918110491685525,
+      "dpMinusQ": 1.8812335068574317
+     },
+     "step5": {
+      "runs": 3,
+      "qMinusDijkstra": 3.3421025415599366,
+      "dpMinusQ": 1.5776249126450044
+     }
+    }
+   },
+   {
+    "profile": "FULL_PROFILE",
+    "cells": {
+     "base": {
+      "runs": 3,
+      "qMinusDijkstra": 16.835216476985256,
+      "dpMinusQ": 0.6760810085142737
+     },
+     "narrow": {
+      "runs": 3,
+      "qMinusDijkstra": 8.997510334489789,
+      "dpMinusQ": 1.4002226790898078
+     },
+     "wide": {
+      "runs": 3,
+      "qMinusDijkstra": 19.5461731980625,
+      "dpMinusQ": 2.0435599100778936
+     },
+     "det25": {
+      "runs": 3,
+      "qMinusDijkstra": 15.829174477009936,
+      "dpMinusQ": 1.3125650526619712
+     },
+     "det100": {
+      "runs": 3,
+      "qMinusDijkstra": 15.790429355985887,
+      "dpMinusQ": 2.5199506376603744
+     },
+     "step5": {
+      "runs": 3,
+      "qMinusDijkstra": 15.888626679764231,
+      "dpMinusQ": 0.8858671090948557
+     }
+    }
+   }
+  ]
+ },
+ "development": {
+  "rows": [
+   {
+    "policy": "C5-50k (K0)",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 11.282992761414347,
+    "medianQMinusDijkstra": 11.639171398492998,
+    "meanDpMinusQ": 1.5232319576508193,
+    "medianDpMinusQ": 0.42849818677942153,
+    "medianSeedStd": 0.3193600052835403,
+    "medianFallback": 0.14600978853079694
+   },
+   {
+    "policy": "K1-50k",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 12.115486039276254,
+    "medianQMinusDijkstra": 13.292272956723188,
+    "meanDpMinusQ": 0.6907386797889126,
+    "medianDpMinusQ": 0.18713698209342056,
+    "medianSeedStd": 0.07602293451458973,
+    "medianFallback": 0.02735632183908046
+   },
+   {
+    "policy": "K4-A (N0 = 100)",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 12.061505565377884,
+    "medianQMinusDijkstra": 12.222056955119548,
+    "meanDpMinusQ": 0.744719153687282,
+    "medianDpMinusQ": 0.23977251142268585,
+    "medianSeedStd": 0.21102241744640934,
+    "medianFallback": 0.14222222222222222
+   },
+   {
+    "policy": "K4-B (N0 = 500)",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 11.887912770669578,
+    "medianQMinusDijkstra": 12.0415540298714,
+    "meanDpMinusQ": 0.9183119483955873,
+    "medianDpMinusQ": 0.23944994413715648,
+    "medianSeedStd": 0.23587997510253017,
+    "medianFallback": 0.1636561533704391
+   },
+   {
+    "policy": "K4-C (N0 = 2,000)",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 11.726741863603445,
+    "medianQMinusDijkstra": 12.99441750969094,
+    "meanDpMinusQ": 1.0794828554617215,
+    "medianDpMinusQ": 0.3875831100736633,
+    "medianSeedStd": 0.3309718682863209,
+    "medianFallback": 0.14222222222222222
+   },
+   {
+    "policy": "C5-200k (K2)",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 11.527229476133163,
+    "medianQMinusDijkstra": 11.918894941032306,
+    "meanDpMinusQ": 1.2789952429320028,
+    "medianDpMinusQ": 0.19601560878686541,
+    "medianSeedStd": 0.16439736953973313,
+    "medianFallback": 0.08
+   },
+   {
+    "policy": "K1-200k (K3)",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 12.35879375710186,
+    "medianQMinusDijkstra": 13.297917300731804,
+    "meanDpMinusQ": 0.4474309619633061,
+    "medianDpMinusQ": 0.09390125521781556,
+    "medianSeedStd": 0.03967636936625553,
+    "medianFallback": 0.010810810810810811
+   },
+   {
+    "policy": "T2 Staged",
+    "tasks": 21,
+    "seeds": 5,
+    "meanQMinusDijkstra": 12.389786963033599,
+    "medianQMinusDijkstra": 13.280216955570204,
+    "meanDpMinusQ": 0.4164377560315669,
+    "medianDpMinusQ": 0.06607480576278135,
+    "medianSeedStd": 0.0368925852103987,
+    "medianFallback": 0.04
+   }
+  ],
+  "k4Decision": "NO_HYBRID_PROMOTION",
+  "k4FailedGates": {
+   "K4-A": [
+    "G1",
+    "G2",
+    "G4",
+    "G5",
+    "G6",
+    "G8"
+   ],
+   "K4-B": [
+    "G1",
+    "G2",
+    "G4",
+    "G5",
+    "G6",
+    "G8"
+   ],
+   "K4-C": [
+    "G1",
+    "G2",
+    "G4",
+    "G5",
+    "G6",
+    "G8"
+   ]
+  },
+  "t2Decision": "NO_STAGED_PROMOTION",
+  "t2FailedGates": [
+   "G5"
+  ]
+ },
+ "oos": {
+  "label": "within-dataset OOS (same ADSynth graph); NOT external; NOT confirmatory",
+  "runsComplete": 147,
+  "expected": 147,
+  "policies": [
+   {
+    "policy": "T2",
+    "tasks": 49,
+    "winDrawLoss": [
+     49,
+     0,
+     0
+    ],
+    "meanQMinusDijkstra": 9.011642342820785,
+    "medianQMinusDijkstra": 6.980408506553061,
+    "bootstrap95": [
+     6.8079212552810136,
+     11.40010188579846
+    ],
+    "meanDpMinusQ": 0.047205747473020636,
+    "medianDpMinusQ": 0.0,
+    "tasksEqualDp": 41,
+    "medianSeedStd": 0.0,
+    "maxSeedStd": 0.5299118915960939,
+    "meanQMinusMyopic": 1.8632598816221024,
+    "medianQMinusMyopic": 0.0,
+    "qAboveDpRuns": 0,
+    "initialStopRuns": 0
+   },
+   {
+    "policy": "C5-50k",
+    "tasks": 49,
+    "winDrawLoss": [
+     47,
+     0,
+     2
+    ],
+    "meanQMinusDijkstra": 8.384312580900044,
+    "medianQMinusDijkstra": 6.634073461321869,
+    "bootstrap95": [
+     6.183336533154221,
+     10.723581425257974
+    ],
+    "meanDpMinusQ": 0.6745355093937615,
+    "medianDpMinusQ": 0.0,
+    "tasksEqualDp": 29,
+    "medianSeedStd": 0.0,
+    "maxSeedStd": 3.1656869690602965,
+    "meanQMinusMyopic": 1.2359301197013615,
+    "medianQMinusMyopic": 0.0,
+    "qAboveDpRuns": null,
+    "initialStopRuns": null
+   },
+   {
+    "policy": "K1-50k",
+    "tasks": 49,
+    "winDrawLoss": [
+     49,
+     0,
+     0
+    ],
+    "meanQMinusDijkstra": 8.871199441784338,
+    "medianQMinusDijkstra": 6.980408506553061,
+    "bootstrap95": [
+     6.668912480158549,
+     11.255296536823757
+    ],
+    "meanDpMinusQ": 0.1876486485094681,
+    "medianDpMinusQ": 0.0,
+    "tasksEqualDp": 38,
+    "medianSeedStd": 0.0,
+    "maxSeedStd": 1.6652384413190287,
+    "meanQMinusMyopic": 1.7228169805856548,
+    "medianQMinusMyopic": 0.0,
+    "qAboveDpRuns": null,
+    "initialStopRuns": null
+   }
+  ],
+  "failedGates": [
+   "V1",
+   "V7"
+  ],
+  "gateV1Note": "fails by construction: the 49 tasks share the ADSynth graph (declared non-fresh before any result)",
+  "decision": "T2_VALIDATION_NOT_PASSED_NO_DEPLOYMENT"
+ },
+ "demoReadiness": {
+  "contract": "goal-a-v4-demo-q-policy-exp-t2-staged",
+  "episodes": 200000,
+  "allPassed": false,
+  "demos": [
+   {
+    "demo": "Demo1",
+    "q": 56.49379483016093,
+    "dijkstra": 50.32723682354225,
+    "dp": 56.49379483016093,
+    "c5JobQ": 56.49379483016093,
+    "initialStop": false,
+    "fallbackT2": {
+     "count": 0,
+     "of": 13
+    },
+    "fallbackC5": {
+     "count": 0,
+     "of": 13
+    },
+    "gates": {
+     "D1": true,
+     "D2": true,
+     "D3": true,
+     "D4": true,
+     "D5": true,
+     "D6": true,
+     "D7": true
+    },
+    "passed": true
+   },
+   {
+    "demo": "Demo2",
+    "q": 27.215541441786492,
+    "dijkstra": 24.329907613762376,
+    "dp": 27.3942543446501,
+    "c5JobQ": 13.878055955397212,
+    "initialStop": false,
+    "fallbackT2": {
+     "count": 0,
+     "of": 13
+    },
+    "fallbackC5": {
+     "count": 7,
+     "of": 49
+    },
+    "gates": {
+     "D1": true,
+     "D2": true,
+     "D3": true,
+     "D4": true,
+     "D5": true,
+     "D6": true,
+     "D7": true
+    },
+    "passed": true
+   },
+   {
+    "demo": "Demo2_MultiRoute_VerifiedChoke_v2",
+    "q": 14.889563220375802,
+    "dijkstra": 9.958606123225291,
+    "dp": 19.167065714354415,
+    "c5JobQ": 9.423913423275174,
+    "initialStop": false,
+    "fallbackT2": {
+     "count": 6,
+     "of": 56
+    },
+    "fallbackC5": {
+     "count": 3,
+     "of": 42
+    },
+    "gates": {
+     "D1": true,
+     "D2": true,
+     "D3": true,
+     "D4": false,
+     "D5": true,
+     "D6": true,
+     "D7": true
+    },
+    "passed": false
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Choke verification of the 41 tasks",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_full_rerun_20261114/choke/TASK_VERIFICATION.csv",
+   "sha256": "1385ca78e0bf1a3922524ed293b84115cf6594a8a6344eb84505b73c8131c1c9"
+  },
+  {
+   "name": "Distinct chokes and cut sets",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_full_rerun_20261114/CHOKE_UNIQUE.json",
+   "sha256": "82ae87417d6fb6851945d3461197a32309b94f5bb8aaa628dc096dc1a55cb713"
+  },
+  {
+   "name": "p_f/p_d sensitivity by profile",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_full_rerun_20261114/pfpd/sensitivity_by_profile.csv",
+   "sha256": "e3854a32932c6cf39637ec2131f3dbc167c05403bdd119939907292f04c6fe19"
+  },
+  {
+   "name": "Reward sensitivity by profile",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_full_rerun_20261114/reward/sensitivity_by_profile.csv",
+   "sha256": "c38b5f0acf5a7f1f86196320bb6269edcb29b8553a7e32b3ff15266484bafad7"
+  },
+  {
+   "name": "Development results: C5, K1, K4",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/rl_goal_a_v4_k4_hybrid_v1/DEVELOPMENT_RESULTS.csv",
+   "sha256": "876b141f8e8751af67f1cbc64e1643d174995cfbec8676ee28e36b063133019e"
+  },
+  {
+   "name": "K4 selection record",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/rl_goal_a_v4_k4_hybrid_v1/DEVELOPMENT_SELECTION.json",
+   "sha256": "abbf0e91f09110bc7731062611c288df561a96002a4f51becf84fc4187218ee4"
+  },
+  {
+   "name": "Development results: K0-K3",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/rl_goal_a_v4_final_technical_closure_v1/DEVELOPMENT_RESULTS.csv",
+   "sha256": "fd2242d7823fb67e422e98b1801689527a5b5dea6244c645dfbdabe1168c3b16"
+  },
+  {
+   "name": "Development results: T2",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/rl_goal_a_v4_t2_staged_v1/DEVELOPMENT_RESULTS.csv",
+   "sha256": "01dc39f62444db6d228c47385a9cefa896f084ee0b2fab94ebc6f47ec13f62f4"
+  },
+  {
+   "name": "T2 staged selection record",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/rl_goal_a_v4_t2_staged_v1/DEVELOPMENT_SELECTION.json",
+   "sha256": "cc9eb2884a06667042363f8eb8905b0d871a1d67140ece5eac7f406f4593eb33"
+  },
+  {
+   "name": "Demo-readiness record",
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/rl_goal_a_v4_t2_demo_readiness_v1/DEMO_READINESS.json",
+   "sha256": "b1a2e0f6b049df96bd675e6de7008df58d149cb7ddf8e9f12b1c857a6bbd78ce"
+  },
+  {
+   "name": "Node chokes and technique matrix",
+   "path": "outputs/review3/v4_proposal_alignment_v1/SUMMARY.json",
+   "sha256": "b3751e763df93fcb2d44a562c50aa79c8ee0768c770b4ffa7dc36aa762f661cf"
+  },
+  {
+   "name": "Node-choke table",
+   "path": "outputs/review3/v4_proposal_alignment_v1/NODE_CHOKES.csv",
+   "sha256": "70acaf7b3d75150924440af434233659da8b2ed212db3893b4b61db56e5b69e3"
+  },
+  {
+   "name": "T2 out-of-sample evaluation",
+   "path": "outputs/review3/rl_goal_a_v4_t2_oos_eval_v1/OOS_EVALUATION.json",
+   "sha256": "3552e949cd565a07fa9c96c0711d75a069529774e4af069e52f8fe549d1cc03b"
+  },
+  {
+   "name": "T2 out-of-sample task table",
+   "path": "outputs/review3/rl_goal_a_v4_t2_oos_eval_v1/OOS_RESULTS.csv",
+   "sha256": "c8b6d1cea118cd52e232d476c7d524e1a8e16d66d29fbc5fcbfe9d80a534b8fc"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "arch_overall_panel_a": {
+  "foreignObject": 0,
+  "textElements": 51,
+  "imageElements": 0,
+  "cssWidthPx": 697,
+  "cssHeightPx": 987
+ },
+ "arch_overall_panel_b": {
+  "foreignObject": 0,
+  "textElements": 38,
+  "imageElements": 0,
+  "cssWidthPx": 697,
+  "cssHeightPx": 908
+ },
+ "arch_overall_panel_c": {
+  "foreignObject": 0,
+  "textElements": 60,
+  "imageElements": 0,
+  "cssWidthPx": 701,
+  "cssHeightPx": 993
+ },
+ "fig02_logical_system_architecture_p": {
+  "foreignObject": 0,
+  "textElements": 54,
+  "imageElements": 0,
+  "cssWidthPx": 618,
+  "cssHeightPx": 781
+ },
+ "fig03_ad_graph_to_mdp_mapping_p": {
+  "foreignObject": 0,
+  "textElements": 40,
+  "imageElements": 0,
+  "cssWidthPx": 617,
+  "cssHeightPx": 851
+ },
+ "fig05_c5_t2_training_contracts_p": {
+  "foreignObject": 0,
+  "textElements": 21,
+  "imageElements": 0,
+  "cssWidthPx": 617,
+  "cssHeightPx": 676
+ },
+ "fig06_experimental_evidence_design_p": {
+  "foreignObject": 0,
+  "textElements": 28,
+  "imageElements": 0,
+  "cssWidthPx": 617,
+  "cssHeightPx": 646
+ },
+ "fig07_automatic_overview_planner_v2_p": {
+  "foreignObject": 0,
+  "textElements": 48,
+  "imageElements": 0,
+  "cssWidthPx": 637,
+  "cssHeightPx": 852
+ },
+ "fig08_exact_choke_verification_p": {
+  "foreignObject": 0,
+  "textElements": 38,
+  "imageElements": 0,
+  "cssWidthPx": 646,
+  "cssHeightPx": 896
+ },
+ "fig09_hotspot_vs_choke_p": {
+  "foreignObject": 0,
+  "textElements": 28,
+  "imageElements": 0,
+  "cssWidthPx": 617,
+  "cssHeightPx": 787
+ },
+ "fig10_demo3_structural_findings_p": {
+  "foreignObject": 0,
+  "textElements": 36,
+  "imageElements": 0,
+  "cssWidthPx": 636,
+  "cssHeightPx": 867
+ },
+ "fig11_physical_architecture": {
+  "foreignObject": 0,
+  "textElements": 43,
+  "imageElements": 0,
+  "cssWidthPx": 647,
+  "cssHeightPx": 892
+ }
+}

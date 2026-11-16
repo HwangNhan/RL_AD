@@ -1,0 +1,152 @@
+{
+ "fig01_end_to_end_research_workflow": {
+  "caption": "End-to-end workflow of RL-ADPath, from an AD snapshot to verified choke points and exported results.",
+  "section": "§3.2.3",
+  "sources": [
+   "report/output_v3/CHAPTER_3_DRAFT.md §3.2–3.10 (component list)"
+  ],
+  "nodes": 12,
+  "edges": 10,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 450
+ },
+ "fig02_logical_system_architecture": {
+  "caption": "Logical architecture of RL-ADPath in five layers.",
+  "section": "§3.2.2",
+  "sources": [
+   "src/rladpath/api/*.py module list (code freeze c0dd693)",
+   "frontend/src/components/layout/Layout.tsx (navigation)"
+  ],
+  "nodes": 35,
+  "edges": 4,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 575
+ },
+ "fig03_ad_graph_to_mdp_mapping": {
+  "caption": "Mapping of an AD snapshot to the finite-horizon MDP (illustrative graph; names are placeholders).",
+  "section": "§3.5",
+  "sources": [
+   "report/output_v3/CHAPTER_3_DRAFT.md Table 2 (action types), §3.5 (state, transition), §3.6 (reward C5)"
+  ],
+  "nodes": 18,
+  "edges": 6,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 520
+ },
+ "fig04_q_learning_training_loop": {
+  "caption": "Training loop of tabular Q-learning with count-based exploration and reverse replay.",
+  "section": "§3.7.1",
+  "sources": [
+   "src/rladpath/training/q_trainer_counted.py (exploration, online + reverse replay)",
+   "configs/grounded_v2_c5_freeze.yaml (ε 1.0 → 0.4, α = 0.5, visit schedule)"
+  ],
+  "nodes": 12,
+  "edges": 12,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 560
+ },
+ "fig05_c5_t2_training_contracts": {
+  "caption": "Training contracts of C5 and T2 and the episode-50,000 reproduction gate.",
+  "section": "§3.7.8",
+  "sources": [
+   "src/rladpath/api/grounded_v4_q_policy.py training_contract()",
+   "report/RL_ADPath_Evidence_Package_v3/.../v4_t2_registered_tasks_20261114/SUMMARY.json gate (SHA 6491b04d…)",
+   "outputs/review3/rl_goal_a_v4_t2_engineering_release_v1/RELEASE_DECISION.json (no reset; SHA baa8c10b…)"
+  ],
+  "nodes": 11,
+  "edges": 3,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 470
+ },
+ "fig06_experimental_evidence_design": {
+  "caption": "The four evidence layers of the study and the claims each layer supports.",
+  "section": "§3.1",
+  "sources": [
+   "report/output_v3/CHAPTER_3_DRAFT.md §3.1 and Table (development 21 tasks × 5 seeds; OOS 49 tasks × 3 seeds)",
+   "report/output_v3/CHAPTER_4_DRAFT.md line 50"
+  ],
+  "nodes": 11,
+  "edges": 4,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 430
+ },
+ "fig07_automatic_overview_planner_v2": {
+  "caption": "Automatic analysis: dataset overview, structural planner v2 and the deep-analysis queue.",
+  "section": "§3.9",
+  "sources": [
+   "src/rladpath/api/grounded_v4_overview.py, grounded_v4_representative_planner.py, grounded_v4_plan_api.py (freeze c0dd693)"
+  ],
+  "nodes": 15,
+  "edges": 9,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 560
+ },
+ "fig08_exact_choke_verification": {
+  "caption": "Exact choke verification by single-edge and two-edge counterfactuals with full-model proofs.",
+  "section": "§3.10",
+  "sources": [
+   "src/rladpath/api/goal_a_v4_verified_choke.py, grounded_v4_structural.py (freeze c0dd693)"
+  ],
+  "nodes": 15,
+  "edges": 13,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 580
+ },
+ "fig09_hotspot_vs_choke": {
+  "caption": "Policy hotspot versus verified choke (conceptual example; no measured values).",
+  "section": "§4.9.5",
+  "sources": [
+   "report/output_v3/CHAPTER_3_DRAFT.md §3.10.1 (terminology)"
+  ],
+  "nodes": 16,
+  "edges": 9,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 460
+ },
+ "fig10_demo3_structural_findings": {
+  "caption": "Demo3 structural findings: overview counts, representatives, two GPO action proofs and one remediation group.",
+  "section": "§4.12.4",
+  "sources": [
+   "outputs/review3/rl_goal_a_v4_automatic_overview_v1/PLAN_V2_DEMOS.txt (planner v2 on Demo3)",
+   "outputs/review3/rl_goal_a_v4_automatic_overview_v1/freeze_demo_check/FREEZE_DEMO_CHECK.json (overview 37/37)",
+   "outputs/review3/rl_goal_a_v4_automatic_overview_v1/DEMO3_REGRESSION.txt (GPO choke edges)"
+  ],
+  "nodes": 20,
+  "edges": 4,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 560
+ },
+ "fig11_physical_architecture": {
+  "caption": "Physical architecture (placeholder, not inserted into the report).",
+  "section": "§3.2.1",
+  "sources": [
+   "none (pending confirmation)"
+  ],
+  "nodes": 1,
+  "edges": 0,
+  "overflow": [],
+  "overlaps": [],
+  "width": 1000,
+  "height": 300
+ }
+}

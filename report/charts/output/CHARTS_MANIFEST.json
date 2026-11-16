@@ -1,0 +1,24 @@
+{
+ "inputs": [
+  {
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json",
+   "sha256": "6491b04d6b84123c3bbefbb0bb8eba88a70422924b33607dff9bcaa515f44f8d"
+  },
+  {
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SEED_VARIANCE.json",
+   "sha256": "02a852110deb1fd3a96818aec41cf90eb0fcf3bb96100f48a59c33a0f0f4c1f7"
+  },
+  {
+   "path": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/T2_TASKS.csv",
+   "sha256": "a7399a350120e0bd41dedabc1cab1a212cddde6610fa6419ede9a9cb85b77e67"
+  }
+ ],
+ "charts": [
+  "chart01_expected_return_by_profile.svg",
+  "chart02_dp_gap.svg",
+  "chart03_seed_variability.svg",
+  "chart04_tasks_equal_to_dp.svg",
+  "chart05_t2_vs_c5_wdl.svg"
+ ],
+ "checkpointCurves": "not generated: the supplementary learning-reproduction data are not in A1 (outputs/review3/rl_goal_a_v4_learning_repro_v1 holds only scripts after the 2026-11-14 cleanup)"
+}

@@ -1,0 +1,234 @@
+{
+ "figures": [
+  {
+   "front": "cover logo",
+   "note": "QS Stars badge removed; FPT logo (cropped from the v3.1 cover image) at 7.5 cm"
+  },
+  {
+   "front": "cover date",
+   "note": "November 2026 -> Ho Chi Minh City, 11/2026"
+  },
+  {
+   "front": "abstract",
+   "note": "probability wording; one sentence on the coverage-aware automatic analysis (RQ3)"
+  },
+  {
+   "front": "acknowledgements",
+   "note": "heading ACKNOWLEDGEMENT -> ACKNOWLEDGEMENTS"
+  },
+  {
+   "front": "abbreviations",
+   "note": "removed unused ['POMDP', 'RNG', 'SOC']; added ['EDR', 'GCN', 'HTTP', 'IDS', 'ILP', 'LSASS', 'MIP', 'NN']"
+  },
+  {
+   "front": "TOC",
+   "note": "Abstract, Acknowledgements, Table of Contents, List of Figures, List of Tables and Abbreviations given outline level 1 so the TOC field lists them"
+  },
+  {
+   "figure": "fig06_experimental_evidence_design",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 10.61,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig02_logical_system_architecture",
+   "orientation": "landscape",
+   "widthCm": 23.5,
+   "heightCm": 13.52,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig01_end_to_end_research_workflow",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 10.36,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig03_ad_graph_to_mdp_mapping",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 12.37,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig04_q_learning_training_loop",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 13.25,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig05_c5_t2_training_contracts",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 10.99,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig07_automatic_overview_planner_v2",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 13.28,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig08_exact_choke_verification",
+   "orientation": "landscape",
+   "widthCm": 24.08,
+   "heightCm": 13.52,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "chart01_expected_return_by_profile",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart05_t2_vs_c5_wdl",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 7.91,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart02_dp_gap",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart04_tasks_equal_to_dp",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "chart03_seed_variability",
+   "orientation": "portrait",
+   "widthCm": 15.92,
+   "heightCm": 9.45,
+   "qaWidthCm": 15.92
+  },
+  {
+   "figure": "fig09_hotspot_vs_choke",
+   "orientation": "landscape",
+   "widthCm": 24.62,
+   "heightCm": 11.14,
+   "qaWidthCm": 24.62
+  },
+  {
+   "figure": "fig10_demo3_structural_findings",
+   "orientation": "landscape",
+   "widthCm": 24.37,
+   "heightCm": 13.52,
+   "qaWidthCm": 24.62
+  }
+ ],
+ "tmap": {
+  "1.?q": "1",
+  "1.?s": "2",
+  "2.1": "3",
+  "2": "4",
+  "3.?m": "5",
+  "3": "6",
+  "4": "7",
+  "5": "8",
+  "6": "9",
+  "16": "10",
+  "7": "11",
+  "3.?pk": "12",
+  "21": "13",
+  "25": "14",
+  "8": "15",
+  "3.?st": "16",
+  "24": "17",
+  "34": "18",
+  "35": "19",
+  "4.?k": "20",
+  "37": "21",
+  "38": "22",
+  "39": "23",
+  "5.?t": "24",
+  "5.?u": "25",
+  "4.?s": "26",
+  "47": "27",
+  "59": "28",
+  "5.?d": "29",
+  "5.?v": "30",
+  "62": "31",
+  "5.?r": "32",
+  "64": "33",
+  "61": "34",
+  "49": "35",
+  "51": "36",
+  "52": "37",
+  "55": "38",
+  "4.?ov": "39",
+  "4.?pl": "40",
+  "4.?dr": "41",
+  "65": "42",
+  "4.?fa": "43",
+  "4.?fr": "44",
+  "5.?o": "45",
+  "6.?p": "46",
+  "66": "47",
+  "69": "48",
+  "70": "49",
+  "9.?fz": "50",
+  "9.?ct": "51",
+  "71": "52",
+  "9.?a": "53",
+  "41": "54",
+  "42": "55",
+  "43": "56",
+  "46": "57",
+  "9.?fg": "58",
+  "9.?c": "59",
+  "9.?tt": "60",
+  "9.?du": "61",
+  "50": "62",
+  "9.?dc": "63",
+  "9.?eo": "64",
+  "9.?ej": "65",
+  "9.?d": "66"
+ },
+ "fmap": {
+  "3.?ev": "1",
+  "3.?la": "2",
+  "3.?wf": "3",
+  "3.?mp": "4",
+  "3.?tl": "5",
+  "3.?ct": "6",
+  "3.?ap": "7",
+  "3.?cv": "8",
+  "4.?ca": "9",
+  "11": "10",
+  "4.?ce": "11",
+  "4.?cb": "12",
+  "4.?cd": "13",
+  "4.?cc": "14",
+  "4.?hc": "15",
+  "5.?r": "16",
+  "4.?cf": "17",
+  "14": "18",
+  "4.?dt": "19",
+  "15": "20"
+ },
+ "amap": {
+  "2": "1",
+  "1": "2",
+  "4": "3",
+  "5": "4"
+ },
+ "stats": {
+  "eq_ok": 17,
+  "eq_fail": [],
+  "tables": 67
+ }
+}
