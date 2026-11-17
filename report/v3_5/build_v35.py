@@ -37,9 +37,9 @@ LOG = []
 # ---------------------------------------------------------------- figures (v3.4): every page A4 portrait
 FIGDIR.mkdir(exist_ok=True)
 for key in ('fig5_6_counterfactual', 'fig5_2_task_q_minus_dijkstra', 'fig5_8_technique_risk', 'fig5_5_demo_methods', 'figB_schedules_full'):
-    shutil.copyfile(A1 / f'report/output_v3/build/figures/{key}.png', FIGDIR / f'{key}.png')
+    shutil.copyfile(A1 / f'report/figures_final/charts/png/{key}.png', FIGDIR / f'{key}.png')
 BD.FIGDIR = str(FIGDIR)
-PORTRAIT = A1 / 'report/drawio/figures_portrait'
+PORTRAIT = A1 / 'report/figures_final/diagrams/png'
 EXPORT = json.loads((PORTRAIT / 'export.json').read_text(encoding='utf8').split('\n', 0)[0][(PORTRAIT / 'export.json').read_text(encoding='utf8').index('{'):])
 TEXT_W, TEXT_H = 15.92, 24.62           # A4 portrait text area (2.54 cm margins)
 MAX_H = TEXT_H - 2.4                    # room for a two-line caption
@@ -57,7 +57,7 @@ def _picture(self, path, w_px, h_px):
 
 
 def figure(self, cap, key):
-    """Diagrams use their portrait versions (report/drawio/figures_portrait, exported by diagrams.net at 300 DPI); charts keep
+    """Diagrams use their portrait versions (report/figures_final/diagrams, exported by diagrams.net at 300 DPI); charts keep
     the Figure-QA PNG; no section is ever landscape."""
     if key == 'arch_panels':
         return arch_panels(self, cap)
@@ -73,7 +73,7 @@ def figure(self, cap, key):
         LOG.append({'figure': stem, 'orientation': 'portrait', 'widthCm': round(width, 2),
                     'heightCm': round(width * css['cssHeightPx'] / css['cssWidthPx'], 2), 'bodyPt': body_pt})
     else:
-        path = A1 / f'report/charts/output/{name}.png'
+        path = A1 / f'report/figures_final/charts/png/{name}.png'
         w_px, h_px = Image.open(path).size
         width = _picture(self, path, w_px, h_px)
         LOG.append({'figure': name, 'orientation': 'portrait', 'widthCm': round(width, 2), 'heightCm': round(width * h_px / w_px, 2)})
@@ -82,13 +82,13 @@ def figure(self, cap, key):
 
 
 # ---------------------------------------------------------------- v3.5: logical architecture = the source PNG, byte for byte
-ARCH_SRC = A1 / 'report/drawio/RL_ADPath_Overall_Architecture_v4.drawio.png'
+ARCH_SRC = A1 / 'report/figures_final/diagrams/png/RL_ADPath_Overall_Architecture_v4.drawio.png'
 ARCH_SHA = 'ac2096236aa69e6b341b09e3e63631b076bc6de18f1a848a435eec0a3f9bbfbc'
 import hashlib as _hl  # noqa: E402
 assert _hl.sha256(ARCH_SRC.read_bytes()).hexdigest() == ARCH_SHA, 'source PNG changed'
-CROPS = [('a', HERE / 'crops/arch_v4_crop_a.png', 'Enlarged original view of ingestion and dataset-wide task selection.'),
-         ('b', HERE / 'crops/arch_v4_crop_b.png', 'Enlarged original view of the finite-horizon MDP, T2 and comparison methods.'),
-         ('c', HERE / 'crops/arch_v4_crop_c.png', 'Enlarged original view of policy hotspots, exact choke verification and result delivery.')]
+CROPS = [('a', A1 / 'report/figures_final/diagrams/png/arch_v4_crop_a.png', 'Enlarged original view of ingestion and dataset-wide task selection.'),
+         ('b', A1 / 'report/figures_final/diagrams/png/arch_v4_crop_b.png', 'Enlarged original view of the finite-horizon MDP, T2 and comparison methods.'),
+         ('c', A1 / 'report/figures_final/diagrams/png/arch_v4_crop_c.png', 'Enlarged original view of policy hotspots, exact choke verification and result delivery.')]
 CROP_MAX_H = TEXT_H - 1.8               # one-line caption
 
 

@@ -1,12 +1,12 @@
 
 # ---------------------------------------------------------------- v3.5: logical architecture = the source PNG, byte for byte
-ARCH_SRC = A1 / 'report/drawio/RL_ADPath_Overall_Architecture_v4.drawio.png'
+ARCH_SRC = A1 / 'report/figures_final/diagrams/png/RL_ADPath_Overall_Architecture_v4.drawio.png'
 ARCH_SHA = 'ac2096236aa69e6b341b09e3e63631b076bc6de18f1a848a435eec0a3f9bbfbc'
 import hashlib as _hl  # noqa: E402
 assert _hl.sha256(ARCH_SRC.read_bytes()).hexdigest() == ARCH_SHA, 'source PNG changed'
-CROPS = [('a', HERE / 'crops/arch_v4_crop_a.png', 'Enlarged original view of ingestion and dataset-wide task selection.'),
-         ('b', HERE / 'crops/arch_v4_crop_b.png', 'Enlarged original view of the finite-horizon MDP, T2 and comparison methods.'),
-         ('c', HERE / 'crops/arch_v4_crop_c.png', 'Enlarged original view of policy hotspots, exact choke verification and result delivery.')]
+CROPS = [('a', A1 / 'report/figures_final/diagrams/png/arch_v4_crop_a.png', 'Enlarged original view of ingestion and dataset-wide task selection.'),
+         ('b', A1 / 'report/figures_final/diagrams/png/arch_v4_crop_b.png', 'Enlarged original view of the finite-horizon MDP, T2 and comparison methods.'),
+         ('c', A1 / 'report/figures_final/diagrams/png/arch_v4_crop_c.png', 'Enlarged original view of policy hotspots, exact choke verification and result delivery.')]
 CROP_MAX_H = TEXT_H - 1.8               # one-line caption
 
 

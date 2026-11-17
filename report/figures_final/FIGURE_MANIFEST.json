@@ -1,0 +1,727 @@
+{
+ "name": "RL-ADPath report figures (canonical set)",
+ "report": "RL_ADPath_Capstone_Report_v3_6_Final.docx / .pdf",
+ "reportSha256": {
+  "docx": "bfef4cb0303f96dfd57de6f26aba153f6e962901acccbafb23a44c6d3f5a5720",
+  "pdf": "c78d3df8542f584a1c90c743f598b19f6033f6424654442fe3a1df8a45ba8f41"
+ },
+ "method": "every image embedded in the v3.6 DOCX (word/media) was matched by SHA-256 to a file of the workspace; the cover logo (image1.png) is not a figure",
+ "figureCount": 23,
+ "figures": [
+  {
+   "figure": "1",
+   "caption": "The four evidence layers of the study and the claims each layer supports",
+   "pageInV36Pdf": 25,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig06_experimental_evidence_design_p.png",
+     "sha256": "09cfd7ba7d365b13942954d17328020ea8e681e38e3697d43a26763426a85909",
+     "originalPath": "report/drawio/figures_portrait/fig06_experimental_evidence_design_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig06_experimental_evidence_design_p.svg",
+     "sha256": "54560f6fab344f0b8922176d30eda5e7e35f710bd75636bf8912fa03b4139c84",
+     "originalPath": "report/drawio/figures_portrait/fig06_experimental_evidence_design_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig06_experimental_evidence_design_p.drawio",
+     "sha256": "2aef27e462f957a42ff7202b1ae3096b91d9debdf642495d4927a2be2653ff68",
+     "originalPath": "report/drawio/figures_portrait/fig06_experimental_evidence_design_p.drawio"
+    }
+   },
+   "dataSource": "none (conceptual diagram)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image2.png",
+    "sha256": "09cfd7ba7d365b13942954d17328020ea8e681e38e3697d43a26763426a85909",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "2",
+   "caption": "Physical deployment and data flow of RL-ADPath. SharpHound collection occurs in the controlled AD lab; graph construction, policy evaluation and choke verification run offline on the analysis workstation. Remediation and re-collection are manual administrative activities",
+   "pageInV36Pdf": 27,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig11_physical_architecture.png",
+     "sha256": "50624117672d6833dd1718e3862f85181b2bef23e62ec99be5592320a0820847",
+     "originalPath": "report/drawio/figures_portrait/fig11_physical_architecture.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig11_physical_architecture.svg",
+     "sha256": "15fdbb7414dd0080cb6e076284e1bb32fb02467e3a7856cf17614dc7779835f5",
+     "originalPath": "report/drawio/figures_portrait/fig11_physical_architecture.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig11_physical_architecture.drawio",
+     "sha256": "e5fdd59932beead7dbb3ba84c2d34b3e28ff4033122b709353aab5ab5a520c41",
+     "originalPath": "report/drawio/figures_portrait/fig11_physical_architecture.drawio"
+    }
+   },
+   "dataSource": "none (roles from report Section 3.2.1 and Appendix A; no host names or addresses)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image3.png",
+    "sha256": "50624117672d6833dd1718e3862f85181b2bef23e62ec99be5592320a0820847",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "3",
+   "caption": "Logical architecture of RL-ADPath in five layers",
+   "pageInV36Pdf": 29,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig02_logical_system_architecture_p.png",
+     "sha256": "0c5bdedbfc2923e142ebadc5a609ef9f4caf6fb3731bac9452f80ed788670df5",
+     "originalPath": "report/drawio/figures_portrait/fig02_logical_system_architecture_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig02_logical_system_architecture_p.svg",
+     "sha256": "d49464a8d7ff7f359c945be80ee119de1af35b85fb2951a81f2a38b7bb229949",
+     "originalPath": "report/drawio/figures_portrait/fig02_logical_system_architecture_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig02_logical_system_architecture_p.drawio",
+     "sha256": "2da7ae02f77448d3cf589f90c2e2991bf2fab30b6b8454c1f3fef05bd8331474",
+     "originalPath": "report/drawio/figures_portrait/fig02_logical_system_architecture_p.drawio"
+    }
+   },
+   "dataSource": "none (conceptual diagram)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image4.png",
+    "sha256": "0c5bdedbfc2923e142ebadc5a609ef9f4caf6fb3731bac9452f80ed788670df5",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "4",
+   "caption": "Mapping of an AD snapshot to the finite-horizon MDP (illustrative graph; names are placeholders)",
+   "pageInV36Pdf": 33,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig03_ad_graph_to_mdp_mapping_p.png",
+     "sha256": "529b3fe01ed07a521167178909f096509e1195912c2a84c6e1a2b3776b40b90b",
+     "originalPath": "report/drawio/figures_portrait/fig03_ad_graph_to_mdp_mapping_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig03_ad_graph_to_mdp_mapping_p.svg",
+     "sha256": "7e552fb8212a61b6077c8df5098968ab64c374b11ef6e31d82b1119b0182db43",
+     "originalPath": "report/drawio/figures_portrait/fig03_ad_graph_to_mdp_mapping_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig03_ad_graph_to_mdp_mapping_p.drawio",
+     "sha256": "284460cb8a8573c2a0d3325d517505dc9bb362e5f74c54075b60dad4e5d71c20",
+     "originalPath": "report/drawio/figures_portrait/fig03_ad_graph_to_mdp_mapping_p.drawio"
+    }
+   },
+   "dataSource": "none (illustrative graph; names are placeholders)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image5.png",
+    "sha256": "529b3fe01ed07a521167178909f096509e1195912c2a84c6e1a2b3776b40b90b",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "5",
+   "caption": "Training contracts of C5 and T2 and the episode-50,000 reproduction gate",
+   "pageInV36Pdf": 40,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig05_c5_t2_training_contracts_p.png",
+     "sha256": "04f95bb783ad141838c5b6dbbacd17e2170bfdd1ac9a61812468d38ccdfd2193",
+     "originalPath": "report/drawio/figures_portrait/fig05_c5_t2_training_contracts_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig05_c5_t2_training_contracts_p.svg",
+     "sha256": "710f612a7b719d0286b4a19736ca7a236e19dc266d9cd5b69f31d6ef5f466ffd",
+     "originalPath": "report/drawio/figures_portrait/fig05_c5_t2_training_contracts_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig05_c5_t2_training_contracts_p.drawio",
+     "sha256": "2f7dfc14884a5d37e30d987d9170182f75be6e2900643679e4d5148b5c33dcac",
+     "originalPath": "report/drawio/figures_portrait/fig05_c5_t2_training_contracts_p.drawio"
+    }
+   },
+   "dataSource": "contract values stated in report Sections 3.7.2-3.7.4",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image6.png",
+    "sha256": "04f95bb783ad141838c5b6dbbacd17e2170bfdd1ac9a61812468d38ccdfd2193",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "6",
+   "caption": "Automatic analysis: dataset overview, structural planner v2 and the deep-analysis queue",
+   "pageInV36Pdf": 45,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig07_automatic_overview_planner_v2_p.png",
+     "sha256": "8de2258d3603322308e82d4210946d6a91681f2ceabb5cfebc2c6c1433b8ba56",
+     "originalPath": "report/drawio/figures_portrait/fig07_automatic_overview_planner_v2_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig07_automatic_overview_planner_v2_p.svg",
+     "sha256": "8f1f4bddbbc5785b58a59b34d78629914b6fdafca63abadf3e144f08eb54a3d5",
+     "originalPath": "report/drawio/figures_portrait/fig07_automatic_overview_planner_v2_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig07_automatic_overview_planner_v2_p.drawio",
+     "sha256": "2f0fdb16d0a0a510883af4b613c5d48e3bd15ea554620edd8fe9d048ce869d79",
+     "originalPath": "report/drawio/figures_portrait/fig07_automatic_overview_planner_v2_p.drawio"
+    }
+   },
+   "dataSource": "none (conceptual diagram)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image7.png",
+    "sha256": "8de2258d3603322308e82d4210946d6a91681f2ceabb5cfebc2c6c1433b8ba56",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "7",
+   "caption": "Exact choke verification by single-edge and two-edge counterfactuals with full-model proofs",
+   "pageInV36Pdf": 48,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig08_exact_choke_verification_p.png",
+     "sha256": "b1f0c32f47681f7996a60c9be839c55bc5769d101c16d8e26a66d56645d2efc6",
+     "originalPath": "report/drawio/figures_portrait/fig08_exact_choke_verification_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig08_exact_choke_verification_p.svg",
+     "sha256": "282f3abfc4322adc05ddea97a16716335ff999c431228d8d5067b5a131f93192",
+     "originalPath": "report/drawio/figures_portrait/fig08_exact_choke_verification_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig08_exact_choke_verification_p.drawio",
+     "sha256": "33e87d4d7e6f9c872db00c1534eafdfecdda2842689298c7069f56f4788beb45",
+     "originalPath": "report/drawio/figures_portrait/fig08_exact_choke_verification_p.drawio"
+    }
+   },
+   "dataSource": "none (conceptual diagram)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image8.png",
+    "sha256": "b1f0c32f47681f7996a60c9be839c55bc5769d101c16d8e26a66d56645d2efc6",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "8",
+   "caption": "Mean expected return by profile in the registered study (C5 and T2 on the same 615 identities; Dijkstra and the historical Topology Greedy baseline; DP optimum). FULL: n = 1, descriptive only",
+   "pageInV36Pdf": 55,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/chart01_expected_return_by_profile.png",
+     "sha256": "bfc892035f2b33e98f13e21ce90708d3ad8dcd81b2c87c904eec8f0ec486a6ff",
+     "originalPath": "report/charts/output/chart01_expected_return_by_profile.png"
+    },
+    "svg": {
+     "path": "charts/svg/chart01_expected_return_by_profile.svg",
+     "sha256": "081bb811569d014aa2861ec7953a1f2041052bd283886ff68028d23f8362f417",
+     "originalPath": "report/charts/output/chart01_expected_return_by_profile.svg"
+    },
+    "csv": {
+     "path": "charts/csv/chart01_expected_return_by_profile.csv",
+     "sha256": "3a6e9be3759748eecba2a50fb22e40a84d098c549726b9ddb732482bb957bf60",
+     "originalPath": "report/charts/output/chart01_expected_return_by_profile.csv"
+    }
+   },
+   "dataSource": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json, per_profile (inputs and SHA-256 pinned in charts/source/CHARTS_MANIFEST.json); values in charts/csv/",
+   "generator": "charts/scripts/make_charts.py (SVG); charts/scripts/export_png.py (PNG, 300 DPI)",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image9.png",
+    "sha256": "bfc892035f2b33e98f13e21ce90708d3ad8dcd81b2c87c904eec8f0ec486a6ff",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "9",
+   "caption": "Task-level C5 − Dijkstra in the original C5 study, by profile",
+   "pageInV36Pdf": 56,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/fig5_2_task_q_minus_dijkstra.png",
+     "sha256": "006324623c05e392f6cb5e15591e7c00a5a58d593ecd6fb8b4ee9081459c7c53",
+     "originalPath": "report/output_v3/build/figures/fig5_2_task_q_minus_dijkstra.png"
+    },
+    "svg": {
+     "path": "charts/svg/fig5_2_task_q_minus_dijkstra.svg",
+     "sha256": "6a20deb4d444d207c39233875ee80d9e7bd71d14bd22d921793c3597c2273037",
+     "originalPath": "report/output_v3/build/figures/fig5_2_task_q_minus_dijkstra.svg"
+    }
+   },
+   "dataSource": "outputs/review3/rl_goal_a_v4_correction_v1/corrected_results/TASK_TABLE.csv",
+   "generator": "report/output_v3/build/make_figures.py (copy in charts/scripts/make_figures.py), function fig5_2",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image10.png",
+    "sha256": "006324623c05e392f6cb5e15591e7c00a5a58d593ecd6fb8b4ee9081459c7c53",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "10",
+   "caption": "T2 versus C5 at the task level: wins, draws and losses (tolerance 10⁻⁹)",
+   "pageInV36Pdf": 58,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/chart05_t2_vs_c5_wdl.png",
+     "sha256": "e1ef1c0bb2df146d5d66b515dce6bf9649edcb21a3fdf5ff0d24cbf85ba04fe9",
+     "originalPath": "report/charts/output/chart05_t2_vs_c5_wdl.png"
+    },
+    "svg": {
+     "path": "charts/svg/chart05_t2_vs_c5_wdl.svg",
+     "sha256": "b7e9878eeb61a78fc545c36abc8947b90452e397e6e0c17ed429235407ba6281",
+     "originalPath": "report/charts/output/chart05_t2_vs_c5_wdl.svg"
+    },
+    "csv": {
+     "path": "charts/csv/chart05_t2_vs_c5_wdl.csv",
+     "sha256": "9dfda394dee1085b53ac2fdbdbb1ace499294df814b9c2853b2801298af2cb6b",
+     "originalPath": "report/charts/output/chart05_t2_vs_c5_wdl.csv"
+    }
+   },
+   "dataSource": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json, per_profile wdl_vs_C5 (pinned in CHARTS_MANIFEST.json); values in charts/csv/",
+   "generator": "charts/scripts/make_charts.py; charts/scripts/export_png.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image11.png",
+    "sha256": "e1ef1c0bb2df146d5d66b515dce6bf9649edcb21a3fdf5ff0d24cbf85ba04fe9",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "11",
+   "caption": "Mean DP gap of C5 and T2 by profile and over all 41 tasks (lower is better)",
+   "pageInV36Pdf": 58,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/chart02_dp_gap.png",
+     "sha256": "81c04bd4065f851f9bff11f55da02fe84aa7c52ff8397afd0e9150f2776abd4a",
+     "originalPath": "report/charts/output/chart02_dp_gap.png"
+    },
+    "svg": {
+     "path": "charts/svg/chart02_dp_gap.svg",
+     "sha256": "47c49e9c32eca9e3a2a9797bc6e2816d5ef2266b820d88fbd74dda04116dccff",
+     "originalPath": "report/charts/output/chart02_dp_gap.svg"
+    },
+    "csv": {
+     "path": "charts/csv/chart02_dp_gap.csv",
+     "sha256": "19d0f29a8be391f71c3a0f6e3b4a9d3a7c78988c1e69b60ac54b95facb3f3384",
+     "originalPath": "report/charts/output/chart02_dp_gap.csv"
+    }
+   },
+   "dataSource": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json (profiles) and T2_TASKS.csv (all 41 tasks), pinned in CHARTS_MANIFEST.json; values in charts/csv/",
+   "generator": "charts/scripts/make_charts.py; charts/scripts/export_png.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image12.png",
+    "sha256": "81c04bd4065f851f9bff11f55da02fe84aa7c52ff8397afd0e9150f2776abd4a",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "12",
+   "caption": "Number of tasks whose mean equals the DP optimum (tolerance 10⁻⁹), C5 versus T2",
+   "pageInV36Pdf": 59,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/chart04_tasks_equal_to_dp.png",
+     "sha256": "fc21e598081e96bebf3d60ea47cbfc98e9da2f2a1ae9563489743c4312795081",
+     "originalPath": "report/charts/output/chart04_tasks_equal_to_dp.png"
+    },
+    "svg": {
+     "path": "charts/svg/chart04_tasks_equal_to_dp.svg",
+     "sha256": "ee4a61cbc6a923d7cef447a45fb1a467782e79494c471f3fe87563b73b66aa56",
+     "originalPath": "report/charts/output/chart04_tasks_equal_to_dp.svg"
+    },
+    "csv": {
+     "path": "charts/csv/chart04_tasks_equal_to_dp.csv",
+     "sha256": "b6f810dc3edab817c52222337d3b260e9c1b12d91434cab95c9ad97ba532b52e",
+     "originalPath": "report/charts/output/chart04_tasks_equal_to_dp.csv"
+    }
+   },
+   "dataSource": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/T2_TASKS.csv (pinned in CHARTS_MANIFEST.json); values in charts/csv/",
+   "generator": "charts/scripts/make_charts.py; charts/scripts/export_png.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image13.png",
+    "sha256": "fc21e598081e96bebf3d60ea47cbfc98e9da2f2a1ae9563489743c4312795081",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "13",
+   "caption": "Mean standard deviation of the learned return across the five seeds, C5 versus T2",
+   "pageInV36Pdf": 60,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/chart03_seed_variability.png",
+     "sha256": "91656712cdfddedc7ca957dfaa142ad3fdf7c5000eb75823ca78513c3a1967b3",
+     "originalPath": "report/charts/output/chart03_seed_variability.png"
+    },
+    "svg": {
+     "path": "charts/svg/chart03_seed_variability.svg",
+     "sha256": "6e4b167dc40e9f4b9a5ed798bfd7d6eab1d38076d9792347b050d4fd105639f7",
+     "originalPath": "report/charts/output/chart03_seed_variability.svg"
+    },
+    "csv": {
+     "path": "charts/csv/chart03_seed_variability.csv",
+     "sha256": "fbf740dc9c303b04046ab20a6f56d7d86fa1d69b6013a4003e0736e711a7c7a3",
+     "originalPath": "report/charts/output/chart03_seed_variability.csv"
+    }
+   },
+   "dataSource": "report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SEED_VARIANCE.json (pinned in CHARTS_MANIFEST.json); values in charts/csv/",
+   "generator": "charts/scripts/make_charts.py; charts/scripts/export_png.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image14.png",
+    "sha256": "91656712cdfddedc7ca957dfaa142ad3fdf7c5000eb75823ca78513c3a1967b3",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "14",
+   "caption": "Policy hotspot versus verified choke (conceptual example; no measured values)",
+   "pageInV36Pdf": 64,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig09_hotspot_vs_choke_p.png",
+     "sha256": "1b4d4f8173b6a1b95831885fe258af222297496cdb2b7a4c9901d50ee50709ce",
+     "originalPath": "report/drawio/figures_portrait/fig09_hotspot_vs_choke_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig09_hotspot_vs_choke_p.svg",
+     "sha256": "8d7a789403cb85734a60cede70fe6a3c51ba8a055c7ab382d76b659dfa099cc5",
+     "originalPath": "report/drawio/figures_portrait/fig09_hotspot_vs_choke_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig09_hotspot_vs_choke_p.drawio",
+     "sha256": "3bf4fc024f98a780381c1632359c21129851379900bdadc970d5297607e6b4a8",
+     "originalPath": "report/drawio/figures_portrait/fig09_hotspot_vs_choke_p.drawio"
+    }
+   },
+   "dataSource": "none (conceptual example; no measured values)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image15.png",
+    "sha256": "1b4d4f8173b6a1b95831885fe258af222297496cdb2b7a4c9901d50ee50709ce",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "15",
+   "caption": "Technique risk matrix on the 41 registered tasks: expected attempts by the DP-optimal attacker against the reduction of P(goal) when the technique is blocked",
+   "pageInV36Pdf": 65,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/fig5_8_technique_risk.png",
+     "sha256": "3dff48526d0eddf7acc426875544dc0805fb69dc71429ffacbeff88048fb3de4",
+     "originalPath": "report/output_v3/build/figures/fig5_8_technique_risk.png"
+    },
+    "svg": {
+     "path": "charts/svg/fig5_8_technique_risk.svg",
+     "sha256": "a8d4c3781224f9eef97add45d4882cfbec7405f6f936346e22e4a3e4cbc84e0e",
+     "originalPath": "report/output_v3/build/figures/fig5_8_technique_risk.svg"
+    }
+   },
+   "dataSource": "charts/csv/TECHNIQUE_TABLE.csv (copy of outputs/review3/v4_proposal_alignment_v1/TECHNIQUE_TABLE.csv, which was moved out of the workspace on 2026-11-14 to A1_historical_evidence/cleanup_2026-11-14/)",
+   "generator": "report/output_v3/build/make_figures.py (copy in charts/scripts/make_figures.py), function fig5_8",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image16.png",
+    "sha256": "3dff48526d0eddf7acc426875544dc0805fb69dc71429ffacbeff88048fb3de4",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "16",
+   "caption": "Expected return of the four methods on Demo1 and Demo2 (T2 jobs)",
+   "pageInV36Pdf": 67,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/fig5_5_demo_methods.png",
+     "sha256": "f1dd8ffd8582d4e35cd435cb017d436291261104e3efc520b85aa42f258a041c",
+     "originalPath": "report/output_v3/build/figures/fig5_5_demo_methods.png"
+    },
+    "svg": {
+     "path": "charts/svg/fig5_5_demo_methods.svg",
+     "sha256": "fbad72fb6291b1d27b75be806c0f9c5955571818664cf9fd76d7a940004b3f3a",
+     "originalPath": "report/output_v3/build/figures/fig5_5_demo_methods.svg"
+    }
+   },
+   "dataSource": "values written in the script: exact Demo1/Demo2 returns of the T2 jobs (report Table 32)",
+   "generator": "report/output_v3/build/make_figures.py (copy in charts/scripts/make_figures.py), function fig5_5",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image17.png",
+    "sha256": "f1dd8ffd8582d4e35cd435cb017d436291261104e3efc520b85aa42f258a041c",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "17",
+   "caption": "Single-edge counterfactuals on Demo1: verified choke versus policy hotspot",
+   "pageInV36Pdf": 68,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/fig5_6_counterfactual.png",
+     "sha256": "3d8c516051ab17bb6f3811f0319990abd749962d5b0ce9db600b4d21fe2935cd",
+     "originalPath": "report/output_v3/build/figures/fig5_6_counterfactual.png"
+    },
+    "svg": {
+     "path": "charts/svg/fig5_6_counterfactual.svg",
+     "sha256": "15f8a508f0916fc475413fc820d116fd461d2f9618c9d0388c2f00e4286ebb1d",
+     "originalPath": "report/output_v3/build/figures/fig5_6_counterfactual.svg"
+    }
+   },
+   "dataSource": "values written in the script: Demo1 single-edge verification (report Table 33)",
+   "generator": "report/output_v3/build/make_figures.py (copy in charts/scripts/make_figures.py), counterfactual figure",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image18.png",
+    "sha256": "3d8c516051ab17bb6f3811f0319990abd749962d5b0ce9db600b4d21fe2935cd",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "18",
+   "caption": "Demo3 structural findings: overview counts, representatives, two GPO action proofs and one remediation group",
+   "pageInV36Pdf": 70,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/fig10_demo3_structural_findings_p.png",
+     "sha256": "e515b3080bfe30aa058c288abe376ad3e626a8d6c3764403807c6e7d4784a789",
+     "originalPath": "report/drawio/figures_portrait/fig10_demo3_structural_findings_p.png"
+    },
+    "svg": {
+     "path": "diagrams/svg/fig10_demo3_structural_findings_p.svg",
+     "sha256": "e4452af9168e03f0526a930bae98453eb6023989238306e9d8e6232b63004046",
+     "originalPath": "report/drawio/figures_portrait/fig10_demo3_structural_findings_p.svg"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/fig10_demo3_structural_findings_p.drawio",
+     "sha256": "99fe754e48a139af1c971e910fec0008f1dd76f0c60a1c71a58ae70f5c3fe285",
+     "originalPath": "report/drawio/figures_portrait/fig10_demo3_structural_findings_p.drawio"
+    }
+   },
+   "dataSource": "counts written in the generator from the Demo3 overview (report Section 4.12.3, Appendix E)",
+   "generator": "report/drawio/make_figures_portrait.py (layout library report/drawio/figkit.py); exported to SVG/PNG (300 DPI) with the diagrams.net viewer by report/drawio/export_portrait.py",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image19.png",
+    "sha256": "e515b3080bfe30aa058c288abe376ad3e626a8d6c3764403807c6e7d4784a789",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "19",
+   "caption": "Complete logical architecture of RL-ADPath",
+   "pageInV36Pdf": 89,
+   "type": "diagram",
+   "files": {
+    "png": {
+     "path": "diagrams/png/RL_ADPath_Overall_Architecture_v4.drawio.png",
+     "sha256": "ac2096236aa69e6b341b09e3e63631b076bc6de18f1a848a435eec0a3f9bbfbc",
+     "originalPath": "report/drawio/RL_ADPath_Overall_Architecture_v4.drawio.png"
+    },
+    "drawio": {
+     "path": "diagrams/drawio/RL_ADPath_Overall_Architecture_v4.drawio",
+     "sha256": "3457a126a828b0f3e17935d6a1a4188db1dc78652f38d640ac72421c570cdb6c",
+     "originalPath": "report/drawio/RL_ADPath_Overall_Architecture_v4.drawio"
+    }
+   },
+   "dataSource": "none (conceptual diagram)",
+   "generator": "report/drawio/make_overall_v4.py -> diagrams/drawio/RL_ADPath_Overall_Architecture_v4.drawio; PNG exported by diagrams.net; embedded byte for byte",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image20.png",
+    "sha256": "ac2096236aa69e6b341b09e3e63631b076bc6de18f1a848a435eec0a3f9bbfbc",
+    "byteIdenticalToPng": true
+   },
+   "note": "no SVG export of v4 exists in the workspace; the PNG is the embedded file"
+  },
+  {
+   "figure": "20(a)",
+   "caption": "Enlarged original view of ingestion and dataset-wide task selection.",
+   "pageInV36Pdf": 90,
+   "type": "diagram crop",
+   "files": {
+    "png": {
+     "path": "diagrams/png/arch_v4_crop_a.png",
+     "sha256": "c2edc092550a607bcafe91b922c32ec4f3f4d214553c58549d8af7a986910401",
+     "originalPath": "report/v3_5/crops/arch_v4_crop_a.png"
+    }
+   },
+   "dataSource": "pixel crop of RL_ADPath_Overall_Architecture_v4.drawio.png (box in diagrams/png/crops.json)",
+   "generator": "PIL Image.crop, no resampling (REPORT_V3_5_CHANGELOG)",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image21.png",
+    "sha256": "c2edc092550a607bcafe91b922c32ec4f3f4d214553c58549d8af7a986910401",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "20(b)",
+   "caption": "Enlarged original view of the finite-horizon MDP, T2 and comparison methods.",
+   "pageInV36Pdf": 91,
+   "type": "diagram crop",
+   "files": {
+    "png": {
+     "path": "diagrams/png/arch_v4_crop_b.png",
+     "sha256": "7d37edc73afd02eb1c9a714d06d10f8e724377d75c5cc2af302003644a45f1a1",
+     "originalPath": "report/v3_5/crops/arch_v4_crop_b.png"
+    }
+   },
+   "dataSource": "pixel crop of RL_ADPath_Overall_Architecture_v4.drawio.png (box in diagrams/png/crops.json)",
+   "generator": "PIL Image.crop, no resampling",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image22.png",
+    "sha256": "7d37edc73afd02eb1c9a714d06d10f8e724377d75c5cc2af302003644a45f1a1",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "20(c)",
+   "caption": "Enlarged original view of policy hotspots, exact choke verification and result delivery.",
+   "pageInV36Pdf": 92,
+   "type": "diagram crop",
+   "files": {
+    "png": {
+     "path": "diagrams/png/arch_v4_crop_c.png",
+     "sha256": "145b4d8899585c57f5e18548b3e5a0723b18aacca7c27c9d40ea094faaeb0732",
+     "originalPath": "report/v3_5/crops/arch_v4_crop_c.png"
+    }
+   },
+   "dataSource": "pixel crop of RL_ADPath_Overall_Architecture_v4.drawio.png (box in diagrams/png/crops.json)",
+   "generator": "PIL Image.crop, no resampling",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image23.png",
+    "sha256": "145b4d8899585c57f5e18548b3e5a0723b18aacca7c27c9d40ea094faaeb0732",
+    "byteIdenticalToPng": true
+   }
+  },
+  {
+   "figure": "21",
+   "caption": "Step-size schedules compared during development (C5, K1, K4-B, T2)",
+   "pageInV36Pdf": 93,
+   "type": "chart",
+   "files": {
+    "png": {
+     "path": "charts/png/figB_schedules_full.png",
+     "sha256": "b91badc3a88853111575dd714e1c26eb268c588ba168c4548be7b0c1770d8f92",
+     "originalPath": "report/output_v3/build/figures/figB_schedules_full.png"
+    },
+    "svg": {
+     "path": "charts/svg/figB_schedules_full.svg",
+     "sha256": "cbeefc9473dc5796802dae84334db7f3d6eb3e97eb04d8f2c0d9a722fed87c1c",
+     "originalPath": "report/output_v3/build/figures/figB_schedules_full.svg"
+    }
+   },
+   "dataSource": "none (analytic step-size schedules α_n = c/√n of C5, K1, K4-B and T2)",
+   "generator": "report/output_v3/build/make_figures.py (copy in charts/scripts/make_figures.py), function figB_schedules",
+   "embeddedInV36": {
+    "embedded": true,
+    "docxMedia": "word/media/image24.png",
+    "sha256": "b91badc3a88853111575dd714e1c26eb268c588ba168c4548be7b0c1770d8f92",
+    "byteIdenticalToPng": true
+   }
+  }
+ ],
+ "supportingFiles": [
+  {
+   "path": "diagrams/drawio/FIGURES_PORTRAIT.json",
+   "sha256": "159a8ca7e4e7daf8f42062518eceb1fbf4ea663aab25748d388fd74b8814aca5",
+   "originalPath": "report/drawio/figures_portrait/FIGURES_PORTRAIT.json",
+   "role": "USED_SUPPORTING",
+   "modified": false
+  },
+  {
+   "path": "diagrams/png/export.json",
+   "sha256": "c040c554e2e64294a724b37400b94cd068cb12178bf33673c89c964962464e19",
+   "originalPath": "report/drawio/figures_portrait/export.json",
+   "role": "USED_SUPPORTING",
+   "modified": false
+  },
+  {
+   "path": "diagrams/png/crops.json",
+   "sha256": "d68285d045ddc32ecfa4904413041a0d7adf060fca52a7934c0df2228e760c8c",
+   "originalPath": "report/v3_5/crops/crops.json",
+   "role": "USED_SUPPORTING",
+   "modified": false
+  },
+  {
+   "path": "charts/source/CHARTS_MANIFEST.json",
+   "sha256": "e13a9ea4012130443caf508f1b55064ab8fbc6b6271ae45d69a7c8516bdde7d6",
+   "originalPath": "report/charts/output/CHARTS_MANIFEST.json",
+   "role": "USED_SUPPORTING",
+   "modified": false
+  },
+  {
+   "path": "charts/scripts/make_charts.py",
+   "sha256": "4cadf94c6994192eeced978caf2492923e521fdaf879ac9b4db65cfdba5512ea",
+   "originalPath": "report/charts/make_charts.py",
+   "role": "USED_SUPPORTING",
+   "modified": false
+  },
+  {
+   "path": "charts/scripts/export_png.py",
+   "sha256": "0ae532a0353855839c0e49af8e34597afccb6f643eee86d580cc0b1b31d55f63",
+   "originalPath": "report/charts/export_png.py",
+   "role": "USED_SUPPORTING",
+   "modified": true,
+   "note": "path-only edit: output folder set to report/charts/output (the staging folder of make_charts.py)"
+  },
+  {
+   "path": "charts/scripts/make_figures.py",
+   "sha256": "698a30b20ee8da4a561e5afa0e19dc5269f93f0a5c431278bf16fc2f9da5d76e",
+   "originalPath": "report/output_v3/build/make_figures.py",
+   "role": "USED_SUPPORTING",
+   "modified": false,
+   "note": "reference copy; the working original stays in report/output_v3/build/ (it writes to its own figures/ folder)"
+  },
+  {
+   "path": "charts/csv/TECHNIQUE_TABLE.csv",
+   "sha256": "1a99492c1c74149dca621eaa2dc091149afe05be1d451c8e8f23226d4a03ee97",
+   "originalPath": "outputs/review3/v4_proposal_alignment_v1/TECHNIQUE_TABLE.csv (historical-evidence folder, cleanup_2026-11-14)",
+   "role": "USED_SUPPORTING",
+   "modified": false,
+   "note": "input of make_figures.py fig5_8 (Figure 15); copied byte for byte"
+  }
+ ]
+}

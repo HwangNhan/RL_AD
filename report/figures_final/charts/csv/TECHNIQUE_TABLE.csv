@@ -1,0 +1,11 @@
+action_type,relations,mitre,audit_evidence,tasks,actions,mean_p_s,mean_p_d,mean_dp_expected_attempts,mean_delta_p_goal_if_blocked,tasks_goal_unreachable_if_blocked,verified_chokes,inconclusive_tasks
+ADD_MEMBER,AddMember|GenericAll,T1098.007 Additional Local or Domain Groups,AddMember: event 4728 on the DC [14]; GenericAll: depends on the attack performed [14],41,144,0.8207905729635037,0.10032680163230534,0.736958613689345,0.5594608056163364,27,27,14
+ADMIN_ACCESS,AdminTo,T1021.002 SMB/Windows Admin Shares,AdminTo: event 4697 on the target when PsExec is used [14],3,9,0.797646064270452,0.0900929810445697,0.040840999811223966,0.02561475936847161,0,0,0
+CONTROL_GPO,GenericWrite,T1484.001 Group Policy Modification,GenericWrite: depends on the attack performed [14],21,21,0.8097813186535276,0.0899518061644953,0.4790157335319677,0.1349871559155601,10,0,0
+CONTROL_OBJECT,ForceChangePassword|GenericAll,T1098 Account Manipulation (modifying credentials); no verified mapping,ForceChangePassword: event 4724 on the DC [14]; GenericAll: depends on the attack performed [14],21,34,0.8260985605803648,0.08851764818025294,1.0295281869581572,0.44865646317683483,7,0,0
+GPO_APPLY_HOST,RestrictedGroups,T1484.001 Group Policy Modification,RestrictedGroups: not stated in the cited sources,21,21,0.7352779615268027,0.10067181882740149,0.31223020942494323,0.1349871559155601,10,0,0
+GRANT_RIGHT,OwnerRights|WriteDacl,no verified mapping,OwnerRights: not stated in the cited sources; WriteDacl: events 4670 and 4662 on the DC [14],36,54,0.8185573271793007,0.11181972697861194,0.33364833460920384,0.26776161173827273,20,20,0
+KERBEROAST,hasspn,T1558.003 Kerberoasting,hasspn: event 4769 (service ticket request) [23],21,21,0.7885362943338133,0.1087298238591318,0.5142878530729321,0.3122979966983558,10,10,0
+MODIFY_GPO,RestrictedGroups,T1484.001 Group Policy Modification,RestrictedGroups: not stated in the cited sources,21,21,0.7770115758541074,0.06445791040163616,0.3987439334105017,0.1349871559155601,10,0,0
+SESSION_CREDENTIAL_ACCESS,HasSession,T1003.001 LSASS Memory,HasSession: EDR may detect LSASS injection; no event ID named [14],24,30,0.7820955993932484,0.10847241168762027,0.2004835715006393,0.12131560634717403,10,10,0
+TAKE_OWNERSHIP,WriteOwner,no verified mapping,WriteOwner: events 4670 and 4662 on the DC [14],3,3,0.7641190592087136,0.11147574908034368,0.0,0.0,0,0,0

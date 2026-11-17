@@ -1,0 +1,64 @@
+{
+ "pages": 100,
+ "allPortraitA4": true,
+ "search": {
+  "TODO": 0,
+  "TBD": 0,
+  "TO BE INSERTED": 0,
+  "Error!": 0,
+  "Reference source not found": 0,
+  "Bookmark not defined": 0,
+  "Lỗi!": 0,
+  "Không tìm thấy nguồn tham chiếu": 0,
+  "Unavailable": 3,
+  "�": 0
+ },
+ "unresolvedLabels": [],
+ "englishLabelsLeft": [],
+ "chapterStart": {
+  "CHƯƠNG 1": 12,
+  "CHƯƠNG 2": 18,
+  "CHƯƠNG 3": 26,
+  "CHƯƠNG 4": 55,
+  "CHƯƠNG 5": 76,
+  "CHƯƠNG 6": 83,
+  "TÀI LIỆU THAM KHẢO": 87,
+  "PHỤ LỤC A": 89,
+  "PHỤ LỤC B": 94,
+  "PHỤ LỤC C": 97,
+  "PHỤ LỤC D": 98,
+  "PHỤ LỤC E": 99
+ },
+ "fig19Page": [
+  90
+ ],
+ "fig20Pages": [
+  91,
+  92,
+  93
+ ],
+ "physicalPage": [
+  29
+ ],
+ "references": {
+  "listed": 26,
+  "citedNotListed": [],
+  "listedNotCited": []
+ },
+ "toc": 73,
+ "lof": 23,
+ "lot": 57,
+ "tocLofLotPageMismatches": [],
+ "decimalTokens": {
+  "en": 1036,
+  "vi": 1032,
+  "inViNotEn": [],
+  "inEnNotVi": [
+   "0.004",
+   "1.15"
+  ]
+ },
+ "sourcePngInMedia": [
+  "word/media/image20.png"
+ ]
+}

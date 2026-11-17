@@ -1,0 +1,29 @@
+# Figure index (report v3.6)
+
+All 23 figures of `RL_ADPath_Capstone_Report_v3_6_Final` (Figures 1–21, with 20(a)–(c)). Each PNG is byte-identical to the image embedded in the DOCX; SHA-256 values are in `FIGURE_MANIFEST.json`.
+
+| Figure | Page | Type | PNG | Editable / vector source | Data |
+|---|---|---|---|---|---|
+| 1 | 25 | diagram | `diagrams/png/fig06_experimental_evidence_design_p.png` | `diagrams/drawio/fig06_experimental_evidence_design_p.drawio`, `diagrams/svg/fig06_experimental_evidence_design_p.svg` | none (conceptual diagram) |
+| 2 | 27 | diagram | `diagrams/png/fig11_physical_architecture.png` | `diagrams/drawio/fig11_physical_architecture.drawio`, `diagrams/svg/fig11_physical_architecture.svg` | none (roles from report Section 3.2.1 and Appendix A; no host names or addresses) |
+| 3 | 29 | diagram | `diagrams/png/fig02_logical_system_architecture_p.png` | `diagrams/drawio/fig02_logical_system_architecture_p.drawio`, `diagrams/svg/fig02_logical_system_architecture_p.svg` | none (conceptual diagram) |
+| 4 | 33 | diagram | `diagrams/png/fig03_ad_graph_to_mdp_mapping_p.png` | `diagrams/drawio/fig03_ad_graph_to_mdp_mapping_p.drawio`, `diagrams/svg/fig03_ad_graph_to_mdp_mapping_p.svg` | none (illustrative graph; names are placeholders) |
+| 5 | 40 | diagram | `diagrams/png/fig05_c5_t2_training_contracts_p.png` | `diagrams/drawio/fig05_c5_t2_training_contracts_p.drawio`, `diagrams/svg/fig05_c5_t2_training_contracts_p.svg` | contract values stated in report Sections 3.7.2-3.7.4 |
+| 6 | 45 | diagram | `diagrams/png/fig07_automatic_overview_planner_v2_p.png` | `diagrams/drawio/fig07_automatic_overview_planner_v2_p.drawio`, `diagrams/svg/fig07_automatic_overview_planner_v2_p.svg` | none (conceptual diagram) |
+| 7 | 48 | diagram | `diagrams/png/fig08_exact_choke_verification_p.png` | `diagrams/drawio/fig08_exact_choke_verification_p.drawio`, `diagrams/svg/fig08_exact_choke_verification_p.svg` | none (conceptual diagram) |
+| 8 | 55 | chart | `charts/png/chart01_expected_return_by_profile.png` | `charts/svg/chart01_expected_return_by_profile.svg`, `charts/csv/chart01_expected_return_by_profile.csv` | report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json, per_profile (inputs and SHA-256 pinned in charts/source/CHARTS_MANIFEST.json); values in charts/csv/ |
+| 9 | 56 | chart | `charts/png/fig5_2_task_q_minus_dijkstra.png` | `charts/svg/fig5_2_task_q_minus_dijkstra.svg` | outputs/review3/rl_goal_a_v4_correction_v1/corrected_results/TASK_TABLE.csv |
+| 10 | 58 | chart | `charts/png/chart05_t2_vs_c5_wdl.png` | `charts/svg/chart05_t2_vs_c5_wdl.svg`, `charts/csv/chart05_t2_vs_c5_wdl.csv` | report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json, per_profile wdl_vs_C5 (pinned in CHARTS_MANIFEST.json); values in charts/csv/ |
+| 11 | 58 | chart | `charts/png/chart02_dp_gap.png` | `charts/svg/chart02_dp_gap.svg`, `charts/csv/chart02_dp_gap.csv` | report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SUMMARY.json (profiles) and T2_TASKS.csv (all 41 tasks), pinned in CHARTS_MANIFEST.json; values in charts/csv/ |
+| 12 | 59 | chart | `charts/png/chart04_tasks_equal_to_dp.png` | `charts/svg/chart04_tasks_equal_to_dp.svg`, `charts/csv/chart04_tasks_equal_to_dp.csv` | report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/T2_TASKS.csv (pinned in CHARTS_MANIFEST.json); values in charts/csv/ |
+| 13 | 60 | chart | `charts/png/chart03_seed_variability.png` | `charts/svg/chart03_seed_variability.svg`, `charts/csv/chart03_seed_variability.csv` | report/RL_ADPath_Evidence_Package_v3/outputs/review3/v4_t2_registered_tasks_20261114/SEED_VARIANCE.json (pinned in CHARTS_MANIFEST.json); values in charts/csv/ |
+| 14 | 64 | diagram | `diagrams/png/fig09_hotspot_vs_choke_p.png` | `diagrams/drawio/fig09_hotspot_vs_choke_p.drawio`, `diagrams/svg/fig09_hotspot_vs_choke_p.svg` | none (conceptual example; no measured values) |
+| 15 | 65 | chart | `charts/png/fig5_8_technique_risk.png` | `charts/svg/fig5_8_technique_risk.svg` | charts/csv/TECHNIQUE_TABLE.csv (copy of outputs/review3/v4_proposal_alignment_v1/TECHNIQUE_TABLE.csv, which was moved out of the workspace on 2026-11-14 to A1_historical_evidence/cleanup_2026-11-14/) |
+| 16 | 67 | chart | `charts/png/fig5_5_demo_methods.png` | `charts/svg/fig5_5_demo_methods.svg` | values written in the script: exact Demo1/Demo2 returns of the T2 jobs (report Table 32) |
+| 17 | 68 | chart | `charts/png/fig5_6_counterfactual.png` | `charts/svg/fig5_6_counterfactual.svg` | values written in the script: Demo1 single-edge verification (report Table 33) |
+| 18 | 70 | diagram | `diagrams/png/fig10_demo3_structural_findings_p.png` | `diagrams/drawio/fig10_demo3_structural_findings_p.drawio`, `diagrams/svg/fig10_demo3_structural_findings_p.svg` | counts written in the generator from the Demo3 overview (report Section 4.12.3, Appendix E) |
+| 19 | 89 | diagram | `diagrams/png/RL_ADPath_Overall_Architecture_v4.drawio.png` | `diagrams/drawio/RL_ADPath_Overall_Architecture_v4.drawio` | none (conceptual diagram) |
+| 20(a) | 90 | diagram crop | `diagrams/png/arch_v4_crop_a.png` | — | pixel crop of RL_ADPath_Overall_Architecture_v4.drawio.png (box in diagrams/png/crops.json) |
+| 20(b) | 91 | diagram crop | `diagrams/png/arch_v4_crop_b.png` | — | pixel crop of RL_ADPath_Overall_Architecture_v4.drawio.png (box in diagrams/png/crops.json) |
+| 20(c) | 92 | diagram crop | `diagrams/png/arch_v4_crop_c.png` | — | pixel crop of RL_ADPath_Overall_Architecture_v4.drawio.png (box in diagrams/png/crops.json) |
+| 21 | 93 | chart | `charts/png/figB_schedules_full.png` | `charts/svg/figB_schedules_full.svg` | none (analytic step-size schedules α_n = c/√n of C5, K1, K4-B and T2) |
