@@ -1,4 +1,4 @@
-"""Automatic deep-analysis plan from a dataset overview (contract goal-a-v4-structural-planner-v2).
+"""Automatic deep-analysis plan from a dataset overview (contract goal-a-v4-structural-planner-v3).
 
 Input: the per-pair structural records of one dataset overview (grounded_v4_structural), the overview scope, topology
 features of the verified pairs (grounded_v4_task_profile: routes, branch points, technique types, resource estimate) and a
@@ -17,16 +17,20 @@ Roles
   one GPO form one group; their two action proofs stay separate), up to `maxChokeRepresentatives` in total.
 * BYPASS_CONTROL: at most one verified pair without a single-edge choke (control case: bypass routes exist). It becomes the
   primary only when no concluded pair has a verified single-edge choke.
+* LONGEST_PATH (v3): at most `maxLongestPathRepresentatives` verified pairs whose shortest witness d* is strictly longer than
+  that of every representative chosen above, ranked by d*, then by the pre-training topology counts (actions, branch points,
+  routes), then the tie-break key. It adds the hardest verified route to the plan once every choke remediation group is
+  represented; like the other roles it uses structural evidence only and passes the resource gate.
 """
 from __future__ import annotations
 
 import hashlib
 import json
 
-PLANNER_CONTRACT = 'goal-a-v4-structural-planner-v2'   # v2: rank by DISTINCT affected pairs (v1 summed per-proof counts)
-PLAN_VERSION = 2
-HISTORICAL_PLANNER_CONTRACTS = ('goal-a-v4-structural-planner-v1',)   # stored v1 plans stay readable as history
-DEFAULT_CONFIG = {'maxChokeRepresentatives': 3, 'maxBypassRepresentatives': 1, 'maxGateChecks': 12}
+PLANNER_CONTRACT = 'goal-a-v4-structural-planner-v3'   # v3: + longest-path representative; v2: rank by DISTINCT affected pairs
+PLAN_VERSION = 3
+HISTORICAL_PLANNER_CONTRACTS = ('goal-a-v4-structural-planner-v1', 'goal-a-v4-structural-planner-v2')   # stored plans stay readable
+DEFAULT_CONFIG = {'maxChokeRepresentatives': 3, 'maxBypassRepresentatives': 1, 'maxLongestPathRepresentatives': 1, 'maxGateChecks': 12}
 
 # pair categories (exactly one per in-scope pair)
 GOAL_ALREADY_SATISFIED = 'GOAL_ALREADY_SATISFIED'
@@ -38,9 +42,9 @@ FAILED = 'FAILED'
 PENDING = 'PENDING'
 CATEGORIES = (GOAL_ALREADY_SATISFIED, WITH_CHOKE, NO_CHOKE, NO_PATH, INCONCLUSIVE, FAILED, PENDING)
 
-PRIMARY_CHOKE, ADDITIONAL_CHOKE, BYPASS_CONTROL = 'PRIMARY_CHOKE', 'ADDITIONAL_CHOKE', 'BYPASS_CONTROL'
+PRIMARY_CHOKE, ADDITIONAL_CHOKE, BYPASS_CONTROL, LONGEST_PATH = 'PRIMARY_CHOKE', 'ADDITIONAL_CHOKE', 'BYPASS_CONTROL', 'LONGEST_PATH'
 ROLE_LABEL = {PRIMARY_CHOKE: 'Primary choke representative', ADDITIONAL_CHOKE: 'Additional choke representative',
-              BYPASS_CONTROL: 'Bypass control representative'}
+              BYPASS_CONTROL: 'Bypass control representative', LONGEST_PATH: 'Longest-path representative'}
 BYPASS_NOTE = 'Control case: no verified single-edge choke; bypass routes exist'
 COMPLETE_PLAN, PARTIAL_PLAN = 'COMPLETE_SCOPE_PLAN', 'PARTIAL_COVERAGE_PLAN'
 NO_REPRESENTATIVE = 'NO_REPRESENTATIVE'
@@ -139,6 +143,15 @@ BYPASS_RANK_COMPONENTS = ('hasMinimalCutSet (true first)', 'distinctFirstActionC
                           'techniqueTypeCount (more first)', 'branchPointCount (more first)', 'tieBreakKey (ascending)')
 
 
+def longest_rank(c):
+    f = c['features']
+    return (-(c['dStar'] or 0), -f['estimatedActionCount'], -f['branchPointCount'], -f['representativeRouteCount'], c['tieBreakKey'])
+
+
+LONGEST_RANK_COMPONENTS = ('dStar (more first)', 'estimatedActionCount (more first)', 'branchPointCount (more first)',
+                           'representativeRouteCount (more first)', 'tieBreakKey (ascending)')
+
+
 def _components(names, key):
     flip = ('(more first)', '(true first)')
     return [{'criterion': n, 'value': -v if isinstance(v, int) and any(s in n for s in flip) else v}
@@ -148,7 +161,11 @@ def _components(names, key):
 def _reasons(c, role, new_groups, covered_before):
     f = c['features']
     out = []
-    if role == BYPASS_CONTROL:
+    if role == LONGEST_PATH:
+        out.append(f"longest verified route among the concluded pairs: d* = {c['dStar']}, longer than every other representative "
+                   f"(d* ≤ {covered_before})")
+        out.append(f"{len(c['chokes'])} verified single-edge choke(s); {c['minimalCutSetCount']} verified minimal two-edge cut set(s)")
+    elif role == BYPASS_CONTROL:
         out.append(BYPASS_NOTE)
         out.append(f"{c['minimalCutSetCount']} verified minimal two-edge cut set(s); {c['bypassWitnessCount']} verified bypass witness(es)")
         out.append(f"{f['distinctFirstActionCount']} distinct first action(s), {f['bypassRouteCount']} bypass route(s)")
@@ -263,7 +280,23 @@ def build_plan(*, dataset_sha256, overview_id, scope, records, aggregate, featur
                 bypass.append(_rep(c, role, BYPASS_RANK_COMPONENTS, bypass_rank(c), _reasons(c, role, [], False), g, len(reps) + 1))
                 if len(bypass) >= config['maxBypassRepresentatives']:
                     break
-    representatives = reps + bypass
+    longest = []
+    if config.get('maxLongestPathRepresentatives', 0) > 0:
+        taken = chosen | {(r['entry'], r['target']) for r in bypass}
+        shortest_cover = max([r['dStar'] or 0 for r in reps + bypass] or [0])
+        pool = sorted((c for c in choke_c + bypass_c if (c['entry'], c['target']) not in taken and (c['dStar'] or 0) > shortest_cover),
+                      key=longest_rank)
+        for c in pool:
+            g = check(c)
+            if g is None:
+                gate_budget_hit = True
+                break
+            if _passes(g):
+                role = LONGEST_PATH
+                longest.append(_rep(c, role, LONGEST_RANK_COMPONENTS, longest_rank(c), _reasons(c, role, [], shortest_cover), g, 0))
+                if len(longest) >= config['maxLongestPathRepresentatives']:
+                    break
+    representatives = reps + bypass + longest
     for i, r in enumerate(representatives, 1):
         r['order'] = i
     if reps:
@@ -320,7 +353,7 @@ def build_plan(*, dataset_sha256, overview_id, scope, records, aggregate, featur
         'groupRepresentatives': group_best, 'rejectedByResourceGate': rejected,
         'gateChecks': checks[0], 'gateCheckLimitReached': gate_budget_hit,
         'plannerConfiguration': config, 'chokeRankComponents': list(CHOKE_RANK_COMPONENTS),
-        'bypassRankComponents': list(BYPASS_RANK_COMPONENTS),
+        'bypassRankComponents': list(BYPASS_RANK_COMPONENTS), 'longestPathRankComponents': list(LONGEST_RANK_COMPONENTS),
         'tieBreakRule': 'sha256(dataset_sha256|entry_sid|target_sid|profile|horizon), ascending',
         'explanation': explanation, 'scopeNote': PAIR_SCOPE_NOTE,
         'usesQTableOrOutcomes': False, 'usesNames': False}

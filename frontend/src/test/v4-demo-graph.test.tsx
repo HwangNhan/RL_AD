@@ -108,7 +108,7 @@ it('soft-deletes a completed history row',async()=>{
   expect(fetched.some(u=>u.endsWith(`/history/${ID_A}`))).toBe(true)
 })
 
-// The 'Overlay Only' button was removed at the user's request (2026-11-12): only Focus on Overlay and Full Graph remain.
+// The 'Overlay Only' button was removed at the user's request (2026-11-12): only Focus on Overlay and Task Graph (this pair) remain (renamed from Full Graph, 2026-11-18).
 it('graph view: focus by default, full graph on request or when no overlay is chosen; no Overlay Only button',async()=>{
   mockFetch()
   renderAt(`/grounded/${ID_A}`)
@@ -116,7 +116,7 @@ it('graph view: focus by default, full graph on request or when no overlay is ch
   const g=()=>screen.getByTestId('demo-graph')
   expect(g().dataset.view).toBe('focus')
   expect(screen.queryByRole('button',{name:'Overlay Only'})).not.toBeInTheDocument()
-  fireEvent.click(screen.getByRole('button',{name:'Full Graph'}))
+  fireEvent.click(screen.getByRole('button',{name:'Task Graph (this pair)'}))
   expect(g().dataset.view).toBe('all')
   fireEvent.click(screen.getByRole('button',{name:'Focus on Overlay'}))
   expect(g().dataset.view).toBe('focus')

@@ -95,6 +95,7 @@ export default function GroundedV4Page(){
   const [selectedAlternative,setSelectedAlternative]=useState<SurveyCandidate|null>(null)
   const [pairQuery,setPairQuery]=useState('');const [featureFilter,setFeatureFilter]=useState('ALL')
   const [pairTarget,setPairTarget]=useState('');const [statusFilter,setStatusFilter]=useState<'ALL'|PairStatus>('ALL');const [page,setPage]=useState(0)
+  const [manualSort,setManualSort]=useState<'suggested'|'longest'|'name'>('suggested')
   const [explained,setExplained]=useState<SurveyPair|null>(null)
   const [profiles,setProfiles]=useState<TaskProfiles|null>(null);const recommendation:Recommendation|null=profiles?.recommendation??null;const [profilesError,setProfilesError]=useState('')
   const [showNonTrainable,setShowNonTrainable]=useState(false);const [manualTaskKey,setManualTaskKey]=useState('')
@@ -285,8 +286,12 @@ export default function GroundedV4Page(){
     (!showNonTrainable||statusFilter==='ALL'||row.status===statusFilter)&&(!pairTarget||row.target===pairTarget)&&
     (featureFilter==='ALL'||(row.status==='reachable'&&hasFeature(row,featureFilter)))&&
     (!query||`${row.entryName} ${row.entry} ${row.targetName} ${row.target}`.toLocaleLowerCase('en-US').includes(query)))
-    .sort((a,b)=>order(a.row)-order(b.row)||(rankByPair.get(pairKey(a.row))??0)-(rankByPair.get(pairKey(b.row))??0)||a.index-b.index)
+    .sort((a,b)=>manualSort==='longest'?(a.row.status==='reachable'?0:1)-(b.row.status==='reachable'?0:1)||(b.row.dStar??-1)-(a.row.dStar??-1)||a.index-b.index
+      :manualSort==='name'?a.row.entryName.localeCompare(b.row.entryName,'en-US')||a.index-b.index
+      :order(a.row)-order(b.row)||(rankByPair.get(pairKey(a.row))??0)-(rankByPair.get(pairKey(b.row))??0)||a.index-b.index)
     .map(({row})=>row)
+  // longest reachable path in the survey (highest d*): marked so a user who does not know the dataset can find the hardest pair
+  const maxReachableDStar=Math.max(0,...pairs.filter(row=>row.status==='reachable').map(row=>row.dStar??0))
   const selectedPair=manualTaskKey?pairIndex.get(manualTaskKey)??null:null
   // resource-gate decisions the recommendation already made (the backend gate still checks every start)
   const resourceByPair=new Map<string,RecTask>([...(recommendation?.rejected??[]),...(recommendation?.alternatives??[]),
@@ -350,11 +355,8 @@ export default function GroundedV4Page(){
           <strong>{survey.summary.coverageComplete?'Full Same-domain Coverage':'Partial Coverage'}</strong>
           {!survey.summary.coverageComplete&&<p className="text-sm mt-1">{num(notSurveyed)} of {num(eligible)} eligible pair(s) were not surveyed because the survey stops at {num(survey.summary.limits?.maxPairs??survey.summary.visitedPairs)} pairs. Their status is unknown.</p>}
         </div>
-        {(survey.topologyWarnings?.length??0)>0&&<details className="notice warning" data-testid="topology-warnings">
-          <summary><strong>Incomplete topology in the archive: {survey.topologyWarnings!.length} container reference(s) ignored</strong></summary>
-          <p className="text-sm mt-1">SharpHound exported these containers with a parent that is not in the ZIP. The missing containment link is left out; no node or edge is invented, and the ZIP is unchanged.</p>
-          <ul className="text-xs list-disc pl-5 mt-1">{survey.topologyWarnings!.map(w=><li key={w.objectIdentifier}>{w.objectName??w.objectIdentifier} → missing {w.parentType} parent <code>{w.parentIdentifier}</code></li>)}</ul>
-        </details>}
+        {/* Topology warnings (container references to a parent missing from the ZIP) are still recorded in the survey
+            and the overview JSON; the notice was removed from this page at the user's request (2026-11-18). */}
         <div className="notice"><strong>Deep Analysis Contract</strong><div>{survey.contract.modelVersion} · {survey.contract.profile} · {survey.contract.reward} · H={survey.contract.horizon} · {survey.contract.episodes.toLocaleString('en-US')} episodes · {short(survey.contract.configSha256)}</div>{survey.contract.demoContractVersion&&<div className="text-xs break-all" data-testid="demo-contract">Horizon = {survey.contract.horizon} for every method · {survey.contract.demoContractVersion} · Methods: Q-learning, Dijkstra, Myopic Greedy ({survey.contract.greedyVersion}), DP</div>}</div>
       </>}
       <fieldset className="space-y-3" data-testid="v4-task-selector"><legend>Task Selection Mode</legend>
@@ -403,12 +405,22 @@ export default function GroundedV4Page(){
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showNonTrainable} onChange={e=>{setShowNonTrainable(e.target.checked);setStatusFilter('ALL');setPage(0)}}/>
             Show non-trainable pairs ({num(nonTrainableCount)}: no path, goal already satisfied, inconclusive)</label>
           {profilesError&&<p className="text-xs text-neutral" data-testid="profiles-unavailable">Topology profiles unavailable; the survey rows and their actions are unchanged.</p>}
+          {anyReachable&&<div className="notice space-y-1" data-testid="manual-guidance">
+            <p className="text-sm font-semibold">Not sure which pair to choose?</p>
+            <ul className="text-sm list-disc pl-5">
+              <li><strong>Topology suggestion</strong> — the pair selector v2 recommends from the structure of the paths (listed first by default).</li>
+              <li><strong>Longest attack path</strong> — the reachable pair with the highest d*{maxReachableDStar?` (d* = ${maxReachableDStar})`:''}; it is the hardest route and shows the clearest difference between the methods.</li>
+              <li>Pairs whose choke points matter for the whole dataset are listed in Automatic mode → overview → “Verified single-edge chokes”.</li>
+            </ul>
+            <label className="text-sm">Sort by <select aria-label="Manual pair sort" value={manualSort} onChange={e=>{setManualSort(e.target.value as 'suggested'|'longest'|'name');setPage(0)}}>
+              <option value="suggested">Topology suggestion first</option><option value="longest">Longest attack path (d*)</option><option value="name">Account name</option></select></label>
+          </div>}
           <p className="text-sm" role="status" data-testid="pair-page-status">{filteredPairs.length===0?`0 of ${num(pairs.length)} surveyed pairs match`:`Showing ${num(currentPage*PAGE_SIZE+1)}–${num(currentPage*PAGE_SIZE+pageRows.length)} of ${num(filteredPairs.length)} pairs · page ${currentPage+1} of ${pageCount}`}</p>
           <ul className="pair-list" data-testid="pair-list">{pageRows.map(row=>{const key=pairKey(row);const p=profileByPair.get(key);const reachable=row.status==='reachable'
             return <li key={key} className="pair-row" data-status={row.status} data-selected={key===manualTaskKey?'yes':undefined}>
             <div className="min-w-0 space-y-1"><strong className="block break-all">{row.entryName}</strong><span className="block text-xs break-all">→ {row.targetName}</span>
               <small className="block text-neutral break-words">{STATUS_LABEL[row.status]}{row.dStar!==null&&reachable?` · d* ${row.dStar}`:''}{row.searchedStates!==null?` · ${num(row.searchedStates)} state(s) searched`:''}{row.features.length?` · ${row.features.join(' + ')}`:''}</small>
-              <TaskBadges profile={p} recommended={key===recommendedKey} trainable={reachable}/>
+              <TaskBadges profile={p} recommended={key===recommendedKey} trainable={reachable} longest={reachable&&maxReachableDStar>0&&row.dStar===maxReachableDStar?maxReachableDStar:null}/>
               {reachable&&blockedText(key)&&<span className="contract-badge warning" data-testid="resource-badge">Exceeds resource budget</span>}
               {reachable&&<><TaskFacts profile={p} dStar={row.dStar} actionTypes={row.actionTypes} selectorProfile={selectorProfileFor(row)}/><TaskReasons profile={p}/></>}
             </div>

@@ -492,9 +492,49 @@ def test_28_29_historical_jobs_and_cache_identity_are_unchanged(api):
 
 # ---------------------------------------------------------------- planner v2: distinct affected pairs (no double counting)
 
-def test_v2_contract_and_version():
-    assert rp.PLANNER_CONTRACT == 'goal-a-v4-structural-planner-v2' and rp.PLAN_VERSION == 2
-    assert 'goal-a-v4-structural-planner-v1' in rp.HISTORICAL_PLANNER_CONTRACTS
+def test_v3_contract_and_version():
+    assert rp.PLANNER_CONTRACT == 'goal-a-v4-structural-planner-v3' and rp.PLAN_VERSION == 3
+    assert {'goal-a-v4-structural-planner-v1', 'goal-a-v4-structural-planner-v2'} <= set(rp.HISTORICAL_PLANNER_CONTRACTS)
+    assert rp.DEFAULT_CONFIG['maxLongestPathRepresentatives'] == 1
+
+
+# ---------------------------------------------------------------- planner v3: longest-path representative
+
+def test_longest_path_pair_is_added_after_the_group_cover():
+    # U1 covers both remediation groups (d* 3); U2 shares group A but its route is longer (d* 5)
+    plan = plan_of([(1, rec('VERIFIED', [choke('a'), choke('b')], dstar=3), feat()),
+                    (2, rec('VERIFIED', [choke('a')], dstar=5), feat())])
+    assert roles(plan) == [(rp.PRIMARY_CHOKE, 'U1'), (rp.LONGEST_PATH, 'U2')]
+    r = plan['representatives'][1]
+    assert r['roleLabel'] == 'Longest-path representative' and r['dStar'] == 5 and r['order'] == 2
+    assert r['rankComponents'][0] == {'criterion': 'dStar (more first)', 'value': 5}
+    assert plan['representedRemediationGroups'] == sorted(['ACTION:a', 'ACTION:b'])          # the cover itself is unchanged
+    assert plan['counts']['estimatedDeepAnalysisRuns'] == 2
+
+
+def test_no_longest_path_pair_when_no_route_is_longer_than_the_representatives():
+    plan = plan_of([(1, rec('VERIFIED', [choke('a'), choke('b')], dstar=4), feat()),
+                    (2, rec('VERIFIED', [choke('a')], dstar=4), feat()), (3, rec('VERIFIED', cuts=1, dstar=3), feat())])
+    assert [r for r in roles(plan) if r[0] == rp.LONGEST_PATH] == []
+
+
+def test_longest_path_can_be_a_no_choke_pair_and_can_be_disabled():
+    rows = [(1, rec('VERIFIED', [choke('a')], dstar=2), feat()), (2, rec('VERIFIED', cuts=1, dstar=2), feat(first=3)),   # U2 = bypass control
+            (3, rec('VERIFIED', cuts=1, dstar=6), feat())]
+    plan = plan_of(rows)
+    assert roles(plan)[-1] == (rp.LONGEST_PATH, 'U3')
+    assert [r for r in roles(plan_of(rows, config={'maxLongestPathRepresentatives': 0})) if r[0] == rp.LONGEST_PATH] == []
+
+
+def test_longest_path_ties_use_topology_counts_and_gate_failures_move_on():
+    rows = [(1, rec('VERIFIED', [choke('a')], dstar=2), feat(tech=9)),                                         # U1 = primary
+            (2, rec('VERIFIED', [choke('a')], dstar=5), feat(branch=1)), (3, rec('VERIFIED', [choke('a')], dstar=5), feat(branch=4)),
+            (4, rec('VERIFIED', [choke('a')], dstar=4), feat())]
+    assert roles(plan_of(rows))[-1] == (rp.LONGEST_PATH, 'U3')                       # same d*: more branch points first
+    bad = f'{DOM}-3'
+    gate = lambda e, t: {'status': 'RESOURCE_LIMIT_EXCEEDED', 'trainable': False, 'stage': 'universe'} if e == bad else OK
+    plan = plan_of(rows, gate=gate)
+    assert roles(plan)[-1] == (rp.LONGEST_PATH, 'U2') and 'U3' in [r['entryName'] for r in plan['rejectedByResourceGate']]
 
 
 def test_two_proofs_blocking_the_same_pairs_count_each_pair_once():

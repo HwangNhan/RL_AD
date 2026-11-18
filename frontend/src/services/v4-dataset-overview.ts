@@ -116,7 +116,9 @@ export function comparePairs(sort:string){
  *  results only. Each representative is one pair; dataset-wide claims stay in the overview. */
 export const PLANNER_CONTRACT='goal-a-v4-structural-planner-v2'
 export const PAIR_SCOPE_NOTE='This deep-analysis result applies to this entry → target pair. Dataset-wide structural claims come from the dataset overview.'
-export type PlanRole='PRIMARY_CHOKE'|'ADDITIONAL_CHOKE'|'BYPASS_CONTROL'|'CHOKE_GROUP_REPRESENTATIVE'
+export type PlanRole='PRIMARY_CHOKE'|'ADDITIONAL_CHOKE'|'BYPASS_CONTROL'|'LONGEST_PATH'|'CHOKE_GROUP_REPRESENTATIVE'
+/** 'goal-a-v4-structural-planner-v3' -> 'v3' (shown in the plan card). */
+export const plannerVersion=(contract:string)=>contract.match(/planner-(v\d+)$/)?.[1]??contract
 export type GateView={status?:string;trainable?:boolean;stage?:string;observedStates?:number;observedStatesLowerBound?:number;observedActions?:number;stateLimit?:number;actionLimit?:number}
 export type Representative={order:number;role:PlanRole;roleLabel:string;entry:string;entryName:string;target:string;targetName:string;
   category:PairCategory;dStar:number|null;chokes:(ActionView&{proof?:string})[];remediationGroups:string[];minimalCutSetCount:number;
@@ -131,7 +133,7 @@ export type Plan={planContract:string;planId:string;datasetSha256:string;overvie
   notRepresentedGroups:{remediationGroup:string;identities:string[];pairCount:number}[];
   groupRepresentatives:Record<string,{entry:string;entryName:string;target:string;targetName:string;inPlan:boolean}>;
   rejectedByResourceGate:{entry:string;entryName:string;target:string;targetName:string;reason:string}[];
-  plannerConfiguration:{maxChokeRepresentatives:number;maxBypassRepresentatives:number;maxGateChecks:number};
+  plannerConfiguration:{maxChokeRepresentatives:number;maxBypassRepresentatives:number;maxLongestPathRepresentatives?:number;maxGateChecks:number};
   tieBreakRule:string;explanation:string[];createdAt:string|null;overviewState?:string}
 export type PlanItem={order:number;role:PlanRole;roleLabel:string;entry:string;entryName:string|null;target:string;targetName:string|null;
   status:'pending'|'waiting_for_worker'|'running'|'completed'|'failed'|'refused'|'cancelled';analysisId:string|null;cache?:string;

@@ -44,10 +44,10 @@ it('Demo2 projects all 7 actions, all 4 MemberOf relations and the ALT branch',(
   expect([built.displayedActions,built.displayedMemberships]).toEqual([7,4]);expect(data.filter(d=>String(d.actionId).startsWith('alt')).map(d=>d.actionId)).toEqual(['alt1','alt2']);expect(reaches(g,'ENTRY','TARGET')).toBe(true)
 })
 
-it('fails closed when provenance is unavailable and never labels the partial graph Full Graph',()=>{
+it('fails closed when provenance is unavailable and never labels the partial graph as the task graph',()=>{
   const g={...demo1(),graphUnavailable:true,provenanceStatus:'GRAPH_PROVENANCE_UNAVAILABLE',taskGraph:{...summary(5,4,9),provenanceStatus:'GRAPH_PROVENANCE_UNAVAILABLE',reason:'GRAPH_PROVENANCE_UNAVAILABLE'}}
   render(<V4DemoGraph graph={g} overlay={overlaysFor(g)[0]}/>)
-  expect(screen.getByTestId('task-graph-unavailable')).toHaveTextContent(/no partial or legacy graph is shown/i);expect(screen.queryByRole('button',{name:'Full Graph'})).toBeNull()
+  expect(screen.getByTestId('task-graph-unavailable')).toHaveTextContent(/no partial or legacy graph is shown/i);expect(screen.queryByRole('button',{name:'Task Graph (this pair)'})).toBeNull()
 })
 
 it('uses taskGraph counts and never counts MemberOf as an action',()=>{
@@ -84,11 +84,11 @@ it('assigns distinct verified, hotspot, high-impact, bypass and normal roles and
 it('fits a 390 px container without imposing horizontal overflow',()=>{
   const g=demo1();render(<div style={{width:390}}><V4DemoGraph graph={g} overlay={overlaysFor(g)[0]}/></div>)
   expect(screen.getByTestId('demo-graph')).toHaveStyle({maxWidth:'100%',overflow:'hidden'});expect(screen.getByTestId('task-graph-shell')).toHaveStyle({maxWidth:'100%',overflow:'hidden'})
-  fireEvent.click(screen.getByRole('button',{name:'Full Graph'}));expect(screen.getByTestId('demo-graph').dataset.view).toBe('all')
+  fireEvent.click(screen.getByRole('button',{name:'Task Graph (this pair)'}));expect(screen.getByTestId('demo-graph').dataset.view).toBe('all')
 })
 
 describe('UAT regressions (2026-11-09)',()=>{
-  it('Full Graph colour follows the method-independent verification class: high-impact wins over hotspot',async()=>{
+  it('Task graph colour follows the method-independent verification class: high-impact wins over hotspot',async()=>{
     const {edgeRole}=await import('@/components/grounded-v4/v4-task-graph-view')
     const edge={id:'e',type:'CONTROL_OBJECT',source:'a',target:'b',roles:['modeled_action','high_impact_remediation_edge','policy_hotspot','bypass_witness_edge']}
     expect(edgeRole(edge)).toBe('highImpact')

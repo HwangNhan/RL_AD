@@ -174,3 +174,18 @@ it('filters and sorts pairs by structural result and opens the pairs blocked by 
   fireEvent.click(within(rows[0]).getByRole('button',{name:/Open representative/}))
   expect(await screen.findByTestId('overview-pair-detail')).toHaveTextContent('ENTRY → DOMAIN ADMINS')
 })
+
+it('planner v3: the longest-path representative is listed after the cover with its own label and the contract version',async()=>{
+  const plan={...planOf('COMPLETE_SCOPE_PLAN'),planContract:'goal-a-v4-structural-planner-v3'}
+  plan.representatives=[...plan.representatives,rep(3,'LONGEST_PATH','Longest-path representative','DEEP',[])]
+  plan.counts={...plan.counts,estimatedDeepAnalysisRuns:3}
+  mockApi(overview('completed',true),overview('completed',true),plan)
+  render(<DatasetOverviewPanel datasetId={DS} busy={false} onTrain={vi.fn()}/>)
+  const card=await screen.findByTestId('automatic-plan')
+  await waitFor(()=>expect(card).toHaveTextContent('Complete scope plan'))
+  expect(card).toHaveTextContent('Automatic deep-analysis plan · structural planner v3')
+  const reps=within(card).getByTestId('plan-representatives')
+  expect(reps.children).toHaveLength(3)
+  expect(reps.children[2]).toHaveTextContent('3. Longest-path representative');expect(reps.children[2]).toHaveTextContent('DEEP → DOMAIN ADMINS')
+  expect((reps.children[2] as HTMLElement).dataset.role).toBe('LONGEST_PATH')
+})

@@ -174,7 +174,7 @@ async function uploadWith(value:unknown,{nodes,entries}:{nodes?:{id:string;name:
   return {fetcher,writes}
 }
 
-it('a fully surveyed dataset with no reachable pair reports no modelled path within H=8, with its counts and the topology warning',async()=>{
+it('a fully surveyed dataset with no reachable pair reports no modelled path within H=8, with its counts (topology notice removed)',async()=>{
   const {fetcher}=await uploadWith(noPathSurvey())
   const box=await screen.findByTestId('no-modelled-path')
   expect(box).toHaveTextContent('No modelled path to Goal A found within H=8')
@@ -183,7 +183,7 @@ it('a fully surveyed dataset with no reachable pair reports no modelled path wit
   for(const [name,value] of [['Eligible pairs','30'],['Pairs checked','30'],['No path within H=8','27'],['Goal already satisfied','3'],['Inconclusive','0'],['Coverage','Complete']] as const)
     expect(within(box).getByText(name).nextSibling).toHaveTextContent(value)
   expect(screen.queryByTestId('survey-incomplete')).toBeNull()
-  expect(screen.getByTestId('topology-warnings')).toHaveTextContent('OPTIONAL FEATURES@AD')
+  expect(screen.queryByTestId('topology-warnings')).toBeNull()                 // notice removed at the user's request (2026-11-18)
   expect(screen.queryByTestId('auto-train')).toBeNull()                        // no task-run button in Automatic
   expect(screen.queryByRole('button',{name:TRAIN})).toBeNull()
   fetcher.mockRestore()

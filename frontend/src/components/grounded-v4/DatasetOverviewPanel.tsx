@@ -81,6 +81,14 @@ export function DatasetOverviewPanel({datasetId,busy,onTrain}:{datasetId:string;
   }
   const agg=overview?.aggregate;const scope=overview?.scope;const c=agg?.counts
   const escalation=c?.reachableWithinH??0
+  // Longest verified pair outside the plan, shown only when it is longer than every plan representative. Structural
+  // evidence only (d*, then candidate count, then chokes, then name); it never changes planner v2's representatives.
+  const planMaxDStar=Math.max(0,...(plan?.representatives??[]).map(r=>r.dStar??0))
+  const inPlan=new Set((plan?.representatives??[]).map(r=>r.entry+'|'+r.target))
+  const longer=(agg&&plan&&!active)?[...agg.pairs].filter(p=>p.status==='VERIFIED'&&(p.dStar??0)>planMaxDStar&&!inPlan.has(p.entry+'|'+p.target))
+    .sort((a,b)=>(b.dStar??0)-(a.dStar??0)||(b.candidateRegistry??0)-(a.candidateRegistry??0)||b.chokeCount-a.chokeCount||a.entryName.localeCompare(b.entryName,'en-US')):[]
+  const longest=longer[0]??null
+  const longestTies=longest?longer.filter(p=>p.dStar===longest.dStar).length:0
   const rows=(agg?.pairs??[]).filter(r=>matchesFilter(r,filter)).sort(comparePairs(sort))
   const pages=Math.max(1,Math.ceil(rows.length/PAGE));const p=Math.min(page,pages-1)
   return <section className="notice space-y-3" data-testid="dataset-overview" aria-label="Dataset overview">
@@ -132,6 +140,13 @@ export function DatasetOverviewPanel({datasetId,busy,onTrain}:{datasetId:string;
       {overview&&!active&&agg&&<AutomaticPlanCard key={overview.overviewId+':'+planRuns} overviewId={overview.overviewId} plan={plan} onPlan={setPlan}
         onOpenPair={pair=>void openPair(pair)} coverageText={`Overview coverage: ${num(agg.coverage.concludedPairs)} of ${num(agg.coverage.eligiblePairs)} pair(s) concluded`}/>}
       {planError&&<p className="run-error text-sm" data-testid="plan-error">Plan unavailable: {planError}</p>}
+      {longest&&<div className="notice space-y-1" data-testid="longest-path-suggestion">
+        <p className="text-sm"><strong>Suggested extra pair — longest verified attack path</strong></p>
+        <p className="text-sm break-all">{longest.entryName} → {longest.targetName} · d* = {longest.dStar} · {num(longest.chokeCount)} single-edge choke(s) · {num(longest.cutSetCount)} minimal two-edge cut set(s)</p>
+        <p className="text-xs">The plan above covers every choke remediation group, but its longest pair has d* = {planMaxDStar}. Training this pair as well shows how the policy behaves on the hardest verified route. It does not change the plan, and the run is recorded as a Manual selection.{longestTies>1?` ${num(longestTies)} verified pairs share d* = ${longest.dStar}; this one comes first by number of candidate edges, then name. To see all of them, sort the pair table below by d*.`:''}</p>
+        <div className="inline-actions"><button type="button" className="secondary-button" disabled={busy} aria-label={`Train longest pair ${longest.entryName} → ${longest.targetName}`}
+          onClick={()=>onTrain({entry:longest.entry,target:longest.target})}>Train T2 for this pair (Manual)</button>
+          <button type="button" className="secondary-button" onClick={()=>void openPair(longest)}>Open structural result</button></div></div>}
       {agg&&agg.chokes.length>0&&<div data-testid="overview-chokes"><p className="text-sm font-semibold">Verified single-edge chokes (each with its own proof) and the pairs they block</p>
         <div className="overflow-x-auto"><table className="text-xs w-full"><thead><tr><th className="text-left">Action</th><th className="text-left">Source</th><th className="text-left">Target</th><th className="text-left">Relation</th><th className="text-left">Remediation group</th><th>Affected pairs</th><th>Share of escalation-required pairs</th><th className="text-left">Scope label</th><th></th></tr></thead>
           <tbody>{agg.chokes.map(g=>{const r=groupRep(g);return <tr key={g.semanticIdentity} data-testid="choke-row"><td>{g.actionType}</td><td className="break-all">{g.sourceName??g.sourceSid}</td><td className="break-all">{g.targetName??g.targetSid}</td><td>{g.relation??'—'}</td>

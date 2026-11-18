@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {ITEM_LABEL,PAIR_SCOPE_NOTE,PLAN_STATUS_LABEL,cancelPlanRun,getPlanRun,recomputePlan,resumePlanRun,startPlanRun,
+import {ITEM_LABEL,PAIR_SCOPE_NOTE,PLAN_STATUS_LABEL,cancelPlanRun,getPlanRun,plannerVersion,recomputePlan,resumePlanRun,startPlanRun,
   type ActionView,type Plan,type PlanRun,type Representative} from '@/services/v4-dataset-overview'
 import {V4JobProgress} from './V4JobProgress'
 
@@ -21,7 +21,7 @@ function errorText(e:unknown){
   return message
 }
 
-/** Automatic deep-analysis plan · structural planner v2. Representatives come from verified structural results only;
+/** Automatic deep-analysis plan · structural planner (v2, v3: + longest-path representative). Representatives come from verified structural results only;
  *  each deep analysis is one pair and never a dataset verdict. Running the plan queues the existing per-pair job API. */
 export function AutomaticPlanCard({overviewId,plan,onPlan,onOpenPair,coverageText}:{overviewId:string;plan:Plan|null;onPlan:(p:Plan)=>void;
   onOpenPair:(pair:{entry:string;target:string})=>void;coverageText:string}){
@@ -39,13 +39,13 @@ export function AutomaticPlanCard({overviewId,plan,onPlan,onOpenPair,coverageTex
   const act=async(f:()=>Promise<PlanRun>)=>{setWorking(true);setError('');try{setRun(await f())}catch(e){setError(errorText(e))}finally{setWorking(false)}}
   const recompute=async()=>{setWorking(true);setError('');try{onPlan(await recomputePlan(overviewId))}catch(e){setError(errorText(e))}finally{setWorking(false)}}
   if(!plan)return <section className="notice" data-testid="automatic-plan" aria-label="Automatic deep-analysis plan">
-    <p className="eyebrow">Automatic deep-analysis plan · structural planner v2</p><p className="text-sm" role="status">Building the plan from the verified structural results…</p></section>
+    <p className="eyebrow">Automatic deep-analysis plan · structural planner</p><p className="text-sm" role="status">Building the plan from the verified structural results…</p></section>
   const reps=plan.representatives
   const choke=reps.filter(r=>r.role==='PRIMARY_CHOKE'||r.role==='ADDITIONAL_CHOKE');const bypass=reps.filter(r=>r.role==='BYPASS_CONTROL')
   const partial=plan.status==='PARTIAL_COVERAGE_PLAN'
   const cats=plan.counts.categories
   return <section className={`notice space-y-2 ${plan.status==='COMPLETE_SCOPE_PLAN'?'success':'warning'}`} data-testid="automatic-plan" aria-label="Automatic deep-analysis plan">
-    <p className="eyebrow">Automatic deep-analysis plan · structural planner v2</p>
+    <p className="eyebrow">Automatic deep-analysis plan · structural planner {plannerVersion(plan.planContract)}</p>
     <div className="flex flex-wrap gap-2 items-center"><span className={`contract-badge ${partial?'warning':'controlled'}`} data-testid="plan-status">{PLAN_STATUS_LABEL[plan.status]}</span>
       <span className="text-xs">{coverageText}</span></div>
     <p className="text-xs">Chosen from the verified structural results of the overview only (single-edge chokes, minimal two-edge cut sets, topology counts); no Q table, return, P(goal), DP value, name or SID rule is used. Ties: {plan.tieBreakRule}.</p>

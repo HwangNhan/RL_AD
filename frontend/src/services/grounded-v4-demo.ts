@@ -63,10 +63,21 @@ export const OVERLAY_GROUP_LABEL: Record<OverlayGroup, string> = {
   bypass: 'Bypass Witnesses (route a remediation set leaves open)',
 }
 export const OVERLAY_GROUPS: OverlayGroup[] = ['path', 'verified', 'choke', 'bypass']
-/** Overlay accent colours: verified choke = red, policy hotspot = orange, bypass witness = violet. */
-export const OVERLAY_MARK_COLOR: Record<string, string> = { verified: '#dc2626', occupancy: '#f97316', bypass: '#8b5cf6' }
-/** Base colours of the Full Graph by verification role (colour is never the only signal: labels/tooltips carry the role). */
-export const ROLE_COLOR = { verified: '#991b1b', hotspot: '#f97316', highImpact: '#2563eb', bypass: '#7c3aed', action: '#64748b' }
+/** Overlay accent colours: verified choke = red, policy hotspot = amber, bypass witness = violet. Red is reserved for
+ *  verified chokes; every colour is chosen to stay distinct on the dark graph background. */
+export const OVERLAY_MARK_COLOR: Record<string, string> = { verified: '#ef4444', occupancy: '#f59e0b', bypass: '#c084fc' }
+/** Base colours of the task graph by verification role (colour is never the only signal: labels/tooltips carry the role). */
+export const ROLE_COLOR = { verified: '#ef4444', hotspot: '#f59e0b', highImpact: '#22d3ee', bypass: '#c084fc', action: '#64748b' }
+/** Line width per role, shared by the graph and its legend so the legend swatch looks like the edge on screen. */
+export const ROLE_WIDTH = { verified: 8, hotspot: 5, highImpact: 4, bypass: 4, action: 2 }
+/** Legend text: what each role means and what to do with it. */
+export const ROLE_MEANING = {
+  verified: 'blocking this edge alone makes the target unreachable within H = 8 (exact proof) — fix these first',
+  hotspot: 'an edge the chosen policy uses often; it is not a choke point unless it is also red',
+  highImpact: 'blocking it lowers P(goal), but another route still reaches the target',
+  bypass: 'part of a route that stays open when a candidate edge is blocked',
+  action: 'a modeled attack step with no special verification role',
+}
 export const HOTSPOT_WARNING = 'Policy hotspots are frequently used policy edges. They are not security choke points unless exact counterfactual verification confirms them.'
 export const HISTORICAL_VERIFICATION = 'Verification not available for this historical result'
 
@@ -74,7 +85,7 @@ export const NODE_COLOR: Record<string, string> = {
   User: '#3b82f6', Computer: '#22c55e', Group: '#eab308', GPO: '#ec4899', OU: '#a78bfa', Domain: '#f97316', Container: '#94a3b8',
 }
 export const EDGE_COLOR: Record<string, string> = {
-  ADD_MEMBER: '#f59e0b', GRANT_RIGHT: '#38bdf8', CONTROL_OBJECT: '#f472b6', TAKE_OWNERSHIP: '#fb7185',
+  ADD_MEMBER: '#fde047', GRANT_RIGHT: '#38bdf8', CONTROL_OBJECT: '#93c5fd', TAKE_OWNERSHIP: '#fdba74',
   SESSION_CREDENTIAL_ACCESS: '#4ade80', ADMIN_ACCESS: '#2dd4bf', KERBEROAST: '#c084fc',
   CONTROL_GPO: '#e879f9', MODIFY_GPO: '#d946ef', GPO_APPLY_HOST: '#a855f7',
 }
@@ -106,7 +117,7 @@ function touchingContext(g: DemoGraph, ids: string[]): string[] {
 /** Only overlays backed by stored data. Q/DP/Greedy trajectories are not stored, so they are never offered as paths. */
 export function overlaysFor(g: DemoGraph): Overlay[] {
   const out: Overlay[] = [
-    { key: 'none', label: 'Whole Graph (no highlight)', group: 'path', ids: [], ordered: false, kind: 'none', contextIds: contextIdsFor(g, 'none'),
+    { key: 'none', label: 'Task graph — no highlight', group: 'path', ids: [], ordered: false, kind: 'none', contextIds: contextIdsFor(g, 'none'),
       hint: 'Every attack action available in this task, with the supporting MemberOf relations. No action edge is highlighted.' },
     { key: 'witness', label: 'Shortest Path (proof a path exists)', group: 'path', ids: g.overlays.witness, ordered: true, kind: 'witness', contextIds: contextIdsFor(g, 'witness'),
       hint: 'The fewest-step path from the start to the target, with the MemberOf relations that grant each group permission and goal membership. It only proves the task is reachable; it is not the path of any method.' },
