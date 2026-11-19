@@ -25,10 +25,11 @@ it('exposes the Review 2 routes plus analysis history and keeps display mode pre
   const nav=screen.getByRole('navigation',{name:'Main Navigation'})
   // rl_final_integration_v1 adds two entries: the grounded-v2 analysis and the frozen RL evidence page
   // the RL Training Evidence Dashboard adds one more; Review 2 and RL development are no longer listed
-  expect(nav.querySelectorAll('a')).toHaveLength(7)
-  for(const name of ['Overview','Data & Analysis','Results','History','Research Results','Model Development History','Reports'])expect(screen.getByRole('link',{name})).toBeInTheDocument()
+  expect(nav.querySelectorAll('a')).toHaveLength(5)
+  for(const name of ['Overview','Data & Analysis','Results','History','Reports'])expect(screen.getByRole('link',{name})).toBeInTheDocument()
+  // 2026-11-19: Research Results and Model Development History are explained through the report, not the menu
+  for(const name of ['Research Results','Model Development History'])expect(screen.queryByRole('link',{name})).toBeNull()
   expect(screen.getByRole('link',{name:'Data & Analysis'})).toHaveAttribute('href','/data')
-  expect(screen.getByRole('link',{name:'Research Results'})).toHaveAttribute('href','/rl-final-results')
   expect(screen.getByRole('link',{name:'Reports'})).toHaveAttribute('href','/evidence')
   for(const name of ['Kết quả Review 2','Quá trình phát triển RL'])expect(screen.queryByRole('link',{name})).toBeNull()
   expect(screen.queryByLabelText('Chế độ hiển thị')).toBeNull()

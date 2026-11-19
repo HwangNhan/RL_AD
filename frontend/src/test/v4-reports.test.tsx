@@ -48,5 +48,5 @@ it('says what to do when no analysis has completed',async()=>{
   open()
   expect(await screen.findByText(/No completed analysis yet/)).toBeInTheDocument()
   expect(screen.getByRole('link',{name:'Go to Data & Analysis'})).toHaveAttribute('href','/data')
-  expect(screen.getByTestId('research-report-links')).toBeInTheDocument()
+  expect(screen.queryByTestId('research-report-links')).toBeNull()
 })

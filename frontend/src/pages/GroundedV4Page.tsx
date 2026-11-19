@@ -312,8 +312,7 @@ export default function GroundedV4Page(){
       <h1 className="text-2xl font-bold mt-2">Analysis Result</h1>
       <Link to="/data" className="underline text-sm">← Back to Data &amp; Analysis</Link></div></header>:
     <header className="page-heading"><div><p className="eyebrow">GOAL A V4 · FULL PROFILE</p>
-      <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-bold mt-2">Goal A v4 Data &amp; Analysis</h1></div>
-      <Link to="/rl-final-results" className="underline text-sm">Research Results</Link></div></header>}
+      <div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-bold mt-2">Goal A v4 Data &amp; Analysis</h1></div></div></header>}
     {!resultView&&<section className="detail-card space-y-4" aria-label="Upload SharpHound">
       <h2 className="font-semibold">Upload SharpHound Dataset</h2>
       <div className="upload-dropzone" onDragOver={event=>event.preventDefault()} onDrop={drop}>

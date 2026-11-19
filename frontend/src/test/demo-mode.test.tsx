@@ -15,7 +15,8 @@ import generic from './fixtures/grounded_v2_generic.json'
 import evidence from './fixtures/rl_final_results.json'
 
 const json=(value:unknown)=>Promise.resolve(new Response(JSON.stringify(value),{status:200,headers:{'Content-Type':'application/json'}}))
-const FINAL_NAV=['Research Results','Data & Analysis','Model Development History']
+const FINAL_NAV=['Data & Analysis']
+const HIDDEN_NAV=['Research Results','Model Development History']
 const LEGACY_NAV=['Overview','Data & Analysis','Results','History','Reports']
 
 function Where(){return <output data-testid="where">{useLocation().pathname}</output>}
@@ -47,14 +48,16 @@ it('points the brand link at /data',async()=>{
 it('has one mode: no mode picker, no archive notice, and every listed page in the menu',async()=>{
   open('/grounded')
   await waitFor(()=>expect(navNames()).toEqual(expect.arrayContaining([...FINAL_NAV,...LEGACY_NAV])))
+  expect(navNames()).not.toEqual(expect.arrayContaining([HIDDEN_NAV[0]]))
+  expect(navNames()).not.toEqual(expect.arrayContaining([HIDDEN_NAV[1]]))
   expect(screen.queryByLabelText('Chế độ hiển thị')).not.toBeInTheDocument()
   expect(screen.queryByTestId('archive-notice')).not.toBeInTheDocument()
   expect(document.body.textContent).not.toMatch(/Demo Mode|Research \/ Archive/)
 })
 
 it('marks the current page in the navigation',async()=>{
-  open('/rl-final-results')
-  const link=await screen.findByRole('link',{name:'Research Results'})
+  open('/history')
+  const link=await screen.findByRole('link',{name:'History'})
   expect(link).toHaveAttribute('aria-current','page')
   expect(screen.getByRole('link',{name:'Data & Analysis'})).not.toHaveAttribute('aria-current')
 })

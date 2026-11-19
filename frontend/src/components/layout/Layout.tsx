@@ -12,7 +12,8 @@ import {useAppearance} from '@/state/appearance'
 // The only pages of a demo. Everything else stays available in Research / Archive Mode.
 const OWN_DATASET_PAGES=['/data','/grounded','/rl-final-results','/rl-training-evidence']
 // Still reachable by URL and keep their breadcrumb; not listed in the menu.
-const UNLISTED_PAGES=['/review2','/rl-development']
+// 2026-11-19: Research Results and Model Development History are explained through the report, not the menu.
+const UNLISTED_PAGES=['/review2','/rl-development','/rl-final-results','/rl-training-evidence']
 
 export default function Layout(){
   const {datasets,dataset,selection,selectDataset,loading,error,retry}=useAnalysis()

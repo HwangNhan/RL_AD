@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
-import {Download,FileText,RefreshCw} from 'lucide-react'
+import {Download,RefreshCw} from 'lucide-react'
 import {demoMethods} from '@/services/v4-demo-methods'
 
 /** Reports for the Goal A v4 workflow: one downloadable report per completed analysis, plus a summary of the selected one. */
@@ -55,13 +55,6 @@ export default function V4ReportsPage(){
     <header className="page-heading"><div><p className="eyebrow">REPORTS</p>
       <h1 className="text-2xl font-bold mt-2">Analysis Reports</h1>
       <p className="text-sm text-neutral mt-2">Download a report for any completed Goal A v4 analysis. Uploaded-dataset analyses are demo results and are not part of the 615 registered research runs.</p></div></header>
-
-    <section className="detail-card space-y-2" data-testid="research-report-links">
-      <h2 className="font-semibold">Research Results (615 registered runs)</h2>
-      <p className="text-sm">The locked thesis results and the training evidence are on their own pages.</p>
-      <div className="inline-actions"><Link className="secondary-button" to="/rl-final-results"><FileText size={14}/> Research Results</Link>
-        <Link className="secondary-button" to="/rl-training-evidence"><FileText size={14}/> Model Development History</Link></div>
-    </section>
 
     <section className="detail-card space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">Completed Analyses</h2>
