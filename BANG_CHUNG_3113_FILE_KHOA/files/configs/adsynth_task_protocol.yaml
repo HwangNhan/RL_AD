@@ -1,0 +1,3 @@
+status: compatibility_pointer
+canonical_config: configs/evaluation/adsynth_task_protocol.yaml
+note: No independent protocol registry. Read the canonical config; do not copy its artifact_sha256 here.

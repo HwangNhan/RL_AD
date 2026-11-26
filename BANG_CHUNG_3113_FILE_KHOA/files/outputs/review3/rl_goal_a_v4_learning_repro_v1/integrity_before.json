@@ -1,0 +1,62 @@
+{
+ "corrected_results_tree": {
+  "combined_sha256": "8978bcbac0499ce28a98a8c14ea2abd3d4bc5f57aaa0752d08b63824648d9b57",
+  "files": 11
+ },
+ "files": {
+  "configs/grounded_v2_c5_freeze.yaml": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "datasets/ad_final_adsynth_v2.jsonl": "5859eabef9403d5a201e91fcb2fadd5a06e70e4170daf357fc470aac076898b7",
+  "datasets/ad_final_adsynth_v2_manifest.json": "3bbe29c8867e17ea6b67173a9f838feaecf29570775c8fd95f417e06418a0b32",
+  "outputs/review3/rl_goal_a_v4_completion_v1/FULL_PLAN_V4.json": "9ce534c8468e82eefbfd5b2b324a8348bc4b2b9455a0648506607aa6f572f3ae",
+  "outputs/review3/rl_goal_a_v4_completion_v1/PRE_REGISTERED_STATISTICS.md": "b36af3d85dfa8f00db9a3b340a353287f49c681512947aefc75069b520e57c02",
+  "outputs/review3/rl_goal_a_v4_completion_v1/SOURCE_LOCK_V4.json": "faa1940a15f4d72c140cdc10e81340f2affdf2d13f214bd5156468858d6cfc14",
+  "outputs/review3/rl_goal_a_v4_completion_v1/codex_patch/TASK_PLAN_V4.json": "c6024a4b4a852dab1c13f9786db28aa88a327a3099600f04d7e820b113bf9211",
+  "outputs/review3/rl_goal_a_v4_completion_v1/results_v4/RESULTS_MANIFEST.json": "e3219c3c970f75cf2bbf53f311424c3683d8aa4b8a913ae2fd83caaa935f7c40",
+  "outputs/review3/rl_goal_a_v4_correction_v1/RELEASE_REGISTRY.json": "166f5d986dde112fdc92fed8efb062cc28cc8559914ca09fc5b8ebc8277678b9",
+  "outputs/review3/rl_goal_a_v4_correction_v1/SOURCE_LOCK_AMENDMENT_CORRECTION_1.json": "d1fd03783ac5fb00ec075bc87baddf2254d4ac9d97590286e9618f605e2fd31e",
+  "outputs/review3/rl_goal_a_v4_correction_v1/statistical_review/METHOD.md": "59d4d8e08004271e945df0779d8db415a4f843c6838a509f8b1d05de045b0288",
+  "outputs/review3/rl_goal_a_v4_correction_v1/statistical_review/OLD_VS_NEW.csv": "64c4f0008b10b9dda7f121b3ee2cd6c469fc7b2eabdccf11ec2a0c7b09a0dc3a",
+  "scripts/r3_probes/v4_aggregate.py": "7369bd3de4e5a6d40d600c4185078eb919fc7eaf03e3ca297efc2139a36dd6c7",
+  "scripts/r3_probes/v4_aggregate_correction_v1.py": "49b17c219e428dbc59ad472a8ede000e44da61337a7b914027729d5c83eae7cf"
+ },
+ "git_head": "8361cd7561dba6fb290cac7db72ce702daf35fe8",
+ "historical_trees": {
+  "claude_smoke_v4": {
+   "combined_sha256": "1a4342232420631534b51789ad7592e17d01595a6c34e3d53f243eb958b80933",
+   "files": 53
+  },
+  "codex_patch": {
+   "combined_sha256": "a28e0eae36f22d7a17c5783c0f8c0a959cd1557d10de06e9cd7e88f99f22c2ca",
+   "files": 131
+  },
+  "full_runs_v4": {
+   "combined_sha256": "4810992698759621c391aac9c3739de2e69cda3c4437eff04116c8aa3a15f109",
+   "files": 4309
+  },
+  "single_case_results": {
+   "combined_sha256": "bd9440e18cb42a85c2fb6905891a5662f5b2141004a1d54a759860d259ea68c3",
+   "files": 39
+  }
+ },
+ "model_source_digest": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719",
+ "other_evidence_trees": {
+  "rl_goal_a_v4_final_ui_v1": {
+   "combined_sha256": "26804ad05f0937bf6271a6aa1be490e026efa6b360f9a91f856e5471553ac851",
+   "files": 33
+  },
+  "rl_goal_a_v4_ui_amendment_v1": {
+   "combined_sha256": "b35cad2b98074991ec7a144fbdd07269eb3b536dcf4409f244afe9e0902c0259",
+   "files": 44
+  }
+ },
+ "results_v4_tree": {
+  "combined_sha256": "a66ab7c27eb559eea151a2b809b36bbecf5ea3595eed8941ee7dc438d1ffaa42",
+  "files": 9
+ },
+ "rows": {
+  "marker_files": 615,
+  "markers_combined_sha256": "de452bf5a5f36e9fb1a19d7e1114fd413918bb8b2c5f3b669978302a72d7d812",
+  "row_files": 615,
+  "rows_combined_sha256": "a4de443ad8d11102202d8c03ef0edbd4a106e487da3300a370eb5146fc47d2cf"
+ }
+}

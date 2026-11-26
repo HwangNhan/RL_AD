@@ -1,0 +1,43 @@
+schema_version: 1
+benchmark_id: adsynth_a3_candidate_benchmark_a1_10
+status: locked_before_run
+dataset_config: configs/datasets/UP_43e41dd21ecb4860.yaml
+scenario_file: configs/scenarios/adsynth_multihop_dc.yaml
+candidate_cohort: outputs/a3_seed_stability_20261020/20261020T163707Z_d8e17a92
+candidate_configuration: B
+candidate_seeds:
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+action_model_version: a3-capabilities-v2
+horizon: 6
+planner_limits:
+  max_states: 2000
+  max_seconds: 2.0
+dijkstra_cost:
+  version: unit-action-v1
+  units: modeled action
+  by_type: {}
+candidate_k: 3
+claims:
+- Candidate cohort includes all 20 pre-registered B checkpoints; no best-checkpoint selection.
+- Planner resource exhaustion is inconclusive, not unreachable.
+- Training time and inference time are reported separately.
+- This same-task benchmark does not establish generalization to a new graph or task.

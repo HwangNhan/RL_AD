@@ -1,0 +1,79 @@
+{
+  "command": [
+    "C:\\Users\\NguyenNhan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "C:\\Users\\NguyenNhan\\Desktop\\A1\\scripts\\r3_probes\\v4_reward_sensitivity.py",
+    "_job",
+    "step5",
+    "task10_m20261105_q101"
+  ],
+  "elapsed_seconds": 11.221080699993763,
+  "ended_at_utc": "2026-11-08T10:37:06.920166+00:00",
+  "exit_code": 0,
+  "guard_action": null,
+  "last_heartbeat": {
+    "available_bytes": 13001588736,
+    "complete": true,
+    "elapsed_seconds": 10.129987099993741,
+    "job_pids": [
+      54176,
+      41056
+    ],
+    "peak_sum_bytes": 57999360,
+    "peak_tree_bytes": 57999360,
+    "phase": null,
+    "processes_gone": 0,
+    "processes_measured": 2,
+    "processes_unmeasured": 0,
+    "rss_sum_bytes": 57774080,
+    "spawned_pid": 54176,
+    "time": "2026-11-08T10:37:05.844360+00:00"
+  },
+  "leftover_stop": {
+    "exited_after_terminate": [],
+    "killed": [],
+    "requested": [],
+    "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+    "incomplete_samples": 0,
+    "samples": 42
+  },
+  "peak_rss_bytes": 59596800,
+  "phase_last": null,
+  "pid": 54176,
+  "process_created": 1794134215.7001688,
+  "process_identity": {
+    "executing_pid_from_event": 54176,
+    "members_seen": [
+      {
+        "create_time": 1794134215.7001688,
+        "name": "python.exe",
+        "pid": 54176,
+        "ppid": 36032
+      },
+      {
+        "create_time": 1794134215.710662,
+        "name": "conhost.exe",
+        "pid": 41056,
+        "ppid": 54176
+      }
+    ],
+    "spawned_pid": 54176
+  },
+  "started_at_utc": "2026-11-08T10:36:55.699089+00:00",
+  "stderr": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_reward_sensitivity_v1\\attempts\\step5_task10_m20261105_q101_1794134215695147400\\stderr.log",
+  "stdout": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_reward_sensitivity_v1\\attempts\\step5_task10_m20261105_q101_1794134215695147400\\stdout.log",
+  "terminal_event": {
+    "code": 0,
+    "create_time": 1794134215.7001688,
+    "event": "completed",
+    "pid": 54176,
+    "ppid": 36032,
+    "token": "0aca737f1334e418294dc36517b1272f"
+  },
+  "terminal_event_rejected": null,
+  "termination_basis": "terminal_event+exit_code",
+  "termination_source": "completed",
+  "tree_stop": null
+}

@@ -1,0 +1,95 @@
+plan: v2_2_tuning_plan_v1
+risk_freeze_sha256: 2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5
+status: locked_before_tuning
+fixed:
+- risk
+- reward
+- route
+- overlay
+- environment
+- gate
+- alpha
+- gamma
+canonical_modules:
+- 0
+- 1
+- 2
+graph_seed: 2026102601
+tuning_training_seeds:
+- 11
+- 12
+- 13
+- 14
+- 15
+confirmation_training_seeds:
+- 21
+- 22
+- 23
+- 24
+- 25
+holdout_used: false
+candidates:
+  A:
+    description: 'control: current configuration'
+    episodes: 3000
+    exploration: epsilon_greedy
+    alpha: 0.5
+    alpha_schedule: visit
+    gamma: 1.0
+    epsilon_start: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.999
+    reverse_episode_replay: true
+    reverse_replay_passes: 1
+  B:
+    description: more episodes
+    episodes: 6000
+    exploration: epsilon_greedy
+    alpha: 0.5
+    alpha_schedule: visit
+    gamma: 1.0
+    epsilon_start: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.999
+    reverse_episode_replay: true
+    reverse_replay_passes: 1
+  C:
+    description: many more episodes
+    episodes: 10000
+    exploration: epsilon_greedy
+    alpha: 0.5
+    alpha_schedule: visit
+    gamma: 1.0
+    epsilon_start: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.999
+    reverse_episode_replay: true
+    reverse_replay_passes: 1
+  D:
+    description: count-based exploration (existing, tested; smoke-run on SecurityAwareEnvV22
+      before locking)
+    episodes: 6000
+    exploration: count_based
+    alpha: 0.5
+    alpha_schedule: visit
+    gamma: 1.0
+    epsilon_start: 1.0
+    epsilon_min: 0.05
+    epsilon_decay: 0.999
+    reverse_episode_replay: true
+    reverse_replay_passes: 1
+selection_order:
+- maximum of the minimum cluster mean Q/DP
+- maximum mean occupancy-weighted switch accuracy
+- minimum mean fallback occupancy mass
+- minimum episode count
+selection_forbidden_inputs:
+- q_minus_static
+- q_minus_replan
+- win counts
+selection_tolerance: 'none: exact comparison in the stated order'
+all_candidates_reported: true
+confirmation: exactly one selected candidate, fresh seeds 21-25, amendment gate, then
+  stop
+amendment_sha256: 1ce9ef38588414fc7a1243379022885669f63229d6479ad07003e4bdd1b632f4
+sha256: 3d76c0636e90c7f801105ea242305df0be224499284290c6a6327f18e3ecc861

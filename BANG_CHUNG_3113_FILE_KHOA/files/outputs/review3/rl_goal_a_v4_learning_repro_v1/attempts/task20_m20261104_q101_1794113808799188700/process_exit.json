@@ -1,0 +1,78 @@
+{
+  "command": [
+    "C:\\Users\\NguyenNhan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "C:\\Users\\NguyenNhan\\Desktop\\A1\\scripts\\r3_probes\\v4_learning_repro.py",
+    "_job",
+    "task20_m20261104_q101"
+  ],
+  "elapsed_seconds": 9.37769809999736,
+  "ended_at_utc": "2026-11-08T04:56:58.179534+00:00",
+  "exit_code": 0,
+  "guard_action": null,
+  "last_heartbeat": {
+    "available_bytes": 16195330048,
+    "complete": true,
+    "elapsed_seconds": 5.087466700002551,
+    "job_pids": [
+      32820,
+      58076
+    ],
+    "peak_sum_bytes": 57434112,
+    "peak_tree_bytes": 57434112,
+    "phase": null,
+    "processes_gone": 0,
+    "processes_measured": 2,
+    "processes_unmeasured": 0,
+    "rss_sum_bytes": 56324096,
+    "spawned_pid": 32820,
+    "time": "2026-11-08T04:56:53.905625+00:00"
+  },
+  "leftover_stop": {
+    "exited_after_terminate": [],
+    "killed": [],
+    "requested": [],
+    "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+    "incomplete_samples": 0,
+    "samples": 35
+  },
+  "peak_rss_bytes": 58986496,
+  "phase_last": null,
+  "pid": 32820,
+  "process_created": 1794113808.8027346,
+  "process_identity": {
+    "executing_pid_from_event": 32820,
+    "members_seen": [
+      {
+        "create_time": 1794113808.8027346,
+        "name": "python.exe",
+        "pid": 32820,
+        "ppid": 73992
+      },
+      {
+        "create_time": 1794113808.8133037,
+        "name": "conhost.exe",
+        "pid": 58076,
+        "ppid": 32820
+      }
+    ],
+    "spawned_pid": 32820
+  },
+  "started_at_utc": "2026-11-08T04:56:48.801841+00:00",
+  "stderr": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_learning_repro_v1\\attempts\\task20_m20261104_q101_1794113808799188700\\stderr.log",
+  "stdout": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_learning_repro_v1\\attempts\\task20_m20261104_q101_1794113808799188700\\stdout.log",
+  "terminal_event": {
+    "code": 0,
+    "create_time": 1794113808.8027346,
+    "event": "completed",
+    "pid": 32820,
+    "ppid": 73992,
+    "token": "19bd121bdad23f6e61fd745384f2090c"
+  },
+  "terminal_event_rejected": null,
+  "termination_basis": "terminal_event+exit_code",
+  "termination_source": "completed",
+  "tree_stop": null
+}

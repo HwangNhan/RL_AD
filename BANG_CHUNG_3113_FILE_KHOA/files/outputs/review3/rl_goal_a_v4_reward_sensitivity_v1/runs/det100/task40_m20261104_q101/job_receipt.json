@@ -1,0 +1,8 @@
+{
+ "finished_utc": "2026-11-08T10:35:11.590695+00:00",
+ "plan_sha256": "3ad62627fa5c6d4ce0a484dd2400069ea27339af6368fd5ea395973bb7feb4f9",
+ "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+ "regime": "det100",
+ "run_id": "task40_m20261104_q101",
+ "seconds": 17.179057100001955
+}

@@ -1,0 +1,99 @@
+status: frozen_before_structural_validation
+candidate: C
+q_learning:
+  episodes: 10000
+  exploration: epsilon_greedy
+  alpha: 0.5
+  alpha_schedule: visit
+  gamma: 1.0
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.999
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+selection:
+  rule: pre-committed order in configs/v2_2_tuning_plan_v1.yaml
+  selected: C
+  scores:
+    A:
+    - 0.9555175791065462
+    - 0.9876249634274882
+    - -0.00511796258888779
+    - -3000
+    B:
+    - 0.9724971055534652
+    - 0.985852596441327
+    - -0.0021048227953316023
+    - -6000
+    C:
+    - 0.9826877045475607
+    - 0.9944693191552831
+    - -0.0010302332021505608
+    - -10000
+    D:
+    - 0.9813215444465861
+    - 0.993558511002346
+    - -0.0019981401497036707
+    - -6000
+  candidate_D: 'ablation_not_selected_by_precommitted_rule: D passed the amended gate
+    in tuning but C had the higher minimum cluster mean Q/DP (0.98269 vs 0.98132,
+    a difference of 0.0014)'
+references:
+  risk_freeze_sha256: 2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5
+  files:
+    amendment:
+      path: configs/v2_2_pilot_gate_amendment_v1.yaml
+      sha256: 8e167bce8dc225292e3e1aae49fba45ff2737254b7f59f2cdc74cd900767c7b9
+    tuning_plan:
+      path: configs/v2_2_tuning_plan_v1.yaml
+      sha256: a8f58fb545c8ceca876acbd29667874c491dcabe40dd094ba8faacab6c9d64d9
+    tuning_artifact:
+      path: outputs/v2_2/tuning/20261024T092558Z/tuning_result.json
+      sha256: c36da04a5d1741db371d653c42a375d3a755d04cc45bcb0c2bdf5b6856286a9d
+    confirmation_artifact:
+      path: outputs/v2_2/tuning/20261024T092558Z/confirmation_result.json
+      sha256: f3043703a11aca9a9ec20371e7a2c65341b650a9e028c7980dc34cfad0d531b6
+    pilot_verdict:
+      path: outputs/v2_2/pilot/PILOT_VERDICT.json
+      sha256: 0ba789654e35d9327ed5c12cca6ce06c4100bae1c457bcc3aa8f8a0a5b3e7bbc
+    environment_v22:
+      path: src/rladpath/experiment_v2/v22.py
+      sha256: 9a65611af5b68550666e4924734634d1e8efbadb040fbc447e54210d436f3da1
+    environment_v3_base:
+      path: src/rladpath/experiment_v2/env_v3.py
+      sha256: a4b2e8f963540068b8004349c0422ed2de424676a4a5aad2ec390416c9c4fbf5
+    action_model:
+      path: src/rladpath/actions/action_model.py
+      sha256: 7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a
+    q_trainer:
+      path: src/rladpath/training/q_trainer.py
+      sha256: f1df7f133e0653fdeeea79748faba025c429b350881992fad39b8f05a07cf1e9
+    tuning_tools:
+      path: src/rladpath/experiment_v2/tuning_v22.py
+      sha256: 37e7007043303466fff8853705c88be7defb42c5f7b9b46d8c0a74d9814a56b7
+    pilot_tools:
+      path: src/rladpath/experiment_v2/pilot_v22.py
+      sha256: 872379da18d827e760483dc3db89016633301333f728dc19116b590e13cc1f8a
+confirmation_statement:
+  independent_units: structural clusters, n = 3 (t1, t2, t3); the 15 seed-runs are
+    repetitions, not 15 tasks
+  q_over_dp_range:
+  - 0.9568356866031836
+  - 0.9995290326873902
+  beats_static_dijkstra: 15/15
+  beats_replanning_dijkstra: 15/15
+  max_incorrect_switch_occupancy: 0.049402
+  incorrect_switch_occupancy_threshold: 0.05
+  margin_note: passes by 0.0006; the threshold is not changed
+  allowed: On three defined controlled adaptive structures, Q-learning reaches 95.7-99.9%
+    of the exact DP value and beats static Dijkstra and replanning Dijkstra in
+    all 15 independent confirmation runs.
+  not_allowed:
+  - wins on 24 independent tasks
+  - generalisation to all ADSynth graphs
+  - generalisation to unseen topology
+  - better than exact DP
+rules:
+- no retuning, no re-selection, no re-running the confirmation
+- a later failure of this configuration is reported, not tuned away
+sha256: 56b4205cc52fbea7e610218d769c38ea8a3c55a3ab4fb9334e13e039c2a8358f

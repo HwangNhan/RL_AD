@@ -1,0 +1,118 @@
+# budget_v1 generalization pilot v1: locked BEFORE any return was computed on these 13 entries. Do not edit after the first
+# run; results are appended to outputs/review3/R3_OVERNIGHT_RESULTS.md (section 43+), never here.
+plan_version: budget-v1-generalization-pilot-v1
+created: 2026-11-04 (Asia/Ho_Chi_Minh)
+purpose: >
+  budget_v1 (configs/reward_reference_v1_budget_v1_freeze.yaml, ADOPTED) was validated only on entries 1026 and 1039 of the
+  15 development entries: Q beat Dijkstra 6/6 runs on 1026 (+7.1 to +7.3 return) and tied it 6/6 on 1039 (where Dijkstra is
+  already DP-optimal). This pilot tests whether the SAME win generalizes to the other 13 development entries, using the
+  EXACT adopted config - no retuning, no new beta/budget/hyperparameter search. 13 entries x 3 seeds = 39 new runs.
+
+no_retuning: >
+  This pilot trains with budget_v1_hp() read live from the ADOPTED freeze and asserts it still matches what is locked below.
+  It does not search any new hyperparameter, beta or episode count. A worker refuses if the live adopted config no longer
+  matches this plan's locked copy.
+
+dataset:
+  path: datasets/ad_r3.jsonl
+  sha256: bc93fb0573651e6b1f9aad45d98e9be7cc7ea716a65d2a361d4a1be028d14aed
+environment:
+  reward: reward_reference_v1, profile base (goal +100, -1 per action; unchanged)
+  horizon: H = d* + 1 (unchanged)
+  env_config: {path: configs/v2_2.yaml, sha256: 117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b}
+  risk_table: {path: configs/r3_action_risk.yaml, sha256: 8f19facfd76f87206c4c621ef40f1a6e0882492eb2dd212ab0eca85253bdcbf2}
+  training_env: FastTrainEnv (goal-reachability filter == GoalFilteredEnv), same as C5 / budget_v1
+  unchanged: reward, MDP, transitions, success probabilities, retry and terminal semantics, goal filter, state representation
+r3_plan: {path: outputs/review3/training/tuning_plan_v2.yaml, sha256: fd8c1de5c7c8e9933f752507c45469bc36d183f3ca88cd3ba061063956fdba19}
+
+# the 13 development entries NOT in the original episode-budget pilot (that pilot covered 1026 and 1039 only)
+entries: ['1097', '1099', '1119', '1145', '1146', '1173', '1183', '1200', '1210', '1226', '1238', '1279', '1281']
+excluded_from_this_pilot: ['1026', '1039']   # already measured under budget_v1; not retrained here
+seeds: [1, 2, 3]
+report_entries_used: false
+report_seeds_101_105_used: false
+
+trainer:
+  name: q_trainer_counted (counter_mode c5_shared; bit-identical to the locked q_trainer.py)
+  version: counted-v1
+budget_v1_freeze_sha256: 01e17a51e91816c6da9abec852d7a49885507b9c9a3fd27c005438e17c3e50b5
+hyper_parameters:  # read live from the ADOPTED budget_v1 freeze at lock time; every worker re-checks this matches
+  alpha: 0.5
+  alpha_schedule: visit
+  epsilon_decay: 0.9999389158169231
+  epsilon_min: 0.4
+  epsilon_start: 1.0
+  exploration: count_based
+  gamma: 1.0
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+episodes: 100000   # budget_v1 / B1, unchanged - no retuning in this pilot
+
+control:
+  name: C5 (bản cấu hình C5 hiện còn, r5_final_freeze.yaml; not described as the intact original freeze)
+  source: outputs/reward_reference_v1/tuning_r5_20261102T104745Z/runs/C5/results.jsonl (stored runs, NOT retrained)
+  rows_sha256: 18a5c750a4417da30036896b77bf2f4c40fdde1df2db016f6fb9bebd0fca86cb
+  diagnostic: computed fresh in this pilot's own scratch via c5diag_worker (read-only on the stored table, nothing retrained)
+reference_opponent:
+  name: "static Dijkstra by step count ('static_hop'), on_break='stop' (the registered proposal opponent)"
+  source: computed fresh in this pilot's own scratch via opp_worker (exact evaluation, no retraining)
+
+evaluation:
+  policy: argmax_a Q(s,a), deterministic tie-break by smallest action id, fallback smallest legal id (pilot_v22.q_chooser)
+  evaluator: reward_reference_exact.evaluate on the UNFILTERED environment (as C5 / budget_v1)
+  timeout_seconds: 900          # exact evaluation; a timeout -> run inconclusive
+  worker_timeout_seconds: 1800  # whole worker (train + evaluation + diagnostic); killed -> no row -> inconclusive, never retried
+  parallel_workers: 6
+  q_tables_written: none        # hashed in memory only
+  diagnostic_after_training: >
+    DP_filtered (r4 artifact) is read only after training and evaluation; same bottleneck_diagnostic as the earlier pilots.
+# dp_filtered_<tail>.pkl per entry, verified to exist for all 13 entries before locking this plan
+dp_artifacts_root: outputs/reward_reference_v1/pilot_base_h1_r4full_20261102T081956Z/pilot/artifacts
+
+invariants:
+  - 'no run with return > DP_full + 1e-9'
+  - 'return == 100 * P(goal) - expected_actions within 1e-9'
+  - 'environment_steps == action_trials_total == state_visits_total'
+  - 'total_q_updates == online_q_updates + replay_q_updates; replay_q_updates == environment_steps (one pass)'
+  - 'episodes_completed == episodes (100000)'
+  - 'plan, trainer source, dataset and budget_v1 freeze sha256 all equal the locked values; the live budget_v1 hyperparameters
+     and episode count equal the values frozen in this plan (checked by every worker before training)'
+
+decision:  # evaluated in this fixed order, decided BEFORE any run; per-entry metrics are means over seeds 1-3
+  tie_tolerance: 1.0e-6     # an entry "wins or ties Dijkstra" if dijkstra_return - gen_return <= this
+  min_mean_gain: 1.0        # mean (over the 13 entries) of (gen_mean_return - c5_mean_return) must be >= this
+  min_win_tie_entries: 10   # out of 13, to call it GENERALIZES (the original 2-task pilot was 2/2; 10/13 keeps a comparable bar)
+  outcomes:
+    GENERALIZES: >
+      All 39 runs complete, no invariant/provenance violation, mean gain vs C5 (13 entries) >= min_mean_gain, AND at least
+      min_win_tie_entries of the 13 entries win or tie Dijkstra. Reported only; extending to the 41 report entries still
+      needs a new plan and the owner's explicit approval.
+    PARTIAL_GENERALIZATION: >
+      Complete, no violation, mean gain vs C5 >= min_mean_gain, but fewer than min_win_tie_entries entries win or tie
+      Dijkstra. Conclusion: budget_v1 helps broadly over C5 but does not consistently catch up to Dijkstra on every task.
+    DOES_NOT_GENERALIZE: >
+      Complete, no violation, but mean gain vs C5 < min_mean_gain. Conclusion: the 1026/1039 result does not generalize;
+      the earlier pilot's win was task-specific, and this family of fixes (more episodes, same exploration rule) is not a
+      general answer across development entries. Recommend reporting this as the capstone's boundary result.
+    INCONCLUSIVE: a run is missing, failed, inconclusive, or violates an invariant; no conclusion is drawn.
+  implementation: scripts/overnight_rr_benchmark.py gen_selection (tests/test_rr_budget_v1_generalization.py)
+stop_rule: >
+  Stop after the 39 runs and the summary whatever the outcome. No new hyperparameter grid, no beta/budget retuning, no 15x5
+  beyond these 13+2 entries, no opening the 41 report entries, without the owner's explicit approval. Never use seeds 101-105,
+  never create a final freeze in this pilot.
+
+locked_files:
+  src/rladpath/training/q_trainer_counted.py: 32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd
+  src/rladpath/training/q_trainer.py: f1df7f133e0653fdeeea79748faba025c429b350881992fad39b8f05a07cf1e9
+  src/rladpath/training/state_keys.py: dbfc3045ee187d6f1abd64b4398edb1af768e06432e39ebd6c7902f4db4f35c1
+  src/rladpath/env/reward_reference.py: 47a28f6570b19cccad205fee1f771ffa8c3fbbfa4af9f57e729ddaad66c00035
+  src/rladpath/env/reward_reference_exact.py: a0472dba6a5bcd31de4c1ed30b3a0dec0d0b7b87c43872608289299a4c9fb719
+  src/rladpath/env/reward_reference_fast_train.py: 62517aca82e416c120466058ce5091c52d107132a06312c0b758412783fbc1e1
+  src/rladpath/env/reward_reference_fast_eval.py: 14965b9a02d09155cfc194e818066b1d926e00ff89ffd3e924f81df82f3b9697
+  src/rladpath/env/legal_cache.py: 778af8c1a8464b4d3d2ee248080db6cda977413e604df3014c7ee3842326e9cc
+  src/rladpath/env/membership_index.py: 06c18e2aa18c989a1539b029d5ce2eb07c9dfb666793aad396de20cf614337e2
+  src/rladpath/experiment_v2/pilot_v22.py: 01f1fad80c3d0928b7667aeafd48a886ab83fc169e7709c9976faba4284ace8c
+  src/rladpath/experiment_v2/static_baselines.py: a8b9803fd89ad59af79f0ab218c838b0b5cd41745b22c8d8c1ba08f7f8b03452
+  scripts/overnight_rr_benchmark.py: e2b2a7914a0cecc2aa97f6bdb35385f743df47daa8e3e004a61b16c7242cfadd
+  scripts/r3_tuning.py: ef771b3b97a40129788807cc0410307a801fabe1c673ae995b9961a1c4bd0495
+  scripts/r3_build_graph.py: ff0c642abbee2de2a588ea3428c7863e94ace2c3c0ad6806eb71a585c43f5acc

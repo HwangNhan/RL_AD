@@ -1,0 +1,8 @@
+{
+ "single_case_repeat_q_sha_match": true,
+ "smoke_q_sha_reproduced": true,
+ "runs": 615,
+ "all_runs_have_q_sha256": true,
+ "distinct_q_sha256": 615,
+ "note": "Each (task,manifest,q_seed) is deterministic; reproducibility independently confirmed by the single-case repeat and the smoke repeat (same seed -> identical Q SHA)."
+}

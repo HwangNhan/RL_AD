@@ -1,0 +1,79 @@
+{
+  "command": [
+    "C:\\Users\\NguyenNhan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "C:\\Users\\NguyenNhan\\Desktop\\A1\\scripts\\r3_probes\\v4_pfpd_sensitivity.py",
+    "_job",
+    "narrow",
+    "task20_m20261106_q101"
+  ],
+  "elapsed_seconds": 12.079825599998003,
+  "ended_at_utc": "2026-11-08T09:19:47.045885+00:00",
+  "exit_code": 0,
+  "guard_action": null,
+  "last_heartbeat": {
+    "available_bytes": 11931643904,
+    "complete": true,
+    "elapsed_seconds": 10.20099109999137,
+    "job_pids": [
+      56328,
+      48932
+    ],
+    "peak_sum_bytes": 57929728,
+    "peak_tree_bytes": 57929728,
+    "phase": null,
+    "processes_gone": 0,
+    "processes_measured": 2,
+    "processes_unmeasured": 0,
+    "rss_sum_bytes": 57929728,
+    "spawned_pid": 56328,
+    "time": "2026-11-08T09:19:45.183003+00:00"
+  },
+  "leftover_stop": {
+    "exited_after_terminate": [],
+    "killed": [],
+    "requested": [],
+    "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+    "incomplete_samples": 0,
+    "samples": 45
+  },
+  "peak_rss_bytes": 57970688,
+  "phase_last": null,
+  "pid": 56328,
+  "process_created": 1794129574.967696,
+  "process_identity": {
+    "executing_pid_from_event": 56328,
+    "members_seen": [
+      {
+        "create_time": 1794129574.967696,
+        "name": "python.exe",
+        "pid": 56328,
+        "ppid": 25556
+      },
+      {
+        "create_time": 1794129574.9868977,
+        "name": "conhost.exe",
+        "pid": 48932,
+        "ppid": 56328
+      }
+    ],
+    "spawned_pid": 56328
+  },
+  "started_at_utc": "2026-11-08T09:19:34.966054+00:00",
+  "stderr": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_pfpd_sensitivity_v1\\attempts\\narrow_task20_m20261106_q101_1794129574962272700\\stderr.log",
+  "stdout": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_pfpd_sensitivity_v1\\attempts\\narrow_task20_m20261106_q101_1794129574962272700\\stdout.log",
+  "terminal_event": {
+    "code": 0,
+    "create_time": 1794129574.967696,
+    "event": "completed",
+    "pid": 56328,
+    "ppid": 25556,
+    "token": "12a8f0b856a933111c1a71168e3b03b3"
+  },
+  "terminal_event_rejected": null,
+  "termination_basis": "terminal_event+exit_code",
+  "termination_source": "completed",
+  "tree_stop": null
+}

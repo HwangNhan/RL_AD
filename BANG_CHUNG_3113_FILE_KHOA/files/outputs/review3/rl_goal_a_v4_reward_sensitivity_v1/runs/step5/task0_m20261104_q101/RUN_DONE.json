@@ -1,0 +1,28 @@
+{
+ "files": {
+  "job_receipt.json": "20bdc0344e5a2abe8e862d82f49fd4739d09c1064477eb9678996dc15a5023cd",
+  "result.json": "2c3df811a5cd13d646a84e29fb27e61e227adf41bd00eb3b764d22d0aa7f6aca",
+  "reward_summary.json": "ca258fccec634c75e533c61373eed1482f6789a3d38698416cc015dbbfe1c6d4"
+ },
+ "plan_sha256": "3ad62627fa5c6d4ce0a484dd2400069ea27339af6368fd5ea395973bb7feb4f9",
+ "regime": "step5",
+ "run_id": "task0_m20261104_q101",
+ "sources_sha256": {
+  "configs/grounded_v2_c5_freeze.yaml": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "scripts/r3_probes/v4_learning_repro.py": "94f4904393b4e00672854142f6a2a68a417151ef0929f51089425248930a7dcd",
+  "scripts/r3_probes/v4_reward_sensitivity.py": "1c71e841d2d1d3c8cd5d2dff1ce1af886326a64b1551cb3068a67653fce5b97f",
+  "src/rladpath/env/goal_a_v3/exact.py": "59966306d7d9792c7b6cdfe7ead40a85a1c7e098e71cf8dcd85065ea235d3d24",
+  "src/rladpath/env/goal_a_v3/model.py": "c6e6c66413880067eb21bb9273b28f7ccc1849fa2595097b790f09957668fba8",
+  "src/rladpath/env/goal_a_v3/training.py": "17aed9715c130fb6c2ee717a48996eb220b63230bb0db9f922f7fc66c12f378b",
+  "src/rladpath/env/goal_a_v4/analysis.py": "b5de2e7cf0ea78eb967dd85d142556189c3eacf9e6ba80489460cee77fd18ec9",
+  "src/rladpath/env/goal_a_v4/research_runner.py": "3157638a985f00f14a7cd82874d075afeb51e5928ee0eb416559c9b26521b43b",
+  "src/rladpath/env/grounded_exact_eval_v2.py": "f3cc032dfaabef27af10d6bb13d2052d41869173a971044af1d908b3afe777e3",
+  "src/rladpath/env/grounded_transition_v2.py": "fedc846807d5a7f3a359518637664a7e91e5c15750a56f14fb43fc4b09d3d59f",
+  "src/rladpath/env/reward_grounded_v2.py": "6482d030b9d023d0a5be4e126c799045e747c307c354e5ed674ee977cfe9491a",
+  "src/rladpath/runtime/event_wrapper.py": "f285c48c1489ee525107bcc6b3bb2453eaaa11dc743a9cac174db826b5b8b4c9",
+  "src/rladpath/runtime/process_tree.py": "a31b08a6ac5d50731b15b3073b2a80d26f21026e64ca7173fa3654b724a03419",
+  "src/rladpath/runtime/supervisor.py": "36b1194db1a503d5b3565a60434fcebf02840c361c945062068ad35599cc24cb",
+  "src/rladpath/training/grounded_telemetry_v2.py": "7be7649b076b855141e3c9318401712eeb5085a5f10142dbfb16967aa85f5f19",
+  "src/rladpath/training/q_trainer_counted.py": "32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd"
+ }
+}

@@ -1,0 +1,336 @@
+ M .vscode/settings.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/enable-20261023-195536/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/enable-20261023-195536/after.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/enable-20261023-195536/before.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/enable-20261023-195536/enable-events.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/rollback-20261023-200356/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/rollback-20261023-200356/after.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/rollback-20261023-200356/before.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/rollback-20261023-200356/rollback-events.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/tgs-events-20261023-200230/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/tgs-events-20261023-200230/all-4769.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/tgs-events-20261023-200230/matched-4769-1.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/tgs-events-20261023-200230/matched-4769-1.xml
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/tgs-events-20261023-200230/matched-4769.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/tgs-events-20261023-200230/security-4769-window.evtx
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/dc/kerberoast/tgs-events-20261023-200230/summary.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/endpoint/kerberos-tgs-20261023-195917/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/endpoint/kerberos-tgs-20261023-195917/endpoint-result.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/endpoint/kerberos-tgs-20261023-195917/endpoint-transcript.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/endpoint/kerberos-tgs-20261023-195917/klist-after.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/endpoint/kerberos-tgs-20261023-195917/klist-before.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/evidence/kerberoast/endpoint/kerberos-tgs-20261023-195917/klist-get.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/manifests/dataset-manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/manifests/source-inventory.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/manifests/dataset-manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/enable-acl/enable-acl-events.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/enable-acl/enable-acl-summary.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/enable-acl/managed-addmember-ace.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/enable-acl/target-dacl-before-addmember.sddl.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/after-remediation-20261023T122923458Z/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/after-remediation-20261023T122923458Z/Security-window.evtx
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/after-remediation-20261023T122923458Z/events-readable.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/after-remediation-20261023T122923458Z/events.jsonl
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/after-remediation-20261023T122923458Z/manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/after-remediation-20261023T122923458Z/target-events.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/before-remediation-20261023-192054/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/before-remediation-20261023-192054/Security-window.evtx
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/before-remediation-20261023-192054/events-readable.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/before-remediation-20261023-192054/manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/before-remediation-20261023-192054/target-events-20261023-192401275.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/scaffold/counts.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/scaffold/event-summary.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/scaffold/scaffold-events.clixml
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/events/scaffold/scaffold-events.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122510842Z/dacl-before.sddl
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122510842Z/operation.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122748613Z/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122748613Z/dacl-after.sddl
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122748613Z/dacl-before.sddl
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122748613Z/operation.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122748613Z/result.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122748613Z/rules-after.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/remediation/20261023T122748613Z/rules-before.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/scaffold/domain-dacl-before.sddl.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/scaffold/managed-replication-aces.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/scaffold/replication-members-before.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/scaffold/scaffold-summary.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/dc-evidence/scaffold/target-dacl-before.sddl.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/A3_CHOKEPOINT_20261023_01_acl_abuse_20261023183246_BloodHound.zip
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/MmJjOGY5NWEtNjlmMi00MDQ4LTgzYTctZjFiMTc2NWIyYmU1.bin
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/collector-console.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/collector-identity.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/collector-time-status.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/collector.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/collector.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/sharphound-version.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/sharphound-version.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/sharphound-version.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/acl_abuse/snapshot-manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/A3_CHOKEPOINT_20261023_01_baseline_20261023182446_BloodHound.zip
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/MmJjOGY5NWEtNjlmMi00MDQ4LTgzYTctZjFiMTc2NWIyYmU1.bin
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/collector-console.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/collector-identity.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/collector-time-status.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/collector.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/collector.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/sharphound-version.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/sharphound-version.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/sharphound-version.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/baseline/snapshot-manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/A3_CHOKEPOINT_20261023_01_restored_20261023194126_BloodHound.zip
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/MmJjOGY5NWEtNjlmMi00MDQ4LTgzYTctZjFiMTc2NWIyYmU1.bin
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/collector-console.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/collector-identity.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/collector-time-status.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/collector.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/collector.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/sharphound-version.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/sharphound-version.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/sharphound-version.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/acl/raw/sharphound/restored/snapshot-manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/A3_REAL_V2_KERBEROAST_20261023_01_baseline_20261023195329_BloodHound.zip
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/MmJjOGY5NWEtNjlmMi00MDQ4LTgzYTctZjFiMTc2NWIyYmU1.bin
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/collector-console.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/collector-identity.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/collector-time-status.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/collector.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/collector.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/sharphound-version.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/sharphound-version.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/sharphound-version.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/baseline/snapshot-manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/A3_REAL_V2_KERBEROAST_20261023_01_kerberoast_20261023195805_BloodHound.zip
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/MmJjOGY5NWEtNjlmMi00MDQ4LTgzYTctZjFiMTc2NWIyYmU1.bin
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/collector-console.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/collector-identity.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/collector-time-status.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/collector.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/collector.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/sharphound-version.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/sharphound-version.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/sharphound-version.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/kerberoast/snapshot-manifest.json
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/A3_REAL_V2_KERBEROAST_20261023_01_restored_20261023200512_BloodHound.zip
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/MmJjOGY5NWEtNjlmMi00MDQ4LTgzYTctZjFiMTc2NWIyYmU1.bin
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/SHA256.csv
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/collector-console.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/collector-identity.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/collector-time-status.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/collector.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/collector.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/sharphound-version.stderr.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/sharphound-version.stdout.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/sharphound-version.txt
+ D A3/A3_REAL_V2_COMPLETE_20261023/scenarios/kerberoast/snapshots/restored/snapshot-manifest.json
+ D CURRENT_STATE_HANDOFF.md
+ M README.md
+ D RESET_NOTE.md
+ D datasets/PROVENANCE.md
+ M datasets/README.md
+ D datasets/ad_r3.jsonl
+ D datasets/ad_r3_params.json
+ D datasets/scripts/make_hard_params.py
+ D datasets/scripts/measure_paths.py
+ M frontend/src/App.tsx
+ M frontend/src/components/grounded/GroundedResultView.tsx
+ M frontend/src/components/layout/Layout.tsx
+ M frontend/src/components/unified/UnifiedResultView.tsx
+ M frontend/src/index.css
+ M frontend/src/pages/GroundedAnalysisPage.tsx
+ M frontend/src/pages/RlFinalResultsPage.tsx
+ M frontend/src/services/grounded-v2.ts
+ M frontend/src/services/unified-analysis.ts
+ M frontend/src/state/DisplayModeProvider.tsx
+ M frontend/src/state/display-mode.ts
+ M frontend/src/test/auto-analysis-flow.test.tsx
+ M frontend/src/test/checkpoint-c-scope.test.tsx
+ M frontend/src/test/demo-mode.test.tsx
+ M frontend/src/test/evidence-page.test.tsx
+ M frontend/src/test/grounded-v2.test.tsx
+ M frontend/src/test/paper-evidence.test.tsx
+ M frontend/src/test/release-gate-ux.test.tsx
+ M frontend/src/test/review2-release.test.tsx
+ M frontend/src/test/review2-ux.test.tsx
+ M frontend/src/test/rl-development.test.tsx
+ M frontend/src/test/unified-analysis.test.tsx
+ M frontend/src/utils/analysis-report.ts
+ M requirements-dev.txt
+ M requirements.txt
+ M run_app.py
+ M scripts/run_grounded_release_tests.py
+ M src/rladpath/api/grounded_v2_api.py
+ M src/rladpath/api/service.py
+ M src/rladpath/experiment_v2/auto_analysis.py
+ M src/rladpath/experiment_v2/grounded_analysis_v1.py
+ M src/rladpath/experiment_v2/grounded_q_cache_v1.py
+ M src/rladpath/experiment_v2/unified_v22.py
+ M src/rladpath/graph/capability_graph.py
+ M src/rladpath/paths.py
+ M tests/conftest.py
+ M tests/test_auto_analysis_api.py
+ M tests/test_grounded_release_integrity.py
+ M tests/test_grounded_v2_integration.py
+ M tests/test_task_evidence_reuse.py
+ M tests/test_task_mode_workflow.py
+ M tests/test_v22_unified.py
+?? configs/datasets/
+?? datasets/ad_final_adsynth_v1.jsonl
+?? datasets/ad_final_adsynth_v1_manifest.json
+?? datasets/ad_final_adsynth_v1_params.json
+?? datasets/ad_final_adsynth_v1_provenance.md
+?? datasets/ad_final_adsynth_v2.jsonl
+?? datasets/ad_final_adsynth_v2_manifest.json
+?? datasets/ad_final_adsynth_v2_params.json
+?? datasets/ad_final_adsynth_v2_provenance.md
+?? docs/PROJECT_MAP.md
+?? docs/history/
+?? frontend/src/components/choke/
+?? frontend/src/components/grounded-v4/
+?? frontend/src/components/research-v4-sections.tsx
+?? frontend/src/components/training-evidence/
+?? frontend/src/pages/GroundedV4Page.tsx
+?? frontend/src/pages/PresentationV4Page.tsx
+?? frontend/src/pages/ResearchV4PendingPage.tsx
+?? frontend/src/pages/ResearchV4ResultsPage.tsx
+?? frontend/src/pages/RlTrainingEvidencePage.tsx
+?? frontend/src/services/choke-semantics.ts
+?? frontend/src/services/grounded-v4-demo.ts
+?? frontend/src/services/rl-final-completion.ts
+?? frontend/src/services/rl-final-v4.ts
+?? frontend/src/services/rl-training-evidence.ts
+?? frontend/src/test/choke-semantics.test.tsx
+?? frontend/src/test/fixtures/v4-final-results.json
+?? frontend/src/test/goal-a.test.tsx
+?? frontend/src/test/rl-training-evidence.test.tsx
+?? frontend/src/test/v4-demo-graph.test.tsx
+?? frontend/src/test/v4-final-results.test.tsx
+?? frontend/src/test/v4-grounded-upload.test.tsx
+?? frontend/src/test/v4-research-pending.test.tsx
+?? frontend/src/test/v4-ui-modes.test.tsx
+?? frontend/src/test/verdict-words.ts
+?? requirements-analysis.txt
+?? scripts/build_ad_final_adsynth_v1.py
+?? scripts/build_ad_final_adsynth_v2.py
+?? scripts/build_release_package.py
+?? scripts/build_training_dashboard_manifest.py
+?? scripts/package_rl_goal_a_v3.py
+?? scripts/proposal_alignment_report.py
+?? scripts/proposal_alignment_runner.py
+?? scripts/r3_probes/capstone_finalization_integrity.py
+?? scripts/r3_probes/cdp_dom.mjs
+?? scripts/r3_probes/choke_semantics_integrity.py
+?? scripts/r3_probes/choke_semantics_recheck_holdout.py
+?? scripts/r3_probes/choke_semantics_verify_runs.py
+?? scripts/r3_probes/goal_a_model_audit.py
+?? scripts/r3_probes/goal_a_path_sensitivity.py
+?? scripts/r3_probes/goal_a_v3_memory_diagnostic.py
+?? scripts/r3_probes/goal_a_v3_memory_golden.py
+?? scripts/r3_probes/goal_a_v3_memory_v2_integrity.py
+?? scripts/r3_probes/goal_a_v3_slice_integrity.py
+?? scripts/r3_probes/goal_a_v3_static_audit.py
+?? scripts/r3_probes/p3_reproduction_snapshot.py
+?? scripts/r3_probes/proposal_alignment_integrity.py
+?? scripts/r3_probes/proposal_deadline_watchdog.py
+?? scripts/r3_probes/proposal_goal_a_e2e.py
+?? scripts/r3_probes/proposal_goal_audit.py
+?? scripts/r3_probes/proposal_goal_fixtures.py
+?? scripts/r3_probes/rl_final_e2e.py
+?? scripts/r3_probes/rl_final_goal_audit.py
+?? scripts/r3_probes/rl_final_integrity.py
+?? scripts/r3_probes/rl_final_issue_matrix.py
+?? scripts/r3_probes/rl_final_narrow_probe.mjs
+?? scripts/r3_probes/rl_final_quarantine_test_cache.py
+?? scripts/r3_probes/rl_final_runner_app_diff.py
+?? scripts/r3_probes/rl_final_runner_status.py
+?? scripts/r3_probes/rl_final_ui_check.py
+?? scripts/r3_probes/rl_goal_a_model_integrity.py
+?? scripts/r3_probes/rl_goal_a_v3_integrity.py
+?? scripts/r3_probes/structure_integrity.py
+?? scripts/r3_probes/v4_aggregate.py
+?? scripts/r3_probes/v4_aggregate_correction_v1.py
+?? scripts/r3_probes/v4_browser_demo_uat.py
+?? scripts/r3_probes/v4_browser_uat.py
+?? scripts/r3_probes/v4_build_demo_fixture.py
+?? scripts/r3_probes/v4_dataset_mechanical_audit.py
+?? scripts/r3_probes/v4_full_runner.py
+?? scripts/r3_probes/v4_resource_probe.py
+?? scripts/r3_probes/v4_single_case.py
+?? scripts/r3_probes/v4_verify_task_plan.py
+?? scripts/r3_probes/workspace_cleanup_v1.py
+?? scripts/rl_final_completion_report.py
+?? scripts/rl_final_completion_runner.py
+?? scripts/rl_goal_a_v3_direct_worker.py
+?? scripts/rl_goal_a_v3_event_wrapper.py
+?? scripts/rl_goal_a_v3_freeze_runtime.py
+?? scripts/rl_goal_a_v3_lock.py
+?? scripts/rl_goal_a_v3_memory.py
+?? scripts/rl_goal_a_v3_report.py
+?? scripts/rl_goal_a_v3_runner.py
+?? scripts/rl_goal_a_v3_topology.py
+?? scripts/rl_goal_a_v3_worker.py
+?? scripts/run_rl_goal_a_v3_direct_diagnostic.py
+?? scripts/run_rl_goal_a_v3_pipeline_tests.py
+?? scripts/run_rl_goal_a_v3_release_tests.py
+?? scripts/run_rl_goal_a_v4_ops_release_tests.py
+?? scripts/run_rl_goal_a_v4_release_tests.py
+?? src/rladpath/api/goal_a_v4_integrity.py
+?? src/rladpath/api/grounded_v4_api.py
+?? src/rladpath/api/grounded_v4_intake.py
+?? src/rladpath/api/grounded_v4_jobs.py
+?? src/rladpath/api/grounded_v4_worker.py
+?? src/rladpath/api/rl_final_completion_api.py
+?? src/rladpath/api/rl_training_evidence_api.py
+?? src/rladpath/env/goal_a_v3/
+?? src/rladpath/env/goal_a_v4/
+?? src/rladpath/env/goal_domain_admin_v1.py
+?? src/rladpath/env/grounded_eval_contract_v1.py
+?? src/rladpath/experiment_v2/choke_semantics_v1.py
+?? src/rladpath/experiment_v2/goal_semantics_v1.py
+?? src/rladpath/runtime/
+?? tests/test_ad_final_adsynth_builder.py
+?? tests/test_choke_semantics_v1.py
+?? tests/test_goal_a_v3_integration.py
+?? tests/test_goal_a_v3_memory.py
+?? tests/test_goal_a_v3_predicate.py
+?? tests/test_goal_a_v3_reachability.py
+?? tests/test_goal_a_v3_semantics.py
+?? tests/test_goal_a_v3_stop_slicing.py
+?? tests/test_goal_a_v3_witness_replay.py
+?? tests/test_goal_a_v4_analysis.py
+?? tests/test_goal_a_v4_builder_v2.py
+?? tests/test_goal_a_v4_demo_api.py
+?? tests/test_goal_a_v4_gpo.py
+?? tests/test_goal_a_v4_integrity_paths.py
+?? tests/test_goal_a_v4_job_cache.py
+?? tests/test_goal_a_v4_kerberoast.py
+?? tests/test_goal_a_v4_mdp.py
+?? tests/test_goal_a_v4_monitor_failure.py
+?? tests/test_goal_a_v4_registered_tasks.py
+?? tests/test_goal_a_v4_research_runner.py
+?? tests/test_goal_a_v4_results_api.py
+?? tests/test_goal_a_v4_sharphound_parity.py
+?? tests/test_goal_a_v4_sharphound_topology.py
+?? tests/test_goal_a_v4_slice.py
+?? tests/test_goal_a_v4_spawn_failure.py
+?? tests/test_goal_a_v4_spn_facts.py
+?? tests/test_goal_a_v4_task_profiles.py
+?? tests/test_goal_a_v4_topology_ingest.py
+?? tests/test_goal_a_v4_upload_api.py
+?? tests/test_goal_a_v4_upload_intake.py
+?? tests/test_goal_a_v4_worker.py
+?? tests/test_goal_a_v4_worker_memory_tree.py
+?? tests/test_goal_domain_admin_v1.py
+?? tests/test_rl_final_contract.py
+?? tests/test_rl_goal_a_v3_runner.py
+?? tests/test_rl_goal_a_v3_worker_observability.py
+?? tests/test_rl_training_evidence_api.py
+?? tests/test_run_app_check.py
+?? tests/test_runtime_supervisor.py

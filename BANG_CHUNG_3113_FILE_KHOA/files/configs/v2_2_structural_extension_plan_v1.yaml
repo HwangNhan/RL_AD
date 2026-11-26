@@ -1,0 +1,149 @@
+plan_version: v2_2-structural-extension-plan-v1
+status: locked_before_generation
+purpose: Three structurally new templates (t4 three routes, t5 late branch, t6 nested
+  switch) on one new stock ADSynth vul_1k base graph. Gate without Q-learning, then
+  exactly one validation with the frozen Candidate C, then choke validation. Holdout
+  seeds stay unused.
+adsynth:
+  source_path: C:\Users\NguyenNhan\Downloads\ADSynth-main\ADSynth-main
+  source_fingerprint_sha256: fe55786e418d1eb011eaba502ed6117c19dc411a7458466f8279b00dcf36a603
+  preset: adsynth/experiment_params/vul_1k.json
+  preset_sha256: c1f1483841ce1356859f881f18122f98eb1cbca64fe1e06062b72b3405d50dbb
+  only_fields_changed:
+  - seed
+  - graph_name
+profile: vul_1k
+development_seeds:
+- 2026102701
+holdout_candidate_seeds:
+- 2026102611
+- 2026102612
+forbidden_seeds:
+- 2026102411
+- 2026102412
+- 2026102413
+- 2026102414
+- 2026102501
+- 2026102502
+- 2026102503
+- 2026102504
+- 2026102601
+- 2026102602
+- 2026102603
+- 2026102604
+rules:
+- generate only the development seeds in the listed order
+- holdout seeds are not generated in this phase
+- no seed is skipped, added or replaced after results are seen
+- no Q-learning, no risk-table change, no official run in this phase
+tracked_files:
+  generator_wrapper:
+    path: scripts/generate_adsynth_candidate.py
+    sha256: b73ea739b2e021f43f58969572b5f26112a13420344f88996b4889e844d592a1
+  generator_source_audit:
+    path: scripts/audit_adsynth_source.py
+    sha256: d5081eeebb5f21c4e39be3aac8eed636314d743ac457fa9266706c5d507381d5
+  converter:
+    path: scripts/convert_adsynth_to_sharphound.py
+    sha256: 2d7b0e909e0e3dc8d97ac00a93fa7bc6b433d3c18629a113defb6feeb2e21474
+  importer:
+    path: src/rladpath/data/snapshot_importer.py
+    sha256: 6b1acdf922dc4f7fee405527e18d0df03acd20177ac8e790d1557963f9182880
+  action_model:
+    path: src/rladpath/actions/action_model.py
+    sha256: 7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a
+  adaptive_gate:
+    path: src/rladpath/experiment_v2/adaptive_gate.py
+    sha256: b227c13d8a4b759b58bd98f2d22478da310c313fb7a82d8ed1926203ad80894c
+  environment_v22_and_audit:
+    path: src/rladpath/experiment_v2/v22.py
+    sha256: 9a65611af5b68550666e4924734634d1e8efbadb040fbc447e54210d436f3da1
+  overlay_base:
+    path: src/rladpath/experiment_v2/overlay_v22.py
+    sha256: 1fa8b81e2deeafac9c6aea6b5b7d26a1531ef0b492a2085583500fbbddd8038a
+  overlay_extension:
+    path: src/rladpath/experiment_v2/overlay_v22_ext.py
+    sha256: d23fb1047b756220113706f6f9b3aca121c38f8df84ee9428a85a24ef508c09e
+  structural_gate:
+    path: src/rladpath/experiment_v2/structural_v22.py
+    sha256: e774ff8a77a1e89c64f44513e251d6841519e96cf3d28ab1d283e35bf512926d
+  pilot_tools:
+    path: src/rladpath/experiment_v2/pilot_v22.py
+    sha256: 872379da18d827e760483dc3db89016633301333f728dc19116b590e13cc1f8a
+  tuning_tools:
+    path: src/rladpath/experiment_v2/tuning_v22.py
+    sha256: 37e7007043303466fff8853705c88be7defb42c5f7b9b46d8c0a74d9814a56b7
+  q_freeze_module:
+    path: src/rladpath/experiment_v2/qfreeze_v22.py
+    sha256: 669e22f25c23c41a30d6575ad052efc5192f90732a892fd0693b8fad85e23201
+  extension_runner:
+    path: scripts/run_v22_extension.py
+    sha256: a66fc77d1e50f0552ae01f8a6a444dcf3b90d7c9cc43e32f1b1571650b1cd685
+  risk_table:
+    path: configs/v2_2_action_risk.yaml
+    sha256: 3d285c5ceaa73caee7c01b58e9f00c19838ad6285f93d14995f852ada1c61b7c
+  risk_freeze:
+    path: configs/v2_2_risk_freeze.yaml
+    sha256: 126db783e242fd2badb1ef7fcc69b52f637d2089b94671e542125cbbd05c4135
+  q_config_frozen:
+    path: configs/v2_2_q_config_frozen_v1.yaml
+    sha256: bfb69c8ef63a641a00d41724c0c109c07e85ba9955fda4e8a9e3083180ff5f30
+  metric_amendment:
+    path: configs/v2_2_pilot_gate_amendment_v1.yaml
+    sha256: 8e167bce8dc225292e3e1aae49fba45ff2737254b7f59f2cdc74cd900767c7b9
+  v22_config:
+    path: configs/v2_2.yaml
+    sha256: 117d0f370f2b525ed5dda162d0ec5e51201db05e6266d4048f685c1c32c44e6b
+dataset_class:
+  dataset_class: adsynth_derived_controlled
+  synthetic: true
+  empirical: false
+  topology_overlay: true
+  purpose: adaptive_policy_benchmark
+templates:
+- t4_three_routes
+- t5_late_branch
+- t6_nested_switch
+template_definitions_sha256: 502ffc4ec9ba44a242dac1eb116d300464f9a75305ee57efb66e3b4e33fb43d7
+canonical_tasks_per_template: 1
+copies_are_not_independent_tasks: true
+gate:
+  min_witness: 6
+  min_gap: 1.0
+  min_alert_switch_occupancy: 0.05
+  min_hard_internal_choke: 1
+  min_negative_candidates: 2
+  min_routes:
+    t4_three_routes: 3
+    t6_nested_switch: 3
+  min_branch_depth:
+    t5_late_branch: 3
+  min_decision_states:
+    t6_nested_switch: 2
+  min_routes_with_optimal_mass:
+    t4_three_routes: 2
+    t6_nested_switch: 2
+known_clusters_t1_t3:
+- 05445c505e48
+- 8a3d1150facd
+- c0affcdcb780
+q_validation_training_seeds:
+- 31
+- 32
+- 33
+- 34
+- 35
+q_configuration: configs/v2_2_q_config_frozen_v1.yaml
+choke_rollout_episodes: 3000
+stop_rules:
+- 'gate failure: stop and report before any Q-learning'
+- 'Q failure: report, no retuning, no template change'
+- no holdout, no official run
+target_kinds:
+  t4: Tier-0 group
+  t5: high-value computer (new overlay object, highvalue=true)
+  t6: Tier-0 group (a second one)
+replication_target: 'not used: on the stock graph its dependency slice has ~21,000
+  actions and neither the exact enumeration (30 s) nor the exact DP (60 s) finishes;
+  recorded as a finding, not worked around.'
+plan_sha256: 53b0f803d2a7c8a6d9d09f3edf4884313495057db4f890b0829c582d88c25504

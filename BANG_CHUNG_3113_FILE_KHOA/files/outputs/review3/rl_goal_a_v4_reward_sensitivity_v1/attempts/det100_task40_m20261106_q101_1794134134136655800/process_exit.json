@@ -1,0 +1,79 @@
+{
+  "command": [
+    "C:\\Users\\NguyenNhan\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "C:\\Users\\NguyenNhan\\Desktop\\A1\\scripts\\r3_probes\\v4_reward_sensitivity.py",
+    "_job",
+    "det100",
+    "task40_m20261106_q101"
+  ],
+  "elapsed_seconds": 22.19049060001271,
+  "ended_at_utc": "2026-11-08T10:35:56.334285+00:00",
+  "exit_code": 0,
+  "guard_action": null,
+  "last_heartbeat": {
+    "available_bytes": 12810469376,
+    "complete": true,
+    "elapsed_seconds": 20.28472250001505,
+    "job_pids": [
+      28044,
+      56416
+    ],
+    "peak_sum_bytes": 58122240,
+    "peak_tree_bytes": 58122240,
+    "phase": null,
+    "processes_gone": 0,
+    "processes_measured": 2,
+    "processes_unmeasured": 0,
+    "rss_sum_bytes": 58118144,
+    "spawned_pid": 28044,
+    "time": "2026-11-08T10:35:54.444367+00:00"
+  },
+  "leftover_stop": {
+    "exited_after_terminate": [],
+    "killed": [],
+    "requested": [],
+    "survivors": []
+  },
+  "memory_measure": "sampled sum over live job processes of max(RSS, peak working set) per process; may double-count shared pages; not the unique physical RAM of the job",
+  "monitoring": {
+    "incomplete_samples": 0,
+    "samples": 83
+  },
+  "peak_rss_bytes": 59990016,
+  "phase_last": null,
+  "pid": 28044,
+  "process_created": 1794134134.1466906,
+  "process_identity": {
+    "executing_pid_from_event": 28044,
+    "members_seen": [
+      {
+        "create_time": 1794134134.1466906,
+        "name": "python.exe",
+        "pid": 28044,
+        "ppid": 36032
+      },
+      {
+        "create_time": 1794134134.1681538,
+        "name": "conhost.exe",
+        "pid": 56416,
+        "ppid": 28044
+      }
+    ],
+    "spawned_pid": 28044
+  },
+  "started_at_utc": "2026-11-08T10:35:34.143831+00:00",
+  "stderr": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_reward_sensitivity_v1\\attempts\\det100_task40_m20261106_q101_1794134134136655800\\stderr.log",
+  "stdout": "C:\\Users\\NguyenNhan\\Desktop\\A1\\outputs\\review3\\rl_goal_a_v4_reward_sensitivity_v1\\attempts\\det100_task40_m20261106_q101_1794134134136655800\\stdout.log",
+  "terminal_event": {
+    "code": 0,
+    "create_time": 1794134134.1466906,
+    "event": "completed",
+    "pid": 28044,
+    "ppid": 36032,
+    "token": "e51daa673af6292d06682d9f4a86ae4d"
+  },
+  "terminal_event_rejected": null,
+  "termination_basis": "terminal_event+exit_code",
+  "termination_source": "completed",
+  "tree_stop": null
+}

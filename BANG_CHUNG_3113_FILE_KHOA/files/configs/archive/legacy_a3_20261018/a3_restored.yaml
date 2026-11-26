@@ -1,0 +1,15 @@
+dataset_id: A3_RESTORED_ebdc3f8dd6a958f3
+stage: A3
+snapshot_role: restored
+dataset_dir: A3/normalized/restored/json
+manifest: A3/normalized/restored/manifest.yaml
+output_dir: outputs/A3_current/20261018T160413Z/restored
+baseline_dir: A3/normalized/baseline/json
+visibility: private
+role: restored
+collection_status: lab_restored
+ui_export: true
+ui_label: A3 – Restored
+ui_role: restored
+ui_graph_only: true
+ui_run_id: 20261018T160905164503Z_ec424654

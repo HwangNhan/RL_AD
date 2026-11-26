@@ -1,0 +1,58 @@
+{
+ "distinct_q_sha256": 615,
+ "repeat_checks": [
+  {
+   "first": "claude_smoke_v4/task_0_20261104.json",
+   "identity": [
+    0,
+    20261104,
+    1,
+    50000
+   ],
+   "identity_in_615_grid": false,
+   "metrics_match": true,
+   "q_sha256_first": "046ebf66c006de2298957fd7a309daad936a7fa8f708a9b64a5c0f1a14e75b63",
+   "q_sha256_match": true,
+   "q_sha256_second": "046ebf66c006de2298957fd7a309daad936a7fa8f708a9b64a5c0f1a14e75b63",
+   "same_identity": true,
+   "second": "claude_smoke_v4/repeat_0_20261104.json"
+  },
+  {
+   "first": "single_case_results/single_case_0_20261104.json",
+   "identity": [
+    0,
+    20261104,
+    1,
+    50000
+   ],
+   "identity_in_615_grid": false,
+   "metrics_match": true,
+   "q_sha256_first": "046ebf66c006de2298957fd7a309daad936a7fa8f708a9b64a5c0f1a14e75b63",
+   "q_sha256_match": true,
+   "q_sha256_second": "046ebf66c006de2298957fd7a309daad936a7fa8f708a9b64a5c0f1a14e75b63",
+   "same_identity": true,
+   "second": "single_case_results/single_repeat_0_20261104.json"
+  },
+  {
+   "first": "claude_smoke_v4/task_0_20261104.json",
+   "identity": [
+    0,
+    20261104,
+    1,
+    50000
+   ],
+   "identity_in_615_grid": false,
+   "metrics_match": true,
+   "q_sha256_first": "046ebf66c006de2298957fd7a309daad936a7fa8f708a9b64a5c0f1a14e75b63",
+   "q_sha256_match": true,
+   "q_sha256_second": "046ebf66c006de2298957fd7a309daad936a7fa8f708a9b64a5c0f1a14e75b63",
+   "same_identity": true,
+   "second": "single_case_results/single_case_0_20261104.json"
+  }
+ ],
+ "repeat_identities_matched": 1,
+ "runs": 615,
+ "runs_of_615_independently_repeated": 0,
+ "runs_with_q_sha256": 615,
+ "statement": "Q SHA-256 present for every run is NOT a reproducibility check. The only executed repeats are for identity (task 0, manifest 20261104, q_seed 1, 50000 episodes), which is outside the 615-run grid (q_seeds 101-105); it matched. None of the 615 registered runs has been re-executed."
+}

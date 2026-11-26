@@ -1,0 +1,5 @@
+........................................................................ [ 53%]
+...............................................................          [100%]
+Workspace profile: 16 historical-data/config modules + 1 cases delegated to external archive regression; not counted as passed.
+Run: python scripts/run_legacy_regression.py --output-dir PATH_OUTSIDE_REPOSITORY
+135 passed in 5.29s

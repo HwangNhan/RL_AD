@@ -1,0 +1,33 @@
+BẰNG CHỨNG 3,113 FILE ĐÃ KHÓA (báo cáo r12, Bảng 42, dòng "Integrity: 3,113 locked files unchanged")
+
+Thư mục này là BẢN SAO, gom lại một chỗ để mở cho dễ. File gốc vẫn nằm nguyên ở chỗ cũ, không bị di chuyển hay sửa.
+
+Nội dung:
+  INTEGRITY_AFTER.json       Danh sách gốc: đường dẫn + mã SHA-256 của từng file lúc khóa (file_count = 3113, git commit 941c611).
+                             Bản gốc: Desktop\A1_historical_evidence\cleanup_2026-11-14\outputs\review3\rl_goal_a_v4_task_graph_v1\INTEGRITY_AFTER.json
+  files\                     3,113 file, giữ nguyên đường dẫn tương đối như trong A1.
+  NGUON_GOC_TUNG_FILE.csv    Mỗi file hiện nằm ở đâu (A1 hay thư mục lưu trữ) và bản sao có khớp mã băm không.
+  kiem_tra.py                Script kiểm tra: tính lại SHA-256 từng file và so với danh sách gốc.
+
+Các nhóm file chính:
+  outputs\review3\rl_goal_a_v4_completion_v1          1,242  kết quả 615 lượt C5, kế hoạch, khóa nguồn, thống kê
+  outputs\review3\rl_goal_a_v4_learning_repro_v1        962  tái lập quá trình học (15 lượt x 51 checkpoint)
+  outputs\review3\rl_goal_a_v4_reward_sensitivity_v1    421  độ nhạy phần thưởng
+  outputs\review3\rl_goal_a_v4_pfpd_sensitivity_v1      283  độ nhạy xác suất pf/pd
+  outputs\review3\rl_goal_a_v4_verified_choke_v1         82  kiểm chứng nút thắt
+  src\, configs\, ...                                       mã nguồn môi trường, cấu hình, dataset
+
+Vị trí file gốc hiện tại (kiểm tra 25/11/2026):
+  1,110 file còn trong Desktop\A1
+  2,001 file đã chuyển sang Desktop\A1_historical_evidence\cleanup_2026-11-14 (đợt dọn dự án 14/11)
+      2 file chuyển sang Desktop\A1_historical_evidence\removed_dataset_registry_2026-11-16 (16/11)
+  Tổng 3,113 / 3,113 khớp mã băm, 0 file bị xóa hoặc bị sửa.
+
+Cách kiểm tra trước hội đồng:
+  1) Chạy:  python kiem_tra.py
+     Kết quả mong đợi: "Khớp mã băm : 3113 ... KẾT LUẬN: TẤT CẢ KHỚP"
+  2) Hoặc kiểm một file bất kỳ bằng PowerShell:
+       Get-FileHash ".\files\<đường dẫn>" -Algorithm SHA256
+     rồi so với mã ghi trong INTEGRITY_AFTER.json.
+
+Nguồn trong báo cáo: r12 §4.12.5, Bảng 42 (EN tr. 79); cơ chế khóa/băm: §3.12 (EN tr. 48, VI tr. 51).

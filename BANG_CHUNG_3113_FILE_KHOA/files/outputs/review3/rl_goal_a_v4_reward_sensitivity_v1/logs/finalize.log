@@ -1,0 +1,47 @@
+[
+ {
+  "profile": "ACL_PROFILE",
+  "q_minus_best_signs": "+/+/+/+",
+  "q_minus_best_stable": true,
+  "q_minus_dijkstra_signs": "+/+/+/+",
+  "q_minus_dijkstra_stable": true,
+  "q_minus_greedy_signs": "+/+/+/+",
+  "q_minus_greedy_stable": true
+ },
+ {
+  "profile": "KERBEROS_PROFILE",
+  "q_minus_best_signs": "0/0/0/0",
+  "q_minus_best_stable": true,
+  "q_minus_dijkstra_signs": "0/0/0/0",
+  "q_minus_dijkstra_stable": true,
+  "q_minus_greedy_signs": "0/0/0/0",
+  "q_minus_greedy_stable": true
+ },
+ {
+  "profile": "GPO_PROFILE",
+  "q_minus_best_signs": "-/-/+/+",
+  "q_minus_best_stable": false,
+  "q_minus_dijkstra_signs": "-/-/+/+",
+  "q_minus_dijkstra_stable": false,
+  "q_minus_greedy_signs": "-/-/+/+",
+  "q_minus_greedy_stable": false
+ },
+ {
+  "profile": "MIXED_PROFILE",
+  "q_minus_best_signs": "-/-/-/-",
+  "q_minus_best_stable": true,
+  "q_minus_dijkstra_signs": "+/+/+/+",
+  "q_minus_dijkstra_stable": true,
+  "q_minus_greedy_signs": "-/-/-/-",
+  "q_minus_greedy_stable": true
+ },
+ {
+  "profile": "FULL_PROFILE",
+  "q_minus_best_signs": "+/+/+/+",
+  "q_minus_best_stable": true,
+  "q_minus_dijkstra_signs": "+/+/+/+",
+  "q_minus_dijkstra_stable": true,
+  "q_minus_greedy_signs": "+/+/+/+",
+  "q_minus_greedy_stable": true
+ }
+] bcf785da4c79d8b4f3bb8aa4253922eb4ae237dde3fde3af3e4b6271b0259fe9

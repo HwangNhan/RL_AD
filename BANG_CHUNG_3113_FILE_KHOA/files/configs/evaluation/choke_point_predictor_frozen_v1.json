@@ -1,0 +1,108 @@
+{
+  "top_k": 3,
+  "weights": {
+    "coverage": 0.6,
+    "visit_frequency": 0.25,
+    "path_centrality": 0.15
+  },
+  "q_learning": {
+    "episodes": 300,
+    "alpha": 0.2,
+    "gamma": 0.9,
+    "epsilon_start": 1.0,
+    "epsilon_min": 0.05,
+    "epsilon_decay": 0.985,
+    "exploration_strategy": "type_balanced",
+    "reverse_episode_replay": true,
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "evaluation_epsilon": 0.0,
+    "evaluation_seeds": [
+      101,
+      102,
+      103
+    ],
+    "rollouts_per_evaluation_seed": 20,
+    "diagnostic_exploratory_epsilon": 0.1
+  },
+  "planners": {
+    "k_paths": 3,
+    "max_states": 5000,
+    "max_seconds": 30,
+    "dijkstra_costs": {
+      "version": "type-weighted-v1",
+      "units": "modeled action cost",
+      "by_type": {
+        "CONTROL_OBJECT": 1,
+        "ADMIN_ACCESS": 1,
+        "DIRECTORY_REPLICATION_ACCESS": 1,
+        "SESSION_CREDENTIAL_ACCESS": 2,
+        "ASREP_ROAST": 2,
+        "KERBEROAST": 2
+      }
+    },
+    "dijkstra_rationale": "type-weighted-v1 is a modeled static cost, not a measurement: session-credential and roasting actions are weighted above direct control and access actions because they need an existing session or a cracking step. The project has no measured risk (unit-action-v1 is its only canonical cost, and it makes hop count and cost coincide). Sensitivity is run on train/development only.",
+    "dijkstra_cost_is_modeled_assumption": true
+  },
+  "action_context": "dependency_slice (target-derived, label-free), shared by all methods",
+  "dependency_slice_sha256": "cd92f0d90dd790c61ea80464271e7f5ea450c1c9c0d0fb83373e4c72178dd83c",
+  "no_evidence_padding": true,
+  "status": "frozen_before_test",
+  "created_at": "2026-10-24T02:07:49.917380+00:00",
+  "freeze_reason": "Five development-only weight configurations produced identical metrics; the predeclared default weights were retained.",
+  "derived_from_draft": "outputs/choke_point_predictor/20261024T015111Z/frozen_config.json",
+  "draft_run_manifest_sha256": "0de4a7ce7c247271ac13f875705aa30c8b8807a3bd2f15506757250e4b896370",
+  "horizon": [
+    4
+  ],
+  "candidate_schema_version": "choke-point-prediction-v2",
+  "candidate_normalizer": "rladpath.evaluation.choke_point_ground_truth._step_dependencies / canonical identity",
+  "primary_methods": [
+    "q_learning",
+    "dijkstra"
+  ],
+  "diagnostic_only": [
+    "q_learning_exploratory",
+    "dijkstra_k3"
+  ],
+  "dijkstra_cost_status": "modeled_assumption",
+  "dijkstra_sensitivity": "four cost profiles on train/development gave identical development metrics",
+  "comparison": {
+    "metric": "precision_at_1",
+    "tie_tolerance": 0.1,
+    "level": "per_task",
+    "note": "Q-learning is averaged over training seeds inside each task first; tolerance locked before the run."
+  },
+  "locked_test_task_ids": [
+    "cpv2_d57b700d83358c9a",
+    "cpv2_03030126927cfc66",
+    "cpv2_911aae29198ae14e",
+    "cpv2_62d66135c4dce60f"
+  ],
+  "hashes": {
+    "outputs/choke_point_protocol_v2/20261023T181102Z/protocol.json": "c538e5ac0025d1f7e87b874a7eb6e2e3cc37f1c4fd5df60be58f45dd6a4702c7",
+    "outputs/choke_point_protocol_v2_requalification/20261024T011554Z/summary.json": "70d3759de4cefec2a01f52553f33eeacbfaf106608fd9fb0bbdffbd184c7e6f0",
+    "configs/evaluation/choke_point_metric_amendment_v1_1.yaml": "594c6eea9ee880692702f5b7dd102352127b25d13473d34bcb5bfa540bfc8c17",
+    "configs/evaluation/choke_point_ground_truth_contract.yaml": "13a4d6aaff8319cb94361fbbd2558e01282ff819950d08cfc65d75c5399da50e"
+  },
+  "source_fingerprints": {
+    "src/rladpath/evaluation/choke_point_predictor.py": "8b559c61f46ef1be3c6a3452da4e16f1fea9aff466362ba6d8418066df58ba25",
+    "src/rladpath/evaluation/choke_point_evaluator.py": "b0a2f3fa0d5ceb3b87877f9ee97bfc521c9e8f447cf906a845fb2b1893cd8557",
+    "src/rladpath/evaluation/choke_point_ground_truth.py": "4d87e8f5f1ee02a940d0bff74c54e5e686c96a05c5033271147a69e9a6b3a3d6",
+    "src/rladpath/agents/qlearning.py": "658f7b865f1ee125834e7fdeb17544fbd451e04159deb041f3f08e44e7ebc6be",
+    "src/rladpath/rewards.py": "9535782ff4c87346ad8aee27b97993e78710532a1efd1756b3d52f14af87ec79",
+    "src/rladpath/actions/action_model.py": "7f77376cfa90386947497b001faab351e8f87905311c25763d6db88dbb0cff4a",
+    "src/rladpath/env/attack_path_env.py": "8d046256a7e01b34dfee3c53e5ec8ccb8a022e5a266f6338a069587281cddf7a",
+    "src/rladpath/planning.py": "bd6dbf0c438b9ad73bae9c6a8af786355e7bbe000cbcbb83a50b03e733ddf693",
+    "scripts/run_choke_point_predictor.py": "f70927220ee155257efea72ee04c0b4c5850d4f8487baaa6507e44c82eacbc75",
+    "src/rladpath/evaluation/choke_point_sealed.py": "83049e0140b4efb75623aa715b9a3b70351da2a04d2a9126bb272323a1f13ae7",
+    "scripts/run_sealed_choke_test.py": "567025c403fac61e2d01e8695fcddf30cf6c39585b071d3b40be811293ec3b6a",
+    "scripts/freeze_choke_point_predictor_config.py": "d1a68154cecdeb9a614aa12438594fbbf8cd9a03d0019069ff61fab7a3ba37f6"
+  },
+  "config_sha256": "cf394686bd3672c60e92b4174971606eeeaf99f021b5c167dfd146a0d8ee50ac"
+}

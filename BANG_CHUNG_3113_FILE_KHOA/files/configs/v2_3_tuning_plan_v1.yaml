@@ -1,0 +1,158 @@
+plan: v2_3_tuning_plan_v1
+status: locked_before_training
+scope: offline algorithm study on synthetic ADSynth-derived graphs t1-t6 in the local
+  workspace; no real directory, no network, no credential handling
+unchanged:
+- graph
+- risk
+- reward
+- transition
+- ground truth
+- static Dijkstra
+- replanning Dijkstra
+- exact DP
+- choke-point evaluator
+risk_freeze_sha256: 2b274b392081a6a220ddc60cee7d77c299cdbcc9d85f720fa3a88714b087afc5
+v2_2_q_freeze_sha256: 56b4205cc52fbea7e610218d769c38ea8a3c55a3ab4fb9334e13e039c2a8358f
+development_clusters:
+- t1_admin_vs_acl
+- t2_two_step_prefix
+- t3_admin_vs_acl_variant
+- t4_three_routes
+- t5_late_branch
+- t6_nested_switch
+exact_reachable_states:
+  t1_admin_vs_acl: 263
+  t2_two_step_prefix: 227
+  t3_admin_vs_acl_variant: 263
+  t4_three_routes: 692
+  t5_late_branch: 254
+  t6_nested_switch: 1097
+shared_hyperparameters:
+  alpha: 0.5
+  alpha_schedule: visit
+  gamma: 1.0
+  epsilon_start: 1.0
+  epsilon_min: 0.05
+  epsilon_decay: 0.999
+  reverse_episode_replay: true
+  reverse_replay_passes: 1
+candidates:
+  A:
+    role: v2_2_control
+    exploration: epsilon_greedy
+    budget:
+      episodes: 10000
+  B:
+    role: state_scaled
+    exploration: epsilon_greedy
+    budget:
+      per_state: 50
+      minimum: 10000
+      maximum: 100000
+  C:
+    role: state_scaled_count_based
+    exploration: count_based
+    budget:
+      per_state: 50
+      minimum: 10000
+      maximum: 100000
+  D:
+    role: state_scaled_x1.5_count_based
+    exploration: count_based
+    budget:
+      per_state: 75
+      minimum: 15000
+      maximum: 120000
+episodes_per_cluster:
+  A:
+    t1_admin_vs_acl: 10000
+    t2_two_step_prefix: 10000
+    t3_admin_vs_acl_variant: 10000
+    t4_three_routes: 10000
+    t5_late_branch: 10000
+    t6_nested_switch: 10000
+  B:
+    t1_admin_vs_acl: 13150
+    t2_two_step_prefix: 11350
+    t3_admin_vs_acl_variant: 13150
+    t4_three_routes: 34600
+    t5_late_branch: 12700
+    t6_nested_switch: 54850
+  C:
+    t1_admin_vs_acl: 13150
+    t2_two_step_prefix: 11350
+    t3_admin_vs_acl_variant: 13150
+    t4_three_routes: 34600
+    t5_late_branch: 12700
+    t6_nested_switch: 54850
+  D:
+    t1_admin_vs_acl: 19725
+    t2_two_step_prefix: 17025
+    t3_admin_vs_acl_variant: 19725
+    t4_three_routes: 51900
+    t5_late_branch: 19050
+    t6_nested_switch: 82275
+tuning_training_seeds:
+- 41
+- 42
+- 43
+- 44
+- 45
+q_table_initialisation: empty
+training_inputs_forbidden:
+- DP actions
+- ground-truth labels
+selection_order:
+- maximum of the minimum cluster mean Q/DP
+- maximum number of clusters with >= 4/5 seeds at Q/DP >= 0.95
+- maximum mean occupancy-weighted switch accuracy
+- minimum mean fallback occupancy
+- minimum total training episodes
+selection_forbidden_inputs:
+- win counts against static or replanning Dijkstra
+selection_tolerance: none
+all_candidates_reported: true
+no_candidate_added_after_results: true
+after_tuning: 'stop: no confirmation, no t7-t9, no holdout, no official run'
+locked_files:
+  v23_module:
+    path: src/rladpath/experiment_v2/v23.py
+    sha256: f4738b962ccdba55101b446c84f9f09bd38425b5786f8022f4aef9a5bf95c5c6
+  tuning_runner:
+    path: scripts/run_v23_tuning.py
+    sha256: 6af9e10d672ff666c16fe72b3a27d176c6e471436d66baf0edfbbfef69f38406
+  tuning_tools:
+    path: src/rladpath/experiment_v2/tuning_v22.py
+    sha256: 37e7007043303466fff8853705c88be7defb42c5f7b9b46d8c0a74d9814a56b7
+  pilot_tools:
+    path: src/rladpath/experiment_v2/pilot_v22.py
+    sha256: 872379da18d827e760483dc3db89016633301333f728dc19116b590e13cc1f8a
+  environment_v22:
+    path: src/rladpath/experiment_v2/v22.py
+    sha256: 9a65611af5b68550666e4924734634d1e8efbadb040fbc447e54210d436f3da1
+  q_trainer:
+    path: src/rladpath/training/q_trainer.py
+    sha256: f1df7f133e0653fdeeea79748faba025c429b350881992fad39b8f05a07cf1e9
+  adaptive_gate:
+    path: src/rladpath/experiment_v2/adaptive_gate.py
+    sha256: b227c13d8a4b759b58bd98f2d22478da310c313fb7a82d8ed1926203ad80894c
+  metric_amendment:
+    path: configs/v2_2_pilot_gate_amendment_v1.yaml
+    sha256: 8e167bce8dc225292e3e1aae49fba45ff2737254b7f59f2cdc74cd900767c7b9
+  risk_freeze:
+    path: configs/v2_2_risk_freeze.yaml
+    sha256: 126db783e242fd2badb1ef7fcc69b52f637d2089b94671e542125cbbd05c4135
+  q_config_frozen_v2_2:
+    path: configs/v2_2_q_config_frozen_v1.yaml
+    sha256: bfb69c8ef63a641a00d41724c0c109c07e85ba9955fda4e8a9e3083180ff5f30
+  v2_2_generation_plan:
+    path: configs/v2_2_generation_plan.yaml
+    sha256: ddf6e34a04a04637f6121c52fc47c060b90a467ce968e80202135b9d55700cc5
+  structural_extension_plan:
+    path: configs/v2_2_structural_extension_plan_v1.yaml
+    sha256: 5e6c07aaddbc155e8222d672167b053a375233870133a85633bf834971e6d86c
+  capacity_summary:
+    path: outputs/v2_3/capacity_audit/20261024T101828Z/capacity_audit_summary.json
+    sha256: b696f1c747a9d2c3d744ccc3d59fc08ffc4056b88cc90aa5f55dd2df2106bf47
+sha256: e65e72b7db3ab02fe99a454d10fd4869ba281677f11b9271f020b082ecc10c91

@@ -1,0 +1,24 @@
+# Documentation-backed schema template; NEVER used to fill missing probabilities.
+schema_version: 1
+profile_id: lab-risk-pending-v1
+status: placeholder_unreviewed
+allowed_dataset_ids: [] # Fill the final reviewed dataset ID, not a temporary lab extract.
+parameter_source: pending_lab_evidence_or_reviewed_assumptions
+assumption: independent_stationary_actions
+review:
+  reviewer: null
+  reviewed_at: null
+  evidence: null
+weights:
+  effort: null
+  detection: null
+  goal_value: null
+  failure_penalty: null
+by_type:
+  ASREP_ROAST: {success_probability: null, detection_probability: null, effort: null}
+  KERBEROAST: {success_probability: null, detection_probability: null, effort: null}
+  ADMIN_ACCESS: {success_probability: null, detection_probability: null, effort: null}
+  CONTROL_OBJECT: {success_probability: null, detection_probability: null, effort: null}
+  KEY_CREDENTIAL_ACCESS: {success_probability: null, detection_probability: null, effort: null}
+  DIRECTORY_REPLICATION_ACCESS: {success_probability: null, detection_probability: null, effort: null}
+by_action: {}

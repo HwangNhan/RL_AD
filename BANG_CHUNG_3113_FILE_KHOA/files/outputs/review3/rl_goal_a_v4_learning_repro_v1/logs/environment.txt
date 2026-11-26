@@ -1,0 +1,16 @@
+Python 3.14.8
+fastapi 0.128.8
+uvicorn 0.30.6
+networkx 3.7
+PyYAML 6.0.3
+psutil 7.2.2
+pytest 9.1.1
+jsonschema 4.26.0
+v24.21.0
+npm 11.19.0
+model_source_digest 158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719
+32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd *src/rladpath/training/q_trainer_counted.py
+17aed9715c130fb6c2ee717a48996eb220b63230bb0db9f922f7fc66c12f378b *src/rladpath/env/goal_a_v3/training.py
+b5de2e7cf0ea78eb967dd85d142556189c3eacf9e6ba80489460cee77fd18ec9 *src/rladpath/env/goal_a_v4/analysis.py
+3157638a985f00f14a7cd82874d075afeb51e5928ee0eb416559c9b26521b43b *src/rladpath/env/goal_a_v4/research_runner.py
+e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af *configs/grounded_v2_c5_freeze.yaml

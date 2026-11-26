@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "C:\Users\NguyenNhan\Desktop\A1\scripts\r3_probes\v4_learning_repro.py", line 562, in <module>
+    {'plan': cmd_plan, 'gate': cmd_gate, 'finalize': cmd_finalize}.get(a.command, lambda: None)()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\NguyenNhan\Desktop\A1\scripts\r3_probes\v4_learning_repro.py", line 524, in cmd_gate
+    hooked = research_result(facts, task, hp, run, episodes, plan)
+  File "C:\Users\NguyenNhan\Desktop\A1\scripts\r3_probes\v4_learning_repro.py", line 264, in research_result
+    result = analyze_research(facts, task['entry'], task['target'], dataset_sha256=task['dataset_sha256'], profile=task['profile'],
+                              manifest_seed=run['manifest_seed'], q_seed=run['q_seed'], hp=hp, episodes=episodes)
+  File "C:\Users\NguyenNhan\Desktop\A1\src\rladpath\env\goal_a_v4\analysis.py", line 31, in analyze_research
+    result=_analyze_task(facts,entry,target,task,manifest_seed,q_seed,hp,episodes,choke_budget,progress)
+  File "C:\Users\NguyenNhan\Desktop\A1\src\rladpath\env\goal_a_v4\analysis.py", line 51, in _analyze_task
+    table,telemetry=training.train(env,q_seed,hp,episodes)
+                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NguyenNhan\Desktop\A1\scripts\r3_probes\v4_learning_repro.py", line 232, in train
+    table, telemetry = original_train(env, seed, hp, episodes, filtered)
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NguyenNhan\Desktop\A1\src\rladpath\env\goal_a_v3\training.py", line 43, in train
+    table, telemetry = q_trainer_counted.train(view, seed, hp, episodes, counter_mode='c5_shared')
+                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NguyenNhan\Desktop\A1\src\rladpath\training\q_trainer_counted.py", line 184, in train
+    return train_counted(env, seed, episodes=episodes, alpha=hp['alpha'], gamma=hp['gamma'], epsilon_start=hp['epsilon_start'],
+                         epsilon_min=hp['epsilon_min'], epsilon_decay=hp['epsilon_decay'], alpha_schedule=hp['alpha_schedule'],
+                         exploration=hp['exploration'], reverse_episode_replay=hp['reverse_episode_replay'],
+                         reverse_replay_passes=hp['reverse_replay_passes'], counter_mode=counter_mode)
+  File "C:\Users\NguyenNhan\Desktop\A1\src\rladpath\training\q_trainer_counted.py", line 83, in train_counted
+    state = env.initial_state()
+  File "C:\Users\NguyenNhan\Desktop\A1\scripts\r3_probes\v4_learning_repro.py", line 226, in initial_state
+    observer.capture(caller.f_locals)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\NguyenNhan\Desktop\A1\scripts\r3_probes\v4_learning_repro.py", line 184, in capture
+    name, digest, size = self._snapshot(done, frame_locals['q_table'])
+                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\NguyenNhan\Desktop\A1\scripts\r3_probes\v4_learning_repro.py", line 174, in _snapshot
+    with gzip.open(self.folder / name, 'wb', compresslevel=6, mtime=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: open() got an unexpected keyword argument 'mtime'
+
+real	0m1.244s
+user	0m0.000s
+sys	0m0.000s

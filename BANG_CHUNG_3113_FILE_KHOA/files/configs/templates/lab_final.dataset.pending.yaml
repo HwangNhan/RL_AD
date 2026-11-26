@@ -1,0 +1,13 @@
+# Template only; outside configs/datasets so neither API nor export registers it.
+dataset_id: null # Assign a new immutable snapshot identity.
+stage: A3
+status: placeholder_unreviewed
+action_model_version: a3-domain-auth-v1
+collection_status: pending_review # Change to reviewed_final only after evidence review.
+dataset_dir: null
+manifest: null # Verified provenance manifest with hashes and collection conditions.
+output_dir: null
+ui_scenario_id: null
+ui_export: false
+ui_label: null
+high_value_targets: []

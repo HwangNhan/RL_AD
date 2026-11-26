@@ -1,0 +1,41 @@
+{
+ "amendment": "learning-repro-v1",
+ "date": "2026-11-08",
+ "scope": "supplementary 15-run reproduction + checkpoint learning curves; descriptive statistics table; no change to the 615 runs, dataset, model, reward, C5 config, horizon, manifests, seeds or locked evidence",
+ "locked_sources_unchanged": {
+  "src/rladpath/training/q_trainer_counted.py": "32f31114d6fc0123aab328bd3677fda2fd2b310369f0cd831479eefa0868b4fd",
+  "src/rladpath/env/goal_a_v3/training.py": "17aed9715c130fb6c2ee717a48996eb220b63230bb0db9f922f7fc66c12f378b",
+  "src/rladpath/env/goal_a_v4/analysis.py": "b5de2e7cf0ea78eb967dd85d142556189c3eacf9e6ba80489460cee77fd18ec9",
+  "src/rladpath/env/goal_a_v4/research_runner.py": "3157638a985f00f14a7cd82874d075afeb51e5928ee0eb416559c9b26521b43b",
+  "configs/grounded_v2_c5_freeze.yaml": "e499e2b525221b64d4374c99c19793fa8ed195f07aa28b7fefd2667b0496a0af",
+  "model_source_digest": "158786681eb81c207be86d6f253c6cc3d3ec76311634f4015c89c3a85ff2f719"
+ },
+ "served_615_release_unchanged": {"result_version": "goal-a-v4-correction-1", "integrity_before_equals_after": true},
+ "supplementary_artifacts": {
+  "manifest": "outputs/review3/rl_goal_a_v4_learning_repro_v1/MANIFEST.json",
+  "manifest_sha256": "560946ccfae2121561616c8675ea4d25bcad0eb038354c04f56f6427990c4467",
+  "plan_sha256": "a794e0ddbb52ab6bea5f016ad57ca19e14cfff49943f5246a20d830bf5abd2a0",
+  "pinned_in": "src/rladpath/api/goal_a_v4_learning.py MANIFEST_SHA256"
+ },
+ "added": {
+  "scripts/r3_probes/v4_learning_repro.py": "94f4904393b4e00672854142f6a2a68a417151ef0929f51089425248930a7dcd",
+  "src/rladpath/api/goal_a_v4_learning.py": "b5feb6c356061504b49add741f1a2ff77fa8558bdaea26cad522e761968c8a0f",
+  "src/rladpath/api/goal_a_v4_descriptive.py": "351b85ba1fd8aced18c716cf89f07552cefed9ea26266522a6ef97fab871255a",
+  "tests/test_goal_a_v4_learning_repro.py": "ff79d95687c2e7c93daf59ce331afa313137f6c46889531b1053f974dacd2629",
+  "frontend/src/components/research-v4-learning.tsx": "3dc5306613774943c07107258e5ededcfcdc90f7699222a1712ebe405d525fd1",
+  "frontend/src/components/research-v4-descriptive.tsx": "0f2c5e30f68931aa8d8ffefe7b84e674fba7837a69bb8600b0bf2c3d930737d6",
+  "frontend/src/test/v4-learning-repro.test.tsx": "9e3c2102174aeb14b75e568fd7c49c3fc9534fde8ef0bc090ee4fc1105f3f321",
+  "frontend/src/test/fixtures/v4-learning-repro.json": "8da52ac8554ad9f8382250a3dfe9c8ed6d45d89b48906c76086cc57cc3fd1c74"
+ },
+ "modified": {
+  "src/rladpath/api/grounded_v4_api.py": {"sha256_before": "757598beb9ef8462c6aa22ff84a0dcb8047bb7e29631bc6a5482138f3096f18f", "sha256_after": "6b40a0bc8a472e36b966c0262c33cc762bc8c22fdb3b19bc0a189a87985e094e", "change": "final-results adds descriptiveTable (computed from the verified served RUN_TABLE.csv); new GET /api/research/goal-a-v4/learning-repro (own 503 error, independent of final-results)"},
+  "scripts/run_rl_goal_a_v4_ops_release_tests.py": {"sha256_before": "d89eb32101aa39b2deecd8eeecbba092985bea2f0030e57780647e65c2bfa72c", "sha256_after": "8124bb0c80881fb6044c1145f633e16259a07b48eb5b7f62fca4df249d4e59b9", "change": "adds tests/test_goal_a_v4_learning_repro.py"},
+  "frontend/src/services/rl-final-v4.ts": "ce4a3d5a1723bf55b103c232684787495577cf3ece9744cbcc62df7fb845dba1",
+  "frontend/src/components/research-v4-sections.tsx": "9abf14c18f00d3e690ff90d7d3d305453aad9d06e9eb066071ed5277f55c6da3",
+  "frontend/src/pages/ResearchV4ResultsPage.tsx": "d4c89622d00b03d92fc7750634c6cf1f1621c0aa427d57142a548216044c5523",
+  "frontend/src/pages/PresentationV4Page.tsx": "3c7f1604db3818ba70bbd9d3a6771a7bd096610af1a90b718090888cb7e72a5c",
+  "frontend/src/test/v4-ui-modes.test.tsx": {"sha256_after": "c3c4aedc9d1a35fde7921daef5713bb741925acd6e52acfeead107b789e376f4", "change": "slide located by title instead of a fixed position (two slides inserted); adds a descriptive-slide number check"},
+  "frontend/src/test/fixtures/v4-final-results.json": {"sha256_after": "0e0327b740cd2019c1d495e3770ca3634f10410ef50478855bd719aee5d33a23", "change": "re-dumped from the real API (now includes descriptiveTable)"}
+ },
+ "cache_identity_unchanged": "_source_digest() does not cover the API/frontend files changed here"
+}

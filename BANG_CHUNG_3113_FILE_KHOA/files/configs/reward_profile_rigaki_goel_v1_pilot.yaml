@@ -1,0 +1,46 @@
+# Pilot v1 of reward_profile_rigaki_goel_v1 (owner approval 2026-11-04). The profile itself is
+# configs/reward_profile_rigaki_goel_v1.yaml (locked by plan_smoke_v1.yaml, not edited); this file adds the pilot design, the
+# method naming and the full source of the transition assumption. Implementation unchanged since the smoke pass.
+profile: reward_profile_rigaki_goel_v1
+profile_config: configs/reward_profile_rigaki_goel_v1.yaml
+
+method:
+  official_name: Goal-aware filtered Q-learning
+  data_name: q_goal_aware_filtered
+  description: "Tabular Q-learning combined with goal-aware finite-horizon reachability pruning."
+  not_called: pure Q-learning
+  pruning: >
+    During training, the actions offered in a state are those whose successful outcome keeps the goal reachable by graph edges
+    within the remaining steps (FastGoalFilter, the filter of C5's FastTrainEnv). If no action passes, every legal action is
+    offered. It reads the graph, the goal, remaining_steps and the controlled / failed state only; it reads no pf / pd / ps,
+    no DP value, no Dijkstra path and no baseline result. At inference the filter is not called: the greedy policy chooses
+    among the legal actions that have a Q-value (all of them were offered by the filter during training).
+  ablation:
+    data_name: q_unfiltered
+    role: ablation, not a method
+    smoke_result_kept: >
+      Smoke (plan_smoke_v1, manifest 20261104, seed 1, 50,000 episodes): 2/50,000 training episodes reached the goal on
+      1119 and 0/50,000 on 1026; the final greedy policy has P(goal) = 0 on both smoke entries.
+
+sources:
+  reward_weights: >
+    Rigaki, Lukas, Catania & Garcia, "Out of the Cage: How Stochastic Parrots Win in Cyber Security Environments",
+    ICAART 2024, DOI 10.5220/0012391800003636: -1 per step, +100 goal, -50 detected (simulation weights).
+  transition_probabilities: >
+    Diksha Goel, Max Ward, Aneta Neumann, Frank Neumann, Hung Nguyen, and Mingyu Guo. "Defending Active Directory by
+    Combining Neural Network based Dynamic Program and Evolutionary Diversity Optimisation." Proceedings of GECCO 2022,
+    pp. 1191-1199. DOI: 10.1145/3512290.3528729. arXiv:2204.03397v3.
+  transition_probabilities_status:
+    - Uniform(0, 0.2) is a generic published simulation assumption.
+    - It is not an empirically measured probability for any specific Active Directory technique.
+    - Applying this one generic model to every edge type of the RL-ADPath graph is a project modelling convention.
+  citation_verified_by_assistant: false   # citation provided by the owner; not re-checked against the paper in this repo
+
+pilot:
+  plan: outputs/reward_reference_v2_grounded/plan_pilot_v1.yaml
+  manifest_seeds: [20261104, 20261105, 20261106]
+  training_seeds: [1, 2, 3, 4, 5]
+  episodes: 50000                      # C5, no tuning, no per-task change
+  primary_baseline: dijkstra_stop      # Dijkstra static-abort, -ln ps, no re-planning
+  additional_baselines: [dijkstra_fallback, greedy]
+  oracle: dp                           # exact upper bound, not an opponent

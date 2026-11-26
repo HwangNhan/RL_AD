@@ -1,0 +1,26 @@
+{
+ "fixture": {
+  "run_id": "task0_m20261104_q101",
+  "episodes": 3000,
+  "checkpoints": [
+   0,
+   1000,
+   2000,
+   3000
+  ]
+ },
+ "result_identical_hooks_on_vs_off": true,
+ "result_identical_off_after_undo": true,
+ "q_sha256_off": "3a063edb452b715e3238a3f44144b81539f743a9e468096600e2f37813e8611d",
+ "q_sha256_on": "3a063edb452b715e3238a3f44144b81539f743a9e468096600e2f37813e8611d",
+ "final_snapshot_sha_equals_result": true,
+ "final_checkpoint_eval_equals_result_q_metrics": true,
+ "snapshots_reloaded_and_reserialized": 4,
+ "block_sums_frame_vs_telemetry_equal": true,
+ "rng_note": "trainer RNG objects are locals of train_counted; their states are recorded (sha of getstate()) at each checkpoint of the hooked run only. An unhooked run exposes no RNG state, so on/off RNG equality is shown through identical results (Q SHA covers the whole table, termination counts, all metrics).",
+ "passed": true
+}
+
+real	0m2.668s
+user	0m0.000s
+sys	0m0.031s

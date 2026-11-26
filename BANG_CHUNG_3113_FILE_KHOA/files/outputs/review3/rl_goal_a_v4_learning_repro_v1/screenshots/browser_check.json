@@ -1,0 +1,124 @@
+{
+ "research_1440": {
+  "desc": true,
+  "descProfiles": [
+   "ACL_PROFILE",
+   "KERBEROS_PROFILE",
+   "GPO_PROFILE",
+   "MIXED_PROFILE",
+   "FULL_PROFILE"
+  ],
+  "learning": true,
+  "label": "Chẩn đoán học bổ sung — 15 lượt, không thuộc bộ 615 lượt gốc.",
+  "summary": "15/15 lượt khớp Q SHA · 15/15 lượt có mọi metric trong dung sai 1e-9 · 15/15 row kết quả giống hệt bản gốc.",
+  "reproRows": 15,
+  "charts": [
+   {
+    "id": "chart-train-reward",
+    "svg": true,
+    "series": 4,
+    "points": 150,
+    "w": 544
+   },
+   {
+    "id": "chart-expected-return",
+    "svg": true,
+    "series": 4,
+    "points": 153,
+    "w": 544
+   },
+   {
+    "id": "chart-p-goal",
+    "svg": true,
+    "series": 4,
+    "points": 153,
+    "w": 544
+   },
+   {
+    "id": "chart-dp-gap",
+    "svg": true,
+    "series": 4,
+    "points": 153,
+    "w": 544
+   }
+  ],
+  "sw": 1440,
+  "iw": 1440,
+  "errors": [],
+  "verdict_hits": [],
+  "speculative_hits": [],
+  "no_overflow": true
+ },
+ "research_390": {
+  "desc": true,
+  "descProfiles": [
+   "ACL_PROFILE",
+   "KERBEROS_PROFILE",
+   "GPO_PROFILE",
+   "MIXED_PROFILE",
+   "FULL_PROFILE"
+  ],
+  "learning": true,
+  "label": "Chẩn đoán học bổ sung — 15 lượt, không thuộc bộ 615 lượt gốc.",
+  "summary": "15/15 lượt khớp Q SHA · 15/15 lượt có mọi metric trong dung sai 1e-9 · 15/15 row kết quả giống hệt bản gốc.",
+  "reproRows": 15,
+  "charts": [
+   {
+    "id": "chart-train-reward",
+    "svg": true,
+    "series": 4,
+    "points": 150,
+    "w": 296
+   },
+   {
+    "id": "chart-expected-return",
+    "svg": true,
+    "series": 4,
+    "points": 153,
+    "w": 296
+   },
+   {
+    "id": "chart-p-goal",
+    "svg": true,
+    "series": 4,
+    "points": 153,
+    "w": 296
+   },
+   {
+    "id": "chart-dp-gap",
+    "svg": true,
+    "series": 4,
+    "points": 153,
+    "w": 296
+   }
+  ],
+  "sw": 390,
+  "iw": 390,
+  "errors": [],
+  "verdict_hits": [],
+  "speculative_hits": [],
+  "no_overflow": true
+ },
+ "presentation": {
+  "slides_seen": [
+   "Goal A V4 — kết quả nghiên cứu",
+   "Thiết kế thí nghiệm",
+   "Thống kê mô tả theo task",
+   "Expected return trung bình",
+   "P(goal) trung bình",
+   "Thống kê theo task (hậu nghiệm)",
+   "Cạnh chọn gỡ và tác động mô phỏng",
+   "Bất biến và tái lập",
+   "Bằng chứng bổ sung (15 lượt)",
+   "Nguồn và giới hạn",
+   "Nguồn và giới hạn",
+   "Nguồn và giới hạn"
+  ],
+  "counter": "10 / 10"
+ },
+ "demo": {
+  "canvas": true,
+  "status": "completed  · cache hit",
+  "errors": []
+ }
+}

@@ -1,0 +1,83 @@
+[
+ {
+  "path": "C:\\Users\\NguyenNhan\\AppData\\Local\\Temp\\a1g_2x_uz3ed",
+  "bytes": 93465067,
+  "deleted": true
+ },
+ {
+  "path": "C:\\Users\\NguyenNhan\\AppData\\Local\\Temp\\a1lr_t1",
+  "bytes": 34827874,
+  "deleted": true
+ },
+ {
+  "path": "C:\\Users\\NguyenNhan\\AppData\\Local\\Temp\\rl_goal_a_v4_release_re7pxfre",
+  "bytes": 788209,
+  "deleted": true
+ },
+ {
+  "path": "src\\rladpath\\__pycache__",
+  "bytes": 62369,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\actions\\__pycache__",
+  "bytes": 13581,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\data\\__pycache__",
+  "bytes": 67741,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\domain\\__pycache__",
+  "bytes": 20983,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\env\\__pycache__",
+  "bytes": 107869,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\env\\goal_a_v3\\__pycache__",
+  "bytes": 67488,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\env\\goal_a_v4\\__pycache__",
+  "bytes": 46619,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\evaluation\\__pycache__",
+  "bytes": 84961,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\experiment_v2\\__pycache__",
+  "bytes": 112174,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\graph\\__pycache__",
+  "bytes": 10083,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ },
+ {
+  "path": "src\\rladpath\\training\\__pycache__",
+  "bytes": 50269,
+  "deleted": true,
+  "why": "__pycache__ written this turn"
+ }
+]

@@ -1,0 +1,60 @@
+
+  [32m[1mVITE[22m v8.3.4[39m  [2mready in [0m[1m279[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5201[22m/[39m
+[2m12:14:07 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mWarning: Encountered two children with the same key, `Task dương/bằng 0/âm`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+    at tr
+    at thead
+    at table
+    at div
+    at section
+    at DescriptiveSection (http://127.0.0.1:5201/src/components/research-v4-descriptive.tsx:11:38)
+    at ResearchSections (http://127.0.0.1:5201/src/components/research-v4-sections.tsx:20:36)
+    at main
+    at ResearchV4ResultsPage (http://127.0.0.1:5201/src/pages/ResearchV4ResultsPage.tsx:11:28)
+    at RenderedRoute (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4204:26)
+    at Outlet (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4833:25)
+    at div
+    at main
+    at div
+    at Layout (http://127.0.0.1:5201/src/components/layout/Layout.tsx:24:81)
+    at RenderedRoute (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4204:26)
+    at Routes (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4886:19)
+    at DisplayModeProvider (http://127.0.0.1:5201/src/state/DisplayModeProvider.tsx:6:47)
+    at ResearchProvider (http://127.0.0.1:5201/src/state/ResearchProvider.tsx:17:36)
+    at AppearanceProvider (http://127.0.0.1:5201/src/state/AppearanceProvider.tsx:7:38)
+    at AnalysisProvider (http://127.0.0.1:5201/src/state/AnalysisProvider.tsx:32:44)
+    at LiveProvider (http://127.0.0.1:5201/src/state/LiveProvider.tsx:56:40)
+    at App
+    at Router (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4838:29)
+    at BrowserRouter (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:7287:26)
+    at ErrorBoundary (http://127.0.0.1:5201/src/main.tsx:8:1)
+[2m12:14:10 PM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [2m[console.error] [22mWarning: Encountered two children with the same key, `Task dương/bằng 0/âm`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+    at tr
+    at thead
+    at table
+    at div
+    at section
+    at DescriptiveSection (http://127.0.0.1:5201/src/components/research-v4-descriptive.tsx:11:38)
+    at ResearchSections (http://127.0.0.1:5201/src/components/research-v4-sections.tsx:20:36)
+    at main
+    at ResearchV4ResultsPage (http://127.0.0.1:5201/src/pages/ResearchV4ResultsPage.tsx:11:28)
+    at RenderedRoute (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4204:26)
+    at Outlet (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4833:25)
+    at div
+    at main
+    at div
+    at Layout (http://127.0.0.1:5201/src/components/layout/Layout.tsx:24:81)
+    at RenderedRoute (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4204:26)
+    at Routes (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4886:19)
+    at DisplayModeProvider (http://127.0.0.1:5201/src/state/DisplayModeProvider.tsx:6:47)
+    at ResearchProvider (http://127.0.0.1:5201/src/state/ResearchProvider.tsx:17:36)
+    at AppearanceProvider (http://127.0.0.1:5201/src/state/AppearanceProvider.tsx:7:38)
+    at AnalysisProvider (http://127.0.0.1:5201/src/state/AnalysisProvider.tsx:32:44)
+    at LiveProvider (http://127.0.0.1:5201/src/state/LiveProvider.tsx:56:40)
+    at App
+    at Router (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:4838:29)
+    at BrowserRouter (http://127.0.0.1:5201/node_modules/.vite/deps/react-router-dom.js?v=5278792d:7287:26)
+    at ErrorBoundary (http://127.0.0.1:5201/src/main.tsx:8:1)
+[2m12:14:19 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mYou have set a custom wheel sensitivity.  This will make your app zoom unnaturally when using mainstream mice.  You should change this value from the default only if you can guarantee that all your users will use the same hardware and OS configuration as your current machine.
+[2m12:14:20 PM[22m [33m[1m[vite][22m[39m [33m[2m(client)[22m[39m [2m[console.warn] [22mYou have set a custom wheel sensitivity.  This will make your app zoom unnaturally when using mainstream mice.  You should change this value from the default only if you can guarantee that all your users will use the same hardware and OS configuration as your current machine.

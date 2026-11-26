@@ -1,0 +1,57 @@
+# Experiment V2.2 "Controlled Adaptive Benchmark". Every number is a modeled assumption (calibrated: false).
+# Separate from V2/V2.1: configs/v2.yaml, configs/v2_action_risk*.yaml and all V2.1 artifacts are untouched.
+# status stays draft until the fixtures and the development gate are approved; it is not an evaluation config yet.
+version: v2-2
+status: draft
+calibrated: false
+
+data:
+  action_table: configs/v2_2_action_risk.yaml
+  output_root: outputs/v2_2
+
+env:                       # SecurityAwareEnvV22 (per-action alert sensitivity; k_alert is not used)
+  detection_model: clip(base_detection * (1 + alert_sensitivity * alert_level), 0, p_max)
+  alert_threshold: 3       # alert >= threshold blocks the operation (episode ends)
+  soc_block_penalty: 50.0
+  abandon_uses_dead_end_penalty: true
+reward:                    # identical to V2
+  profile: R3_SECURITY_AWARE_V1
+  goal: 100.0
+  step: -1.0
+  effort_weight: 1.0
+  detection_weight: 4.0
+  failure_penalty: -5.0
+  dead_end_penalty: -10.0
+
+tasks:
+  horizon: 8
+  selection_seed: 20261026
+  max_pairs: 3000
+  screen_pair_seconds: 5.0
+  screen_max_states: 30000
+  min_route_groups: 2
+  selection_basis: structure_and_exact_adaptive_gate_only
+
+baselines:
+  dijkstra_lambda: 1.0
+  dijkstra_effort_weight: 1.0
+  static_dijkstra_uses_alert: 0          # static plan: expected cost at the initial state (alert level 0), never future alert
+  replan_observes_alert: true
+exact_dp:
+  max_states: 300000
+  role: oracle                           # upper bound for Q-learning, not a baseline Q-learning has to beat
+
+gate:                                    # same thresholds as the V2.1 gate
+  min_route_groups: 2
+  min_regret: 0.1
+  min_adaptive_value_gap: 1.0
+  min_switch_depth: 1
+  min_switch_witness_path_length: 4
+development_acceptance:
+  primary_tasks: 12                      # 8 train + 4 development
+  distinct_entries: 12
+  min_graphs: 2
+  min_targets: 3
+  min_structural_clusters: 3
+  max_cluster_share: 0.5
+  secondary_not_counted: [failure_recovery_switch]

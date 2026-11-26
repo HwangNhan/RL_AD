@@ -1,0 +1,67 @@
+id: A1_reliability_v1
+kind: reliability_performance_amendment
+created_at: '2026-10-26T06:16:43.240891+00:00'
+scientific_change: false
+statement: No change to Q-learning, Candidate C, reward, risk, transitions, baselines,
+  gate thresholds, minimal-path semantics or the choke-point definition. Locked configs
+  and V2.2/V2.3 artifacts are unchanged; they keep recording the original hashes,
+  whose bytes are kept under legacy_sources.
+files:
+- path: src/rladpath/api/intake.py
+  old_sha256: 818217b3178823c55e4f6675b117bdb608c4bb53686fee0127260d81d42e5eb5
+  new_sha256: 87f8e873e8c3c80a02c3c44ea72756611c31a022c587ac7baad04af5263fa52c
+  legacy_copy: legacy_sources/src/rladpath/api/intake.py
+  locked_in:
+  - configs/v2_1_generation_plan.yaml
+  change: 'B1: staging -> final via commit_rename; registry publish stays the last
+    step; cleanup failure attached to the primary error'
+- path: src/rladpath/data/snapshot_importer.py
+  old_sha256: 6b1acdf922dc4f7fee405527e18d0df03acd20177ac8e790d1557963f9182880
+  new_sha256: 89ede63f520c511dd61dfbe8eb244df01831b551f31a659dfef5eeb2f99d8bbb
+  legacy_copy: legacy_sources/src/rladpath/data/snapshot_importer.py
+  locked_in:
+  - configs/v2_1_generation_plan.yaml
+  - configs/v2_2_generation_plan.yaml
+  - configs/v2_2_structural_extension_plan_v1.yaml
+  change: 'B1: commit_rename (bounded retry on WinError 5/32/33, never overwrites)
+    and remove_owned (cleanup failure kept with the primary error)'
+- path: src/rladpath/evaluation/choke_point_ground_truth.py
+  old_sha256: 4d87e8f5f1ee02a940d0bff74c54e5e686c96a05c5033271147a69e9a6b3a3d6
+  new_sha256: 30110c6b7a8c448b774f0469fd29e9f119d273e89c921c819322711d75359d07
+  legacy_copy: legacy_sources/src/rladpath/evaluation/choke_point_ground_truth.py
+  locked_in:
+  - configs/evaluation/choke_point_predictor_frozen_v1.json
+  change: 'B2: optional absolute deadline through raw search, canonicalisation, subsequence
+    minimality and counterfactual loop'
+- path: src/rladpath/evaluation/choke_point_sealed.py
+  old_sha256: 83049e0140b4efb75623aa715b9a3b70351da2a04d2a9126bb272323a1f13ae7
+  new_sha256: d251a8f11f11a2939d5dc081eabc81e0fac7a28eebd295aa09eaa2e30b845221
+  legacy_copy: legacy_sources/src/rladpath/evaluation/choke_point_sealed.py
+  locked_in:
+  - configs/evaluation/choke_point_predictor_frozen_v1.json
+  change: 'verifier: accepts an amendment-verified source, fail-closed'
+- path: src/rladpath/experiment_v2/qfreeze_v22.py
+  old_sha256: 669e22f25c23c41a30d6575ad052efc5192f90732a892fd0693b8fad85e23201
+  new_sha256: 40c784c591f06bf4eca9eba1f8495eb5d8a2ad5758a8608e28f2f6fe47213423
+  legacy_copy: legacy_sources/src/rladpath/experiment_v2/qfreeze_v22.py
+  locked_in:
+  - configs/v2_2_structural_extension_plan_v1.yaml
+  change: 'verifier: accepts an amendment-verified source, fail-closed'
+- path: src/rladpath/experiment_v2/v22.py
+  old_sha256: 9a65611af5b68550666e4924734634d1e8efbadb040fbc447e54210d436f3da1
+  new_sha256: bc90d6a2eb161e55f970df77d18a2258a6307bf80417eb32bc83d6273a325f77
+  legacy_copy: legacy_sources/src/rladpath/experiment_v2/v22.py
+  locked_in:
+  - configs/v2_2_generation_plan.yaml
+  - configs/v2_2_q_config_frozen_v1.yaml
+  - configs/v2_2_risk_freeze.yaml
+  - configs/v2_2_structural_extension_plan_v1.yaml
+  - configs/v2_3_tuning_plan_v1.yaml
+  change: 'B3 + deadline: audit_task22 accepts a complete, identity-matched enumeration
+    and a shared absolute deadline'
+also_changed_unlocked:
+- path: src/rladpath/experiment_v2/freeze_v22.py
+  sha256: 959c551455e8bcb588cf6d062ba3af34cd8f55d2384ad71a8f9a8f8e4670b1da
+- path: src/rladpath/experiment_v2/v21_plan.py
+  sha256: d5d1d5e0a96eaa4ff9ee616e3014aaee3783d65cb5ba903fcbddbd8cc5c59122
+manifest_sha256: 2bd880a2456e5cbe1f5fcd4e6a68d83710fe058c1be32a1bccf2136b45e0b22a

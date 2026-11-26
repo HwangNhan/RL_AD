@@ -1,0 +1,33 @@
+{
+ "duplicates": {
+  "count": 0,
+  "scope": "unique (task_index, manifest_seed, q_seed) over 615 rows and exact plan grid",
+  "status": "VERIFIED"
+ },
+ "nan_inf": {
+  "count": 0,
+  "scope": "all metric and remediation numeric fields in 615 rows",
+  "status": "VERIFIED"
+ },
+ "q_over_dp": {
+  "count": 0,
+  "scope": "615 rows, expected return",
+  "status": "VERIFIED",
+  "tolerance": 1e-09
+ },
+ "stop_as_edge": {
+  "count": 0,
+  "not_covered": "Q/DP/Greedy step-by-step policy trajectories are not stored in rows; their STOP choices are not edges by construction of the model but are NOT_VERIFIED from stored data",
+  "scope": "stored action dict, witness, Dijkstra path and every method's removed edges in 615 rows",
+  "status": "VERIFIED",
+  "unknown_edge_ids": 0
+ },
+ "witness_replay": {
+  "distinct_witnesses": 41,
+  "failed": [],
+  "note": "row field full_witness_replay is written as a constant True by analysis._analyze_task; this replay is the independent check",
+  "replayed_ok": 41,
+  "status": "VERIFIED",
+  "witness_differs_from_plan": 0
+ }
+}
